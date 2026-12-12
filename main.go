@@ -2,7 +2,9 @@
 package main
 
 import (
+	"bufio"
 	_ "embed"
+	"encoding/base64"
 	"flag"
 	"fmt"
 	"io"
@@ -32,6 +34,9 @@ var fishInit string
 //go:embed shell/wazgo.ps1
 var powershellInit string
 
+//go:embed shell/wazgo-predictor.cs
+var powershellPredictorSource string
+
 func main() {
 	if len(os.Args) < 2 {
 		usage()
@@ -51,6 +56,8 @@ func main() {
 		err = cmdPredict(args)
 	case "complete":
 		err = cmdComplete(args)
+	case "complete-server":
+		err = cmdCompleteServer(args)
 	case "import":
 		err = cmdImport(args)
 	case "stats":
@@ -93,7 +100,9 @@ func cmdInit(args []string) error {
 	case "fish":
 		fmt.Print(strings.Replace(fishInit, "__WAZGO_SPEC_COMMANDS__", strings.Join(complete.GlobalRegistry().SpecNames(), " "), 1))
 	case "powershell", "pwsh", "ps1":
-		fmt.Print(strings.Replace(powershellInit, "__WAZGO_SPEC_COMMANDS__", powershellSpecCommandList(), 1))
+		init := strings.Replace(powershellInit, "__WAZGO_SPEC_COMMANDS__", powershellSpecCommandList(), 1)
+		init = strings.Replace(init, "__WAZGO_PREDICTOR_CS_B64__", base64.StdEncoding.EncodeToString([]byte(powershellPredictorSource)), 1)
+		fmt.Print(init)
 	default:
 		return fmt.Errorf("unsupported shell: %s", args[0])
 	}
@@ -255,6 +264,72 @@ func contains(list []string, s string) bool {
 	return false
 }
 
+func newCompletionEngine() *complete.Engine {
+	engine := complete.NewEngine(complete.GlobalRegistry())
+	var extraCommands []string
+	var scanPATHOnce sync.Once
+	engine.ExtraCommandProvider = func() []string {
+		scanPATHOnce.Do(func() { extraCommands = pathExecutables() })
+		return extraCommands
+	}
+	return engine
+}
+
+type completionServerRequest struct {
+	Line string
+	Cwd  string
+}
+
+// cmdCompleteServer is a line-oriented persistent completion protocol used by
+// the PowerShell predictor. Base64 frames avoid stdin/stdout quoting and let
+// arbitrary command text pass through unchanged. One request line is
+// base64(cwd)+TAB+base64(line); one response line is base64(TSV rows).
+func cmdCompleteServer(args []string) error {
+	fs := flag.NewFlagSet("complete-server", flag.ContinueOnError)
+	shell := fs.String("shell", "powershell", "shell syntax mode")
+	if err := fs.Parse(args); err != nil {
+		return err
+	}
+
+	engine := newCompletionEngine()
+	scanner := bufio.NewScanner(os.Stdin)
+	scanner.Buffer(make([]byte, 64*1024), 2*1024*1024)
+	writer := bufio.NewWriter(os.Stdout)
+	for scanner.Scan() {
+		parts := strings.SplitN(scanner.Text(), "\t", 2)
+		var req completionServerRequest
+		if len(parts) == 2 {
+			if cwd, err := base64.StdEncoding.DecodeString(parts[0]); err == nil {
+				req.Cwd = string(cwd)
+			}
+			if line, err := base64.StdEncoding.DecodeString(parts[1]); err == nil {
+				req.Line = string(line)
+			}
+		}
+		if req.Cwd == "" {
+			req.Cwd, _ = os.Getwd()
+		}
+
+		var body strings.Builder
+		for _, r := range engine.Complete(complete.Request{Line: req.Line, Cwd: req.Cwd, Shell: *shell}) {
+			desc := strings.ReplaceAll(r.Description, "\t", " ")
+			desc = strings.ReplaceAll(desc, "\r", " ")
+			desc = strings.ReplaceAll(desc, "\n", " ")
+			value := strings.ReplaceAll(r.Value, "\t", " ")
+			value = strings.ReplaceAll(value, "\r", " ")
+			value = strings.ReplaceAll(value, "\n", " ")
+			fmt.Fprintf(&body, "%s\t%s\t%s\n", value, r.Type, desc)
+		}
+		if _, err := writer.WriteString(base64.StdEncoding.EncodeToString([]byte(body.String())) + "\n"); err != nil {
+			return err
+		}
+		if err := writer.Flush(); err != nil {
+			return err
+		}
+	}
+	return scanner.Err()
+}
+
 func cmdComplete(args []string) error {
 	fs := flag.NewFlagSet("complete", flag.ContinueOnError)
 	cwd := fs.String("cwd", "", "working directory")
@@ -280,13 +355,7 @@ func cmdComplete(args []string) error {
 		dir, _ = os.Getwd()
 	}
 
-	engine := complete.NewEngine(complete.GlobalRegistry())
-	var extraCommands []string
-	var scanPATHOnce sync.Once
-	engine.ExtraCommandProvider = func() []string {
-		scanPATHOnce.Do(func() { extraCommands = pathExecutables() })
-		return extraCommands
-	}
+	engine := newCompletionEngine()
 	results := engine.Complete(complete.Request{Line: line, Cwd: dir, Shell: *shell})
 	for _, r := range results {
 		if *format == "simple" {

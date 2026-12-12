@@ -117,12 +117,6 @@ $script:wazgoPadOrTrim = {
     return $text.PadRight($width)
 }
 
-$script:wazgoCompletionPopupWidth = {
-    $consoleWidth = [Console]::WindowWidth
-    return [Math]::Min(100, [Math]::Max(0, $consoleWidth - 2))
-}
-
-
 $script:wazgoWritePopupText = {
     param($text)
     # Native init output is often decoded as cp437 before Invoke-Expression,
@@ -161,6 +155,7 @@ $script:wazgoRenderCompletionPopup = {
     $boxBottomRight = [char]0x256f
     $boxVertical = [char]0x2502
     $boxHorizontal = [char]0x2500
+    $middleDot = [char]0x00b7
     $blackSquare = [char]0x25aa
     $singleArrow = [char]0x203a
 
@@ -498,3 +493,77 @@ $script:wazgoCompleter = {
 # Register every command covered by wazgo's embedded specs.
 $wazgoCommands = @(__WAZGO_SPEC_COMMANDS__)
 Register-ArgumentCompleter -Native -CommandName $wazgoCommands -ScriptBlock $script:wazgoCompleter
+
+# --- Automatic prediction subsystem (PowerShell 7.2+ only) ---
+# The ANSI popup above is a richer Tab-driven UI. This subsystem is the closest
+# supported approximation of Warp's automatic popup: PSReadLine polls it while
+# typing and renders full-line suggestions in ListView. Windows PowerShell 5.1
+# does not expose predictor subsystems, so it keeps the Tab popup only.
+if ($env:WAZGO_PREDICTOR -ne '0' -and $PSVersionTable.PSVersion -ge [version]'7.2') {
+    try {
+        Import-Module PSReadLine -ErrorAction Stop
+        $psReadLineVersion = (Get-Module PSReadLine).Version
+        if ($psReadLineVersion -and $psReadLineVersion -ge [version]'2.2.2') {
+            $predictorTypeName = 'Wazgo.PowerShell.WazgoPredictor'
+            $predictorType = $predictorTypeName -as [type]
+            if (-not $predictorType) {
+                $predictorSource = [System.Text.Encoding]::UTF8.GetString(
+                    [System.Convert]::FromBase64String('__WAZGO_PREDICTOR_CS_B64__'))
+                Add-Type -TypeDefinition $predictorSource -ReferencedAssemblies @(
+                    'System.Management.Automation',
+                    'System.Collections',
+                    'System.Console',
+                    'System.Diagnostics.Process',
+                    'System.Threading',
+                    'System.Threading.Thread',
+                    'System.ComponentModel.Primitives'
+                ) -ErrorAction Stop
+                $predictorType = $predictorTypeName -as [type]
+            }
+
+            if ($predictorType) {
+                $predictorId = [Guid]'5d1ed3f5-9ef3-47f1-930e-63a62efb596c'
+                try {
+                    [System.Management.Automation.Subsystem.SubsystemManager]::UnregisterSubsystem(
+                        [System.Management.Automation.Subsystem.SubsystemKind]::CommandPredictor,
+                        $predictorId)
+                } catch {
+                    # Already absent; registration is process-local.
+                }
+                $script:wazgoCommandPredictor = $predictorType::new()
+                [System.Management.Automation.Subsystem.SubsystemManager]::RegisterSubsystem(
+                    [System.Management.Automation.Subsystem.SubsystemKind]::CommandPredictor,
+                    $script:wazgoCommandPredictor)
+
+                $readLineOptions = Get-PSReadLineOption
+                if ($readLineOptions.PredictionSource -eq 'History') {
+                    Set-PSReadLineOption -PredictionSource HistoryAndPlugin -ErrorAction Stop
+                } elseif ($readLineOptions.PredictionSource -notmatch 'Plugin') {
+                    Set-PSReadLineOption -PredictionSource Plugin -ErrorAction Stop
+                }
+                $predictionView = $env:WAZGO_PREDICTOR_VIEW
+                if ([string]::IsNullOrWhiteSpace($predictionView)) {
+                    $predictionView = 'ListView'
+                }
+                Set-PSReadLineOption -PredictionViewStyle $predictionView -ErrorAction Stop
+
+                $colors = @{}
+                if (-not $readLineOptions.ListPredictionColor) {
+                    $colors['ListPredictionColor'] = "$([char]27)[38;5;245m"
+                }
+                if (-not $readLineOptions.ListPredictionSelectedColor) {
+                    $colors['ListPredictionSelectedColor'] = "$([char]27)[48;5;24m$([char]27)[97m"
+                }
+                if (-not $readLineOptions.ListPredictionTooltipColor) {
+                    $colors['ListPredictionTooltipColor'] = "$([char]27)[38;5;245m"
+                }
+                if ($colors.Count -gt 0) {
+                    Set-PSReadLineOption -Colors $colors
+                }
+            }
+        }
+    } catch {
+        # Prediction is an enhancement, never a shell startup blocker. It can
+        # legitimately fail in redirected consoles or older PowerShell builds.
+    }
+}
