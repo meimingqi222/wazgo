@@ -61,7 +61,7 @@ func runCommand(cwd, name string, args ...string) string {
 
 type completionCacheEntry struct {
 	ExpiresAt int64  `json:"expiresAt"`
-	Output    string `json:"output"`
+	Output    []byte `json:"output"`
 }
 
 func completionCacheDir() string {
@@ -95,10 +95,10 @@ func cacheRemember(key string, ttl time.Duration, produce func() string) string 
 	if path == "" || ttl <= 0 {
 		return produce()
 	}
-	if data, err := readFileLimit(path, maxCompletionFileSize); err == nil {
+	if data, err := readFileLimit(path, maxCompletionFileSize*2); err == nil {
 		var entry completionCacheEntry
 		if json.Unmarshal(data, &entry) == nil && entry.ExpiresAt > time.Now().Unix() {
-			return entry.Output
+			return string(entry.Output)
 		}
 	}
 	output := produce()
@@ -108,7 +108,7 @@ func cacheRemember(key string, ttl time.Duration, produce func() string) string 
 	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
 		return output
 	}
-	data, err := json.Marshal(completionCacheEntry{ExpiresAt: time.Now().Add(ttl).Unix(), Output: output})
+	data, err := json.Marshal(completionCacheEntry{ExpiresAt: time.Now().Add(ttl).Unix(), Output: []byte(output)})
 	if err != nil {
 		return output
 	}

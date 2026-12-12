@@ -27,6 +27,30 @@ func TestCacheRememberPersistsWithinTTL(t *testing.T) {
 	}
 }
 
+func TestCacheRememberPreservesNonUTF8Output(t *testing.T) {
+	t.Setenv("WAZGO_CACHE_DIR", t.TempDir())
+	t.Setenv("WAZGO_COMPLETION_CACHE", "")
+	want := "a\x00\xffb"
+	calls := 0
+	produce := func() string {
+		calls++
+		return want
+	}
+	if got := cacheRemember("binary-key", time.Minute, produce); got != want {
+		t.Fatalf("first cacheRemember = %q", got)
+	}
+	produce = func() string {
+		calls++
+		return "different"
+	}
+	if got := cacheRemember("binary-key", time.Minute, produce); got != want {
+		t.Fatalf("cached cacheRemember = %q, want %q", got, want)
+	}
+	if calls != 1 {
+		t.Fatalf("producer called %d times, want 1", calls)
+	}
+}
+
 func TestCacheRememberCanBeDisabled(t *testing.T) {
 	t.Setenv("WAZGO_CACHE_DIR", t.TempDir())
 	t.Setenv("WAZGO_COMPLETION_CACHE", "0")
