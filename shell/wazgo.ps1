@@ -107,7 +107,7 @@ $script:wazgoCompleter = {
         $line = $line.PadRight($relativeCursor)
     }
     $cwd = (Get-Location).Path
-    $rows = & wazgo complete --cwd $cwd -- "$line" 2>$null
+    $rows = & wazgo complete --cwd $cwd --shell powershell -- "$line" 2>$null
     foreach ($row in $rows) {
         $parts = $row -split "`t", 3
         if ($parts[0]) {

@@ -124,6 +124,30 @@ func TestUnquotedTrailingSpaceStartsNewArgument(t *testing.T) {
 	}
 }
 
+func TestPowerShellBackslashDoesNotEscapeTrailingSpace(t *testing.T) {
+	dir := setupTestDir(t)
+	os.WriteFile(filepath.Join(dir, "zzz"), []byte("x"), 0o644)
+	line := "cat C:\\ "
+	res := engine().Complete(Request{Line: line, Cwd: dir, Shell: "powershell"})
+	if !containsValue(res, "zzz") {
+		t.Fatalf("PowerShell backslash should not escape trailing space, got %v", values(res))
+	}
+	res = engine().Complete(Request{Line: line, Cwd: dir})
+	if containsValue(res, "zzz") {
+		t.Fatalf("POSIX backslash should escape trailing space, got %v", values(res))
+	}
+}
+
+func TestPowerShellBacktickEscapesTrailingSpace(t *testing.T) {
+	dir := setupTestDir(t)
+	os.WriteFile(filepath.Join(dir, "foo bar.txt"), []byte("x"), 0o644)
+	os.WriteFile(filepath.Join(dir, "zzz"), []byte("x"), 0o644)
+	res := engine().Complete(Request{Line: "cat foo` ", Cwd: dir, Shell: "powershell"})
+	if containsValue(res, "zzz") {
+		t.Fatalf("PowerShell backtick should keep trailing whitespace in the current token, got %v", values(res))
+	}
+}
+
 func TestFuzzyMatch(t *testing.T) {
 	if matchScore("gco", "git-checkout") < 0 {
 		t.Fatal("expected fuzzy match")

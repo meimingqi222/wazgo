@@ -35,8 +35,9 @@ type Suggestion struct {
 
 // Request describes a completion invocation.
 type Request struct {
-	Line string // full input line up to the cursor
-	Cwd  string
+	Line  string // full input line up to the cursor
+	Cwd   string
+	Shell string // optional syntax mode: powershell/pwsh/ps1, or POSIX shell syntax when empty
 }
 
 // Engine produces completions.
@@ -53,13 +54,18 @@ func NewEngine(reg *Registry) *Engine {
 
 // tokenizeForCompletion splits the input and reports whether the cursor is
 // after whitespace (starting a new empty token).
-func tokenizeForCompletion(line string) (tokens []string, trailingSpace bool) {
-	return shellutil.Tokenize(line), shellutil.EndsWithUnquotedWhitespace(line)
+func tokenizeForCompletion(line, shell string) (tokens []string, trailingSpace bool) {
+	switch strings.ToLower(shell) {
+	case "powershell", "pwsh", "ps1":
+		return shellutil.TokenizePowerShell(line), shellutil.EndsWithUnquotedWhitespacePowerShell(line)
+	default:
+		return shellutil.Tokenize(line), shellutil.EndsWithUnquotedWhitespace(line)
+	}
 }
 
 // Complete returns filtered, ranked suggestions for the input.
 func (e *Engine) Complete(req Request) []Suggestion {
-	tokens, trailingSpace := tokenizeForCompletion(req.Line)
+	tokens, trailingSpace := tokenizeForCompletion(req.Line, req.Shell)
 	var query string
 	completed := tokens
 	if len(tokens) > 0 && !trailingSpace {

@@ -3,9 +3,19 @@ package shellutil
 
 import "strings"
 
-// Tokenize splits a shell command line respecting single/double quotes and
-// backslash escapes. It does not expand variables or globs.
+// Tokenize splits a POSIX-style shell command line respecting single/double
+// quotes and backslash escapes. It does not expand variables or globs.
 func Tokenize(line string) []string {
+	return tokenizeWithEscape(line, '\\')
+}
+
+// TokenizePowerShell splits a PowerShell command line. PowerShell uses a
+// backtick rather than a backslash as its escape character.
+func TokenizePowerShell(line string) []string {
+	return tokenizeWithEscape(line, '`')
+}
+
+func tokenizeWithEscape(line string, escape rune) []string {
 	var tokens []string
 	var cur strings.Builder
 	var quote rune
@@ -25,7 +35,7 @@ func Tokenize(line string) []string {
 		case escaped:
 			cur.WriteRune(c)
 			escaped = false
-		case c == '\\' && quote != '\'':
+		case c == escape && quote != '\'':
 			escaped = true
 			has = true
 		case quote != 0:
@@ -54,9 +64,19 @@ func Tokenize(line string) []string {
 }
 
 // EndsWithUnquotedWhitespace reports whether the final whitespace character
-// separates arguments. Whitespace inside an open quote or escaped with a
-// backslash is part of the current token instead.
+// separates arguments in POSIX-style shell syntax. Whitespace inside an open
+// quote or escaped with a backslash is part of the current token instead.
 func EndsWithUnquotedWhitespace(line string) bool {
+	return endsWithUnquotedWhitespace(line, '\\')
+}
+
+// EndsWithUnquotedWhitespacePowerShell is EndsWithUnquotedWhitespace using
+// PowerShell's backtick escape character.
+func EndsWithUnquotedWhitespacePowerShell(line string) bool {
+	return endsWithUnquotedWhitespace(line, '`')
+}
+
+func endsWithUnquotedWhitespace(line string, escape rune) bool {
 	runes := []rune(line)
 	if len(runes) == 0 {
 		return false
@@ -74,7 +94,7 @@ func EndsWithUnquotedWhitespace(line string) bool {
 		switch {
 		case escaped:
 			escaped = false
-		case c == '\\' && quote != '\'':
+		case c == escape && quote != '\'':
 			escaped = true
 		case quote != 0:
 			if c == quote {

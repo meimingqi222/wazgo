@@ -74,7 +74,7 @@ Usage:
   wazgo session-id                        print a new session id
   wazgo record --cwd D --session S --exit-code N -- <command>
   wazgo predict --cwd D --session S [--prefix P] [--fast]
-  wazgo complete --cwd D [--format simple|tsv] -- <line>
+  wazgo complete --cwd D [--format simple|tsv] [--shell S] -- <line>
   wazgo import [--shell zsh|bash]
   wazgo stats`)
 }
@@ -248,6 +248,7 @@ func cmdComplete(args []string) error {
 	fs := flag.NewFlagSet("complete", flag.ContinueOnError)
 	cwd := fs.String("cwd", "", "working directory")
 	format := fs.String("format", "tsv", "output format")
+	shell := fs.String("shell", "", "shell syntax mode")
 	if err := fs.Parse(args); err != nil {
 		return err
 	}
@@ -270,7 +271,7 @@ func cmdComplete(args []string) error {
 
 	engine := complete.NewEngine(complete.GlobalRegistry())
 	engine.ExtraCommands = pathExecutables()
-	results := engine.Complete(complete.Request{Line: line, Cwd: dir})
+	results := engine.Complete(complete.Request{Line: line, Cwd: dir, Shell: *shell})
 	for _, r := range results {
 		if *format == "simple" {
 			fmt.Println(r.Value)
