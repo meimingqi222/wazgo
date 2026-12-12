@@ -83,6 +83,40 @@ func TestPathCompletionTrailingSlash(t *testing.T) {
 	}
 }
 
+func TestJoinPathNoCleanPreservesDotDot(t *testing.T) {
+	base := filepath.Join("root", "base")
+	got := joinPathNoClean(base, "link/../")
+	if filepath.Clean(got) == got {
+		t.Fatalf("expected dot-dot segments to remain for filesystem traversal, got %q", got)
+	}
+}
+
+func TestSymlinkDotDotCompletion(t *testing.T) {
+	if runtime.GOOS == "windows" {
+		t.Skip("symlink creation does not require a privileged test fixture here")
+	}
+	dir := t.TempDir()
+	target := filepath.Join(dir, "realparent", "target")
+	os.MkdirAll(target, 0o755)
+	if err := os.Symlink(target, filepath.Join(dir, "link")); err != nil {
+		t.Skipf("symlink unavailable: %v", err)
+	}
+	res := engine().Complete(Request{Line: "cat link/../", Cwd: dir})
+	if !containsValue(res, "link/../target/") {
+		t.Fatalf("expected symlink parent traversal target, got %v", values(res))
+	}
+}
+
+func TestWindowsDriveRootedPathUsesCurrentVolume(t *testing.T) {
+	if runtime.GOOS != "windows" {
+		t.Skip("windows rooted path behavior")
+	}
+	got := windowsDriveRootedPath(`C:\Users\tester`, `\Windows\`)
+	if got != `C:\Windows\` {
+		t.Fatalf("expected rooted path on the current drive, got %q", got)
+	}
+}
+
 func TestWindowsBackslashPathCompletion(t *testing.T) {
 	if runtime.GOOS != "windows" {
 		t.Skip("windows path separator behavior")

@@ -302,14 +302,18 @@ func pathSuggestions(dir, query string, dirsOnly bool) []Suggestion {
 		nativePrefix := filepath.FromSlash(pathPrefix)
 		tildePrefix := strings.HasPrefix(pathPrefix, "~/") ||
 			(runtime.GOOS == "windows" && strings.HasPrefix(pathPrefix, `~\`))
-		if filepath.IsAbs(nativePrefix) || strings.HasPrefix(pathPrefix, "/") {
+		windowsRooted := runtime.GOOS == "windows" &&
+			strings.HasPrefix(nativePrefix, `\`) && !strings.HasPrefix(nativePrefix, `\\`)
+		if windowsRooted {
+			listDir = windowsDriveRootedPath(dir, nativePrefix)
+		} else if filepath.IsAbs(nativePrefix) || strings.HasPrefix(pathPrefix, "/") {
 			listDir = nativePrefix
 		} else if tildePrefix {
 			if home, err := os.UserHomeDir(); err == nil {
-				listDir = filepath.Join(home, nativePrefix[2:])
+				listDir = joinPathNoClean(home, nativePrefix[2:])
 			}
 		} else {
-			listDir = filepath.Join(dir, nativePrefix)
+			listDir = joinPathNoClean(dir, nativePrefix)
 		}
 	}
 	entries, err := os.ReadDir(listDir)
@@ -330,6 +334,35 @@ func pathSuggestions(dir, query string, dirsOnly bool) []Suggestion {
 		}
 	}
 	return out
+}
+
+// joinPathNoClean concatenates paths without filepath.Join's lexical Clean:
+// cleaning `..` before filesystem traversal is wrong when a prior component
+// is a symlink.
+func joinPathNoClean(base, elem string) string {
+	if base == "" {
+		return elem
+	}
+	if elem == "" {
+		return base
+	}
+	if strings.HasSuffix(base, "/") || strings.HasSuffix(base, `\`) {
+		return base + elem
+	}
+	return base + string(os.PathSeparator) + elem
+}
+
+func windowsDriveRootedPath(dir, path string) string {
+	volume := filepath.VolumeName(dir)
+	if volume == "" {
+		if wd, err := os.Getwd(); err == nil {
+			volume = filepath.VolumeName(wd)
+		}
+	}
+	if volume == "" {
+		return path
+	}
+	return volume + `\` + strings.TrimLeft(path, `\`)
 }
 
 func lastPathSeparator(path string) int {
