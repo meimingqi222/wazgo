@@ -257,6 +257,10 @@ func argValueSuggestions(arg *Arg, query string, req Request) []Suggestion {
 	var out []Suggestion
 	out = append(out, staticToSuggestions(arg.Suggestions)...)
 	for _, gen := range arg.Generators {
+		if fn, ok := builtinRequestGenerators[gen]; ok {
+			out = append(out, fn(req, query)...)
+			continue
+		}
 		if fn, ok := builtinGenerators[gen]; ok {
 			out = append(out, fn(req.Cwd)...)
 		}

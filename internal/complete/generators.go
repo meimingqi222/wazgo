@@ -3,6 +3,8 @@ package complete
 import (
 	"context"
 	"encoding/json"
+	"errors"
+	"io"
 	"net"
 	"os"
 	"os/exec"
@@ -14,6 +16,15 @@ import (
 
 // Generator produces dynamic suggestions in the given working directory.
 type Generator func(cwd string) []Suggestion
+
+// RequestGenerator produces dynamic suggestions that depend on the command
+// line already typed, such as a namespace selected earlier in the input.
+type RequestGenerator func(req Request, query string) []Suggestion
+
+var builtinRequestGenerators = map[string]RequestGenerator{
+	"running_pods":            kubectlRunningPodsForRequest,
+	"type_or_type_slash_name": kubectlTypeOrNameForRequest,
+}
 
 // builtinGenerators is a best-effort Go implementation of the most impactful
 // dynamic generators referenced by name in the command specs. Unknown names
@@ -118,6 +129,39 @@ var builtinGenerators = map[string]Generator{
 	"loader":                  esbuildLoaders,
 }
 
+const maxCompletionFileSize = 1 << 20
+
+var (
+	errCompletionFileTooLarge   = errors.New("completion input file too large")
+	errCompletionFileNotRegular = errors.New("completion input is not a regular file")
+)
+
+func readFileLimit(path string, limit int64) ([]byte, error) {
+	info, err := os.Stat(path)
+	if err != nil {
+		return nil, err
+	}
+	if !info.Mode().IsRegular() {
+		return nil, errCompletionFileNotRegular
+	}
+	if info.Size() > limit {
+		return nil, errCompletionFileTooLarge
+	}
+	f, err := os.Open(path)
+	if err != nil {
+		return nil, err
+	}
+	defer f.Close()
+	data, err := io.ReadAll(io.LimitReader(f, limit+1))
+	if err != nil {
+		return nil, err
+	}
+	if int64(len(data)) > limit {
+		return nil, errCompletionFileTooLarge
+	}
+	return data, nil
+}
+
 func runCommand(cwd, name string, args ...string) string {
 	ctx, cancel := context.WithTimeout(context.Background(), 1500*time.Millisecond)
 	defer cancel()
@@ -138,6 +182,16 @@ func linesToSuggestions(output, desc string) []Suggestion {
 			continue
 		}
 		out = append(out, Suggestion{Value: line, Display: line, Description: desc, Type: TypeArgument})
+	}
+	return out
+}
+
+func nulSeparatedSuggestions(output, desc string) []Suggestion {
+	var out []Suggestion
+	for _, value := range strings.Split(output, "\x00") {
+		if value != "" {
+			out = append(out, Suggestion{Value: value, Display: value, Description: desc, Type: TypeArgument})
+		}
 	}
 	return out
 }
@@ -174,22 +228,22 @@ func gitRevs(cwd string) []Suggestion {
 }
 
 func gitStagedFiles(cwd string) []Suggestion {
-	out := runCommand(cwd, "git", "diff", "--cached", "--name-only")
-	return linesToSuggestions(out, "staged")
+	out := runCommand(cwd, "git", "diff", "--cached", "--name-only", "-z")
+	return nulSeparatedSuggestions(out, "staged")
 }
 
 func gitModifiedFiles(cwd string) []Suggestion {
-	out := runCommand(cwd, "git", "diff", "--name-only")
-	return linesToSuggestions(out, "modified")
+	out := runCommand(cwd, "git", "diff", "--name-only", "-z")
+	return nulSeparatedSuggestions(out, "modified")
 }
 
 func gitFilesForStaging(cwd string) []Suggestion {
-	out := runCommand(cwd, "git", "ls-files", "--modified", "--others", "--exclude-standard")
-	return linesToSuggestions(out, "file")
+	out := runCommand(cwd, "git", "ls-files", "-z", "--modified", "--others", "--exclude-standard")
+	return nulSeparatedSuggestions(out, "file")
 }
 
 func gitTrackedFiles(cwd string) []Suggestion {
-	return linesToSuggestions(runCommand(cwd, "git", "ls-files"), "tracked file")
+	return nulSeparatedSuggestions(runCommand(cwd, "git", "ls-files", "-z"), "tracked file")
 }
 
 func gitWorktrees(cwd string) []Suggestion {
@@ -277,7 +331,7 @@ func brewFormulae(cwd string) []Suggestion {
 }
 
 func npmScripts(cwd string) []Suggestion {
-	data, err := os.ReadFile(filepath.Join(cwd, "package.json"))
+	data, err := readFileLimit(filepath.Join(cwd, "package.json"), maxCompletionFileSize)
 	if err != nil {
 		return nil
 	}
@@ -295,7 +349,7 @@ func npmScripts(cwd string) []Suggestion {
 }
 
 func cargoBins(cwd string) []Suggestion {
-	data, err := os.ReadFile(filepath.Join(cwd, "Cargo.toml"))
+	data, err := readFileLimit(filepath.Join(cwd, "Cargo.toml"), maxCompletionFileSize)
 	if err != nil {
 		return nil
 	}
@@ -329,18 +383,63 @@ func sshHosts(cwd string) []Suggestion {
 	if err != nil {
 		return nil
 	}
-	data, err := os.ReadFile(filepath.Join(home, ".ssh", "config"))
-	if err != nil {
-		return nil
-	}
+	seen := map[string]bool{}
 	var out []Suggestion
-	for _, line := range strings.Split(string(data), "\n") {
-		fields := strings.Fields(line)
-		if len(fields) >= 2 && strings.EqualFold(fields[0], "Host") {
-			for _, h := range fields[1:] {
-				if !strings.ContainsAny(h, "*?") {
-					out = append(out, Suggestion{Value: h, Display: h, Description: "ssh host", Type: TypeArgument})
+	add := func(host, desc string) {
+		if host != "" && !seen[host] {
+			seen[host] = true
+			out = append(out, Suggestion{Value: host, Display: host, Description: desc, Type: TypeArgument})
+		}
+	}
+	if data, err := readFileLimit(filepath.Join(home, ".ssh", "config"), maxCompletionFileSize); err == nil {
+		for _, line := range strings.Split(string(data), "\n") {
+			fields := strings.Fields(line)
+			if len(fields) >= 2 && strings.EqualFold(fields[0], "Host") {
+				for _, h := range fields[1:] {
+					if !strings.ContainsAny(h, "*?") {
+						add(h, "ssh host")
+					}
 				}
+			}
+		}
+	}
+	for _, name := range []string{"known_hosts", "known_hosts2"} {
+		if data, err := readFileLimit(filepath.Join(home, ".ssh", name), maxCompletionFileSize); err == nil {
+			for _, h := range parseKnownHosts(string(data)) {
+				add(h, "known host")
+			}
+		}
+	}
+	return out
+}
+
+func parseKnownHosts(data string) []string {
+	seen := map[string]bool{}
+	var out []string
+	for _, line := range strings.Split(data, "\n") {
+		fields := strings.Fields(line)
+		if len(fields) < 3 {
+			continue
+		}
+		hosts := fields[0]
+		if strings.HasPrefix(hosts, "@") {
+			if len(fields) < 4 {
+				continue
+			}
+			hosts = fields[1]
+		}
+		for _, host := range strings.Split(hosts, ",") {
+			if host == "" || strings.HasPrefix(host, "|") || strings.ContainsAny(host, "*?") {
+				continue
+			}
+			if strings.HasPrefix(host, "[") {
+				if end := strings.IndexByte(host, ']'); end > 0 {
+					host = host[1:end]
+				}
+			}
+			if host != "" && !seen[host] {
+				seen[host] = true
+				out = append(out, host)
 			}
 		}
 	}
@@ -391,7 +490,7 @@ func dockerContexts(cwd string) []Suggestion {
 }
 
 func readPackageJSON(cwd string) map[string]any {
-	data, err := os.ReadFile(filepath.Join(cwd, "package.json"))
+	data, err := readFileLimit(filepath.Join(cwd, "package.json"), maxCompletionFileSize)
 	if err != nil {
 		return nil
 	}
@@ -487,7 +586,7 @@ func rustupTargets(cwd string) []Suggestion {
 }
 
 func cargoTomlSection(cwd, section string) []string {
-	data, err := os.ReadFile(filepath.Join(cwd, "Cargo.toml"))
+	data, err := readFileLimit(filepath.Join(cwd, "Cargo.toml"), maxCompletionFileSize)
 	if err != nil {
 		return nil
 	}
@@ -769,7 +868,7 @@ func pipPackages(cwd string) []Suggestion {
 func makeTargets(cwd string) []Suggestion {
 	var data []byte
 	for _, name := range []string{"GNUmakefile", "makefile", "Makefile"} {
-		if b, err := os.ReadFile(filepath.Join(cwd, name)); err == nil {
+		if b, err := readFileLimit(filepath.Join(cwd, name), maxCompletionFileSize); err == nil {
 			data = b
 			break
 		}
@@ -831,10 +930,10 @@ func signalNames(cwd string) []Suggestion {
 	return res
 }
 
-func kubectlNames(cwd string, args ...string) []Suggestion {
-	base := []string{"get", "--no-headers", "-o", "custom-columns=NAME:.metadata.name"}
-	base = append(base, args...)
-	return linesToSuggestions(runCommand(cwd, "kubectl", base...), "resource")
+func kubectlNames(cwd, resource string, args ...string) []Suggestion {
+	argv := []string{"get", resource, "--no-headers", "-o", "custom-columns=NAME:.metadata.name"}
+	argv = append(argv, args...)
+	return linesToSuggestions(runCommand(cwd, "kubectl", argv...), "resource")
 }
 
 func kubectlNodes(cwd string) []Suggestion {
@@ -847,6 +946,51 @@ func kubectlNamespaces(cwd string) []Suggestion {
 
 func kubectlRunningPods(cwd string) []Suggestion {
 	return kubectlNames(cwd, "pods", "--field-selector=status.phase=Running")
+}
+
+func kubectlNamespace(req Request) string {
+	tokens, _ := tokenizeForCompletion(req.Line, req.Shell)
+	for i, token := range tokens {
+		if token == "-n" || token == "--namespace" {
+			if i+1 < len(tokens) {
+				return tokens[i+1]
+			}
+			continue
+		}
+		if value, ok := strings.CutPrefix(token, "--namespace="); ok {
+			return value
+		}
+		if value, ok := strings.CutPrefix(token, "-n="); ok {
+			return value
+		}
+	}
+	return ""
+}
+
+func kubectlNamespaceArgs(req Request) []string {
+	if namespace := kubectlNamespace(req); namespace != "" {
+		return []string{"--namespace", namespace}
+	}
+	return nil
+}
+
+func kubectlRunningPodsForRequest(req Request, query string) []Suggestion {
+	args := []string{"--field-selector=status.phase=Running"}
+	args = append(args, kubectlNamespaceArgs(req)...)
+	return kubectlNames(req.Cwd, "pods", args...)
+}
+
+func kubectlTypeOrNameForRequest(req Request, query string) []Suggestion {
+	slash := strings.IndexByte(query, '/')
+	if slash <= 0 {
+		return kubectlResources(req.Cwd)
+	}
+	resourceType := query[:slash]
+	values := kubectlNames(req.Cwd, resourceType, kubectlNamespaceArgs(req)...)
+	for i := range values {
+		values[i].Value = resourceType + "/" + values[i].Value
+	}
+	return values
 }
 
 func kubectlClusters(cwd string) []Suggestion {
