@@ -1,0 +1,112 @@
+{
+  "name": "msbuild",
+  "description": "Microsoft Build Engine",
+  "args": {
+    "name": "project",
+    "description": "Project or solution file",
+    "isOptional": true,
+    "template": "filepaths"
+  },
+  "options": [
+    {
+      "name": [
+        "-target",
+        "-t",
+        "/target",
+        "/t"
+      ],
+      "description": "Build the specified targets",
+      "args": {
+        "name": "targets",
+        "description": "Semicolon-separated targets",
+        "generatorName": "msbuild_targets"
+      }
+    },
+    {
+      "name": [
+        "-property",
+        "-p",
+        "/property",
+        "/p"
+      ],
+      "description": "Set or override project properties",
+      "args": {
+        "name": "properties",
+        "description": "name=value properties"
+      }
+    },
+    {
+      "name": [
+        "-restore",
+        "-r"
+      ],
+      "description": "Restore dependencies before building"
+    },
+    {
+      "name": [
+        "-verbosity",
+        "-v",
+        "/verbosity",
+        "/v"
+      ],
+      "description": "Log verbosity",
+      "args": {
+        "name": "verbosity",
+        "description": "Verbosity",
+        "suggestions": [
+          "quiet",
+          "minimal",
+          "normal",
+          "detailed",
+          "diagnostic"
+        ]
+      }
+    },
+    {
+      "name": [
+        "-maxCpuCount",
+        "-m"
+      ],
+      "description": "Build with maximum parallelism"
+    },
+    {
+      "name": [
+        "-noLogo",
+        "/noLogo"
+      ],
+      "description": "Suppress startup banner"
+    },
+    {
+      "name": [
+        "-help",
+        "-h",
+        "-?",
+        "/?"
+      ],
+      "description": "Show help"
+    },
+    {
+      "name": [
+        "-version",
+        "-ver"
+      ],
+      "description": "Show version"
+    },
+    {
+      "name": [
+        "-binaryLogger",
+        "-bl"
+      ],
+      "description": "Write a binary build log",
+      "args": {
+        "name": "file",
+        "description": "msbuild.binlog",
+        "isOptional": true,
+        "template": "filepaths"
+      }
+    }
+  ],
+  "parserDirectives": {
+    "alwaysCaseInsensitive": true
+  }
+}

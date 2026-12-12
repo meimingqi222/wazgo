@@ -1,0 +1,221 @@
+{
+  "name": "pwsh",
+  "description": "PowerShell command-line shell",
+  "args": {
+    "name": "file",
+    "description": "PowerShell script and arguments",
+    "isOptional": true,
+    "isVariadic": true,
+    "template": "filepaths"
+  },
+  "options": [
+    {
+      "name": [
+        "-File",
+        "-f"
+      ],
+      "description": "Run the specified script in the local scope",
+      "args": {
+        "name": "filePath",
+        "description": "PowerShell script",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": [
+        "-Command",
+        "-c"
+      ],
+      "description": "Execute the specified command string or script block",
+      "args": {
+        "name": "command",
+        "description": "PowerShell command text"
+      }
+    },
+    {
+      "name": "-CommandWithArgs",
+      "description": "Execute a command string with arguments",
+      "args": {
+        "name": "command",
+        "description": "PowerShell command text"
+      }
+    },
+    {
+      "name": "-ConfigurationName",
+      "description": "Connect to or start a named PowerShell session configuration",
+      "args": {
+        "name": "name",
+        "description": "Configuration name"
+      }
+    },
+    {
+      "name": "-ConfigurationFile",
+      "description": "Use the specified session configuration file",
+      "args": {
+        "name": "file",
+        "description": "Session configuration file",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "-CustomPipeName",
+      "description": "Use a named pipe for IPC",
+      "args": {
+        "name": "name",
+        "description": "Pipe name"
+      }
+    },
+    {
+      "name": [
+        "-EncodedCommand",
+        "-enc",
+        "-ec"
+      ],
+      "description": "Execute a Base64-encoded PowerShell command",
+      "args": {
+        "name": "encodedCommand",
+        "description": "Base64-encoded command"
+      }
+    },
+    {
+      "name": [
+        "-ExecutionPolicy",
+        "-ep"
+      ],
+      "description": "Set the process execution policy",
+      "args": {
+        "name": "policy",
+        "description": "Execution policy",
+        "suggestions": [
+          "AllSigned",
+          "Bypass",
+          "Default",
+          "RemoteSigned",
+          "Restricted",
+          "Undefined",
+          "Unrestricted"
+        ]
+      }
+    },
+    {
+      "name": "-InputFormat",
+      "description": "Format used for data sent to PowerShell",
+      "args": {
+        "name": "format",
+        "description": "Input format",
+        "suggestions": [
+          "Text",
+          "XML"
+        ]
+      }
+    },
+    {
+      "name": "-Interactive",
+      "description": "Start an interactive session"
+    },
+    {
+      "name": "-MTA",
+      "description": "Use a multithreaded apartment"
+    },
+    {
+      "name": [
+        "-NoExit",
+        "-noe"
+      ],
+      "description": "Do not exit after running startup commands"
+    },
+    {
+      "name": [
+        "-NoLogo",
+        "-nol"
+      ],
+      "description": "Hide the copyright banner"
+    },
+    {
+      "name": "-NonInteractive",
+      "description": "Do not present an interactive prompt"
+    },
+    {
+      "name": [
+        "-NoProfile",
+        "-nop"
+      ],
+      "description": "Do not load PowerShell profiles"
+    },
+    {
+      "name": "-NoProfileLoadTime",
+      "description": "Do not display profile load time"
+    },
+    {
+      "name": "-OutputFormat",
+      "description": "Format used for output",
+      "args": {
+        "name": "format",
+        "description": "Output format",
+        "suggestions": [
+          "Text",
+          "XML"
+        ]
+      }
+    },
+    {
+      "name": "-SettingsFile",
+      "description": "Load settings from the specified file",
+      "args": {
+        "name": "file",
+        "description": "Settings JSON file",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "-SSHServerMode",
+      "description": "Run as a PowerShell SSH server process"
+    },
+    {
+      "name": "-STA",
+      "description": "Use a single-threaded apartment"
+    },
+    {
+      "name": [
+        "-Version",
+        "-v"
+      ],
+      "description": "Display the PowerShell version"
+    },
+    {
+      "name": "-WindowStyle",
+      "description": "Set the window style",
+      "args": {
+        "name": "style",
+        "description": "Window style",
+        "suggestions": [
+          "Normal",
+          "Minimized",
+          "Maximized",
+          "Hidden"
+        ]
+      }
+    },
+    {
+      "name": "-WorkingDirectory",
+      "description": "Set the initial working directory",
+      "args": {
+        "name": "directory",
+        "description": "Working directory",
+        "template": "folders"
+      }
+    },
+    {
+      "name": [
+        "-Help",
+        "-h",
+        "-?",
+        "/?"
+      ],
+      "description": "Display help"
+    }
+  ],
+  "parserDirectives": {
+    "alwaysCaseInsensitive": true
+  }
+}

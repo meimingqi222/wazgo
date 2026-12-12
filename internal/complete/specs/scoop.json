@@ -1,0 +1,199 @@
+{
+  "name": "scoop",
+  "description": "Scoop command-line installer for Windows",
+  "subcommands": [
+    {
+      "name": "install",
+      "description": "Install applications",
+      "args": [
+        {
+          "name": "app",
+          "description": "Application name",
+          "isOptional": false,
+          "isVariadic": true
+        }
+      ]
+    },
+    {
+      "name": "uninstall",
+      "description": "Uninstall applications",
+      "args": [
+        {
+          "name": "app",
+          "description": "Application name",
+          "isOptional": false,
+          "isVariadic": true,
+          "generatorName": "scoop_apps"
+        }
+      ]
+    },
+    {
+      "name": "update",
+      "description": "Update applications",
+      "args": [
+        {
+          "name": "app",
+          "description": "Application name",
+          "isOptional": true,
+          "isVariadic": true,
+          "generatorName": "scoop_apps"
+        }
+      ]
+    },
+    {
+      "name": "search",
+      "description": "Search applications",
+      "args": [
+        {
+          "name": "app",
+          "description": "Application name",
+          "isOptional": true,
+          "isVariadic": false
+        }
+      ]
+    },
+    {
+      "name": "list",
+      "description": "List installed applications",
+      "args": [
+        {
+          "name": "app",
+          "description": "Application name",
+          "isOptional": true,
+          "isVariadic": false,
+          "generatorName": "scoop_apps"
+        }
+      ]
+    },
+    {
+      "name": "info",
+      "description": "Show application information",
+      "args": [
+        {
+          "name": "app",
+          "description": "Application name",
+          "isOptional": false,
+          "isVariadic": false,
+          "generatorName": "scoop_apps"
+        }
+      ]
+    },
+    {
+      "name": "status",
+      "description": "Show status"
+    },
+    {
+      "name": "bucket",
+      "description": "Manage buckets",
+      "args": [
+        {
+          "name": "app",
+          "description": "Application name",
+          "isOptional": false,
+          "isVariadic": false
+        }
+      ]
+    },
+    {
+      "name": "cleanup",
+      "description": "Remove old versions"
+    },
+    {
+      "name": "reset",
+      "description": "Reset application shims",
+      "args": [
+        {
+          "name": "app",
+          "description": "Application name",
+          "isOptional": false,
+          "isVariadic": false,
+          "generatorName": "scoop_apps"
+        }
+      ]
+    },
+    {
+      "name": "hold",
+      "description": "Hold an application",
+      "args": [
+        {
+          "name": "app",
+          "description": "Application name",
+          "isOptional": false,
+          "isVariadic": false,
+          "generatorName": "scoop_apps"
+        }
+      ]
+    },
+    {
+      "name": "unhold",
+      "description": "Unhold an application",
+      "args": [
+        {
+          "name": "app",
+          "description": "Application name",
+          "isOptional": false,
+          "isVariadic": false,
+          "generatorName": "scoop_apps"
+        }
+      ]
+    },
+    {
+      "name": "cache",
+      "description": "Manage download cache",
+      "args": [
+        {
+          "name": "app",
+          "description": "Application name",
+          "isOptional": false,
+          "isVariadic": false,
+          "generatorName": "scoop_apps"
+        }
+      ]
+    },
+    {
+      "name": "export",
+      "description": "Export installed applications"
+    },
+    {
+      "name": "import",
+      "description": "Import applications",
+      "args": [
+        {
+          "name": "app",
+          "description": "Application name",
+          "isOptional": false,
+          "isVariadic": false
+        }
+      ]
+    },
+    {
+      "name": "which",
+      "description": "Show shim path",
+      "args": [
+        {
+          "name": "app",
+          "description": "Application name",
+          "isOptional": false,
+          "isVariadic": false,
+          "generatorName": "scoop_apps"
+        }
+      ]
+    },
+    {
+      "name": "prefix",
+      "description": "Show application prefix",
+      "args": [
+        {
+          "name": "app",
+          "description": "Application name",
+          "isOptional": false,
+          "isVariadic": false,
+          "generatorName": "scoop_apps"
+        }
+      ]
+    }
+  ],
+  "parserDirectives": {
+    "alwaysCaseInsensitive": true
+  }
+}

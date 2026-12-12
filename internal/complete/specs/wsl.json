@@ -1,0 +1,406 @@
+{
+  "name": "wsl",
+  "description": "Windows Subsystem for Linux command-line interface",
+  "args": {
+    "name": "commandLine",
+    "description": "Linux command line",
+    "isOptional": true,
+    "isVariadic": true
+  },
+  "options": [
+    {
+      "name": [
+        "--exec",
+        "-e"
+      ],
+      "description": "Execute without the default Linux shell",
+      "args": {
+        "name": "commandLine",
+        "description": "Command line"
+      }
+    },
+    {
+      "name": "--shell-type",
+      "description": "Use the specified shell type",
+      "args": {
+        "name": "type",
+        "description": "Shell type",
+        "suggestions": [
+          "standard",
+          "login",
+          "none"
+        ]
+      }
+    },
+    {
+      "name": "--cd",
+      "description": "Set the working directory",
+      "args": {
+        "name": "directory",
+        "description": "Linux absolute path or Windows absolute path"
+      }
+    },
+    {
+      "name": [
+        "--distribution",
+        "-d"
+      ],
+      "description": "Run the specified distribution",
+      "args": {
+        "name": "distro",
+        "description": "Distribution",
+        "generatorName": "wsl_distributions"
+      }
+    },
+    {
+      "name": "--distribution-id",
+      "description": "Run the distribution with the specified GUID",
+      "args": {
+        "name": "guid",
+        "description": "Distribution GUID",
+        "generatorName": "wsl_distribution_ids"
+      }
+    },
+    {
+      "name": [
+        "--user",
+        "-u"
+      ],
+      "description": "Run as the specified user",
+      "args": {
+        "name": "userName",
+        "description": "Linux user"
+      }
+    },
+    {
+      "name": "--system",
+      "description": "Launch a shell for the system distribution"
+    },
+    {
+      "name": [
+        "--help",
+        "-h"
+      ],
+      "description": "Display usage information"
+    },
+    {
+      "name": "--debug-shell",
+      "description": "Open a WSL2 debug shell"
+    },
+    {
+      "name": "--install",
+      "description": "Install a distribution",
+      "args": {
+        "name": "distro",
+        "description": "Distribution",
+        "isOptional": true,
+        "generatorName": "wsl_online_distributions"
+      }
+    },
+    {
+      "name": "--manage",
+      "description": "Change distribution-specific options",
+      "args": {
+        "name": "distro",
+        "description": "Distribution",
+        "generatorName": "wsl_distributions"
+      }
+    },
+    {
+      "name": "--mount",
+      "description": "Attach and mount a disk",
+      "args": {
+        "name": "disk",
+        "description": "Disk device or VHD path"
+      }
+    },
+    {
+      "name": [
+        "--unmount",
+        "--umount"
+      ],
+      "description": "Unmount disks",
+      "args": {
+        "name": "disk",
+        "description": "Disk or VHD path",
+        "isOptional": true
+      }
+    },
+    {
+      "name": "--export",
+      "description": "Export a distribution to a tar file",
+      "args": [
+        {
+          "name": "distro",
+          "description": "Distribution",
+          "generatorName": "wsl_distributions"
+        },
+        {
+          "name": "file",
+          "description": "Output tar file",
+          "template": "filepaths"
+        }
+      ]
+    },
+    {
+      "name": "--import",
+      "description": "Import a distribution from a tar file",
+      "args": [
+        {
+          "name": "distro",
+          "description": "New distribution"
+        },
+        {
+          "name": "installLocation",
+          "description": "Install directory",
+          "template": "folders"
+        },
+        {
+          "name": "file",
+          "description": "Input tar file",
+          "template": "filepaths"
+        }
+      ]
+    },
+    {
+      "name": "--import-in-place",
+      "description": "Import a VHD as a distribution",
+      "args": [
+        {
+          "name": "distro",
+          "description": "New distribution"
+        },
+        {
+          "name": "file",
+          "description": "VHD file",
+          "template": "filepaths"
+        }
+      ]
+    },
+    {
+      "name": [
+        "--list",
+        "-l"
+      ],
+      "description": "List distributions"
+    },
+    {
+      "name": "--verbose",
+      "description": "Show detailed distribution information"
+    },
+    {
+      "name": "--running",
+      "description": "List running distributions"
+    },
+    {
+      "name": "--quiet",
+      "description": "Only show distribution names"
+    },
+    {
+      "name": "--online",
+      "description": "List distributions available online"
+    },
+    {
+      "name": "--all",
+      "description": "Show all distributions"
+    },
+    {
+      "name": "--shutdown",
+      "description": "Terminate all distributions"
+    },
+    {
+      "name": [
+        "--terminate",
+        "-t"
+      ],
+      "description": "Terminate a distribution",
+      "args": {
+        "name": "distro",
+        "description": "Distribution",
+        "generatorName": "wsl_distributions"
+      }
+    },
+    {
+      "name": "--unregister",
+      "description": "Unregister a distribution",
+      "args": {
+        "name": "distro",
+        "description": "Distribution",
+        "generatorName": "wsl_distributions"
+      }
+    },
+    {
+      "name": "--set-default",
+      "description": "Set the default distribution",
+      "args": {
+        "name": "distro",
+        "description": "Distribution",
+        "generatorName": "wsl_distributions"
+      }
+    },
+    {
+      "name": [
+        "--set-version",
+        "--set-default-version"
+      ],
+      "description": "Set WSL version",
+      "args": {
+        "name": "version",
+        "description": "WSL version",
+        "suggestions": [
+          "1",
+          "2"
+        ]
+      }
+    },
+    {
+      "name": "--update",
+      "description": "Update WSL"
+    },
+    {
+      "name": "--status",
+      "description": "Show WSL status"
+    },
+    {
+      "name": "--enable-wsl1",
+      "description": "Enable WSL1 support"
+    },
+    {
+      "name": "--fixed-vhd",
+      "description": "Create a fixed-size disk"
+    },
+    {
+      "name": "--from-file",
+      "description": "Install from a local file",
+      "args": {
+        "name": "file",
+        "description": "Distribution file",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "--legacy",
+      "description": "Use the legacy manifest"
+    },
+    {
+      "name": "--location",
+      "description": "Set install path",
+      "args": {
+        "name": "path",
+        "description": "Install path",
+        "template": "folders"
+      }
+    },
+    {
+      "name": "--name",
+      "description": "Set distribution name",
+      "args": {
+        "name": "name",
+        "description": "Distribution name"
+      }
+    },
+    {
+      "name": "--no-distribution",
+      "description": "Only install required components"
+    },
+    {
+      "name": [
+        "--no-launch",
+        "-n"
+      ],
+      "description": "Do not launch after install"
+    },
+    {
+      "name": "--vhd-size",
+      "description": "Set distribution disk size",
+      "args": {
+        "name": "size",
+        "description": "Disk size"
+      }
+    },
+    {
+      "name": "--web-download",
+      "description": "Download from the internet"
+    },
+    {
+      "name": "--move",
+      "description": "Move a distribution",
+      "args": {
+        "name": "location",
+        "description": "New location",
+        "template": "folders"
+      }
+    },
+    {
+      "name": "--set-sparse",
+      "description": "Set sparse mode",
+      "args": {
+        "name": "enabled",
+        "description": "Enabled",
+        "suggestions": [
+          "true",
+          "false"
+        ]
+      }
+    },
+    {
+      "name": "--set-default-user",
+      "description": "Set the default user",
+      "args": {
+        "name": "userName",
+        "description": "Linux user"
+      }
+    },
+    {
+      "name": "--resize",
+      "description": "Resize distribution disk",
+      "args": {
+        "name": "size",
+        "description": "New size"
+      }
+    },
+    {
+      "name": "--compact",
+      "description": "Compact the VHDX file"
+    },
+    {
+      "name": "--vhd",
+      "description": "Disk is a VHD file"
+    },
+    {
+      "name": "--bare",
+      "description": "Attach without mounting"
+    },
+    {
+      "name": "--type",
+      "description": "Filesystem type",
+      "args": {
+        "name": "type",
+        "description": "Filesystem",
+        "suggestions": [
+          "ext4",
+          "ext3",
+          "xfs",
+          "btrfs",
+          "vfat",
+          "ntfs"
+        ]
+      }
+    },
+    {
+      "name": "--options",
+      "description": "Additional mount options",
+      "args": {
+        "name": "options",
+        "description": "Mount options"
+      }
+    },
+    {
+      "name": "--version",
+      "description": "Display version information"
+    }
+  ],
+  "parserDirectives": {
+    "alwaysCaseInsensitive": true
+  }
+}

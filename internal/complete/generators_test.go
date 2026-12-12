@@ -130,3 +130,65 @@ func TestExpandTildePath(t *testing.T) {
 		t.Fatalf("literal path changed to %q", got)
 	}
 }
+
+func TestProjectMCPServers(t *testing.T) {
+	dir := t.TempDir()
+	if err := os.WriteFile(filepath.Join(dir, ".mcp.json"), []byte(`{"mcpServers":{"project-server":{"command":"npx"}}}`), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	res := claudeMCPServers(dir)
+	if !containsValue(res, "project-server") {
+		t.Fatalf("expected project MCP server, got %v", values(res))
+	}
+
+	if err := os.MkdirAll(filepath.Join(dir, ".codex"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	config := "[mcp_servers.context7]\ncommand = \"npx\"\n\n[mcp_servers.\"quoted-server\"]\nurl = \"https://example.test/mcp\"\n"
+	if err := os.WriteFile(filepath.Join(dir, ".codex", "config.toml"), []byte(config), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	res = codexMCPServers(dir)
+	if !containsValue(res, "context7") || !containsValue(res, "quoted-server") {
+		t.Fatalf("expected Codex MCP servers, got %v", values(res))
+	}
+}
+
+func TestNodeModuleBinsAndTurboTasks(t *testing.T) {
+	dir := t.TempDir()
+	binDir := filepath.Join(dir, "node_modules", ".bin")
+	if err := os.MkdirAll(binDir, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	for _, name := range []string{"vite", "eslint.cmd", "tsc.ps1"} {
+		if err := os.WriteFile(filepath.Join(binDir, name), []byte(""), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	res := nodeModuleBinsForRequest(Request{Line: "npx ", Cwd: filepath.Join(dir)}, "")
+	for _, want := range []string{"vite", "eslint", "tsc"} {
+		if !containsValue(res, want) {
+			t.Fatalf("expected node_modules binary %q, got %v", want, values(res))
+		}
+	}
+
+	if err := os.WriteFile(filepath.Join(dir, "turbo.json"), []byte(`{"tasks":{"build":{},"test":{}}}`), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(dir, "package.json"), []byte(`{"scripts":{"dev":"vite"}}`), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	res = turboTasksForRequest(Request{Line: "turbo run ", Cwd: dir}, "")
+	for _, want := range []string{"build", "test", "dev"} {
+		if !containsValue(res, want) {
+			t.Fatalf("expected turbo task %q, got %v", want, values(res))
+		}
+	}
+}
+
+func TestWSLUTF16OutputParsing(t *testing.T) {
+	line := cleanWSLLine("U\x00b\x00u\x00n\x00t\x00u\x00\r\x00\n\x00")
+	if line != "Ubuntu" {
+		t.Fatalf("cleanWSLLine = %q", line)
+	}
+}

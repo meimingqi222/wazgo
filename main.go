@@ -9,7 +9,9 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"runtime"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/meimingqi222/wazgo/internal/complete"
@@ -279,7 +281,12 @@ func cmdComplete(args []string) error {
 	}
 
 	engine := complete.NewEngine(complete.GlobalRegistry())
-	engine.ExtraCommands = pathExecutables()
+	var extraCommands []string
+	var scanPATHOnce sync.Once
+	engine.ExtraCommandProvider = func() []string {
+		scanPATHOnce.Do(func() { extraCommands = pathExecutables() })
+		return extraCommands
+	}
 	results := engine.Complete(complete.Request{Line: line, Cwd: dir, Shell: *shell})
 	for _, r := range results {
 		if *format == "simple" {
@@ -289,6 +296,37 @@ func cmdComplete(args []string) error {
 		}
 	}
 	return nil
+}
+
+func windowsExecutableExtension(name string) string {
+	exts := os.Getenv("PATHEXT")
+	if exts == "" {
+		exts = ".COM;.EXE;.BAT;.CMD"
+	}
+	ext := strings.ToUpper(filepath.Ext(name))
+	for _, candidate := range strings.Split(exts, ";") {
+		if ext != "" && ext == strings.ToUpper(candidate) {
+			return ext
+		}
+	}
+	return ""
+}
+
+func executableCompletionName(name string) string {
+	if runtime.GOOS == "windows" && windowsExecutableExtension(name) != "" {
+		return strings.TrimSuffix(name, filepath.Ext(name))
+	}
+	return name
+}
+
+func isExecutableFile(name string, info os.FileInfo) bool {
+	if info.IsDir() {
+		return false
+	}
+	if runtime.GOOS != "windows" {
+		return info.Mode()&0o111 != 0
+	}
+	return windowsExecutableExtension(name) != ""
 }
 
 // pathExecutables scans PATH for executable names (cached per process run —
@@ -308,15 +346,23 @@ func pathExecutables() []string {
 			if len(out) > 4000 {
 				return out
 			}
-			name := e.Name()
-			if seen[name] || strings.HasPrefix(name, ".") {
+			fileName := e.Name()
+			if strings.HasPrefix(fileName, ".") {
 				continue
 			}
 			info, err := e.Info()
-			if err != nil || info.IsDir() || info.Mode()&0o111 == 0 {
+			if err != nil || !isExecutableFile(fileName, info) {
 				continue
 			}
-			seen[name] = true
+			name := executableCompletionName(fileName)
+			key := name
+			if runtime.GOOS == "windows" {
+				key = strings.ToLower(name)
+			}
+			if seen[key] {
+				continue
+			}
+			seen[key] = true
 			out = append(out, name)
 		}
 	}

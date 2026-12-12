@@ -1,0 +1,1048 @@
+{
+  "name": "winget",
+  "description": "Windows Package Manager command-line tool",
+  "options": [
+    {
+      "name": [
+        "--help",
+        "-?"
+      ],
+      "description": "Show help"
+    },
+    {
+      "name": "--verbose-logs",
+      "description": "Enable verbose logging"
+    },
+    {
+      "name": "--disable-interactivity",
+      "description": "Disable interactive prompts"
+    },
+    {
+      "name": "--accept-source-agreements",
+      "description": "Accept source agreements"
+    },
+    {
+      "name": [
+        "--version",
+        "-v"
+      ],
+      "description": "Display winget version"
+    }
+  ],
+  "subcommands": [
+    {
+      "name": "install",
+      "description": "Install a package",
+      "options": [
+        {
+          "name": [
+            "--help",
+            "-?"
+          ],
+          "description": "Show help"
+        },
+        {
+          "name": "--verbose-logs",
+          "description": "Enable verbose logging"
+        },
+        {
+          "name": "--disable-interactivity",
+          "description": "Disable interactive prompts"
+        },
+        {
+          "name": "--accept-source-agreements",
+          "description": "Accept source agreements"
+        },
+        {
+          "name": "--id",
+          "description": "Exact package ID",
+          "args": {
+            "name": "id",
+            "description": "Package ID"
+          }
+        },
+        {
+          "name": "--name",
+          "description": "Package name",
+          "args": {
+            "name": "name",
+            "description": "Package name"
+          }
+        },
+        {
+          "name": "--moniker",
+          "description": "Package moniker",
+          "args": {
+            "name": "moniker",
+            "description": "Moniker"
+          }
+        },
+        {
+          "name": [
+            "--version",
+            "-v"
+          ],
+          "description": "Package version",
+          "args": {
+            "name": "version",
+            "description": "Version"
+          }
+        },
+        {
+          "name": "--scope",
+          "description": "Install scope",
+          "args": {
+            "name": "scope",
+            "description": "Scope",
+            "suggestions": [
+              "user",
+              "machine"
+            ]
+          }
+        },
+        {
+          "name": "--architecture",
+          "description": "Architecture",
+          "args": {
+            "name": "arch",
+            "description": "Architecture",
+            "suggestions": [
+              "x86",
+              "x64",
+              "arm",
+              "arm64"
+            ]
+          }
+        },
+        {
+          "name": "--silent",
+          "description": "Silent installation"
+        },
+        {
+          "name": "--interactive",
+          "description": "Interactive installation"
+        },
+        {
+          "name": "--accept-package-agreements",
+          "description": "Accept package agreements"
+        }
+      ],
+      "args": [
+        {
+          "name": "query",
+          "description": "Package name, ID, moniker, or query"
+        }
+      ]
+    },
+    {
+      "name": "uninstall",
+      "description": "Uninstall a package",
+      "options": [
+        {
+          "name": [
+            "--help",
+            "-?"
+          ],
+          "description": "Show help"
+        },
+        {
+          "name": "--verbose-logs",
+          "description": "Enable verbose logging"
+        },
+        {
+          "name": "--disable-interactivity",
+          "description": "Disable interactive prompts"
+        },
+        {
+          "name": "--accept-source-agreements",
+          "description": "Accept source agreements"
+        },
+        {
+          "name": "--id",
+          "description": "Exact package ID",
+          "args": {
+            "name": "id",
+            "description": "Package ID"
+          }
+        },
+        {
+          "name": "--name",
+          "description": "Package name",
+          "args": {
+            "name": "name",
+            "description": "Package name"
+          }
+        },
+        {
+          "name": "--moniker",
+          "description": "Package moniker",
+          "args": {
+            "name": "moniker",
+            "description": "Moniker"
+          }
+        },
+        {
+          "name": [
+            "--version",
+            "-v"
+          ],
+          "description": "Package version",
+          "args": {
+            "name": "version",
+            "description": "Version"
+          }
+        },
+        {
+          "name": "--silent",
+          "description": "Silent uninstallation"
+        }
+      ],
+      "args": [
+        {
+          "name": "query",
+          "description": "Package name, ID, moniker, or query"
+        }
+      ]
+    },
+    {
+      "name": "upgrade",
+      "description": "Upgrade packages",
+      "options": [
+        {
+          "name": [
+            "--help",
+            "-?"
+          ],
+          "description": "Show help"
+        },
+        {
+          "name": "--verbose-logs",
+          "description": "Enable verbose logging"
+        },
+        {
+          "name": "--disable-interactivity",
+          "description": "Disable interactive prompts"
+        },
+        {
+          "name": "--accept-source-agreements",
+          "description": "Accept source agreements"
+        },
+        {
+          "name": "--id",
+          "description": "Exact package ID",
+          "args": {
+            "name": "id",
+            "description": "Package ID"
+          }
+        },
+        {
+          "name": "--name",
+          "description": "Package name",
+          "args": {
+            "name": "name",
+            "description": "Package name"
+          }
+        },
+        {
+          "name": "--moniker",
+          "description": "Package moniker",
+          "args": {
+            "name": "moniker",
+            "description": "Moniker"
+          }
+        },
+        {
+          "name": [
+            "--version",
+            "-v"
+          ],
+          "description": "Package version",
+          "args": {
+            "name": "version",
+            "description": "Version"
+          }
+        },
+        {
+          "name": "--all",
+          "description": "Upgrade all packages"
+        },
+        {
+          "name": "--include-unknown",
+          "description": "Include unknown versions"
+        },
+        {
+          "name": "--silent",
+          "description": "Silent upgrade"
+        }
+      ],
+      "args": [
+        {
+          "name": "query",
+          "description": "Package query",
+          "isOptional": true
+        }
+      ]
+    },
+    {
+      "name": "search",
+      "description": "Search for packages",
+      "options": [
+        {
+          "name": [
+            "--help",
+            "-?"
+          ],
+          "description": "Show help"
+        },
+        {
+          "name": "--verbose-logs",
+          "description": "Enable verbose logging"
+        },
+        {
+          "name": "--disable-interactivity",
+          "description": "Disable interactive prompts"
+        },
+        {
+          "name": "--accept-source-agreements",
+          "description": "Accept source agreements"
+        }
+      ],
+      "args": [
+        {
+          "name": "query",
+          "description": "Package name, ID, moniker, or query"
+        }
+      ]
+    },
+    {
+      "name": "show",
+      "description": "Show package details",
+      "options": [
+        {
+          "name": [
+            "--help",
+            "-?"
+          ],
+          "description": "Show help"
+        },
+        {
+          "name": "--verbose-logs",
+          "description": "Enable verbose logging"
+        },
+        {
+          "name": "--disable-interactivity",
+          "description": "Disable interactive prompts"
+        },
+        {
+          "name": "--accept-source-agreements",
+          "description": "Accept source agreements"
+        },
+        {
+          "name": "--id",
+          "description": "Exact package ID",
+          "args": {
+            "name": "id",
+            "description": "Package ID"
+          }
+        },
+        {
+          "name": "--name",
+          "description": "Package name",
+          "args": {
+            "name": "name",
+            "description": "Package name"
+          }
+        },
+        {
+          "name": "--moniker",
+          "description": "Package moniker",
+          "args": {
+            "name": "moniker",
+            "description": "Moniker"
+          }
+        },
+        {
+          "name": [
+            "--version",
+            "-v"
+          ],
+          "description": "Package version",
+          "args": {
+            "name": "version",
+            "description": "Version"
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "query",
+          "description": "Package name, ID, moniker, or query"
+        }
+      ]
+    },
+    {
+      "name": "list",
+      "description": "List installed packages",
+      "options": [
+        {
+          "name": [
+            "--help",
+            "-?"
+          ],
+          "description": "Show help"
+        },
+        {
+          "name": "--verbose-logs",
+          "description": "Enable verbose logging"
+        },
+        {
+          "name": "--disable-interactivity",
+          "description": "Disable interactive prompts"
+        },
+        {
+          "name": "--accept-source-agreements",
+          "description": "Accept source agreements"
+        },
+        {
+          "name": "--id",
+          "description": "Exact package ID",
+          "args": {
+            "name": "id",
+            "description": "Package ID"
+          }
+        },
+        {
+          "name": "--name",
+          "description": "Package name",
+          "args": {
+            "name": "name",
+            "description": "Package name"
+          }
+        },
+        {
+          "name": "--moniker",
+          "description": "Package moniker",
+          "args": {
+            "name": "moniker",
+            "description": "Moniker"
+          }
+        },
+        {
+          "name": [
+            "--version",
+            "-v"
+          ],
+          "description": "Package version",
+          "args": {
+            "name": "version",
+            "description": "Version"
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "query",
+          "description": "Package query",
+          "isOptional": true
+        }
+      ]
+    },
+    {
+      "name": "source",
+      "description": "Manage package sources",
+      "options": [
+        {
+          "name": [
+            "--help",
+            "-?"
+          ],
+          "description": "Show help"
+        },
+        {
+          "name": "--verbose-logs",
+          "description": "Enable verbose logging"
+        },
+        {
+          "name": "--disable-interactivity",
+          "description": "Disable interactive prompts"
+        },
+        {
+          "name": "--accept-source-agreements",
+          "description": "Accept source agreements"
+        }
+      ],
+      "subcommands": [
+        {
+          "name": "add",
+          "description": "Add a source",
+          "options": [
+            {
+              "name": [
+                "--help",
+                "-?"
+              ],
+              "description": "Show help"
+            },
+            {
+              "name": "--verbose-logs",
+              "description": "Enable verbose logging"
+            },
+            {
+              "name": "--disable-interactivity",
+              "description": "Disable interactive prompts"
+            },
+            {
+              "name": "--accept-source-agreements",
+              "description": "Accept source agreements"
+            }
+          ],
+          "args": [
+            {
+              "name": "name",
+              "description": "Source name"
+            },
+            {
+              "name": "url",
+              "description": "Source URL"
+            }
+          ]
+        },
+        {
+          "name": "list",
+          "description": "List sources",
+          "options": [
+            {
+              "name": [
+                "--help",
+                "-?"
+              ],
+              "description": "Show help"
+            },
+            {
+              "name": "--verbose-logs",
+              "description": "Enable verbose logging"
+            },
+            {
+              "name": "--disable-interactivity",
+              "description": "Disable interactive prompts"
+            },
+            {
+              "name": "--accept-source-agreements",
+              "description": "Accept source agreements"
+            }
+          ]
+        },
+        {
+          "name": "update",
+          "description": "Update sources",
+          "options": [
+            {
+              "name": [
+                "--help",
+                "-?"
+              ],
+              "description": "Show help"
+            },
+            {
+              "name": "--verbose-logs",
+              "description": "Enable verbose logging"
+            },
+            {
+              "name": "--disable-interactivity",
+              "description": "Disable interactive prompts"
+            },
+            {
+              "name": "--accept-source-agreements",
+              "description": "Accept source agreements"
+            }
+          ]
+        },
+        {
+          "name": "remove",
+          "description": "Remove a source",
+          "options": [
+            {
+              "name": [
+                "--help",
+                "-?"
+              ],
+              "description": "Show help"
+            },
+            {
+              "name": "--verbose-logs",
+              "description": "Enable verbose logging"
+            },
+            {
+              "name": "--disable-interactivity",
+              "description": "Disable interactive prompts"
+            },
+            {
+              "name": "--accept-source-agreements",
+              "description": "Accept source agreements"
+            }
+          ],
+          "args": [
+            {
+              "name": "name",
+              "description": "Source name",
+              "generatorName": "winget_sources"
+            }
+          ]
+        },
+        {
+          "name": "reset",
+          "description": "Reset sources",
+          "options": [
+            {
+              "name": [
+                "--help",
+                "-?"
+              ],
+              "description": "Show help"
+            },
+            {
+              "name": "--verbose-logs",
+              "description": "Enable verbose logging"
+            },
+            {
+              "name": "--disable-interactivity",
+              "description": "Disable interactive prompts"
+            },
+            {
+              "name": "--accept-source-agreements",
+              "description": "Accept source agreements"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "settings",
+      "description": "Open settings",
+      "options": [
+        {
+          "name": [
+            "--help",
+            "-?"
+          ],
+          "description": "Show help"
+        },
+        {
+          "name": "--verbose-logs",
+          "description": "Enable verbose logging"
+        },
+        {
+          "name": "--disable-interactivity",
+          "description": "Disable interactive prompts"
+        },
+        {
+          "name": "--accept-source-agreements",
+          "description": "Accept source agreements"
+        }
+      ]
+    },
+    {
+      "name": "features",
+      "description": "Show experimental feature status",
+      "options": [
+        {
+          "name": [
+            "--help",
+            "-?"
+          ],
+          "description": "Show help"
+        },
+        {
+          "name": "--verbose-logs",
+          "description": "Enable verbose logging"
+        },
+        {
+          "name": "--disable-interactivity",
+          "description": "Disable interactive prompts"
+        },
+        {
+          "name": "--accept-source-agreements",
+          "description": "Accept source agreements"
+        }
+      ]
+    },
+    {
+      "name": "hash",
+      "description": "Hash an installer file",
+      "options": [
+        {
+          "name": [
+            "--help",
+            "-?"
+          ],
+          "description": "Show help"
+        },
+        {
+          "name": "--verbose-logs",
+          "description": "Enable verbose logging"
+        },
+        {
+          "name": "--disable-interactivity",
+          "description": "Disable interactive prompts"
+        },
+        {
+          "name": "--accept-source-agreements",
+          "description": "Accept source agreements"
+        }
+      ],
+      "args": [
+        {
+          "name": "file",
+          "description": "Installer file",
+          "template": "filepaths"
+        }
+      ]
+    },
+    {
+      "name": "validate",
+      "description": "Validate a manifest",
+      "options": [
+        {
+          "name": [
+            "--help",
+            "-?"
+          ],
+          "description": "Show help"
+        },
+        {
+          "name": "--verbose-logs",
+          "description": "Enable verbose logging"
+        },
+        {
+          "name": "--disable-interactivity",
+          "description": "Disable interactive prompts"
+        },
+        {
+          "name": "--accept-source-agreements",
+          "description": "Accept source agreements"
+        }
+      ],
+      "args": [
+        {
+          "name": "manifest",
+          "description": "Manifest file",
+          "template": "filepaths"
+        }
+      ]
+    },
+    {
+      "name": "export",
+      "description": "Export installed packages",
+      "options": [
+        {
+          "name": [
+            "--help",
+            "-?"
+          ],
+          "description": "Show help"
+        },
+        {
+          "name": "--verbose-logs",
+          "description": "Enable verbose logging"
+        },
+        {
+          "name": "--disable-interactivity",
+          "description": "Disable interactive prompts"
+        },
+        {
+          "name": "--accept-source-agreements",
+          "description": "Accept source agreements"
+        }
+      ],
+      "args": [
+        {
+          "name": "file",
+          "description": "Output JSON file",
+          "template": "filepaths"
+        }
+      ]
+    },
+    {
+      "name": "import",
+      "description": "Install packages from an export file",
+      "options": [
+        {
+          "name": [
+            "--help",
+            "-?"
+          ],
+          "description": "Show help"
+        },
+        {
+          "name": "--verbose-logs",
+          "description": "Enable verbose logging"
+        },
+        {
+          "name": "--disable-interactivity",
+          "description": "Disable interactive prompts"
+        },
+        {
+          "name": "--accept-source-agreements",
+          "description": "Accept source agreements"
+        }
+      ],
+      "args": [
+        {
+          "name": "file",
+          "description": "Input JSON file",
+          "template": "filepaths"
+        }
+      ]
+    },
+    {
+      "name": "pin",
+      "description": "Manage package pins",
+      "options": [
+        {
+          "name": [
+            "--help",
+            "-?"
+          ],
+          "description": "Show help"
+        },
+        {
+          "name": "--verbose-logs",
+          "description": "Enable verbose logging"
+        },
+        {
+          "name": "--disable-interactivity",
+          "description": "Disable interactive prompts"
+        },
+        {
+          "name": "--accept-source-agreements",
+          "description": "Accept source agreements"
+        }
+      ],
+      "subcommands": [
+        {
+          "name": "add",
+          "description": "Add a pin",
+          "options": [
+            {
+              "name": [
+                "--help",
+                "-?"
+              ],
+              "description": "Show help"
+            },
+            {
+              "name": "--verbose-logs",
+              "description": "Enable verbose logging"
+            },
+            {
+              "name": "--disable-interactivity",
+              "description": "Disable interactive prompts"
+            },
+            {
+              "name": "--accept-source-agreements",
+              "description": "Accept source agreements"
+            }
+          ],
+          "args": [
+            {
+              "name": "query",
+              "description": "Package name, ID, moniker, or query"
+            }
+          ]
+        },
+        {
+          "name": "remove",
+          "description": "Remove a pin",
+          "options": [
+            {
+              "name": [
+                "--help",
+                "-?"
+              ],
+              "description": "Show help"
+            },
+            {
+              "name": "--verbose-logs",
+              "description": "Enable verbose logging"
+            },
+            {
+              "name": "--disable-interactivity",
+              "description": "Disable interactive prompts"
+            },
+            {
+              "name": "--accept-source-agreements",
+              "description": "Accept source agreements"
+            }
+          ],
+          "args": [
+            {
+              "name": "query",
+              "description": "Package name, ID, moniker, or query"
+            }
+          ]
+        },
+        {
+          "name": "list",
+          "description": "List pins",
+          "options": [
+            {
+              "name": [
+                "--help",
+                "-?"
+              ],
+              "description": "Show help"
+            },
+            {
+              "name": "--verbose-logs",
+              "description": "Enable verbose logging"
+            },
+            {
+              "name": "--disable-interactivity",
+              "description": "Disable interactive prompts"
+            },
+            {
+              "name": "--accept-source-agreements",
+              "description": "Accept source agreements"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "download",
+      "description": "Download a package installer",
+      "options": [
+        {
+          "name": [
+            "--help",
+            "-?"
+          ],
+          "description": "Show help"
+        },
+        {
+          "name": "--verbose-logs",
+          "description": "Enable verbose logging"
+        },
+        {
+          "name": "--disable-interactivity",
+          "description": "Disable interactive prompts"
+        },
+        {
+          "name": "--accept-source-agreements",
+          "description": "Accept source agreements"
+        }
+      ],
+      "args": [
+        {
+          "name": "query",
+          "description": "Package name, ID, moniker, or query"
+        }
+      ]
+    },
+    {
+      "name": "configure",
+      "description": "Apply a configuration file",
+      "options": [
+        {
+          "name": [
+            "--help",
+            "-?"
+          ],
+          "description": "Show help"
+        },
+        {
+          "name": "--verbose-logs",
+          "description": "Enable verbose logging"
+        },
+        {
+          "name": "--disable-interactivity",
+          "description": "Disable interactive prompts"
+        },
+        {
+          "name": "--accept-source-agreements",
+          "description": "Accept source agreements"
+        }
+      ],
+      "args": [
+        {
+          "name": "file",
+          "description": "Configuration file",
+          "template": "filepaths"
+        }
+      ]
+    },
+    {
+      "name": "repair",
+      "description": "Repair an installed package",
+      "options": [
+        {
+          "name": [
+            "--help",
+            "-?"
+          ],
+          "description": "Show help"
+        },
+        {
+          "name": "--verbose-logs",
+          "description": "Enable verbose logging"
+        },
+        {
+          "name": "--disable-interactivity",
+          "description": "Disable interactive prompts"
+        },
+        {
+          "name": "--accept-source-agreements",
+          "description": "Accept source agreements"
+        }
+      ],
+      "args": [
+        {
+          "name": "query",
+          "description": "Package name, ID, moniker, or query"
+        }
+      ]
+    },
+    {
+      "name": "completion",
+      "description": "Generate shell completion",
+      "options": [
+        {
+          "name": [
+            "--help",
+            "-?"
+          ],
+          "description": "Show help"
+        },
+        {
+          "name": "--verbose-logs",
+          "description": "Enable verbose logging"
+        },
+        {
+          "name": "--disable-interactivity",
+          "description": "Disable interactive prompts"
+        },
+        {
+          "name": "--accept-source-agreements",
+          "description": "Accept source agreements"
+        }
+      ],
+      "args": [
+        {
+          "name": "word",
+          "description": "Word to complete"
+        },
+        {
+          "name": "commandline",
+          "description": "Full command line"
+        },
+        {
+          "name": "position",
+          "description": "Cursor position"
+        }
+      ]
+    }
+  ],
+  "parserDirectives": {
+    "alwaysCaseInsensitive": true
+  }
+}

@@ -129,6 +129,19 @@ $script:wazgoCompleter = {
         # re-complete the previous token.
         $line = $line.PadRight($relativeCursor)
     }
+    $commandElement = $commandAst.CommandElements[0]
+    $commandName = if ($null -ne $commandElement.Value) { $commandElement.Value } else { $commandElement.Extent.Text }
+    if ($commandName -match '^(winget|winget\.exe)$' -and (Get-Command winget -ErrorAction SilentlyContinue)) {
+        # winget ships its own context-sensitive completion protocol, including
+        # dynamic package names and versions. Prefer it over static specs.
+        [Console]::InputEncoding = [Console]::OutputEncoding = $OutputEncoding = [System.Text.Utf8Encoding]::new()
+        $wingetWord = $wordToComplete.Replace('"', '""')
+        $wingetLine = $commandAst.ToString().Replace('"', '""')
+        winget complete --word="$wingetWord" --commandline "$wingetLine" --position $cursorPosition 2>$null | ForEach-Object {
+            [System.Management.Automation.CompletionResult]::new($_, $_, 'ParameterValue', $_)
+        }
+        return
+    }
     $cwd = (Get-Location).Path
     $rows = & wazgo complete --cwd $cwd --shell powershell -- "$line" 2>$null
     foreach ($row in $rows) {

@@ -10,6 +10,7 @@ import (
 	"runtime"
 	"sort"
 	"strings"
+	"sync"
 
 	"github.com/meimingqi222/wazgo/internal/shellutil"
 )
@@ -46,8 +47,10 @@ type Request struct {
 type Engine struct {
 	registry *Registry
 	// ExtraCommands are additional executable names (e.g. from PATH) offered
-	// when completing the first token.
-	ExtraCommands []string
+	// when completing the first token. ExtraCommandProvider is a lazy form used
+	// by the CLI so PATH scanning does not slow argument-only completions.
+	ExtraCommands        []string
+	ExtraCommandProvider func() []string
 }
 
 func NewEngine(reg *Registry) *Engine {
@@ -79,9 +82,9 @@ func (e *Engine) Complete(req Request) []Suggestion {
 	switch {
 	case len(completed) == 0 && !trailingSpace:
 		// Completing the command name itself.
-		raw = e.commandSuggestions()
+		raw = e.commandSuggestions(query)
 	case len(completed) == 0 && trailingSpace:
-		raw = e.commandSuggestions()
+		raw = e.commandSuggestions(query)
 	default:
 		raw = e.argumentSuggestions(completed, trailingSpace, query, req)
 	}
@@ -94,7 +97,7 @@ func (e *Engine) Complete(req Request) []Suggestion {
 	return rankFilter(raw, rankQuery)
 }
 
-func (e *Engine) commandSuggestions() []Suggestion {
+func (e *Engine) commandSuggestions(query string) []Suggestion {
 	seen := map[string]bool{}
 	var out []Suggestion
 	for _, name := range e.registry.SpecNames() {
@@ -103,12 +106,21 @@ func (e *Engine) commandSuggestions() []Suggestion {
 		}
 		seen[name] = true
 		desc := ""
-		if s := e.registry.Lookup(name); s != nil {
-			desc = s.Description
+		// Parsing every embedded spec just to fill command descriptions costs
+		// hundreds of milliseconds in a fresh completion process. Parse only
+		// commands that can survive filtering; the empty query stays cheap.
+		if query != "" && matchScore(query, name) >= 0 {
+			if s := e.registry.Lookup(name); s != nil {
+				desc = s.Description
+			}
 		}
 		out = append(out, Suggestion{Value: name, Display: name, Description: desc, Type: TypeCommand})
 	}
-	for _, c := range e.ExtraCommands {
+	extra := e.ExtraCommands
+	if e.ExtraCommandProvider != nil {
+		extra = e.ExtraCommandProvider()
+	}
+	for _, c := range extra {
 		if seen[c] {
 			continue
 		}
@@ -120,14 +132,16 @@ func (e *Engine) commandSuggestions() []Suggestion {
 
 // walkState tracks signature resolution while scanning completed tokens.
 type walkState struct {
-	spec        *Spec
-	positionals int
-	optionsDone bool
-	persistent  []*Opt
+	spec                   *Spec
+	positionals            int
+	optionsDone            bool
+	caseInsensitiveOptions bool
+	persistent             []*Opt
 	// option awaiting its argument value, set when the previous completed
 	// token was a flag like `--branch` that takes a value.
 	pendingOpt      *Opt
 	pendingOptional bool
+	pendingArgIndex int
 }
 
 func (st *walkState) inheritPersistentOptions() {
@@ -139,7 +153,7 @@ func (st *walkState) inheritPersistentOptions() {
 }
 
 func (st *walkState) findOption(token string) *Opt {
-	if opt := findOption(st.spec, token); opt != nil {
+	if opt := findOption(st.spec, token, st.caseInsensitiveOptions); opt != nil {
 		return opt
 	}
 	name := token
@@ -148,7 +162,7 @@ func (st *walkState) findOption(token string) *Opt {
 	}
 	for _, opt := range st.persistent {
 		for _, n := range opt.Names {
-			if n == name {
+			if n == name || (st.caseInsensitiveOptions && strings.EqualFold(n, name)) {
 				return opt
 			}
 		}
@@ -176,14 +190,21 @@ func (e *Engine) argumentSuggestions(completed []string, trailingSpace bool, que
 		return fileSuggestions(req.Cwd, query)
 	}
 
-	st := &walkState{spec: spec}
+	st := &walkState{spec: spec, caseInsensitiveOptions: spec.AlwaysCaseInsensitive}
 	for _, tok := range args {
 		if st.pendingOpt != nil {
 			opt := st.pendingOpt
 			optional := st.pendingOptional
+			argIndex := st.pendingArgIndex
 			st.pendingOpt = nil
 			st.pendingOptional = false
+			st.pendingArgIndex = 0
 			if !optional || completedValueMatches(opt, tok) {
+				if argIndex+1 < len(opt.Args) {
+					st.pendingOpt = opt
+					st.pendingArgIndex = argIndex + 1
+					st.pendingOptional = opt.Args[st.pendingArgIndex].IsOptional
+				}
 				continue
 			}
 			// Optional values are ambiguous in Fig-style specs. When the word
@@ -198,6 +219,7 @@ func (e *Engine) argumentSuggestions(completed []string, trailingSpace bool, que
 			if opt := st.findOption(tok); opt != nil && opt.TakesSeparateValue() && !strings.Contains(tok, "=") {
 				st.pendingOpt = opt
 				st.pendingOptional = opt.HasOptionalSeparateValue()
+				st.pendingArgIndex = 0
 			}
 			continue
 		}
@@ -207,6 +229,9 @@ func (e *Engine) argumentSuggestions(completed []string, trailingSpace bool, que
 				st.inheritPersistentOptions()
 				st.spec = sub
 				st.positionals = 0
+				if sub.AlwaysCaseInsensitive {
+					st.caseInsensitiveOptions = true
+				}
 				continue
 			}
 		}
@@ -218,8 +243,8 @@ func (e *Engine) argumentSuggestions(completed []string, trailingSpace bool, que
 	// If the last completed token was a value-taking option, the cursor is on
 	// that option's value. Optional values remain ambiguous, so offer those
 	// values alongside the positional completions instead of hiding either.
-	if st.pendingOpt != nil && len(st.pendingOpt.Args) > 0 {
-		values := argValueSuggestions(&st.pendingOpt.Args[0], query, req)
+	if st.pendingOpt != nil && len(st.pendingOpt.Args) > st.pendingArgIndex {
+		values := argValueSuggestions(&st.pendingOpt.Args[st.pendingArgIndex], query, req)
 		if !st.pendingOptional {
 			return values
 		}
@@ -318,14 +343,14 @@ func findSubcommand(spec *Spec, token string) *Spec {
 	return nil
 }
 
-func findOption(spec *Spec, token string) *Opt {
+func findOption(spec *Spec, token string, caseInsensitive bool) *Opt {
 	name := token
 	if idx := strings.IndexByte(name, '='); idx >= 0 {
 		name = name[:idx]
 	}
 	for i := range spec.Options {
 		for _, n := range spec.Options[i].Names {
-			if n == name {
+			if n == name || (caseInsensitive && strings.EqualFold(n, name)) {
 				return &spec.Options[i]
 			}
 		}
@@ -338,13 +363,33 @@ func findOption(spec *Spec, token string) *Opt {
 func argValueSuggestions(arg *Arg, query string, req Request) []Suggestion {
 	var out []Suggestion
 	out = append(out, staticToSuggestions(arg.Suggestions)...)
-	for _, gen := range arg.Generators {
-		if fn, ok := builtinRequestGenerators[gen]; ok {
-			out = append(out, fn(req, query)...)
-			continue
+	if len(arg.Generators) > 0 {
+		// Generator names are not exclusive in Fig-style specs, and some CLIs are
+		// slow to start. Run them concurrently so latency is bounded by the
+		// slowest generator rather than the sum of all generators.
+		results := make([][]Suggestion, len(arg.Generators))
+		var wg sync.WaitGroup
+		for i, gen := range arg.Generators {
+			fn, ok := builtinRequestGenerators[gen]
+			if ok {
+				wg.Add(1)
+				go func(i int, fn RequestGenerator) {
+					defer wg.Done()
+					results[i] = fn(req, query)
+				}(i, fn)
+				continue
+			}
+			if fn, ok := builtinGenerators[gen]; ok {
+				wg.Add(1)
+				go func(i int, fn Generator) {
+					defer wg.Done()
+					results[i] = fn(req.Cwd)
+				}(i, fn)
+			}
 		}
-		if fn, ok := builtinGenerators[gen]; ok {
-			out = append(out, fn(req.Cwd)...)
+		wg.Wait()
+		for _, values := range results {
+			out = append(out, values...)
 		}
 	}
 	for _, tmpl := range arg.Templates {
@@ -356,7 +401,7 @@ func argValueSuggestions(arg *Arg, query string, req Request) []Suggestion {
 		}
 	}
 	if arg.IsCommand {
-		out = append(out, NewEngine(GlobalRegistry()).commandSuggestions()...)
+		out = append(out, NewEngine(GlobalRegistry()).commandSuggestions(query)...)
 	}
 	if len(out) == 0 && len(arg.Templates) == 0 && len(arg.Generators) == 0 && len(arg.Suggestions) == 0 {
 		// No metadata: files are the safest guess for free-form arguments.

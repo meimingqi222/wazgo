@@ -1,0 +1,144 @@
+{
+  "name": "nuget",
+  "description": "NuGet package manager command-line tool",
+  "subcommands": [
+    {
+      "name": "install",
+      "description": "Install a package",
+      "args": [
+        {
+          "name": "packageId",
+          "description": "Package ID"
+        }
+      ]
+    },
+    {
+      "name": "restore",
+      "description": "Restore packages",
+      "args": [
+        {
+          "name": "project",
+          "description": "Project or solution file",
+          "isOptional": true,
+          "template": "filepaths"
+        }
+      ]
+    },
+    {
+      "name": "update",
+      "description": "Update packages",
+      "args": [
+        {
+          "name": "project",
+          "description": "Project or solution file",
+          "template": "filepaths"
+        }
+      ]
+    },
+    {
+      "name": "delete",
+      "description": "Delete a package from a feed",
+      "args": [
+        {
+          "name": "source",
+          "description": "Feed URL or name"
+        },
+        {
+          "name": "packageId",
+          "description": "Package ID"
+        },
+        {
+          "name": "version",
+          "description": "Version"
+        }
+      ]
+    },
+    {
+      "name": "push",
+      "description": "Push a package",
+      "args": [
+        {
+          "name": "package",
+          "description": "Package file",
+          "template": "filepaths"
+        }
+      ]
+    },
+    {
+      "name": "pack",
+      "description": "Create a NuGet package",
+      "args": [
+        {
+          "name": "nuspecOrProject",
+          "description": "nuspec or project file",
+          "template": "filepaths"
+        }
+      ]
+    },
+    {
+      "name": "spec",
+      "description": "Create a nuspec file"
+    },
+    {
+      "name": "config",
+      "description": "Manage NuGet configuration"
+    },
+    {
+      "name": "sources",
+      "description": "Manage package sources"
+    },
+    {
+      "name": "locals",
+      "description": "Manage local caches"
+    },
+    {
+      "name": "list",
+      "description": "List packages from a source",
+      "args": [
+        {
+          "name": "search",
+          "description": "Search term",
+          "isOptional": true
+        }
+      ]
+    }
+  ],
+  "options": [
+    {
+      "name": [
+        "-Help",
+        "-h"
+      ],
+      "description": "Show help"
+    },
+    {
+      "name": "-NonInteractive",
+      "description": "Do not prompt"
+    },
+    {
+      "name": "-Verbosity",
+      "description": "Verbosity",
+      "args": {
+        "name": "verbosity",
+        "description": "Verbosity",
+        "suggestions": [
+          "quiet",
+          "normal",
+          "detailed"
+        ]
+      }
+    },
+    {
+      "name": "-ConfigFile",
+      "description": "NuGet configuration file",
+      "args": {
+        "name": "file",
+        "description": "NuGet.Config",
+        "template": "filepaths"
+      }
+    }
+  ],
+  "parserDirectives": {
+    "alwaysCaseInsensitive": true
+  }
+}

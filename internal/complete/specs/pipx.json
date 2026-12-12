@@ -1,0 +1,409 @@
+{
+  "name": "pipx",
+  "description": "Install and run Python applications in isolated environments",
+  "options": [
+    {
+      "name": "--verbose",
+      "description": "Verbose output"
+    },
+    {
+      "name": "--quiet",
+      "description": "Less output"
+    },
+    {
+      "name": [
+        "--help",
+        "-h"
+      ],
+      "description": "Show help"
+    }
+  ],
+  "subcommands": [
+    {
+      "name": "install",
+      "description": "Install a package",
+      "options": [
+        {
+          "name": "--verbose",
+          "description": "Verbose output"
+        },
+        {
+          "name": "--quiet",
+          "description": "Less output"
+        },
+        {
+          "name": [
+            "--help",
+            "-h"
+          ],
+          "description": "Show help"
+        },
+        {
+          "name": "--python",
+          "description": "Python interpreter",
+          "args": {
+            "name": "python",
+            "description": "Python executable"
+          }
+        },
+        {
+          "name": "--force",
+          "description": "Overwrite existing installation"
+        }
+      ],
+      "args": [
+        {
+          "name": "package",
+          "description": "Package name",
+          "isVariadic": true
+        }
+      ]
+    },
+    {
+      "name": "inject",
+      "description": "Install packages into an existing environment",
+      "options": [
+        {
+          "name": "--verbose",
+          "description": "Verbose output"
+        },
+        {
+          "name": "--quiet",
+          "description": "Less output"
+        },
+        {
+          "name": [
+            "--help",
+            "-h"
+          ],
+          "description": "Show help"
+        }
+      ],
+      "args": [
+        {
+          "name": "package",
+          "description": "Environment package",
+          "generatorName": "pipx_packages"
+        },
+        {
+          "name": "dependencies",
+          "description": "Dependencies",
+          "isOptional": true,
+          "isVariadic": true
+        }
+      ]
+    },
+    {
+      "name": "upgrade",
+      "description": "Upgrade packages",
+      "options": [
+        {
+          "name": "--verbose",
+          "description": "Verbose output"
+        },
+        {
+          "name": "--quiet",
+          "description": "Less output"
+        },
+        {
+          "name": [
+            "--help",
+            "-h"
+          ],
+          "description": "Show help"
+        }
+      ],
+      "args": [
+        {
+          "name": "package",
+          "description": "Package",
+          "generatorName": "pipx_packages",
+          "isVariadic": true
+        }
+      ]
+    },
+    {
+      "name": "upgrade-all",
+      "description": "Upgrade all packages",
+      "options": [
+        {
+          "name": "--verbose",
+          "description": "Verbose output"
+        },
+        {
+          "name": "--quiet",
+          "description": "Less output"
+        },
+        {
+          "name": [
+            "--help",
+            "-h"
+          ],
+          "description": "Show help"
+        }
+      ]
+    },
+    {
+      "name": "uninstall",
+      "description": "Uninstall packages",
+      "options": [
+        {
+          "name": "--verbose",
+          "description": "Verbose output"
+        },
+        {
+          "name": "--quiet",
+          "description": "Less output"
+        },
+        {
+          "name": [
+            "--help",
+            "-h"
+          ],
+          "description": "Show help"
+        }
+      ],
+      "args": [
+        {
+          "name": "package",
+          "description": "Package",
+          "generatorName": "pipx_packages",
+          "isVariadic": true
+        }
+      ]
+    },
+    {
+      "name": "uninstall-all",
+      "description": "Uninstall all packages",
+      "options": [
+        {
+          "name": "--verbose",
+          "description": "Verbose output"
+        },
+        {
+          "name": "--quiet",
+          "description": "Less output"
+        },
+        {
+          "name": [
+            "--help",
+            "-h"
+          ],
+          "description": "Show help"
+        }
+      ]
+    },
+    {
+      "name": "reinstall",
+      "description": "Reinstall packages",
+      "options": [
+        {
+          "name": "--verbose",
+          "description": "Verbose output"
+        },
+        {
+          "name": "--quiet",
+          "description": "Less output"
+        },
+        {
+          "name": [
+            "--help",
+            "-h"
+          ],
+          "description": "Show help"
+        }
+      ],
+      "args": [
+        {
+          "name": "package",
+          "description": "Package",
+          "generatorName": "pipx_packages",
+          "isVariadic": true
+        }
+      ]
+    },
+    {
+      "name": "reinstall-all",
+      "description": "Reinstall all packages",
+      "options": [
+        {
+          "name": "--verbose",
+          "description": "Verbose output"
+        },
+        {
+          "name": "--quiet",
+          "description": "Less output"
+        },
+        {
+          "name": [
+            "--help",
+            "-h"
+          ],
+          "description": "Show help"
+        }
+      ]
+    },
+    {
+      "name": "list",
+      "description": "List installed packages",
+      "options": [
+        {
+          "name": "--verbose",
+          "description": "Verbose output"
+        },
+        {
+          "name": "--quiet",
+          "description": "Less output"
+        },
+        {
+          "name": [
+            "--help",
+            "-h"
+          ],
+          "description": "Show help"
+        }
+      ]
+    },
+    {
+      "name": "run",
+      "description": "Run an app in a temporary environment",
+      "options": [
+        {
+          "name": "--verbose",
+          "description": "Verbose output"
+        },
+        {
+          "name": "--quiet",
+          "description": "Less output"
+        },
+        {
+          "name": [
+            "--help",
+            "-h"
+          ],
+          "description": "Show help"
+        },
+        {
+          "name": "--python",
+          "description": "Python interpreter",
+          "args": {
+            "name": "python",
+            "description": "Python executable"
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "app",
+          "description": "Application or package"
+        },
+        {
+          "name": "appArgs",
+          "description": "Application arguments",
+          "isOptional": true,
+          "isVariadic": true
+        }
+      ]
+    },
+    {
+      "name": "runpip",
+      "description": "Run pip inside a package environment",
+      "options": [
+        {
+          "name": "--verbose",
+          "description": "Verbose output"
+        },
+        {
+          "name": "--quiet",
+          "description": "Less output"
+        },
+        {
+          "name": [
+            "--help",
+            "-h"
+          ],
+          "description": "Show help"
+        }
+      ],
+      "args": [
+        {
+          "name": "package",
+          "description": "Package",
+          "generatorName": "pipx_packages"
+        },
+        {
+          "name": "pipArgs",
+          "description": "pip arguments",
+          "isOptional": true,
+          "isVariadic": true
+        }
+      ]
+    },
+    {
+      "name": "ensurepath",
+      "description": "Ensure pipx app directories are on PATH",
+      "options": [
+        {
+          "name": "--verbose",
+          "description": "Verbose output"
+        },
+        {
+          "name": "--quiet",
+          "description": "Less output"
+        },
+        {
+          "name": [
+            "--help",
+            "-h"
+          ],
+          "description": "Show help"
+        }
+      ]
+    },
+    {
+      "name": "environment",
+      "description": "Print pipx environment variables",
+      "options": [
+        {
+          "name": "--verbose",
+          "description": "Verbose output"
+        },
+        {
+          "name": "--quiet",
+          "description": "Less output"
+        },
+        {
+          "name": [
+            "--help",
+            "-h"
+          ],
+          "description": "Show help"
+        }
+      ]
+    },
+    {
+      "name": "completions",
+      "description": "Print shell completion instructions",
+      "options": [
+        {
+          "name": "--verbose",
+          "description": "Verbose output"
+        },
+        {
+          "name": "--quiet",
+          "description": "Less output"
+        },
+        {
+          "name": [
+            "--help",
+            "-h"
+          ],
+          "description": "Show help"
+        }
+      ]
+    }
+  ],
+  "parserDirectives": {
+    "alwaysCaseInsensitive": true
+  }
+}

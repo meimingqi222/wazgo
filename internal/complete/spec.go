@@ -7,12 +7,13 @@ import (
 
 // Spec is a normalized command completion signature.
 type Spec struct {
-	Names       []string // first is canonical, rest are aliases
-	Description string
-	Args        []Arg
-	Options     []Opt
-	Subcommands []*Spec
-	Hidden      bool
+	Names                 []string // first is canonical, rest are aliases
+	Description           string
+	Args                  []Arg
+	Options               []Opt
+	Subcommands           []*Spec
+	Hidden                bool
+	AlwaysCaseInsensitive bool
 }
 
 // Arg is a positional or option argument.
@@ -242,10 +243,11 @@ func parseSpec(data []byte) (*Spec, error) {
 
 func convertSpec(rs *rawSpec) *Spec {
 	s := &Spec{
-		Names:       parseNames(rs.Name),
-		Description: rs.Description,
-		Args:        parseArgs(rs.Args),
-		Hidden:      rs.Hidden,
+		Names:                 parseNames(rs.Name),
+		Description:           rs.Description,
+		Args:                  parseArgs(rs.Args),
+		Hidden:                rs.Hidden,
+		AlwaysCaseInsensitive: rs.ParserDirect.AlwaysCaseInsensitive,
 	}
 	for _, ro := range rs.Options {
 		req := false

@@ -1,0 +1,457 @@
+{
+  "name": "choco",
+  "description": "Chocolatey package manager",
+  "options": [
+    {
+      "name": [
+        "--help",
+        "-h"
+      ],
+      "description": "Show help"
+    },
+    {
+      "name": [
+        "--version",
+        "-v"
+      ],
+      "description": "Show version"
+    },
+    {
+      "name": [
+        "--yes",
+        "-y"
+      ],
+      "description": "Confirm all prompts"
+    }
+  ],
+  "subcommands": [
+    {
+      "name": "install",
+      "description": "Install packages",
+      "options": [
+        {
+          "name": [
+            "--yes",
+            "-y"
+          ],
+          "description": "Confirm all prompts"
+        },
+        {
+          "name": [
+            "--help",
+            "-h"
+          ],
+          "description": "Show help"
+        }
+      ],
+      "args": [
+        {
+          "name": "package",
+          "description": "Package name",
+          "isOptional": false,
+          "isVariadic": true
+        }
+      ]
+    },
+    {
+      "name": "uninstall",
+      "description": "Uninstall packages",
+      "options": [
+        {
+          "name": [
+            "--yes",
+            "-y"
+          ],
+          "description": "Confirm all prompts"
+        },
+        {
+          "name": [
+            "--help",
+            "-h"
+          ],
+          "description": "Show help"
+        }
+      ],
+      "args": [
+        {
+          "name": "package",
+          "description": "Package name",
+          "isOptional": false,
+          "isVariadic": true,
+          "generatorName": "choco_packages"
+        }
+      ]
+    },
+    {
+      "name": "upgrade",
+      "description": "Upgrade packages",
+      "options": [
+        {
+          "name": [
+            "--yes",
+            "-y"
+          ],
+          "description": "Confirm all prompts"
+        },
+        {
+          "name": [
+            "--help",
+            "-h"
+          ],
+          "description": "Show help"
+        }
+      ],
+      "args": [
+        {
+          "name": "package",
+          "description": "Package name",
+          "isOptional": false,
+          "isVariadic": true,
+          "generatorName": "choco_packages"
+        }
+      ]
+    },
+    {
+      "name": "search",
+      "description": "Search remote packages",
+      "options": [
+        {
+          "name": [
+            "--yes",
+            "-y"
+          ],
+          "description": "Confirm all prompts"
+        },
+        {
+          "name": [
+            "--help",
+            "-h"
+          ],
+          "description": "Show help"
+        }
+      ],
+      "args": [
+        {
+          "name": "package",
+          "description": "Package name",
+          "isOptional": true,
+          "isVariadic": false
+        }
+      ]
+    },
+    {
+      "name": "list",
+      "description": "List packages",
+      "options": [
+        {
+          "name": [
+            "--yes",
+            "-y"
+          ],
+          "description": "Confirm all prompts"
+        },
+        {
+          "name": [
+            "--help",
+            "-h"
+          ],
+          "description": "Show help"
+        }
+      ],
+      "args": [
+        {
+          "name": "package",
+          "description": "Package name",
+          "isOptional": true,
+          "isVariadic": false,
+          "generatorName": "choco_packages"
+        }
+      ]
+    },
+    {
+      "name": "info",
+      "description": "Show package information",
+      "options": [
+        {
+          "name": [
+            "--yes",
+            "-y"
+          ],
+          "description": "Confirm all prompts"
+        },
+        {
+          "name": [
+            "--help",
+            "-h"
+          ],
+          "description": "Show help"
+        }
+      ],
+      "args": [
+        {
+          "name": "package",
+          "description": "Package name",
+          "isOptional": false,
+          "isVariadic": false
+        }
+      ]
+    },
+    {
+      "name": "outdated",
+      "description": "List outdated packages",
+      "options": [
+        {
+          "name": [
+            "--yes",
+            "-y"
+          ],
+          "description": "Confirm all prompts"
+        },
+        {
+          "name": [
+            "--help",
+            "-h"
+          ],
+          "description": "Show help"
+        }
+      ],
+      "args": [
+        {
+          "name": "package",
+          "description": "Package name",
+          "isOptional": false,
+          "isVariadic": false,
+          "generatorName": "choco_packages"
+        }
+      ]
+    },
+    {
+      "name": "pin",
+      "description": "Pin or unpin packages",
+      "options": [
+        {
+          "name": [
+            "--yes",
+            "-y"
+          ],
+          "description": "Confirm all prompts"
+        },
+        {
+          "name": [
+            "--help",
+            "-h"
+          ],
+          "description": "Show help"
+        }
+      ],
+      "args": [
+        {
+          "name": "package",
+          "description": "Package name",
+          "isOptional": true,
+          "isVariadic": false,
+          "generatorName": "choco_packages"
+        }
+      ]
+    },
+    {
+      "name": "pack",
+      "description": "Create a NuGet package",
+      "options": [
+        {
+          "name": [
+            "--yes",
+            "-y"
+          ],
+          "description": "Confirm all prompts"
+        },
+        {
+          "name": [
+            "--help",
+            "-h"
+          ],
+          "description": "Show help"
+        }
+      ],
+      "args": [
+        {
+          "name": "package",
+          "description": "Package name",
+          "isOptional": false,
+          "isVariadic": false
+        }
+      ]
+    },
+    {
+      "name": "push",
+      "description": "Push a package",
+      "options": [
+        {
+          "name": [
+            "--yes",
+            "-y"
+          ],
+          "description": "Confirm all prompts"
+        },
+        {
+          "name": [
+            "--help",
+            "-h"
+          ],
+          "description": "Show help"
+        }
+      ],
+      "args": [
+        {
+          "name": "package",
+          "description": "Package name",
+          "isOptional": false,
+          "isVariadic": false
+        }
+      ]
+    },
+    {
+      "name": "apikey",
+      "description": "Manage API keys",
+      "options": [
+        {
+          "name": [
+            "--yes",
+            "-y"
+          ],
+          "description": "Confirm all prompts"
+        },
+        {
+          "name": [
+            "--help",
+            "-h"
+          ],
+          "description": "Show help"
+        }
+      ],
+      "args": [
+        {
+          "name": "package",
+          "description": "Package name",
+          "isOptional": false,
+          "isVariadic": false
+        }
+      ]
+    },
+    {
+      "name": "config",
+      "description": "Manage configuration",
+      "options": [
+        {
+          "name": [
+            "--yes",
+            "-y"
+          ],
+          "description": "Confirm all prompts"
+        },
+        {
+          "name": [
+            "--help",
+            "-h"
+          ],
+          "description": "Show help"
+        }
+      ],
+      "args": [
+        {
+          "name": "package",
+          "description": "Package name",
+          "isOptional": false,
+          "isVariadic": false
+        }
+      ]
+    },
+    {
+      "name": "feature",
+      "description": "Manage Chocolatey features",
+      "options": [
+        {
+          "name": [
+            "--yes",
+            "-y"
+          ],
+          "description": "Confirm all prompts"
+        },
+        {
+          "name": [
+            "--help",
+            "-h"
+          ],
+          "description": "Show help"
+        }
+      ],
+      "args": [
+        {
+          "name": "package",
+          "description": "Package name",
+          "isOptional": false,
+          "isVariadic": false
+        }
+      ]
+    },
+    {
+      "name": "source",
+      "description": "Manage package sources",
+      "options": [
+        {
+          "name": [
+            "--yes",
+            "-y"
+          ],
+          "description": "Confirm all prompts"
+        },
+        {
+          "name": [
+            "--help",
+            "-h"
+          ],
+          "description": "Show help"
+        }
+      ],
+      "args": [
+        {
+          "name": "package",
+          "description": "Package name",
+          "isOptional": false,
+          "isVariadic": false
+        }
+      ]
+    },
+    {
+      "name": "new",
+      "description": "Create package files from templates",
+      "options": [
+        {
+          "name": [
+            "--yes",
+            "-y"
+          ],
+          "description": "Confirm all prompts"
+        },
+        {
+          "name": [
+            "--help",
+            "-h"
+          ],
+          "description": "Show help"
+        }
+      ],
+      "args": [
+        {
+          "name": "package",
+          "description": "Package name",
+          "isOptional": false,
+          "isVariadic": false
+        }
+      ]
+    }
+  ],
+  "parserDirectives": {
+    "alwaysCaseInsensitive": true
+  }
+}

@@ -2,6 +2,7 @@ package complete
 
 import (
 	"os"
+	"os/exec"
 	"path/filepath"
 	"runtime"
 	"strings"
@@ -129,6 +130,73 @@ func TestPowerShellCmdletLookupIsCaseInsensitive(t *testing.T) {
 	res := engine().Complete(Request{Line: "Add-AppxPackage -Pa", Cwd: t.TempDir()})
 	if !containsValue(res, "-Path") {
 		t.Fatalf("expected PowerShell cmdlet parameter completion, got %v", values(res))
+	}
+}
+
+func TestWindowsNativeCommandSpecs(t *testing.T) {
+	for _, tc := range []struct {
+		line string
+		want string
+	}{
+		{"pwsh -No", "-NoProfile"},
+		{"powershell -No", "-NoProfile"},
+		{"wsl --ter", "--terminate"},
+		{"winget upg", "upgrade"},
+		{"pipx uninst", "uninstall"},
+		{"choco upg", "upgrade"},
+		{"scoop uninst", "uninstall"},
+		{"nuget rest", "restore"},
+		{"msbuild -rest", "-restore"},
+	} {
+		res := engine().Complete(Request{Line: tc.line, Cwd: t.TempDir(), Shell: "powershell"})
+		if !containsValue(res, tc.want) {
+			t.Fatalf("%q: expected %q, got %v", tc.line, tc.want, values(res))
+		}
+	}
+}
+
+func TestExtraCommandsLoadOnlyForCommandCompletion(t *testing.T) {
+	eng := engine()
+	called := false
+	eng.ExtraCommandProvider = func() []string {
+		called = true
+		return nil
+	}
+	eng.Complete(Request{Line: "git che", Cwd: t.TempDir()})
+	if called {
+		t.Fatal("PATH command provider was loaded for argument completion")
+	}
+	eng.Complete(Request{Line: "gi", Cwd: t.TempDir()})
+	if !called {
+		t.Fatal("PATH command provider was not loaded for command completion")
+	}
+}
+
+func TestMultiValueOptionTracksFollowingArguments(t *testing.T) {
+	cwd := t.TempDir()
+	if err := os.WriteFile(filepath.Join(cwd, "disk.vhdx"), []byte("x"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	res := engine().Complete(Request{Line: "wsl --import-in-place UbuntuX ", Cwd: cwd, Shell: "powershell"})
+	if !containsValue(res, "disk.vhdx") {
+		t.Fatalf("expected second --import-in-place argument to complete files, got %v", values(res))
+	}
+}
+
+func TestPowerShellOptionLookupIsCaseInsensitive(t *testing.T) {
+	res := engine().Complete(Request{Line: "pwsh -executionpolicy ", Cwd: t.TempDir(), Shell: "powershell"})
+	if !containsValue(res, "Bypass") || containsValue(res, "-NoProfile") {
+		t.Fatalf("expected execution policy values only, got %v", values(res))
+	}
+}
+
+func TestFFmpegDynamicCodecCompletionWhenAvailable(t *testing.T) {
+	if _, err := exec.LookPath("ffmpeg"); err != nil {
+		t.Skip("ffmpeg not installed")
+	}
+	res := engine().Complete(Request{Line: "ffmpeg -c ", Cwd: t.TempDir()})
+	if !containsValue(res, "libx264") && !containsValue(res, "aac") {
+		t.Fatalf("expected ffmpeg codec completions, got first values %v", values(res))
 	}
 }
 
