@@ -983,8 +983,15 @@ func kubectlContext(req Request) string {
 	return kubectlFlagValues(req, "--context", "")["context"]
 }
 
+func kubectlKubeconfig(req Request) string {
+	return kubectlFlagValues(req, "--kubeconfig", "")["kubeconfig"]
+}
+
 func kubectlConnectionArgs(req Request) []string {
 	var args []string
+	if kubeconfig := kubectlKubeconfig(req); kubeconfig != "" {
+		args = append(args, "--kubeconfig", kubeconfig)
+	}
 	if context := kubectlContext(req); context != "" {
 		args = append(args, "--context", context)
 	}
