@@ -92,7 +92,7 @@ Set-PSReadLineKeyHandler -Key Ctrl+Spacebar -ScriptBlock {
 
 # --- Spec-driven completion ---
 $script:wazgoCompleter = {
-    param($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameters)
+    param($wordToComplete, $commandAst, $cursorPosition)
     $line = $commandAst.ToString()
     $cwd = (Get-Location).Path
     $rows = & wazgo complete --cwd $cwd -- "$line" 2>$null
