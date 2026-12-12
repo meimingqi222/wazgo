@@ -7,6 +7,7 @@
 set -euo pipefail
 
 VERSION="${WAZGO_VERSION:-latest}"
+REF="${WAZGO_REF:-main}"
 INSTALL_DIR="${WAZGO_INSTALL_DIR:-$HOME/.local/bin}"
 SHELL_NAME=""
 NO_PROFILE=0
@@ -16,6 +17,10 @@ while [ "$#" -gt 0 ]; do
     case "$1" in
         --version)
             VERSION="${2:?--version requires a value}"
+            shift 2
+            ;;
+        --ref)
+            REF="${2:?--ref requires a value}"
             shift 2
             ;;
         --install-dir)
@@ -36,7 +41,7 @@ while [ "$#" -gt 0 ]; do
             ;;
         -h|--help)
             cat <<'EOF'
-Usage: install.sh [--version vX.Y.Z] [--install-dir DIR] [--shell zsh|bash|fish] [--no-profile] [--no-path]
+Usage: install.sh [--version vX.Y.Z] [--ref REF] [--install-dir DIR] [--shell zsh|bash|fish] [--no-profile] [--no-path]
 EOF
             exit 0
             ;;
@@ -84,8 +89,8 @@ if [ "$installed" -eq 0 ]; then
         echo "release asset is unavailable and Go is not installed; install Go or publish a release first" >&2
         exit 1
     fi
-    echo "Release asset unavailable; building with go install github.com/meimingqi222/wazgo@main"
-    go install github.com/meimingqi222/wazgo@main
+    echo "Release asset unavailable; building with go install github.com/meimingqi222/wazgo@$REF"
+    go install "github.com/meimingqi222/wazgo@$REF"
     gopath="$(go env GOPATH)"
     if [ ! -f "$gopath/bin/wazgo" ]; then
         echo "go install did not produce $gopath/bin/wazgo" >&2

@@ -7,11 +7,15 @@
 param(
     [string]$InstallDir = (Join-Path $env:LOCALAPPDATA 'Programs\wazgo'),
     [string]$Version = 'latest',
+    [string]$Ref = 'main',
     [switch]$NoPath,
     [switch]$NoProfile
 )
 
 $ErrorActionPreference = 'Stop'
+if (-not $PSBoundParameters.ContainsKey('Ref') -and $env:WAZGO_REF) {
+    $Ref = $env:WAZGO_REF
+}
 
 $arch = $null
 $processorArchitecture = $env:PROCESSOR_ARCHITECTURE
@@ -62,8 +66,8 @@ try {
         if (-not $goCommand) {
             throw "release asset is unavailable and Go is not installed; install Go or publish a release first"
         }
-        Write-Host 'Release asset unavailable; building with go install github.com/meimingqi222/wazgo@main'
-        & $goCommand install github.com/meimingqi222/wazgo@main
+        Write-Host "Release asset unavailable; building with go install github.com/meimingqi222/wazgo@$Ref"
+        & $goCommand install "github.com/meimingqi222/wazgo@$Ref"
         if ($LASTEXITCODE -ne 0) {
             throw 'go install failed'
         }
