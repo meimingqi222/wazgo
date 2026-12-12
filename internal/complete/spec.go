@@ -41,23 +41,22 @@ type Opt struct {
 func (o Opt) IsSwitch() bool { return len(o.Args) == 0 }
 
 // TakesSeparateValue reports whether the option can consume the next shell
-// word as its value. Some of those options are also valid bare; the engine
-// tracks that distinction separately because specs do not encode the exact
-// command-line parser each CLI uses.
-func (o Opt) TakesSeparateValue() bool { return len(o.Args) > 0 }
+// word as its value. Fig-style optional option values use attached syntax
+// (`--option=value`) in the CLIs these specs describe, so they do not consume
+// a separate word.
+func (o Opt) TakesSeparateValue() bool {
+	return len(o.Args) > 0 && !o.Args[0].IsOptional
+}
 
 // HasOptionalSeparateValue reports whether a following word may either be the
-// option's value or a positional argument. Boolean-style options commonly
-// accept `--flag=false` but are valid bare, while some parsers also accept a
-// separate boolean value.
+// option's value or a positional argument. Boolean-style options are ambiguous
+// because some parsers accept `--flag value` while others require
+// `--flag=value`; offering both completions is safer than hiding either.
 func (o Opt) HasOptionalSeparateValue() bool {
-	if len(o.Args) != 1 {
+	if len(o.Args) != 1 || o.Args[0].IsOptional {
 		return false
 	}
 	arg := o.Args[0]
-	if arg.IsOptional {
-		return true
-	}
 	if len(arg.Suggestions) != 2 {
 		return false
 	}
