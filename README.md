@@ -19,6 +19,12 @@ The installer downloads the newest matching release binary, or falls back to `go
 
 Release assets are built by `.github/workflows/release.yml` when a `v*` tag is pushed; assets cover Windows, macOS, and Linux on amd64/arm64.
 
+## Usage
+
+Restart the shell after installation. Use `Tab` for spec completion; in PowerShell, wazgo binds Tab to PSReadLine `MenuComplete` so candidates are shown in an interactive menu with bounded descriptions/type annotations instead of only cycling bare values inline. Inserted text remains only the candidate, not the description. Set `WAZGO_MENU_COMPLETE=0` before loading the profile to keep PowerShell's default inline Tab behavior. Use `Ctrl+Space` for whole-command prediction from history.
+
+PowerShell/PSReadLine does not expose a supported buffer-changed hook that a shell script can use to auto-open a rich completion menu on every keystroke. A fully automatic Warp-style popup requires a PowerShell 7 predictor subsystem or a terminal-owned UI; Windows PowerShell 5.1 cannot support that subsystem.
+
 ## Completion specs
 
 A completion spec is structured data describing a CLI's subcommands, options, positional arguments, static values, file/folder arguments, and dynamic value generators.

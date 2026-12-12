@@ -90,6 +90,14 @@ Set-PSReadLineKeyHandler -Key Ctrl+Spacebar -ScriptBlock {
     }
 }
 
+# Show an interactive completion menu on Tab. PowerShell's default inline Tab
+# completion hides ListItemText, while MenuComplete is the closest native
+# console UI to Warp's candidate list. Set WAZGO_MENU_COMPLETE=0 before loading
+# the profile to keep PowerShell's default Tab behavior.
+if ($env:WAZGO_MENU_COMPLETE -ne '0') {
+    Set-PSReadLineKeyHandler -Key Tab -Function MenuComplete
+}
+
 # --- Spec-driven completion ---
 $script:wazgoQuoteCompletionText = {
     param($value, $wordToComplete)
@@ -151,9 +159,33 @@ $script:wazgoCompleter = {
             if ([string]::IsNullOrWhiteSpace($desc)) {
                 $desc = $parts[0]
             }
+            $type = if ($parts.Count -ge 2) { $parts[1] } else { 'argument' }
+            $annotation = ''
+            if ($desc -and $desc -ne $parts[0]) {
+                $annotation = $desc
+            } elseif ($type -and $type -ne 'argument') {
+                $annotation = $type
+            }
+            $listItem = $parts[0]
+            if ($annotation) {
+                # PSReadLine's menu does not render CompletionResult.ToolTip,
+                # so put a bounded form of the description in ListItemText.
+                if ($annotation.Length -gt 88) {
+                    $annotation = $annotation.Substring(0, 85) + '...'
+                }
+                $listItem = $parts[0] + '  ' + $annotation
+            }
+            $resultType = 'ParameterValue'
+            if ($type -eq 'directory') {
+                $resultType = 'ProviderContainer'
+            } elseif ($type -eq 'file') {
+                $resultType = 'ProviderItem'
+            } elseif ($type -eq 'option') {
+                $resultType = 'ParameterName'
+            }
             $completionText = & $script:wazgoQuoteCompletionText $parts[0] $wordToComplete
             [System.Management.Automation.CompletionResult]::new(
-                $completionText, $parts[0], 'ParameterValue', $desc)
+                $completionText, $listItem, $resultType, $desc)
         }
     }
 }

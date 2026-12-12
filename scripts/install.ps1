@@ -102,19 +102,25 @@ try {
         }
     }
 
-    $profileUpdated = $false
+    $updatedProfiles = @()
     if (-not $NoProfile) {
-        $profilePath = $PROFILE
-        $profileDir = Split-Path -Parent $profilePath
-        New-Item -ItemType Directory -Force -Path $profileDir | Out-Null
-        $existing = ''
-        if (Test-Path $profilePath) {
-            $existing = Get-Content -LiteralPath $profilePath -Raw -ErrorAction SilentlyContinue
-        }
-        if (-not $existing -or $existing -notlike '*# >>> wazgo >>>*') {
-            if ((Test-Path $profilePath) -and $existing) {
-                $backup = "$profilePath.bak-wazgo-$(Get-Date -Format yyyyMMddHHmmss)"
-                Copy-Item -LiteralPath $profilePath -Destination $backup
+        function Add-WazgoProfileBlock {
+            param([string]$ProfilePath)
+            if ([string]::IsNullOrWhiteSpace($ProfilePath)) {
+                return $false
+            }
+            $profileDir = Split-Path -Parent $ProfilePath
+            New-Item -ItemType Directory -Force -Path $profileDir | Out-Null
+            $existing = ''
+            if (Test-Path $ProfilePath) {
+                $existing = Get-Content -LiteralPath $ProfilePath -Raw -ErrorAction SilentlyContinue
+            }
+            if ($existing -and $existing -like '*# >>> wazgo >>>*') {
+                return $false
+            }
+            if ((Test-Path $ProfilePath) -and $existing) {
+                $backup = "$ProfilePath.bak-wazgo-$(Get-Date -Format yyyyMMddHHmmss)"
+                Copy-Item -LiteralPath $ProfilePath -Destination $backup
             }
             $block = @'
 
@@ -124,15 +130,39 @@ if (Get-Command wazgo -ErrorAction SilentlyContinue) {
 }
 # <<< wazgo <<<
 '@
-            Add-Content -LiteralPath $profilePath -Value $block -Encoding UTF8
-            $profileUpdated = $true
+            Add-Content -LiteralPath $ProfilePath -Value $block -Encoding UTF8
+            return $true
+        }
+
+        $profilePaths = @()
+        if ($PROFILE) {
+            $profilePaths += $PROFILE
+        }
+        $documents = [Environment]::GetFolderPath('MyDocuments')
+        if ($documents) {
+            foreach ($candidate in @(
+                (Join-Path $documents 'WindowsPowerShell\Microsoft.PowerShell_profile.ps1'),
+                (Join-Path $documents 'PowerShell\Microsoft.PowerShell_profile.ps1')
+            )) {
+                if ($profilePaths -notcontains $candidate) {
+                    $profilePaths += $candidate
+                }
+            }
+        }
+        foreach ($profilePath in $profilePaths) {
+            if (Add-WazgoProfileBlock -ProfilePath $profilePath) {
+                $updatedProfiles += $profilePath
+            }
         }
     }
 
     Write-Host "Installed wazgo to $exe"
-    if ($profileUpdated) {
-        Write-Host "PowerShell integration added to $PROFILE"
-        Write-Host 'Restart pwsh, or run: . $PROFILE'
+    if ($updatedProfiles.Count -gt 0) {
+        Write-Host 'PowerShell integration added to:'
+        foreach ($profilePath in $updatedProfiles) {
+            Write-Host "  $profilePath"
+        }
+        Write-Host 'Restart powershell/pwsh, or reload the corresponding $PROFILE.'
     } elseif (-not $NoProfile) {
         Write-Host 'PowerShell integration was already present.'
     } else {
