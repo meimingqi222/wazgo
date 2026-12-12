@@ -4,6 +4,7 @@ import (
 	"path/filepath"
 	"regexp"
 	"strings"
+	"time"
 )
 
 func init() {
@@ -65,7 +66,7 @@ func esbuildLoaders(cwd string) []Suggestion {
 }
 
 func ansiblePlugins(cwd string) []Suggestion {
-	out := runCommand(cwd, "ansible-doc", "-l")
+	out := cachedGlobalCommand(time.Hour, cwd, "ansible-doc", "-l")
 	var res []Suggestion
 	for _, line := range strings.Split(out, "\n") {
 		fields := strings.Fields(line)
@@ -77,11 +78,11 @@ func ansiblePlugins(cwd string) []Suggestion {
 }
 
 func batThemes(cwd string) []Suggestion {
-	return linesToSuggestions(runCommand(cwd, "bat", "--list-themes"), "bat theme")
+	return linesToSuggestions(cachedGlobalCommand(time.Hour, cwd, "bat", "--list-themes"), "bat theme")
 }
 
 func batLanguages(cwd string) []Suggestion {
-	out := runCommand(cwd, "bat", "--list-languages")
+	out := cachedGlobalCommand(time.Hour, cwd, "bat", "--list-languages")
 	var res []Suggestion
 	for _, line := range strings.Split(out, "\n") {
 		name, _, _ := strings.Cut(strings.TrimSpace(line), ":")
@@ -95,7 +96,7 @@ func batLanguages(cwd string) []Suggestion {
 var ffmpegCodecFlagsRE = regexp.MustCompile(`^[.A-Z]{6,7}$`)
 
 func ffmpegCodecs(cwd string) []Suggestion {
-	out := runCommand(cwd, "ffmpeg", "-hide_banner", "-codecs")
+	out := cachedGlobalCommand(time.Hour, cwd, "ffmpeg", "-hide_banner", "-codecs")
 	var res []Suggestion
 	for _, line := range strings.Split(out, "\n") {
 		fields := strings.Fields(line)
@@ -107,7 +108,7 @@ func ffmpegCodecs(cwd string) []Suggestion {
 }
 
 func ffmpegDevices(cwd string) []Suggestion {
-	out := runCommand(cwd, "ffmpeg", "-hide_banner", "-devices")
+	out := cachedGlobalCommand(time.Hour, cwd, "ffmpeg", "-hide_banner", "-devices")
 	var res []Suggestion
 	for _, line := range strings.Split(out, "\n") {
 		fields := strings.Fields(line)
@@ -119,7 +120,7 @@ func ffmpegDevices(cwd string) []Suggestion {
 }
 
 func gpgAlgorithms(req Request) []Suggestion {
-	out := runCommand(req.Cwd, "gpg", "--version")
+	out := cachedGlobalCommand(time.Hour, req.Cwd, "gpg", "--version")
 	section := "Hash"
 	if strings.Contains(req.Line, "--cipher-algo") {
 		section = "Cipher"
@@ -151,7 +152,7 @@ func pandocFormats(cwd string, input bool) []Suggestion {
 		flag = "--list-input-formats"
 		desc = "input format"
 	}
-	out := runCommand(cwd, "pandoc", flag)
+	out := cachedGlobalCommand(time.Hour, cwd, "pandoc", flag)
 	var res []Suggestion
 	for _, line := range strings.Split(out, "\n") {
 		for _, value := range strings.FieldsFunc(line, func(r rune) bool { return r == ',' || r == ' ' || r == '\t' }) {

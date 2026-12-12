@@ -4,6 +4,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"time"
 )
 
 func init() {
@@ -45,7 +46,7 @@ func cargoBins(cwd string) []Suggestion {
 }
 
 func rustupTargets(cwd string) []Suggestion {
-	out := runCommand(cwd, "rustup", "target", "list", "--installed")
+	out := cachedGlobalCommand(5*time.Minute, cwd, "rustup", "target", "list", "--installed")
 	return linesToSuggestions(out, "installed target")
 }
 
@@ -100,7 +101,7 @@ func cargoTestTargets(cwd string) []Suggestion {
 }
 
 func cargoInstalledPackages(cwd string) []Suggestion {
-	out := runCommand(cwd, "cargo", "install", "--list")
+	out := cachedGlobalCommand(5*time.Minute, cwd, "cargo", "install", "--list")
 	var res []Suggestion
 	for _, line := range strings.Split(out, "\n") {
 		if line == "" || strings.HasPrefix(line, " ") || strings.HasPrefix(line, "\t") {

@@ -7,6 +7,7 @@ import (
 	"regexp"
 	"strconv"
 	"strings"
+	"time"
 )
 
 func init() {
@@ -37,7 +38,7 @@ func init() {
 }
 
 func ghPrs(cwd string) []Suggestion {
-	out := runCommand(cwd, "gh", "pr", "list", "--limit", "30", "--json", "number,title,headRefName")
+	out := cachedCommand(15*time.Second, cwd, "gh", "pr", "list", "--limit", "30", "--json", "number,title,headRefName")
 	var prs []struct {
 		Number int    `json:"number"`
 		Title  string `json:"title"`
@@ -54,17 +55,22 @@ func ghPrs(cwd string) []Suggestion {
 	return res
 }
 
-func azResourceGroups(cwd string) []Suggestion {
-	out := runCommand(cwd, "az", "group", "list", "--query", "[].name", "-o", "tsv")
-	return linesToSuggestions(out, "resource group")
-}
+var azResourceGroups = commandOutputGenerator(commandOutputSpec{
+	description: "resource group",
+	command:     "az",
+	args:        []string{"group", "list", "--query", "[].name", "-o", "tsv"},
+	cacheTTL:    time.Minute,
+})
 
-func terraformAddresses(cwd string) []Suggestion {
-	return linesToSuggestions(runCommand(cwd, "terraform", "state", "list"), "resource address")
-}
+var terraformAddresses = commandOutputGenerator(commandOutputSpec{
+	description: "resource address",
+	command:     "terraform",
+	args:        []string{"state", "list"},
+	cacheTTL:    10 * time.Second,
+})
 
 func terraformOutputs(cwd string) []Suggestion {
-	out := runCommand(cwd, "terraform", "output", "-json")
+	out := cachedCommand(10*time.Second, cwd, "terraform", "output", "-json")
 	var values map[string]any
 	if json.Unmarshal([]byte(out), &values) != nil {
 		return nil
@@ -85,7 +91,7 @@ func terraformWorkspacesForRequest(req Request, query string) []Suggestion {
 	if requestCommandName(req) == "terragrunt" {
 		binary = "terragrunt"
 	}
-	out := runCommand(req.Cwd, binary, "workspace", "list")
+	out := cachedCommand(10*time.Second, req.Cwd, binary, "workspace", "list")
 	var res []Suggestion
 	for _, line := range strings.Split(out, "\n") {
 		name := strings.TrimSpace(strings.TrimPrefix(strings.TrimSpace(line), "*"))
@@ -96,12 +102,15 @@ func terraformWorkspacesForRequest(req Request, query string) []Suggestion {
 	return res
 }
 
-func nxProjects(cwd string) []Suggestion {
-	return linesToSuggestions(runCommand(cwd, "nx", "show", "projects"), "workspace project")
-}
+var nxProjects = commandOutputGenerator(commandOutputSpec{
+	description: "workspace project",
+	command:     "nx",
+	args:        []string{"show", "projects"},
+	cacheTTL:    10 * time.Second,
+})
 
 func goTools(cwd string) []Suggestion {
-	out := runCommand(cwd, "go", "tool")
+	out := cachedCommand(time.Hour, cwd, "go", "tool")
 	var res []Suggestion
 	for _, line := range strings.Split(out, "\n") {
 		fields := strings.Fields(line)
@@ -113,30 +122,40 @@ func goTools(cwd string) []Suggestion {
 	return res
 }
 
-func azSubscriptions(cwd string) []Suggestion {
-	out := runCommand(cwd, "az", "account", "list", "--query", "[].name", "-o", "tsv")
-	return linesToSuggestions(out, "subscription")
-}
+var azSubscriptions = commandOutputGenerator(commandOutputSpec{
+	description: "subscription",
+	command:     "az",
+	args:        []string{"account", "list", "--query", "[].name", "-o", "tsv"},
+	cacheTTL:    time.Minute,
+})
 
-func azWebApps(cwd string) []Suggestion {
-	out := runCommand(cwd, "az", "webapp", "list", "--query", "[].name", "-o", "tsv")
-	return linesToSuggestions(out, "web app")
-}
+var azWebApps = commandOutputGenerator(commandOutputSpec{
+	description: "web app",
+	command:     "az",
+	args:        []string{"webapp", "list", "--query", "[].name", "-o", "tsv"},
+	cacheTTL:    time.Minute,
+})
 
-func azVMs(cwd string) []Suggestion {
-	out := runCommand(cwd, "az", "vm", "list", "--query", "[].name", "-o", "tsv")
-	return linesToSuggestions(out, "virtual machine")
-}
+var azVMs = commandOutputGenerator(commandOutputSpec{
+	description: "virtual machine",
+	command:     "az",
+	args:        []string{"vm", "list", "--query", "[].name", "-o", "tsv"},
+	cacheTTL:    time.Minute,
+})
 
-func azStorageAccounts(cwd string) []Suggestion {
-	out := runCommand(cwd, "az", "storage", "account", "list", "--query", "[].name", "-o", "tsv")
-	return linesToSuggestions(out, "storage account")
-}
+var azStorageAccounts = commandOutputGenerator(commandOutputSpec{
+	description: "storage account",
+	command:     "az",
+	args:        []string{"storage", "account", "list", "--query", "[].name", "-o", "tsv"},
+	cacheTTL:    time.Minute,
+})
 
-func gcloudProjects(cwd string) []Suggestion {
-	out := runCommand(cwd, "gcloud", "projects", "list", "--format=value(projectId)")
-	return linesToSuggestions(out, "project")
-}
+var gcloudProjects = commandOutputGenerator(commandOutputSpec{
+	description: "project",
+	command:     "gcloud",
+	args:        []string{"projects", "list", "--format=value(projectId)"},
+	cacheTTL:    time.Minute,
+})
 
 func uvProjectDependencies(cwd string) []Suggestion {
 	data, err := readFileLimit(filepath.Join(cwd, "pyproject.toml"), maxCompletionFileSize)
@@ -202,7 +221,7 @@ func vagrantMachines(cwd string) []Suggestion {
 }
 
 func vagrantBoxes(cwd string) []Suggestion {
-	out := runCommand(cwd, "vagrant", "box", "list")
+	out := cachedCommand(5*time.Minute, cwd, "vagrant", "box", "list")
 	var res []Suggestion
 	for _, line := range strings.Split(out, "\n") {
 		fields := strings.Fields(line)
@@ -244,7 +263,7 @@ func awsProfiles(cwd string) []Suggestion {
 }
 
 func awsS3Buckets(cwd string) []Suggestion {
-	out := runCommand(cwd, "aws", "s3", "ls")
+	out := cachedCommand(30*time.Second, cwd, "aws", "s3", "ls")
 	var res []Suggestion
 	for _, line := range strings.Split(out, "\n") {
 		fields := strings.Fields(line)
@@ -255,13 +274,15 @@ func awsS3Buckets(cwd string) []Suggestion {
 	return res
 }
 
-func ghCurrentRepo(cwd string) []Suggestion {
-	out := runCommand(cwd, "gh", "repo", "view", "--json", "nameWithOwner", "--jq", ".nameWithOwner")
-	return linesToSuggestions(out, "current repository")
-}
+var ghCurrentRepo = commandOutputGenerator(commandOutputSpec{
+	description: "current repository",
+	command:     "gh",
+	args:        []string{"repo", "view", "--json", "nameWithOwner", "--jq", ".nameWithOwner"},
+	cacheTTL:    30 * time.Second,
+})
 
 func ghRepos(cwd string) []Suggestion {
-	out := runCommand(cwd, "gh", "repo", "list", "--limit", "100", "--json", "nameWithOwner,description", "--jq", ".[] | .nameWithOwner + \"\t\" + (.description // \"\")")
+	out := cachedCommand(30*time.Second, cwd, "gh", "repo", "list", "--limit", "100", "--json", "nameWithOwner,description", "--jq", ".[] | .nameWithOwner + \"\t\" + (.description // \"\")")
 	var res []Suggestion
 	for _, line := range strings.Split(out, "\n") {
 		name, desc, _ := strings.Cut(line, "\t")

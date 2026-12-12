@@ -5,6 +5,7 @@ import (
 	"path/filepath"
 	"regexp"
 	"strings"
+	"time"
 )
 
 func init() {
@@ -25,7 +26,7 @@ func cleanWSLLine(line string) string {
 }
 
 func wslDistributions(cwd string) []Suggestion {
-	out := runCommand(cwd, "wsl", "--list", "--quiet")
+	out := cachedGlobalCommand(time.Minute, cwd, "wsl", "--list", "--quiet")
 	var res []Suggestion
 	for _, line := range strings.Split(out, "\n") {
 		name := cleanWSLLine(line)
@@ -37,7 +38,7 @@ func wslDistributions(cwd string) []Suggestion {
 }
 
 func wslOnlineDistributions(cwd string) []Suggestion {
-	out := runCommand(cwd, "wsl", "--list", "--online")
+	out := cachedGlobalCommand(30*time.Minute, cwd, "wsl", "--list", "--online")
 	var res []Suggestion
 	for _, line := range strings.Split(out, "\n") {
 		line = cleanWSLLine(line)
@@ -65,7 +66,7 @@ func pipxPackages(cwd string) []Suggestion {
 			out = append(out, Suggestion{Value: name, Display: name, Description: "pipx package", Type: TypeArgument})
 		}
 	}
-	for _, line := range strings.Split(runCommand(cwd, "pipx", "list", "--short"), "\n") {
+	for _, line := range strings.Split(cachedGlobalCommand(5*time.Minute, cwd, "pipx", "list", "--short"), "\n") {
 		fields := strings.Fields(line)
 		if len(fields) > 0 {
 			add(fields[0])
@@ -121,7 +122,7 @@ func chocoPackages(cwd string) []Suggestion {
 	if len(res) > 0 {
 		return res
 	}
-	for _, line := range strings.Split(runCommand(cwd, "choco", "list", "--local-only", "--limit-output"), "\n") {
+	for _, line := range strings.Split(cachedGlobalCommand(5*time.Minute, cwd, "choco", "list", "--local-only", "--limit-output"), "\n") {
 		name, _, _ := strings.Cut(strings.TrimSpace(line), "|")
 		add(name)
 	}
@@ -149,7 +150,7 @@ func scoopApps(cwd string) []Suggestion {
 }
 
 func wingetSources(cwd string) []Suggestion {
-	out := runCommand(cwd, "winget", "source", "list")
+	out := cachedGlobalCommand(5*time.Minute, cwd, "winget", "source", "list")
 	var res []Suggestion
 	for _, line := range strings.Split(out, "\n") {
 		fields := strings.Fields(line)
@@ -164,7 +165,7 @@ func wingetSources(cwd string) []Suggestion {
 var nugetSourceLineRE = regexp.MustCompile(`^\s*\d+\.\s+(.+?)(?:\s+\[(?:Enabled|Disabled)\])?\s*$`)
 
 func nugetSources(cwd string) []Suggestion {
-	out := runCommand(cwd, "nuget", "sources", "list")
+	out := cachedGlobalCommand(5*time.Minute, cwd, "nuget", "sources", "list")
 	var res []Suggestion
 	for _, line := range strings.Split(out, "\n") {
 		if m := nugetSourceLineRE.FindStringSubmatch(line); len(m) == 2 {

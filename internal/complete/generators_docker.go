@@ -18,15 +18,17 @@ func init() {
 	registerGenerator(dockerStacks, "list_docker_stacks")
 }
 
-func dockerRunningContainers(cwd string) []Suggestion {
-	out := runCommand(cwd, "docker", "ps", "--format", "{{.Names}}")
-	return linesToSuggestions(out, "running container")
-}
+var dockerRunningContainers = commandOutputGenerator(commandOutputSpec{
+	description: "running container",
+	command:     "docker",
+	args:        []string{"ps", "--format", "{{.Names}}"},
+})
 
-func dockerAllContainers(cwd string) []Suggestion {
-	out := runCommand(cwd, "docker", "ps", "-a", "--format", "{{.Names}}")
-	return linesToSuggestions(out, "container")
-}
+var dockerAllContainers = commandOutputGenerator(commandOutputSpec{
+	description: "container",
+	command:     "docker",
+	args:        []string{"ps", "-a", "--format", "{{.Names}}"},
+})
 
 func dockerImages(cwd string) []Suggestion {
 	out := runCommand(cwd, "docker", "images", "--format", "{{.Repository}}:{{.Tag}}")
@@ -39,48 +41,62 @@ func dockerImages(cwd string) []Suggestion {
 	return res
 }
 
-func dockerPausedContainers(cwd string) []Suggestion {
-	out := runCommand(cwd, "docker", "ps", "--filter", "status=paused", "--format", "{{.Names}}")
-	return linesToSuggestions(out, "paused container")
-}
+var dockerPausedContainers = commandOutputGenerator(commandOutputSpec{
+	description: "paused container",
+	command:     "docker",
+	args:        []string{"ps", "--filter", "status=paused", "--format", "{{.Names}}"},
+})
 
-func dockerNetworks(cwd string) []Suggestion {
-	out := runCommand(cwd, "docker", "network", "ls", "--format", "{{.Name}}")
-	return linesToSuggestions(out, "network")
-}
+var dockerNetworks = commandOutputGenerator(commandOutputSpec{
+	description: "network",
+	command:     "docker",
+	args:        []string{"network", "ls", "--format", "{{.Name}}"},
+})
 
-func dockerVolumes(cwd string) []Suggestion {
-	out := runCommand(cwd, "docker", "volume", "ls", "--format", "{{.Name}}")
-	return linesToSuggestions(out, "volume")
-}
+var dockerVolumes = commandOutputGenerator(commandOutputSpec{
+	description: "volume",
+	command:     "docker",
+	args:        []string{"volume", "ls", "--format", "{{.Name}}"},
+})
 
-func dockerSecrets(cwd string) []Suggestion {
-	out := runCommand(cwd, "docker", "secret", "ls", "--format", "{{.Name}}")
-	return linesToSuggestions(out, "secret")
-}
+var dockerSecrets = commandOutputGenerator(commandOutputSpec{
+	description: "secret",
+	command:     "docker",
+	args:        []string{"secret", "ls", "--format", "{{.Name}}"},
+})
 
-func dockerStacks(cwd string) []Suggestion {
-	out := runCommand(cwd, "docker", "stack", "ls", "--format", "{{.Name}}")
-	return linesToSuggestions(out, "stack")
-}
+var dockerStacks = commandOutputGenerator(commandOutputSpec{
+	description: "stack",
+	command:     "docker",
+	args:        []string{"stack", "ls", "--format", "{{.Name}}"},
+})
 
-func dockerComposeServices(cwd string) []Suggestion {
-	out := runCommand(cwd, "docker", "compose", "config", "--services")
-	return linesToSuggestions(out, "compose service")
-}
+var dockerComposeServices = commandOutputGenerator(commandOutputSpec{
+	description: "compose service",
+	command:     "docker",
+	args:        []string{"compose", "config", "--services"},
+})
 
-func dockerSwarmNodes(cwd string) []Suggestion {
-	return linesToSuggestions(runCommand(cwd, "docker", "node", "ls", "--format", "{{.Hostname}}"), "swarm node")
-}
+var dockerSwarmNodes = commandOutputGenerator(commandOutputSpec{
+	description: "swarm node",
+	command:     "docker",
+	args:        []string{"node", "ls", "--format", "{{.Hostname}}"},
+})
 
-func dockerSwarmServices(cwd string) []Suggestion {
-	return linesToSuggestions(runCommand(cwd, "docker", "service", "ls", "--format", "{{.Name}}"), "swarm service")
-}
+var dockerSwarmServices = commandOutputGenerator(commandOutputSpec{
+	description: "swarm service",
+	command:     "docker",
+	args:        []string{"service", "ls", "--format", "{{.Name}}"},
+})
 
-func dockerPlugins(cwd string) []Suggestion {
-	return linesToSuggestions(runCommand(cwd, "docker", "plugin", "ls", "--format", "{{.Name}}"), "plugin")
-}
+var dockerPlugins = commandOutputGenerator(commandOutputSpec{
+	description: "plugin",
+	command:     "docker",
+	args:        []string{"plugin", "ls", "--format", "{{.Name}}"},
+})
 
-func dockerContexts(cwd string) []Suggestion {
-	return linesToSuggestions(runCommand(cwd, "docker", "context", "ls", "--format", "{{.Name}}"), "context")
-}
+var dockerContexts = commandOutputGenerator(commandOutputSpec{
+	description: "context",
+	command:     "docker",
+	args:        []string{"context", "ls", "--format", "{{.Name}}"},
+})

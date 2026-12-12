@@ -183,12 +183,22 @@ func npmSearchForRequest(req Request, query string) []Suggestion {
 		return nil
 	}
 	endpoint := "https://registry.npmjs.org/-/v1/search?size=20&text=" + url.QueryEscape(query)
-	resp, err := npmSearchClient.Get(endpoint)
-	if err != nil {
-		return nil
-	}
-	defer resp.Body.Close()
-	if resp.StatusCode != http.StatusOK {
+	body := cacheRemember("npm-search\x00"+query, 10*time.Minute, func() string {
+		resp, err := npmSearchClient.Get(endpoint)
+		if err != nil {
+			return ""
+		}
+		defer resp.Body.Close()
+		if resp.StatusCode != http.StatusOK {
+			return ""
+		}
+		data, err := io.ReadAll(io.LimitReader(resp.Body, maxCompletionFileSize))
+		if err != nil {
+			return ""
+		}
+		return string(data)
+	})
+	if body == "" {
 		return nil
 	}
 	var result struct {
@@ -199,7 +209,7 @@ func npmSearchForRequest(req Request, query string) []Suggestion {
 			} `json:"package"`
 		} `json:"objects"`
 	}
-	if err := json.NewDecoder(io.LimitReader(resp.Body, maxCompletionFileSize)).Decode(&result); err != nil {
+	if err := json.Unmarshal([]byte(body), &result); err != nil {
 		return nil
 	}
 	var res []Suggestion

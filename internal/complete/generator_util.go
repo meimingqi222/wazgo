@@ -2,6 +2,8 @@ package complete
 
 import (
 	"context"
+	"crypto/sha256"
+	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"io"
@@ -55,6 +57,129 @@ func runCommand(cwd, name string, args ...string) string {
 		return ""
 	}
 	return string(out)
+}
+
+type completionCacheEntry struct {
+	ExpiresAt int64  `json:"expiresAt"`
+	Output    string `json:"output"`
+}
+
+func completionCacheDir() string {
+	if dir := os.Getenv("WAZGO_CACHE_DIR"); dir != "" {
+		return filepath.Join(dir, "completion")
+	}
+	dir, err := os.UserCacheDir()
+	if err != nil {
+		return ""
+	}
+	return filepath.Join(dir, "wazgo", "completion")
+}
+
+func completionCachePath(key string) string {
+	if os.Getenv("WAZGO_COMPLETION_CACHE") == "0" {
+		return ""
+	}
+	dir := completionCacheDir()
+	if dir == "" {
+		return ""
+	}
+	sum := sha256.Sum256([]byte(key))
+	return filepath.Join(dir, hex.EncodeToString(sum[:])+".json")
+}
+
+// cacheRemember persists slow, stable generator output across wazgo's
+// short-lived completion processes. Empty output is treated as a miss so a
+// temporarily unavailable command does not poison the cache.
+func cacheRemember(key string, ttl time.Duration, produce func() string) string {
+	path := completionCachePath(key)
+	if path == "" || ttl <= 0 {
+		return produce()
+	}
+	if data, err := readFileLimit(path, maxCompletionFileSize); err == nil {
+		var entry completionCacheEntry
+		if json.Unmarshal(data, &entry) == nil && entry.ExpiresAt > time.Now().Unix() {
+			return entry.Output
+		}
+	}
+	output := produce()
+	if output == "" || len(output) > maxCompletionFileSize {
+		return output
+	}
+	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+		return output
+	}
+	data, err := json.Marshal(completionCacheEntry{ExpiresAt: time.Now().Add(ttl).Unix(), Output: output})
+	if err != nil {
+		return output
+	}
+	tmp, err := os.CreateTemp(filepath.Dir(path), ".completion-*")
+	if err != nil {
+		return output
+	}
+	tmpName := tmp.Name()
+	if _, err := tmp.Write(data); err != nil {
+		tmp.Close()
+		os.Remove(tmpName)
+		return output
+	}
+	if err := tmp.Close(); err != nil {
+		os.Remove(tmpName)
+		return output
+	}
+	// POSIX platforms atomically replace the old cache file. Windows generally
+	// cannot, so fall back to remove+rename there; cache misses are harmless.
+	if err := os.Rename(tmpName, path); err != nil {
+		_ = os.Remove(path)
+		if err := os.Rename(tmpName, path); err != nil {
+			os.Remove(tmpName)
+		}
+	}
+	return output
+}
+
+func cachedCommand(ttl time.Duration, cwd, name string, args ...string) string {
+	key := "command\x00" + cwd + "\x00" + name + "\x00" + strings.Join(args, "\x00")
+	return cacheRemember(key, ttl, func() string {
+		return runCommand(cwd, name, args...)
+	})
+}
+
+func cachedGlobalCommand(ttl time.Duration, cwd, name string, args ...string) string {
+	key := "global-command\x00" + name + "\x00" + strings.Join(args, "\x00")
+	return cacheRemember(key, ttl, func() string {
+		return runCommand(cwd, name, args...)
+	})
+}
+
+// commandOutputSpec is the table-driven form of the common generator shape:
+// run one read-only command and turn its line/NUL-separated output into
+// suggestions. More specific parsers should remain ordinary Go functions.
+type commandOutputSpec struct {
+	description  string
+	command      string
+	args         []string
+	cacheTTL     time.Duration
+	globalCache  bool
+	nulSeparated bool
+}
+
+func (spec commandOutputSpec) output(cwd string) string {
+	if spec.cacheTTL > 0 {
+		if spec.globalCache {
+			return cachedGlobalCommand(spec.cacheTTL, cwd, spec.command, spec.args...)
+		}
+		return cachedCommand(spec.cacheTTL, cwd, spec.command, spec.args...)
+	}
+	return runCommand(cwd, spec.command, spec.args...)
+}
+
+func commandOutputGenerator(spec commandOutputSpec) Generator {
+	return func(cwd string) []Suggestion {
+		if spec.nulSeparated {
+			return nulSeparatedSuggestions(spec.output(cwd), spec.description)
+		}
+		return linesToSuggestions(spec.output(cwd), spec.description)
+	}
 }
 
 func linesToSuggestions(output, desc string) []Suggestion {

@@ -1,6 +1,9 @@
 package complete
 
-import "strings"
+import (
+	"strings"
+	"time"
+)
 
 func init() {
 	registerGenerator(gitBranches, "local_branches", "branches", "push_refspec_branches", "git_branch", "type_branches", "search_branches")
@@ -20,18 +23,23 @@ func init() {
 	registerGenerator(gitConfigSettings, "settings_generator")
 }
 
-func gitBranches(cwd string) []Suggestion {
-	out := runCommand(cwd, "git", "branch", "--format=%(refname:short)")
-	return linesToSuggestions(out, "branch")
-}
+var gitBranches = commandOutputGenerator(commandOutputSpec{
+	description: "branch",
+	command:     "git",
+	args:        []string{"branch", "--format=%(refname:short)"},
+})
 
-func gitRemotes(cwd string) []Suggestion {
-	return linesToSuggestions(runCommand(cwd, "git", "remote"), "remote")
-}
+var gitRemotes = commandOutputGenerator(commandOutputSpec{
+	description: "remote",
+	command:     "git",
+	args:        []string{"remote"},
+})
 
-func gitTags(cwd string) []Suggestion {
-	return linesToSuggestions(runCommand(cwd, "git", "tag", "--list"), "tag")
-}
+var gitTags = commandOutputGenerator(commandOutputSpec{
+	description: "tag",
+	command:     "git",
+	args:        []string{"tag", "--list"},
+})
 
 func gitCommits(cwd string) []Suggestion {
 	out := runCommand(cwd, "git", "log", "--format=%h %s", "-n", "50")
@@ -51,24 +59,33 @@ func gitRevs(cwd string) []Suggestion {
 	return append(gitBranches(cwd), gitTags(cwd)...)
 }
 
-func gitStagedFiles(cwd string) []Suggestion {
-	out := runCommand(cwd, "git", "diff", "--cached", "--name-only", "-z")
-	return nulSeparatedSuggestions(out, "staged")
-}
+var gitStagedFiles = commandOutputGenerator(commandOutputSpec{
+	description:  "staged",
+	command:      "git",
+	args:         []string{"diff", "--cached", "--name-only", "-z"},
+	nulSeparated: true,
+})
 
-func gitModifiedFiles(cwd string) []Suggestion {
-	out := runCommand(cwd, "git", "diff", "--name-only", "-z")
-	return nulSeparatedSuggestions(out, "modified")
-}
+var gitModifiedFiles = commandOutputGenerator(commandOutputSpec{
+	description:  "modified",
+	command:      "git",
+	args:         []string{"diff", "--name-only", "-z"},
+	nulSeparated: true,
+})
 
-func gitFilesForStaging(cwd string) []Suggestion {
-	out := runCommand(cwd, "git", "ls-files", "-z", "--modified", "--others", "--exclude-standard")
-	return nulSeparatedSuggestions(out, "file")
-}
+var gitFilesForStaging = commandOutputGenerator(commandOutputSpec{
+	description:  "file",
+	command:      "git",
+	args:         []string{"ls-files", "-z", "--modified", "--others", "--exclude-standard"},
+	nulSeparated: true,
+})
 
-func gitTrackedFiles(cwd string) []Suggestion {
-	return nulSeparatedSuggestions(runCommand(cwd, "git", "ls-files", "-z"), "tracked file")
-}
+var gitTrackedFiles = commandOutputGenerator(commandOutputSpec{
+	description:  "tracked file",
+	command:      "git",
+	args:         []string{"ls-files", "-z"},
+	nulSeparated: true,
+})
 
 func gitWorktrees(cwd string) []Suggestion {
 	out := runCommand(cwd, "git", "worktree", "list", "--porcelain")
@@ -125,7 +142,11 @@ func gitStashes(cwd string) []Suggestion {
 	return res
 }
 
-func gitConfigSettings(cwd string) []Suggestion {
-	// `git help --config` is git's machine-readable list of recognized keys.
-	return linesToSuggestions(runCommand(cwd, "git", "help", "--config"), "git config key")
-}
+// `git help --config` is git's machine-readable list of recognized keys.
+var gitConfigSettings = commandOutputGenerator(commandOutputSpec{
+	description: "git config key",
+	command:     "git",
+	args:        []string{"help", "--config"},
+	cacheTTL:    time.Hour,
+	globalCache: true,
+})

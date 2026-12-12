@@ -1,6 +1,9 @@
 package complete
 
-import "strings"
+import (
+	"strings"
+	"time"
+)
 
 func init() {
 	registerRequestGenerator(aptAvailablePackagesForRequest, "list_prefix")
@@ -19,13 +22,16 @@ func init() {
 	registerGenerator(pkgTarFilesInCwd, "list_all_pkg_tar_files_in_cwd")
 }
 
-func brewFormulae(cwd string) []Suggestion {
-	out := runCommand(cwd, "brew", "list", "-1")
-	return linesToSuggestions(out, "installed formula")
-}
+var brewFormulae = commandOutputGenerator(commandOutputSpec{
+	description: "installed formula",
+	command:     "brew",
+	args:        []string{"list", "-1"},
+	cacheTTL:    5 * time.Minute,
+	globalCache: true,
+})
 
 func brewServices(cwd string) []Suggestion {
-	out := runCommand(cwd, "brew", "services", "list")
+	out := cachedGlobalCommand(30*time.Second, cwd, "brew", "services", "list")
 	var res []Suggestion
 	for i, line := range strings.Split(out, "\n") {
 		if i == 0 || strings.TrimSpace(line) == "" {
@@ -39,18 +45,26 @@ func brewServices(cwd string) []Suggestion {
 	return res
 }
 
-func brewCasks(cwd string) []Suggestion {
-	return linesToSuggestions(runCommand(cwd, "brew", "list", "--cask", "-1"), "installed cask")
-}
+var brewCasks = commandOutputGenerator(commandOutputSpec{
+	description: "installed cask",
+	command:     "brew",
+	args:        []string{"list", "--cask", "-1"},
+	cacheTTL:    5 * time.Minute,
+	globalCache: true,
+})
 
-func dpkgPackages(cwd string) []Suggestion {
-	return linesToSuggestions(runCommand(cwd, "dpkg-query", "-W", "-f=${Package}\n"), "installed package")
-}
+var dpkgPackages = commandOutputGenerator(commandOutputSpec{
+	description: "installed package",
+	command:     "dpkg-query",
+	args:        []string{"-W", "-f=${Package}\n"},
+	cacheTTL:    5 * time.Minute,
+	globalCache: true,
+})
 
 func pipPackages(cwd string) []Suggestion {
-	out := runCommand(cwd, "pip", "list", "--format=freeze")
+	out := cachedGlobalCommand(5*time.Minute, cwd, "pip", "list", "--format=freeze")
 	if out == "" {
-		out = runCommand(cwd, "pip3", "list", "--format=freeze")
+		out = cachedGlobalCommand(5*time.Minute, cwd, "pip3", "list", "--format=freeze")
 	}
 	var res []Suggestion
 	for _, line := range strings.Split(out, "\n") {
@@ -63,10 +77,10 @@ func pipPackages(cwd string) []Suggestion {
 }
 
 func installedPackages(cwd string) []Suggestion {
-	if out := runCommand(cwd, "pacman", "-Qq"); out != "" {
+	if out := cachedGlobalCommand(5*time.Minute, cwd, "pacman", "-Qq"); out != "" {
 		return linesToSuggestions(out, "installed package")
 	}
-	if out := runCommand(cwd, "rpm", "-qa", "--qf", "%{NAME}\n"); out != "" {
+	if out := cachedGlobalCommand(5*time.Minute, cwd, "rpm", "-qa", "--qf", "%{NAME}\n"); out != "" {
 		return linesToSuggestions(out, "installed package")
 	}
 	return dpkgPackages(cwd)
@@ -80,12 +94,16 @@ func aptAvailablePackagesForRequest(req Request, query string) []Suggestion {
 	return nil
 }
 
-func aptAvailablePackages(cwd string) []Suggestion {
-	return linesToSuggestions(runCommand(cwd, "apt-cache", "pkgnames"), "available package")
-}
+var aptAvailablePackages = commandOutputGenerator(commandOutputSpec{
+	description: "available package",
+	command:     "apt-cache",
+	args:        []string{"pkgnames"},
+	cacheTTL:    30 * time.Minute,
+	globalCache: true,
+})
 
 func aptUpgradablePackages(cwd string) []Suggestion {
-	out := runCommand(cwd, "apt", "list", "--upgradable")
+	out := cachedGlobalCommand(5*time.Minute, cwd, "apt", "list", "--upgradable")
 	var res []Suggestion
 	for _, line := range strings.Split(out, "\n") {
 		line = strings.TrimSpace(line)
