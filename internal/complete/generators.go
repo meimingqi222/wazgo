@@ -948,35 +948,50 @@ func kubectlRunningPods(cwd string) []Suggestion {
 	return kubectlNames(cwd, "pods", "--field-selector=status.phase=Running")
 }
 
-func kubectlNamespace(req Request) string {
+func kubectlFlagValues(req Request, longName, shortName string) map[string]string {
 	tokens, _ := tokenizeForCompletion(req.Line, req.Shell)
+	values := map[string]string{}
 	for i, token := range tokens {
-		if token == "-n" || token == "--namespace" {
+		if token == longName || (shortName != "" && token == shortName) {
 			if i+1 < len(tokens) {
-				return tokens[i+1]
+				values[strings.TrimLeft(longName, "-")] = tokens[i+1]
 			}
 			continue
 		}
-		if value, ok := strings.CutPrefix(token, "--namespace="); ok {
-			return value
+		if value, ok := strings.CutPrefix(token, longName+"="); ok {
+			values[strings.TrimLeft(longName, "-")] = value
+			continue
 		}
-		if value, ok := strings.CutPrefix(token, "-n="); ok {
-			return value
+		if shortName != "" && strings.HasPrefix(token, shortName) && !strings.HasPrefix(token, "--") && len(token) > len(shortName) {
+			value := strings.TrimPrefix(token[len(shortName):], "=")
+			values[strings.TrimLeft(longName, "-")] = value
 		}
 	}
-	return ""
+	return values
 }
 
-func kubectlNamespaceArgs(req Request) []string {
-	if namespace := kubectlNamespace(req); namespace != "" {
-		return []string{"--namespace", namespace}
+func kubectlNamespace(req Request) string {
+	return kubectlFlagValues(req, "--namespace", "-n")["namespace"]
+}
+
+func kubectlContext(req Request) string {
+	return kubectlFlagValues(req, "--context", "")["context"]
+}
+
+func kubectlConnectionArgs(req Request) []string {
+	var args []string
+	if context := kubectlContext(req); context != "" {
+		args = append(args, "--context", context)
 	}
-	return nil
+	if namespace := kubectlNamespace(req); namespace != "" {
+		args = append(args, "--namespace", namespace)
+	}
+	return args
 }
 
 func kubectlRunningPodsForRequest(req Request, query string) []Suggestion {
 	args := []string{"--field-selector=status.phase=Running"}
-	args = append(args, kubectlNamespaceArgs(req)...)
+	args = append(args, kubectlConnectionArgs(req)...)
 	return kubectlNames(req.Cwd, "pods", args...)
 }
 
@@ -986,7 +1001,7 @@ func kubectlTypeOrNameForRequest(req Request, query string) []Suggestion {
 		return kubectlResources(req.Cwd)
 	}
 	resourceType := query[:slash]
-	values := kubectlNames(req.Cwd, resourceType, kubectlNamespaceArgs(req)...)
+	values := kubectlNames(req.Cwd, resourceType, kubectlConnectionArgs(req)...)
 	for i := range values {
 		values[i].Value = resourceType + "/" + values[i].Value
 	}
