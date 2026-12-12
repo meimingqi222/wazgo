@@ -15,7 +15,7 @@ macOS (zsh/bash/fish; the script also supports Linux):
 curl -fsSL https://raw.githubusercontent.com/meimingqi222/wazgo/main/scripts/install.sh | bash
 ```
 
-The installer downloads the newest matching release binary, or falls back to `go install github.com/meimingqi222/wazgo@main` when no release asset exists yet and Go is installed. Set `WAZGO_REF` to a branch, tag, or commit to change that fallback source. By default it also adds a marked `wazgo` block to the shell profile and ensures the install directory is on PATH. Use `-NoProfile`/`-NoPath` on Windows or `--no-profile`/`--no-path` on macOS/Linux to skip those changes.
+The installer downloads the newest matching release binary, or falls back to `go install github.com/meimingqi222/wazgo@main` when no release asset exists yet and Go is installed. Set `WAZGO_VERSION` to install a specific release tag, and set `WAZGO_REF` to a branch, tag, or commit to change the fallback source. By default it also adds a marked `wazgo` block to the shell profile and ensures the install directory is on PATH. Use `-NoProfile`/`-NoPath` on Windows or `--no-profile`/`--no-path` on macOS/Linux to skip those changes.
 
 Release assets are built by `.github/workflows/release.yml` when a `v*` tag is pushed; assets cover Windows, macOS, and Linux on amd64/arm64.
 

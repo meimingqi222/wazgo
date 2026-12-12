@@ -13,6 +13,9 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+if (-not $PSBoundParameters.ContainsKey('Version') -and $env:WAZGO_VERSION) {
+    $Version = $env:WAZGO_VERSION
+}
 if (-not $PSBoundParameters.ContainsKey('Ref') -and $env:WAZGO_REF) {
     $Ref = $env:WAZGO_REF
 }
