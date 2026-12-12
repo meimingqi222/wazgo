@@ -852,8 +852,7 @@
                     "name": "--default",
                     "description": "When using --get, and the requested variable is not found, behave as if were",
                     "args": {
-                        "name": "value",
-                        "isOptional": true
+                        "name": "value"
                     }
                 }
             ],

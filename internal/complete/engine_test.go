@@ -93,6 +93,13 @@ func TestOptionalOptionValueOffersValuesAndPositionals(t *testing.T) {
 	}
 }
 
+func TestGitConfigDefaultConsumesRequiredValue(t *testing.T) {
+	res := engine().Complete(Request{Line: "git config --default fallback --get ", Cwd: t.TempDir()})
+	if !containsValue(res, "advice.detachedHead") {
+		t.Fatalf("expected git config key completion after --default value, got %v", values(res))
+	}
+}
+
 func TestFreeformOptionalFlagDoesNotSwallowPositional(t *testing.T) {
 	reg := &Registry{specs: map[string]*Spec{}, names: []string{"testcmd"}}
 	reg.specs["testcmd"] = &Spec{
