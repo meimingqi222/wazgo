@@ -3,6 +3,7 @@ package history
 
 import (
 	"database/sql"
+	"fmt"
 	"os"
 	"path/filepath"
 	"runtime"
@@ -84,7 +85,41 @@ CREATE TABLE IF NOT EXISTS commands (
 CREATE INDEX IF NOT EXISTS idx_commands_cwd ON commands(cwd);
 CREATE INDEX IF NOT EXISTS idx_commands_session ON commands(session_id, timestamp, id);
 CREATE INDEX IF NOT EXISTS idx_commands_ts ON commands(timestamp DESC);
+CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
 `)
+	if err != nil {
+		return err
+	}
+	return db.prune()
+}
+
+const (
+	pruneMaxAge   = 90 * 24 * 3600 // seconds
+	pruneMaxRows  = 100000
+	pruneInterval = 24 * 3600
+)
+
+// prune caps database growth: rows older than 90 days or beyond 100k total
+// are dropped. Runs at most once a day (tracked in the meta table) so the
+// per-command record path stays at its ~1ms budget.
+func (db *DB) prune() error {
+	var lastStr string
+	err := db.conn.QueryRow(`SELECT value FROM meta WHERE key='last_prune'`).Scan(&lastStr)
+	now := time.Now().Unix()
+	if err == nil {
+		var last int64
+		if _, scanErr := fmt.Sscanf(lastStr, "%d", &last); scanErr == nil && now-last < pruneInterval {
+			return nil
+		}
+	}
+	cutoff := now - pruneMaxAge
+	if _, err := db.conn.Exec(`DELETE FROM commands WHERE timestamp < ?`, cutoff); err != nil {
+		return err
+	}
+	if _, err := db.conn.Exec(`DELETE FROM commands WHERE id NOT IN (SELECT id FROM commands ORDER BY id DESC LIMIT ?)`, pruneMaxRows); err != nil {
+		return err
+	}
+	_, err = db.conn.Exec(`INSERT OR REPLACE INTO meta (key, value) VALUES ('last_prune', ?)`, fmt.Sprint(now))
 	return err
 }
 

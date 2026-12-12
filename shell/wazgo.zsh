@@ -263,9 +263,5 @@ _wazgo_complete() {
 }
 
 # Bind Ctrl-X Ctrl-W to force wazgo completion.
-_wazgo_complete_widget() {
-    local -a completions
-    zle .expand-or-complete 2>/dev/null
-}
 zle -C wazgo-complete complete-word _wazgo_complete
 bindkey '^X^W' wazgo-complete
