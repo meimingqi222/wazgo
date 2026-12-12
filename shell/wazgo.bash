@@ -48,7 +48,15 @@ if [[ "${WAZGO_BASH_READLINE:-1}" != "0" ]]; then
     bind 'set colored-stats on' 2>/dev/null
 fi
 
-# Bash invokes wazgo for programmable completion of every command via completion -D.
+# wazgo owns completion for commands it has specs for, so bash-completion or
+# other command-specific hooks do not silently shadow its candidates. Set
+# WAZGO_BASH_COMPLETIONS=0 before loading this file to keep existing command
+# completions and use wazgo only as the default fallback.
+typeset -a _WAZGO_SPEC_COMMANDS
+_WAZGO_SPEC_COMMANDS=(
+__WAZGO_SPEC_COMMANDS__
+)
+
 _wazgo_complete_handler() {
     local line="${COMP_LINE:0:COMP_POINT}"
     local -a results
@@ -67,4 +75,7 @@ _wazgo_complete_handler() {
     fi
     COMPREPLY=("${results[@]}")
 }
+if [[ "${WAZGO_BASH_COMPLETIONS:-1}" != "0" ]]; then
+    complete -o nospace -o filenames -F _wazgo_complete_handler "${_WAZGO_SPEC_COMMANDS[@]}" 2>/dev/null
+fi
 complete -o nospace -o filenames -D -F _wazgo_complete_handler 2>/dev/null

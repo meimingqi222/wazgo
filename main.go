@@ -89,7 +89,7 @@ func cmdInit(args []string) error {
 	case "zsh":
 		fmt.Print(strings.Replace(zshInit, "__WAZGO_SPEC_COMMANDS__", strings.Join(complete.GlobalRegistry().SpecNames(), "\n"), 1))
 	case "bash":
-		fmt.Print(bashInit)
+		fmt.Print(strings.Replace(bashInit, "__WAZGO_SPEC_COMMANDS__", strings.Join(complete.GlobalRegistry().SpecNames(), "\n"), 1))
 	case "fish":
 		fmt.Print(strings.Replace(fishInit, "__WAZGO_SPEC_COMMANDS__", strings.Join(complete.GlobalRegistry().SpecNames(), " "), 1))
 	case "powershell", "pwsh", "ps1":
