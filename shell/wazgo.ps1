@@ -93,7 +93,19 @@ Set-PSReadLineKeyHandler -Key Ctrl+Spacebar -ScriptBlock {
 # --- Spec-driven completion ---
 $script:wazgoCompleter = {
     param($wordToComplete, $commandAst, $cursorPosition)
-    $line = $commandAst.ToString()
+    $line = $commandAst.Extent.Text
+    $relativeCursor = $cursorPosition - $commandAst.Extent.StartOffset
+    if ($relativeCursor -lt 0) {
+        $relativeCursor = 0
+    }
+    if ($relativeCursor -lt $line.Length) {
+        $line = $line.Substring(0, $relativeCursor)
+    } elseif ($relativeCursor -gt $line.Length) {
+        # CommandAst excludes trailing whitespace, but that whitespace is the
+        # signal that completion should start a new argument rather than
+        # re-complete the previous token.
+        $line = $line.PadRight($relativeCursor)
+    }
     $cwd = (Get-Location).Path
     $rows = & wazgo complete --cwd $cwd -- "$line" 2>$null
     foreach ($row in $rows) {
