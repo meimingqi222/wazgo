@@ -112,6 +112,9 @@ $script:wazgoCompleter = {
         $parts = $row -split "`t", 3
         if ($parts[0]) {
             $desc = if ($parts.Count -ge 3) { $parts[2] } else { $parts[0] }
+            if ([string]::IsNullOrWhiteSpace($desc)) {
+                $desc = $parts[0]
+            }
             [System.Management.Automation.CompletionResult]::new(
                 $parts[0], $parts[0], 'ParameterValue', $desc)
         }
