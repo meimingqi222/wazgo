@@ -12,6 +12,7 @@ if (-not $env:WAZGO_SESSION_ID) {
 $global:_wazgoLastId = 0
 $global:_wazgoHook = {
     $commandSucceeded = $?
+    $hadNativeExitCode = Test-Path variable:global:LASTEXITCODE
     $nativeExitCode = $global:LASTEXITCODE
     $last = Get-History -Count 1
     if ($last -and $last.Id -ne $global:_wazgoLastId) {
@@ -30,6 +31,14 @@ $global:_wazgoHook = {
                 $cmd | & wazgo record --cwd (Get-Location).Path --session $env:WAZGO_SESSION_ID --exit-code $exitCode 2>$null | Out-Null
             } catch {
                 # Never let prediction/history infrastructure break the user's prompt.
+            } finally {
+                # Invoking wazgo is itself a native command; do not let it
+                # overwrite the exit state of the command the user just ran.
+                if ($hadNativeExitCode) {
+                    $global:LASTEXITCODE = $nativeExitCode
+                } else {
+                    Remove-Variable -Name LASTEXITCODE -Scope Global -Force -ErrorAction SilentlyContinue
+                }
             }
         }
     }
