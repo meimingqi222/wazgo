@@ -3,7 +3,7 @@ Warp-style command prediction and spec-driven completion in Go — ghost text pr
 
 ## Install
 
-Windows PowerShell / pwsh:
+Windows PowerShell 5.1 (`powershell.exe`) or PowerShell 7+ (`pwsh`):
 
 ```powershell
 irm https://raw.githubusercontent.com/meimingqi222/wazgo/main/scripts/install.ps1 | iex
