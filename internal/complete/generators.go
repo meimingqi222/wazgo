@@ -22,6 +22,7 @@ type Generator func(cwd string) []Suggestion
 type RequestGenerator func(req Request, query string) []Suggestion
 
 var builtinRequestGenerators = map[string]RequestGenerator{
+	"namespace":               kubectlNamespacesForRequest,
 	"running_pods":            kubectlRunningPodsForRequest,
 	"type_or_type_slash_name": kubectlTypeOrNameForRequest,
 }
@@ -942,6 +943,10 @@ func kubectlNodes(cwd string) []Suggestion {
 
 func kubectlNamespaces(cwd string) []Suggestion {
 	return kubectlNames(cwd, "namespaces")
+}
+
+func kubectlNamespacesForRequest(req Request, query string) []Suggestion {
+	return kubectlNames(req.Cwd, "namespaces", kubectlConnectionArgs(req)...)
 }
 
 func kubectlRunningPods(cwd string) []Suggestion {
