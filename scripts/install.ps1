@@ -14,10 +14,14 @@ param(
 $ErrorActionPreference = 'Stop'
 
 $arch = $null
-switch ($env:PROCESSOR_ARCHITECTURE.ToUpperInvariant()) {
+$processorArchitecture = $env:PROCESSOR_ARCHITECTURE
+if ($env:PROCESSOR_ARCHITEW6432) {
+    $processorArchitecture = $env:PROCESSOR_ARCHITEW6432
+}
+switch ($processorArchitecture.ToUpperInvariant()) {
     'AMD64' { $arch = 'amd64' }
     'ARM64' { $arch = 'arm64' }
-    default { throw "unsupported Windows architecture: $env:PROCESSOR_ARCHITECTURE" }
+    default { throw "unsupported Windows architecture: $processorArchitecture" }
 }
 
 $asset = "wazgo_windows_$arch.zip"
