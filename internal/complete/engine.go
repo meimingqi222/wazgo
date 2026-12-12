@@ -6,6 +6,8 @@ package complete
 
 import (
 	"os"
+	"path/filepath"
+	"runtime"
 	"sort"
 	"strings"
 
@@ -285,24 +287,29 @@ func pathSuggestions(dir, query string, dirsOnly bool) []Suggestion {
 	if dir == "" {
 		dir, _ = os.Getwd()
 	}
-	// Split the query into a directory prefix and the partial basename.
+	// Split the query into a directory prefix and the partial basename. Keep
+	// the user's separator style in returned values, but normalize the lookup
+	// path for the host filesystem.
 	pathPrefix, partial := "", query
 	showHidden := strings.HasPrefix(partialBase(query), ".")
-	if idx := strings.LastIndexByte(query, '/'); idx >= 0 {
+	if idx := lastPathSeparator(query); idx >= 0 {
 		pathPrefix = query[:idx+1]
 		partial = query[idx+1:]
 		showHidden = strings.HasPrefix(partial, ".")
 	}
 	listDir := dir
 	if pathPrefix != "" {
-		if strings.HasPrefix(pathPrefix, "/") {
-			listDir = pathPrefix
-		} else if strings.HasPrefix(pathPrefix, "~/") {
+		nativePrefix := filepath.FromSlash(pathPrefix)
+		tildePrefix := strings.HasPrefix(pathPrefix, "~/") ||
+			(runtime.GOOS == "windows" && strings.HasPrefix(pathPrefix, `~\`))
+		if filepath.IsAbs(nativePrefix) || strings.HasPrefix(pathPrefix, "/") {
+			listDir = nativePrefix
+		} else if tildePrefix {
 			if home, err := os.UserHomeDir(); err == nil {
-				listDir = home + "/" + pathPrefix[2:]
+				listDir = filepath.Join(home, nativePrefix[2:])
 			}
 		} else {
-			listDir = dir + "/" + pathPrefix
+			listDir = filepath.Join(dir, nativePrefix)
 		}
 	}
 	entries, err := os.ReadDir(listDir)
@@ -325,8 +332,18 @@ func pathSuggestions(dir, query string, dirsOnly bool) []Suggestion {
 	return out
 }
 
+func lastPathSeparator(path string) int {
+	idx := strings.LastIndexByte(path, '/')
+	if runtime.GOOS == "windows" {
+		if backslash := strings.LastIndexByte(path, '\\'); backslash > idx {
+			idx = backslash
+		}
+	}
+	return idx
+}
+
 func partialBase(query string) string {
-	if idx := strings.LastIndexByte(query, '/'); idx >= 0 {
+	if idx := lastPathSeparator(query); idx >= 0 {
 		return query[idx+1:]
 	}
 	return query
@@ -391,7 +408,7 @@ func rankFilter(candidates []Suggestion, query string) []Suggestion {
 // directory portion of the query must match exactly, and only the basename is
 // fuzzy-matched. This avoids `beta.md` matching the query `a` across a slash.
 func scoreFor(query string, c Suggestion) int {
-	if (c.Type == TypeFile || c.Type == TypeDirectory) && strings.Contains(query, "/") {
+	if (c.Type == TypeFile || c.Type == TypeDirectory) && lastPathSeparator(query) >= 0 {
 		qDir, qBase := splitPath(query)
 		cDir, cBase := splitPath(strings.TrimSuffix(c.Value, "/"))
 		if cDir != qDir {
@@ -403,7 +420,7 @@ func scoreFor(query string, c Suggestion) int {
 }
 
 func splitPath(p string) (dir, base string) {
-	if idx := strings.LastIndexByte(p, '/'); idx >= 0 {
+	if idx := lastPathSeparator(p); idx >= 0 {
 		return p[:idx+1], p[idx+1:]
 	}
 	return "", p

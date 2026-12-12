@@ -3,6 +3,7 @@ package complete
 import (
 	"os"
 	"path/filepath"
+	"runtime"
 	"testing"
 )
 
@@ -79,6 +80,21 @@ func TestPathCompletionTrailingSlash(t *testing.T) {
 	}
 	if containsValue(res, "subdir/") {
 		t.Fatalf("should not suggest the typed directory itself, got %v", values(res))
+	}
+}
+
+func TestWindowsBackslashPathCompletion(t *testing.T) {
+	if runtime.GOOS != "windows" {
+		t.Skip("windows path separator behavior")
+	}
+	dir := setupTestDir(t)
+	res := engine().Complete(Request{Line: `cat subdir\`, Cwd: dir, Shell: "powershell"})
+	if !containsValue(res, `subdir\alpha.txt`) {
+		t.Fatalf("expected backslash subdir contents, got %v", values(res))
+	}
+	res = engine().Complete(Request{Line: `cat subdir\a`, Cwd: dir, Shell: "powershell"})
+	if len(res) == 0 || res[0].Value != `subdir\alpha.txt` {
+		t.Fatalf("expected backslash partial path match, got %v", values(res))
 	}
 }
 
