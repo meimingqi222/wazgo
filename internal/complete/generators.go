@@ -20,18 +20,26 @@ type Generator func(cwd string) []Suggestion
 // simply yield no dynamic candidates.
 var builtinGenerators = map[string]Generator{
 	// git
-	"local_branches":       gitBranches,
-	"branches":             gitBranches,
-	"remote_branches":      gitRemoteBranches,
-	"refs_remote_branches": gitRemoteBranches,
-	"remotes":              gitRemotes,
-	"listremotes":          gitRemotes,
-	"tags":                 gitTags,
-	"commits":              gitCommits,
-	"revs":                 gitRevs,
-	"stashes":              gitStashes,
-	"staged_files":         gitStagedFiles,
-	"modified_files":       gitModifiedFiles,
+	"local_branches":         gitBranches,
+	"branches":               gitBranches,
+	"remote_branches":        gitRemoteBranches,
+	"refs_remote_branches":   gitRemoteBranches,
+	"remotes":                gitRemotes,
+	"listremotes":            gitRemotes,
+	"tags":                   gitTags,
+	"commits":                gitCommits,
+	"revs":                   gitRevs,
+	"stashes":                gitStashes,
+	"staged_files":           gitStagedFiles,
+	"modified_files":         gitModifiedFiles,
+	"files_for_staging":      gitFilesForStaging,
+	"tracked_files":          gitTrackedFiles,
+	"worktrees":              gitWorktrees,
+	"aliases":                gitAliases,
+	"treeish":                gitRevs,
+	"local_or_remote_branch": gitAllBranches,
+	"push_refspec_branches":  gitBranches,
+	"push_refspec_tags":      gitTags,
 	// docker
 	"running_docker_containers": dockerRunningContainers,
 	"docker_containers":         dockerAllContainers,
@@ -42,6 +50,13 @@ var builtinGenerators = map[string]Generator{
 	"list_docker_services":      dockerSwarmServices,
 	"list_docker_plugins":       dockerPlugins,
 	"all_docker_contexts":       dockerContexts,
+	"docker_images":             dockerImages,
+	"paused_docker_containers":  dockerPausedContainers,
+	"list_docker_networks":      dockerNetworks,
+	"docker_volumes":            dockerVolumes,
+	"list_docker_volumes":       dockerVolumes,
+	"list_docker_secrets":       dockerSecrets,
+	"list_docker_stacks":        dockerStacks,
 	// node / package managers
 	"npm_scripts":                  npmScripts,
 	"get_scripts_generator":        npmScripts,
@@ -58,22 +73,36 @@ var builtinGenerators = map[string]Generator{
 	"features_generators": cargoFeatures,
 	"test_targets":        cargoTestTargets,
 	// system
-	"ssh_hosts":          sshHosts,
-	"hosts":              sshHosts,
-	"network_interfaces": networkInterfaces,
-	"netns":              netnsList,
-	"units":              systemdUnits,
-	"python_versions":    pythonVersions,
-	"entries":            passEntries,
-	"emulators":          androidEmulators,
-	"installed_plugins":  asdfPlugins,
-	"installed_versions": asdfVersions,
-	"shims":              asdfShims,
-	"list_pr":            ghPrs,
-	"context":            kubectlContexts,
-	"deployments":        kubectlDeployments,
-	"list_prefix":        dpkgPackages,
-	"address_list":       terraformAddresses,
+	"ssh_hosts":              sshHosts,
+	"hosts":                  sshHosts,
+	"network_interfaces":     networkInterfaces,
+	"netns":                  netnsList,
+	"units":                  systemdUnits,
+	"python_versions":        pythonVersions,
+	"entries":                passEntries,
+	"emulators":              androidEmulators,
+	"installed_plugins":      asdfPlugins,
+	"installed_versions":     asdfVersions,
+	"shims":                  asdfShims,
+	"list_pr":                ghPrs,
+	"context":                kubectlContexts,
+	"deployments":            kubectlDeployments,
+	"resource_type":          kubectlResources,
+	"node":                   kubectlNodes,
+	"namespace":              kubectlNamespaces,
+	"running_pods":           kubectlRunningPods,
+	"cluster":                kubectlClusters,
+	"list_prefix":            dpkgPackages,
+	"list_packages":          pipPackages,
+	"pip_installed_packages": pipPackages,
+	"list_targets":           makeTargets,
+	"process":                processIDs,
+	"process_name":           processNames,
+	"signal_name":            signalNames,
+	"known_hosts":            sshHosts,
+	"cat_ssh_known_hosts":    sshHosts,
+	"cat_ssh_config":         sshHosts,
+	"address_list":           terraformAddresses,
 	// tmux
 	"target_session": tmuxSessions,
 	"target_client":  tmuxClients,
@@ -81,6 +110,12 @@ var builtinGenerators = map[string]Generator{
 	"src_pane":       tmuxPanes,
 	"target_pane":    tmuxPanes,
 	"buffer_name":    tmuxBuffers,
+	// cloud / system inventory
+	"resource_groups":         azResourceGroups,
+	"resource":                kubectlResources,
+	"type_or_type_slash_name": kubectlResources,
+	"list_installed_packages": installedPackages,
+	"loader":                  esbuildLoaders,
 }
 
 func runCommand(cwd, name string, args ...string) string {
@@ -148,6 +183,43 @@ func gitModifiedFiles(cwd string) []Suggestion {
 	return linesToSuggestions(out, "modified")
 }
 
+func gitFilesForStaging(cwd string) []Suggestion {
+	out := runCommand(cwd, "git", "ls-files", "--modified", "--others", "--exclude-standard")
+	return linesToSuggestions(out, "file")
+}
+
+func gitTrackedFiles(cwd string) []Suggestion {
+	return linesToSuggestions(runCommand(cwd, "git", "ls-files"), "tracked file")
+}
+
+func gitWorktrees(cwd string) []Suggestion {
+	out := runCommand(cwd, "git", "worktree", "list", "--porcelain")
+	var res []Suggestion
+	for _, line := range strings.Split(out, "\n") {
+		if path, ok := strings.CutPrefix(line, "worktree "); ok {
+			res = append(res, Suggestion{Value: path, Display: path, Description: "worktree", Type: TypeArgument})
+		}
+	}
+	return res
+}
+
+func gitAliases(cwd string) []Suggestion {
+	out := runCommand(cwd, "git", "config", "--get-regexp", `^alias\.`)
+	var res []Suggestion
+	for _, line := range strings.Split(out, "\n") {
+		key, expansion, _ := strings.Cut(line, " ")
+		name := strings.TrimPrefix(key, "alias.")
+		if name != "" {
+			res = append(res, Suggestion{Value: name, Display: name, Description: expansion, Type: TypeArgument})
+		}
+	}
+	return res
+}
+
+func gitAllBranches(cwd string) []Suggestion {
+	return append(gitBranches(cwd), gitRemoteBranches(cwd)...)
+}
+
 func dockerRunningContainers(cwd string) []Suggestion {
 	out := runCommand(cwd, "docker", "ps", "--format", "{{.Names}}")
 	return linesToSuggestions(out, "running container")
@@ -167,6 +239,31 @@ func dockerImages(cwd string) []Suggestion {
 		}
 	}
 	return res
+}
+
+func dockerPausedContainers(cwd string) []Suggestion {
+	out := runCommand(cwd, "docker", "ps", "--filter", "status=paused", "--format", "{{.Names}}")
+	return linesToSuggestions(out, "paused container")
+}
+
+func dockerNetworks(cwd string) []Suggestion {
+	out := runCommand(cwd, "docker", "network", "ls", "--format", "{{.Name}}")
+	return linesToSuggestions(out, "network")
+}
+
+func dockerVolumes(cwd string) []Suggestion {
+	out := runCommand(cwd, "docker", "volume", "ls", "--format", "{{.Name}}")
+	return linesToSuggestions(out, "volume")
+}
+
+func dockerSecrets(cwd string) []Suggestion {
+	out := runCommand(cwd, "docker", "secret", "ls", "--format", "{{.Name}}")
+	return linesToSuggestions(out, "secret")
+}
+
+func dockerStacks(cwd string) []Suggestion {
+	out := runCommand(cwd, "docker", "stack", "ls", "--format", "{{.Name}}")
+	return linesToSuggestions(out, "stack")
 }
 
 func dockerComposeServices(cwd string) []Suggestion {
@@ -650,6 +747,117 @@ func kubectlResources(cwd string) []Suggestion {
 		for _, r := range []string{"pods", "services", "deployments", "nodes", "namespaces", "configmaps", "secrets", "ingress", "jobs", "cronjobs", "statefulsets", "daemonsets", "persistentvolumeclaims"} {
 			res = append(res, Suggestion{Value: r, Display: r, Description: "resource type", Type: TypeArgument})
 		}
+	}
+	return res
+}
+
+func pipPackages(cwd string) []Suggestion {
+	out := runCommand(cwd, "pip", "list", "--format=freeze")
+	if out == "" {
+		out = runCommand(cwd, "pip3", "list", "--format=freeze")
+	}
+	var res []Suggestion
+	for _, line := range strings.Split(out, "\n") {
+		name, _, _ := strings.Cut(line, "==")
+		if name != "" {
+			res = append(res, Suggestion{Value: name, Display: name, Description: "installed package", Type: TypeArgument})
+		}
+	}
+	return res
+}
+
+func makeTargets(cwd string) []Suggestion {
+	var data []byte
+	for _, name := range []string{"GNUmakefile", "makefile", "Makefile"} {
+		if b, err := os.ReadFile(filepath.Join(cwd, name)); err == nil {
+			data = b
+			break
+		}
+	}
+	if len(data) == 0 {
+		return nil
+	}
+	seen := map[string]bool{}
+	var res []Suggestion
+	for _, line := range strings.Split(string(data), "\n") {
+		if line == "" || strings.HasPrefix(line, "#") || strings.HasPrefix(line, "\t") || strings.HasPrefix(line, " ") || strings.HasPrefix(line, ".") {
+			continue
+		}
+		colon := strings.IndexByte(line, ':')
+		equals := strings.IndexByte(line, '=')
+		if colon <= 0 || (equals >= 0 && equals < colon) {
+			continue
+		}
+		for _, target := range strings.Fields(line[:colon]) {
+			if target == "" || strings.ContainsAny(target, "%$") || seen[target] {
+				continue
+			}
+			seen[target] = true
+			res = append(res, Suggestion{Value: target, Display: target, Description: "make target", Type: TypeArgument})
+		}
+	}
+	return res
+}
+
+func processIDs(cwd string) []Suggestion {
+	out := runCommand(cwd, "ps", "-eo", "pid=,comm=")
+	var res []Suggestion
+	for _, line := range strings.Split(out, "\n") {
+		fields := strings.Fields(line)
+		if len(fields) >= 2 {
+			res = append(res, Suggestion{Value: fields[0], Display: line, Description: fields[1], Type: TypeArgument})
+		}
+	}
+	return res
+}
+
+func processNames(cwd string) []Suggestion {
+	seen := map[string]bool{}
+	var res []Suggestion
+	for _, proc := range processIDs(cwd) {
+		if !seen[proc.Description] {
+			seen[proc.Description] = true
+			res = append(res, Suggestion{Value: proc.Description, Display: proc.Description, Description: "process", Type: TypeArgument})
+		}
+	}
+	return res
+}
+
+func signalNames(cwd string) []Suggestion {
+	var res []Suggestion
+	for _, sig := range []string{"HUP", "INT", "QUIT", "ILL", "TRAP", "ABRT", "BUS", "FPE", "KILL", "USR1", "SEGV", "USR2", "PIPE", "ALRM", "TERM", "STKFLT", "CHLD", "CONT", "STOP", "TSTP", "TTIN", "TTOU", "URG", "XCPU", "XFSZ", "VTALRM", "PROF", "WINCH", "IO", "PWR", "SYS"} {
+		res = append(res, Suggestion{Value: sig, Display: sig, Description: "signal", Type: TypeArgument})
+	}
+	return res
+}
+
+func kubectlNames(cwd string, args ...string) []Suggestion {
+	base := []string{"get", "--no-headers", "-o", "custom-columns=NAME:.metadata.name"}
+	base = append(base, args...)
+	return linesToSuggestions(runCommand(cwd, "kubectl", base...), "resource")
+}
+
+func kubectlNodes(cwd string) []Suggestion {
+	return kubectlNames(cwd, "nodes")
+}
+
+func kubectlNamespaces(cwd string) []Suggestion {
+	return kubectlNames(cwd, "namespaces")
+}
+
+func kubectlRunningPods(cwd string) []Suggestion {
+	return kubectlNames(cwd, "pods", "--field-selector=status.phase=Running")
+}
+
+func kubectlClusters(cwd string) []Suggestion {
+	out := runCommand(cwd, "kubectl", "config", "get-clusters")
+	var res []Suggestion
+	for i, line := range strings.Split(out, "\n") {
+		line = strings.TrimSpace(line)
+		if line == "" || (i == 0 && line == "NAME") {
+			continue
+		}
+		res = append(res, Suggestion{Value: line, Display: line, Description: "cluster", Type: TypeArgument})
 	}
 	return res
 }

@@ -89,13 +89,22 @@ func cmdInit(args []string) error {
 	case "bash":
 		fmt.Print(bashInit)
 	case "fish":
-		fmt.Print(fishInit)
+		fmt.Print(strings.Replace(fishInit, "__WAZGO_SPEC_COMMANDS__", strings.Join(complete.GlobalRegistry().SpecNames(), " "), 1))
 	case "powershell", "pwsh", "ps1":
-		fmt.Print(powershellInit)
+		fmt.Print(strings.Replace(powershellInit, "__WAZGO_SPEC_COMMANDS__", powershellSpecCommandList(), 1))
 	default:
 		return fmt.Errorf("unsupported shell: %s", args[0])
 	}
 	return nil
+}
+
+func powershellSpecCommandList() string {
+	names := complete.GlobalRegistry().SpecNames()
+	quoted := make([]string, 0, len(names))
+	for _, name := range names {
+		quoted = append(quoted, "'"+strings.ReplaceAll(name, "'", "''")+"'")
+	}
+	return strings.Join(quoted, ",")
 }
 
 func openDB() (*history.DB, error) {

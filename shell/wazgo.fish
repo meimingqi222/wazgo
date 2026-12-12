@@ -47,7 +47,7 @@ function _wazgo_complete
 end
 
 complete -c wazgo-fallback -f 2>/dev/null
-# Fallback for unknown commands is limited in fish; spec'd commands get rich completions.
-for spec in git cargo npm npx yarn pnpm bun docker docker-compose kubectl helm go gh brew ssh curl make cmake python python3 pip pip3 node deno terraform aws gcloud az tar jq tmux rg fd bat eza ffmpeg gpg openssl pass ln cp mv mkdir rm cat grep find sed awk chmod chown kill ls cd vim nvim code htop wget xargs
+# Fallback for unknown commands is limited in fish; every embedded spec gets rich completions.
+for spec in __WAZGO_SPEC_COMMANDS__
     complete -c $spec -f -a '(_wazgo_complete)' 2>/dev/null
 end

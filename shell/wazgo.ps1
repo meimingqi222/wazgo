@@ -91,6 +91,28 @@ Set-PSReadLineKeyHandler -Key Ctrl+Spacebar -ScriptBlock {
 }
 
 # --- Spec-driven completion ---
+$script:wazgoQuoteCompletionText = {
+    param($value, $wordToComplete)
+    $startsSingleQuoted = $wordToComplete.StartsWith("'")
+    $startsDoubleQuoted = $wordToComplete.StartsWith('"')
+    $specialChars = [char[]]@(' ', "`t", "'", '"', '`', '$', '&', '(', ')', '{', '}', ';', '#', '@', ',', '=')
+    $needsQuote = $value.IndexOfAny($specialChars) -ge 0
+    if (($startsSingleQuoted -or $startsDoubleQuoted -or $needsQuote) -and
+            ($value.StartsWith('~/') -or $value.StartsWith('~\'))) {
+        # `~` does not expand inside quotes, so quoted completions need the
+        # concrete home path instead.
+        $value = (Join-Path $HOME $value.Substring(2))
+    }
+    if ($startsSingleQuoted -or (-not $startsDoubleQuoted -and $needsQuote)) {
+        return "'" + $value.Replace("'", "''") + "'"
+    }
+    if ($startsDoubleQuoted) {
+        $escaped = $value.Replace('`', '``').Replace('"', '`"').Replace('$', '`$')
+        return '"' + $escaped + '"'
+    }
+    return $value
+}
+
 $script:wazgoCompleter = {
     param($wordToComplete, $commandAst, $cursorPosition)
     $line = $commandAst.Extent.Text
@@ -115,14 +137,13 @@ $script:wazgoCompleter = {
             if ([string]::IsNullOrWhiteSpace($desc)) {
                 $desc = $parts[0]
             }
+            $completionText = & $script:wazgoQuoteCompletionText $parts[0] $wordToComplete
             [System.Management.Automation.CompletionResult]::new(
-                $parts[0], $parts[0], 'ParameterValue', $desc)
+                $completionText, $parts[0], 'ParameterValue', $desc)
         }
     }
 }
 
-# Register for common commands
-$wazgoCommands = 'git','cargo','npm','npx','yarn','pnpm','bun','docker','docker-compose','kubectl','helm','go','gh','ssh','curl','make','cmake','python','pip','node','deno','terraform','aws','gcloud','az','tar','jq','vim','nvim','code','dotnet','winget'
-foreach ($c in $wazgoCommands) {
-    Register-ArgumentCompleter -Native -CommandName $c -ScriptBlock $script:wazgoCompleter
-}
+# Register every command covered by wazgo's embedded specs.
+$wazgoCommands = @(__WAZGO_SPEC_COMMANDS__)
+Register-ArgumentCompleter -Native -CommandName $wazgoCommands -ScriptBlock $script:wazgoCompleter
