@@ -41,22 +41,23 @@ type Opt struct {
 func (o Opt) IsSwitch() bool { return len(o.Args) == 0 }
 
 // TakesSeparateValue reports whether the option can consume the next shell
-// word as its value. Fig-style optional option values use attached syntax
-// (`--option=value`) in the CLIs these specs describe, so they do not consume
-// a separate word.
-func (o Opt) TakesSeparateValue() bool {
-	return len(o.Args) > 0 && !o.Args[0].IsOptional
-}
+// word as its value. Fig-style specs do not encode whether optional values
+// must be attached, so the engine treats those words as ambiguous rather
+// than hiding either interpretation.
+func (o Opt) TakesSeparateValue() bool { return len(o.Args) > 0 }
 
 // HasOptionalSeparateValue reports whether a following word may either be the
 // option's value or a positional argument. Boolean-style options are ambiguous
 // because some parsers accept `--flag value` while others require
 // `--flag=value`; offering both completions is safer than hiding either.
 func (o Opt) HasOptionalSeparateValue() bool {
-	if len(o.Args) != 1 || o.Args[0].IsOptional {
+	if len(o.Args) != 1 {
 		return false
 	}
 	arg := o.Args[0]
+	if arg.IsOptional {
+		return true
+	}
 	if len(arg.Suggestions) != 2 {
 		return false
 	}

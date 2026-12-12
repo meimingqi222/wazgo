@@ -68,10 +68,24 @@ func TestBooleanStyleOptionDoesNotConsumePositional(t *testing.T) {
 	}
 }
 
-func TestOptionalOptionValueRequiresAttachedSyntax(t *testing.T) {
-	res := engine().Complete(Request{Line: "git grep --color ", Cwd: t.TempDir()})
-	if containsValue(res, "always") {
-		t.Fatalf("equals-only optional value should not complete as a separate word, got %v", values(res))
+func TestOptionalOptionValueOffersValuesAndPositionals(t *testing.T) {
+	reg := &Registry{specs: map[string]*Spec{}, names: []string{"testcmd"}}
+	reg.specs["testcmd"] = &Spec{
+		Names: []string{"testcmd"},
+		Options: []Opt{{Names: []string{"--empty"}, Args: []Arg{{
+			Name:       "mode",
+			IsOptional: true,
+			Suggestions: []StaticSuggestion{
+				{Name: "drop"}, {Name: "keep"}, {Name: "ask"},
+			},
+		}}}},
+		Args: []Arg{{Name: "branch", Suggestions: []StaticSuggestion{{Name: "branch1"}}}},
+	}
+	res := NewEngine(reg).Complete(Request{Line: "testcmd --empty ", Cwd: t.TempDir()})
+	for _, want := range []string{"drop", "keep", "ask", "branch1"} {
+		if !containsValue(res, want) {
+			t.Fatalf("expected %q after optional-valued flag, got %v", want, values(res))
+		}
 	}
 	res = engine().Complete(Request{Line: "git grep --color=a", Cwd: t.TempDir()})
 	if !containsValue(res, "--color=always") {

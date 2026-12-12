@@ -276,6 +276,9 @@ func completedValueMatches(opt *Opt, token string) bool {
 	if len(opt.Args) == 0 {
 		return false
 	}
+	if strings.HasPrefix(token, "-") {
+		return false
+	}
 	suggestions := opt.Args[0].Suggestions
 	if len(suggestions) == 0 {
 		// Dynamic and free-form values cannot be distinguished from positionals;
