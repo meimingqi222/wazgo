@@ -21,7 +21,9 @@ $global:_wazgoHook = {
         $latestError.ScriptStackTrace -like 'at PSConsoleHostReadLine*' -and
         $latestError.InvocationInfo.Line -match 'PSConsoleReadLine.*ReadLine'
     $hasNewPowerShellError = $hasNewErrorRecord -and -not $isReadLineArtifact
-    $isNativeError = $hasNewPowerShellError -and $latestError.FullyQualifiedErrorId -like 'NativeCommandError*'
+    $isNativeError = $hasNewPowerShellError -and
+        ($latestError.FullyQualifiedErrorId -like 'NativeCommandError*' -or
+         $latestError.FullyQualifiedErrorId -eq 'ProgramExitedWithNonZeroCode')
     $last = Get-History -Count 1
     if ($last -and $last.Id -ne $global:_wazgoLastId) {
         $global:_wazgoLastId = $last.Id
