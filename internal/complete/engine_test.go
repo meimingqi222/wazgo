@@ -101,6 +101,29 @@ func TestUnknownCommandFallsBackToFiles(t *testing.T) {
 	}
 }
 
+func TestQuotedSpaceRemainsInCurrentToken(t *testing.T) {
+	dir := setupTestDir(t)
+	os.WriteFile(filepath.Join(dir, "foo bar.txt"), []byte("x"), 0o644)
+	os.WriteFile(filepath.Join(dir, "zzz"), []byte("x"), 0o644)
+	res := engine().Complete(Request{Line: "cat \"foo ", Cwd: dir})
+	if !containsValue(res, "foo bar.txt") {
+		t.Fatalf("expected quoted path candidate, got %v", values(res))
+	}
+	if containsValue(res, "zzz") {
+		t.Fatalf("quoted whitespace should not start a new argument, got %v", values(res))
+	}
+}
+
+func TestUnquotedTrailingSpaceStartsNewArgument(t *testing.T) {
+	dir := setupTestDir(t)
+	os.WriteFile(filepath.Join(dir, "foo bar.txt"), []byte("x"), 0o644)
+	os.WriteFile(filepath.Join(dir, "zzz"), []byte("x"), 0o644)
+	res := engine().Complete(Request{Line: "cat foo ", Cwd: dir})
+	if !containsValue(res, "zzz") {
+		t.Fatalf("expected unquoted trailing space to start a new argument, got %v", values(res))
+	}
+}
+
 func TestFuzzyMatch(t *testing.T) {
 	if matchScore("gco", "git-checkout") < 0 {
 		t.Fatal("expected fuzzy match")

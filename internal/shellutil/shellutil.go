@@ -53,6 +53,40 @@ func Tokenize(line string) []string {
 	return tokens
 }
 
+// EndsWithUnquotedWhitespace reports whether the final whitespace character
+// separates arguments. Whitespace inside an open quote or escaped with a
+// backslash is part of the current token instead.
+func EndsWithUnquotedWhitespace(line string) bool {
+	runes := []rune(line)
+	if len(runes) == 0 {
+		return false
+	}
+	last := runes[len(runes)-1]
+	if last != ' ' && last != '\t' && last != '\n' {
+		return false
+	}
+	var quote rune
+	escaped := false
+	for i, c := range runes {
+		if i == len(runes)-1 {
+			return !escaped && quote == 0
+		}
+		switch {
+		case escaped:
+			escaped = false
+		case c == '\\' && quote != '\'':
+			escaped = true
+		case quote != 0:
+			if c == quote {
+				quote = 0
+			}
+		case c == '\'' || c == '"':
+			quote = c
+		}
+	}
+	return false
+}
+
 // ShellQuote quotes an argument for safe reuse in a shell command.
 func ShellQuote(arg string) string {
 	if arg == "" {

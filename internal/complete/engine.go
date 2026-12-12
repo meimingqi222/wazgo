@@ -54,9 +54,7 @@ func NewEngine(reg *Registry) *Engine {
 // tokenizeForCompletion splits the input and reports whether the cursor is
 // after whitespace (starting a new empty token).
 func tokenizeForCompletion(line string) (tokens []string, trailingSpace bool) {
-	trimmed := strings.TrimRight(line, " \t")
-	trailingSpace = len(trimmed) != len(line)
-	return shellutil.Tokenize(line), trailingSpace
+	return shellutil.Tokenize(line), shellutil.EndsWithUnquotedWhitespace(line)
 }
 
 // Complete returns filtered, ranked suggestions for the input.
