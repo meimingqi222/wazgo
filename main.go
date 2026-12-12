@@ -6,6 +6,7 @@ import (
 	"flag"
 	"fmt"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"strings"
 	"time"
@@ -181,7 +182,47 @@ func predictLLM(db *history.DB, session, cwd, prefix string) *predict.Prediction
 	if prefix != "" && !strings.HasPrefix(out, prefix) {
 		return nil
 	}
+	if !isPlausibleCommand(out) {
+		return nil
+	}
 	return &predict.Prediction{Command: out, Confidence: 0.1, Tier: predict.TierLLM}
+}
+
+// isPlausibleCommand mirrors Warp's validation step: the LLM tier is dropped
+// unless the first token is a shell builtin, an executable on PATH, a known
+// completion spec, or an environment assignment prefix.
+func isPlausibleCommand(command string) bool {
+	fields := strings.Fields(command)
+	if len(fields) == 0 {
+		return false
+	}
+	first := fields[0]
+	if strings.Contains(first, "=") && !strings.HasPrefix(first, "=") {
+		return true // VAR=value prefix
+	}
+	switch first {
+	case "cd", "echo", "export", "alias", "unalias", "source", ".", "set", "unset",
+		"exit", "eval", "exec", "pwd", "pushd", "popd", "dirs", "jobs", "fg", "bg",
+		"wait", "kill", "trap", "umask", "type", "which", "hash", "test", "[",
+		"true", "false", "return", "break", "continue", "shift", "readonly", "local",
+		"declare", "typeset", "let", "printf", "read", "builtin", "command", "time",
+		"sudo", "xargs", "env", "nohup":
+		return true
+	}
+	if strings.Contains(first, "/") {
+		if st, err := os.Stat(first); err == nil && !st.IsDir() {
+			return true
+		}
+	}
+	if _, err := exec.LookPath(first); err == nil {
+		return true
+	}
+	for _, name := range complete.GlobalRegistry().SpecNames() {
+		if name == first {
+			return true
+		}
+	}
+	return false
 }
 
 func contains(list []string, s string) bool {

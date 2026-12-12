@@ -11,6 +11,7 @@ import (
 	"io"
 	"net/http"
 	"os"
+	"strconv"
 	"strings"
 	"time"
 )
@@ -78,7 +79,18 @@ func BuildPrompt(recentCommands []string, cwd, prefix string) string {
 	return b.String()
 }
 
-var client = &http.Client{Timeout: 15 * time.Second}
+// Interactive use demands a short budget: ghost text that arrives seconds
+// late is worthless. WAZGO_LLM_TIMEOUT_MS overrides the default.
+var client = &http.Client{Timeout: timeoutFromEnv()}
+
+func timeoutFromEnv() time.Duration {
+	if v := os.Getenv("WAZGO_LLM_TIMEOUT_MS"); v != "" {
+		if ms, err := strconv.Atoi(v); err == nil && ms > 0 {
+			return time.Duration(ms) * time.Millisecond
+		}
+	}
+	return 2500 * time.Millisecond
+}
 
 // Complete returns a single predicted command string.
 func (p *Provider) Complete(prompt string) (string, error) {
