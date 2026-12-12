@@ -152,21 +152,26 @@ func TestConfigFromEnvPriority(t *testing.T) {
 	t.Setenv("WAZGO_LLM_BASE_URL", "http://x")
 	t.Setenv("WAZGO_LLM_MODEL", "custom")
 	if p := ConfigFromEnv(); p == nil || p.Model != "custom" || p.Kind != "openai" {
-		t.Fatalf("explicit config broken: %+v", p)
+		t.Fatal("explicit config broken")
 	}
 }
 
 func TestConfigFromEnvVendorKeys(t *testing.T) {
+	t.Setenv("DEEPSEEK_API_KEY", "")
 	t.Setenv("OPENAI_API_KEY", "sk-x")
 	p := ConfigFromEnv()
 	if p == nil || p.Kind != "openai" || p.APIKey != "sk-x" {
-		t.Fatalf("openai key config broken: %+v", p)
+		t.Fatal("openai key config broken")
 	}
 }
 
 func TestConfigNoneWithoutKeys(t *testing.T) {
+	// Sessions may carry real vendor keys in the environment; force them empty.
+	for _, k := range []string{"OPENAI_API_KEY", "DEEPSEEK_API_KEY", "ANTHROPIC_API_KEY", "GEMINI_API_KEY", "WAZGO_OLLAMA", "OLLAMA_HOST", "WAZGO_LLM_BASE_URL"} {
+		t.Setenv(k, "")
+	}
 	if p := ConfigFromEnv(); p != nil {
-		t.Fatalf("expected nil provider, got %+v", p)
+		t.Fatal("expected nil provider")
 	}
 }
 
