@@ -41,6 +41,18 @@ _wazgo_complete_handler() {
     local line="${COMP_LINE:0:COMP_POINT}"
     local -a results
     mapfile -t results < <(command wazgo complete --cwd "$PWD" --format simple --shell bash -- "$line" 2>/dev/null)
+    local cur="${COMP_WORDS[COMP_CWORD]}"
+    if [[ "$cur" == -*=* ]]; then
+        # `=` is in the default COMP_WORDBREAKS, but users can remove it and
+        # quotes/escaping also change which fragment readline replaces.  wazgo
+        # returns only the value in bash mode; restore the option prefix when
+        # Bash will replace the entire `--option=value` word.
+        local prefix="${cur%%=*}="
+        local i
+        for i in "${!results[@]}"; do
+            [[ "${results[i]}" == "$prefix"* ]] || results[i]="$prefix${results[i]}"
+        done
+    fi
     COMPREPLY=("${results[@]}")
 }
 complete -o nospace -o filenames -D -F _wazgo_complete_handler 2>/dev/null
