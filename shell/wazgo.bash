@@ -1,0 +1,44 @@
+# wazgo — command prediction + completion for bash
+# Usage: eval "$(wazgo init bash)"
+
+export WAZGO_SESSION_ID="${WAZGO_SESSION_ID:-$(command wazgo session-id)}"
+
+# --- Record commands via PROMPT_COMMAND ---
+_wazgo_last_cmd=""
+_wazgo_record() {
+    local exit_code=$?
+    local cmd
+    cmd=$(HISTTIMEFORMAT= history 1 | sed 's/^ *[0-9]* *//')
+    if [[ -n "$cmd" && "$cmd" != "$_wazgo_last_cmd" && "$cmd" != wazgo* ]]; then
+        command wazgo record --cwd "$PWD" --session "$WAZGO_SESSION_ID" --exit-code "$exit_code" -- "$cmd" &>/dev/null &
+        _wazgo_last_cmd="$cmd"
+    fi
+}
+PROMPT_COMMAND="_wazgo_record${PROMPT_COMMAND:+;$PROMPT_COMMAND}"
+shopt -s histappend
+
+# --- Ctrl-Space: fill prediction into the readline buffer ---
+_wazgo_fill_prediction() {
+    local prediction
+    if [[ -z "${READLINE_LINE// /}" ]]; then
+        prediction=$(command wazgo predict --cwd "$PWD" --session "$WAZGO_SESSION_ID" 2>/dev/null)
+    else
+        prediction=$(command wazgo predict --cwd "$PWD" --session "$WAZGO_SESSION_ID" --prefix "$READLINE_LINE" --fast 2>/dev/null)
+    fi
+    if [[ -n "$prediction" && "$prediction" != "$READLINE_LINE" ]]; then
+        READLINE_LINE="$prediction"
+        READLINE_POINT=${#READLINE_LINE}
+    fi
+}
+bind -x '"\C-@": _wazgo_fill_prediction' 2>/dev/null || bind -x '"\C-x\C-p": _wazgo_fill_prediction'
+bind -x '"\C-x\C-p": _wazgo_fill_prediction'
+
+# --- Spec-driven completion ---
+# Bash invokes wazgo for programmable completion of every command via completion -D.
+_wazgo_complete_handler() {
+    local line="${COMP_LINE:0:COMP_POINT}"
+    local -a results
+    mapfile -t results < <(command wazgo complete --cwd "$PWD" --format simple -- "$line" 2>/dev/null)
+    COMPREPLY=("${results[@]}")
+}
+complete -o nospace -o filenames -D -F _wazgo_complete_handler 2>/dev/null

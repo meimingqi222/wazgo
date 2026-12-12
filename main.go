@@ -1,0 +1,333 @@
+// wazgo — Warp-style command prediction and spec-driven completion for any terminal.
+package main
+
+import (
+	_ "embed"
+	"flag"
+	"fmt"
+	"os"
+	"path/filepath"
+	"strings"
+	"time"
+
+	"github.com/meimingqi222/wazgo/internal/complete"
+	"github.com/meimingqi222/wazgo/internal/history"
+	"github.com/meimingqi222/wazgo/internal/llm"
+	"github.com/meimingqi222/wazgo/internal/predict"
+)
+
+//go:embed shell/wazgo.zsh
+var zshInit string
+
+//go:embed shell/wazgo.bash
+var bashInit string
+
+//go:embed shell/wazgo.fish
+var fishInit string
+
+//go:embed shell/wazgo.ps1
+var powershellInit string
+
+func main() {
+	if len(os.Args) < 2 {
+		usage()
+		os.Exit(1)
+	}
+	cmd := os.Args[1]
+	args := os.Args[2:]
+	var err error
+	switch cmd {
+	case "init":
+		err = cmdInit(args)
+	case "session-id":
+		fmt.Printf("%d-%d\n", os.Getpid(), time.Now().Unix())
+	case "record":
+		err = cmdRecord(args)
+	case "predict":
+		err = cmdPredict(args)
+	case "complete":
+		err = cmdComplete(args)
+	case "import":
+		err = cmdImport(args)
+	case "stats":
+		err = cmdStats()
+	case "help", "--help", "-h":
+		usage()
+	default:
+		fmt.Fprintf(os.Stderr, "unknown command: %s\n", cmd)
+		usage()
+		os.Exit(1)
+	}
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "wazgo: %v\n", err)
+		os.Exit(1)
+	}
+}
+
+func usage() {
+	fmt.Println(`wazgo — Warp-style prediction and completion for any terminal
+
+Usage:
+  wazgo init <zsh|bash|fish|powershell>   print shell integration script
+  wazgo session-id                        print a new session id
+  wazgo record --cwd D --session S --exit-code N -- <command>
+  wazgo predict --cwd D --session S [--prefix P] [--fast]
+  wazgo complete --cwd D [--format simple|tsv] -- <line>
+  wazgo import [--shell zsh|bash]
+  wazgo stats`)
+}
+
+func cmdInit(args []string) error {
+	if len(args) < 1 {
+		return fmt.Errorf("init requires a shell name")
+	}
+	switch args[0] {
+	case "zsh":
+		fmt.Print(zshInit)
+	case "bash":
+		fmt.Print(bashInit)
+	case "fish":
+		fmt.Print(fishInit)
+	case "powershell", "pwsh", "ps1":
+		fmt.Print(powershellInit)
+	default:
+		return fmt.Errorf("unsupported shell: %s", args[0])
+	}
+	return nil
+}
+
+func openDB() (*history.DB, error) {
+	return history.Open(history.DefaultPath())
+}
+
+func cmdRecord(args []string) error {
+	fs := flag.NewFlagSet("record", flag.ContinueOnError)
+	cwd := fs.String("cwd", "", "working directory")
+	session := fs.String("session", "", "session id")
+	exitCode := fs.Int("exit-code", 0, "exit code")
+	if err := fs.Parse(args); err != nil {
+		return err
+	}
+	rest := fs.Args()
+	if len(rest) > 0 && rest[0] == "--" {
+		rest = rest[1:]
+	}
+	command := strings.Join(rest, " ")
+	if command == "" {
+		return nil
+	}
+	if strings.HasPrefix(command, "wazgo") {
+		return nil // don't record self-invocations
+	}
+	db, err := openDB()
+	if err != nil {
+		return err
+	}
+	defer db.Close()
+	return db.Insert(command, *cwd, *session, *exitCode)
+}
+
+func cmdPredict(args []string) error {
+	fs := flag.NewFlagSet("predict", flag.ContinueOnError)
+	cwd := fs.String("cwd", "", "working directory")
+	session := fs.String("session", "", "session id")
+	prefix := fs.String("prefix", "", "typed prefix")
+	fast := fs.Bool("fast", false, "skip LLM tier")
+	showTier := fs.Bool("tier", false, "print tier after a tab")
+	if err := fs.Parse(args); err != nil {
+		return err
+	}
+	db, err := openDB()
+	if err != nil {
+		return err
+	}
+	defer db.Close()
+
+	engine := predict.NewEngine(db)
+	p := engine.Predict(*session, *cwd, *prefix)
+	if p == nil && !*fast {
+		p = predictLLM(db, *session, *cwd, *prefix)
+	}
+	if p == nil {
+		return nil
+	}
+	if *showTier {
+		fmt.Printf("%s\t%s\n", p.Command, p.Tier)
+	} else {
+		fmt.Println(p.Command)
+	}
+	return nil
+}
+
+func predictLLM(db *history.DB, session, cwd, prefix string) *predict.Prediction {
+	provider := llm.ConfigFromEnv()
+	if provider == nil {
+		return nil
+	}
+	recent := db.SessionCommands(session, 10)
+	for _, c := range db.RecentByCwd(cwd, "", 10) {
+		if !contains(recent, c) {
+			recent = append(recent, c)
+		}
+	}
+	if len(recent) > 15 {
+		recent = recent[len(recent)-15:]
+	}
+	prompt := llm.BuildPrompt(recent, cwd, prefix)
+	out, err := provider.Complete(prompt)
+	if err != nil || out == "" || out == prefix {
+		return nil
+	}
+	if prefix != "" && !strings.HasPrefix(out, prefix) {
+		return nil
+	}
+	return &predict.Prediction{Command: out, Confidence: 0.1, Tier: predict.TierLLM}
+}
+
+func contains(list []string, s string) bool {
+	for _, x := range list {
+		if x == s {
+			return true
+		}
+	}
+	return false
+}
+
+func cmdComplete(args []string) error {
+	fs := flag.NewFlagSet("complete", flag.ContinueOnError)
+	cwd := fs.String("cwd", "", "working directory")
+	format := fs.String("format", "tsv", "output format")
+	if err := fs.Parse(args); err != nil {
+		return err
+	}
+	rest := fs.Args()
+	if len(rest) > 0 && rest[0] == "--" {
+		rest = rest[1:]
+	}
+	line := strings.Join(rest, " ")
+	// Preserve a trailing-space signal: flag parsing strips nothing, but shell
+	// callers pass the raw line as one argument in practice. If multiple args
+	// were used, joining with spaces loses the exact trailing whitespace, so
+	// callers should prefer a single quoted argument.
+	if len(rest) == 1 {
+		line = rest[0]
+	}
+	dir := *cwd
+	if dir == "" {
+		dir, _ = os.Getwd()
+	}
+
+	engine := complete.NewEngine(complete.GlobalRegistry())
+	engine.ExtraCommands = pathExecutables()
+	results := engine.Complete(complete.Request{Line: line, Cwd: dir})
+	for _, r := range results {
+		if *format == "simple" {
+			fmt.Println(r.Value)
+		} else {
+			fmt.Printf("%s\t%s\t%s\n", r.Value, r.Type, strings.ReplaceAll(r.Description, "\t", " "))
+		}
+	}
+	return nil
+}
+
+// pathExecutables scans PATH for executable names (cached per process run —
+// wazgo is short-lived so this is per-invocation, bounded to keep latency low).
+func pathExecutables() []string {
+	if os.Getenv("WAZGO_PATH_SCAN") == "0" {
+		return nil
+	}
+	var out []string
+	seen := map[string]bool{}
+	for _, dir := range filepath.SplitList(os.Getenv("PATH")) {
+		entries, err := os.ReadDir(dir)
+		if err != nil {
+			continue
+		}
+		for _, e := range entries {
+			if len(out) > 4000 {
+				return out
+			}
+			name := e.Name()
+			if seen[name] || strings.HasPrefix(name, ".") {
+				continue
+			}
+			info, err := e.Info()
+			if err != nil || info.IsDir() || info.Mode()&0o111 == 0 {
+				continue
+			}
+			seen[name] = true
+			out = append(out, name)
+		}
+	}
+	return out
+}
+
+func cmdImport(args []string) error {
+	fs := flag.NewFlagSet("import", flag.ContinueOnError)
+	shell := fs.String("shell", "zsh", "shell history format")
+	if err := fs.Parse(args); err != nil {
+		return err
+	}
+	home, err := os.UserHomeDir()
+	if err != nil {
+		return err
+	}
+	var path string
+	switch *shell {
+	case "zsh":
+		path = home + "/.zsh_history"
+	case "bash":
+		path = home + "/.bash_history"
+	default:
+		return fmt.Errorf("unsupported shell: %s", *shell)
+	}
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return err
+	}
+	db, err := openDB()
+	if err != nil {
+		return err
+	}
+	defer db.Close()
+	cwd, _ := os.Getwd()
+	count := 0
+	ts := time.Now().Unix() - 86400
+	for _, line := range strings.Split(string(data), "\n") {
+		line = strings.TrimSpace(line)
+		if line == "" {
+			continue
+		}
+		// zsh extended format: ": 1699999999:0;command"
+		if strings.HasPrefix(line, ": ") {
+			if idx := strings.IndexByte(line, ';'); idx >= 0 {
+				line = line[idx+1:]
+			}
+		}
+		if line == "" || strings.HasPrefix(line, "wazgo") {
+			continue
+		}
+		if db.InsertAt(line, cwd, "imported", 0, ts) == nil {
+			count++
+			ts++
+		}
+	}
+	fmt.Printf("imported %d commands\n", count)
+	return nil
+}
+
+func cmdStats() error {
+	db, err := openDB()
+	if err != nil {
+		return err
+	}
+	defer db.Close()
+	fmt.Printf("commands: %d\n", db.Count())
+	fmt.Printf("specs:    %d\n", len(complete.GlobalRegistry().SpecNames()))
+	if llm.ConfigFromEnv() != nil {
+		fmt.Println("llm:      configured")
+	} else {
+		fmt.Println("llm:      not configured (set OPENAI_API_KEY, ANTHROPIC_API_KEY, GEMINI_API_KEY, or WAZGO_OLLAMA=1)")
+	}
+	return nil
+}
