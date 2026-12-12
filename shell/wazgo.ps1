@@ -6,18 +6,44 @@ if (-not $env:WAZGO_SESSION_ID) {
 }
 
 # --- Record commands ---
+# PowerShell has no preexec/precmd hook, but prompt is invoked after every
+# command. Record synchronously there: wazgo's local write is only a few
+# milliseconds, and deferring it races with the next prompt's prediction.
 $global:_wazgoLastId = 0
 $global:_wazgoHook = {
+    $commandSucceeded = $?
+    $nativeExitCode = $global:LASTEXITCODE
     $last = Get-History -Count 1
     if ($last -and $last.Id -ne $global:_wazgoLastId) {
         $global:_wazgoLastId = $last.Id
         $cmd = $last.CommandLine
-        if ($cmd -and -not $cmd.StartsWith('wazgo')) {
-            Start-Job -ScriptBlock {
-                param($c, $d, $s)
-                & wazgo record --cwd $d --session $s --exit-code 0 -- $c | Out-Null
-            } -ArgumentList $cmd, (Get-Location).Path, $env:WAZGO_SESSION_ID | Out-Null
+        if ($cmd -and $cmd -notmatch '^wazgo(\s|$)' -and $cmd -notmatch 'wazgo\s+init\s+(powershell|pwsh|ps1)') {
+            $exitCode = 0
+            if (-not $commandSucceeded) {
+                if ($nativeExitCode -is [int] -and $nativeExitCode -ne 0) {
+                    $exitCode = $nativeExitCode
+                } else {
+                    $exitCode = 1
+                }
+            }
+            try {
+                & wazgo record --cwd (Get-Location).Path --session $env:WAZGO_SESSION_ID --exit-code $exitCode -- $cmd 2>$null | Out-Null
+            } catch {
+                # Never let prediction/history infrastructure break the user's prompt.
+            }
         }
+    }
+}
+
+if (-not $global:_wazgoOriginalPrompt) {
+    $global:_wazgoOriginalPrompt = $function:prompt
+}
+function global:prompt {
+    & $global:_wazgoHook
+    if ($global:_wazgoOriginalPrompt) {
+        & $global:_wazgoOriginalPrompt
+    } else {
+        "PS $($executionContext.SessionState.Path.CurrentLocation)$('>' * ($nestedPromptLevel + 1)) "
     }
 }
 
