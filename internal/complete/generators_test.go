@@ -104,3 +104,16 @@ clean:
 		t.Fatalf("unexpected non-targets in %v", values(res))
 	}
 }
+
+func TestExpandTildePath(t *testing.T) {
+	home, err := os.UserHomeDir()
+	if err != nil || home == "" {
+		t.Skip("home directory unavailable")
+	}
+	if got := expandTildePath("~/.kube/staging.yaml"); got != filepath.Join(home, ".kube", "staging.yaml") {
+		t.Fatalf("tilde path expanded to %q", got)
+	}
+	if got := expandTildePath("/literal/path"); got != "/literal/path" {
+		t.Fatalf("literal path changed to %q", got)
+	}
+}

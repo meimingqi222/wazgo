@@ -984,7 +984,21 @@ func kubectlContext(req Request) string {
 }
 
 func kubectlKubeconfig(req Request) string {
-	return kubectlFlagValues(req, "--kubeconfig", "")["kubeconfig"]
+	return expandTildePath(kubectlFlagValues(req, "--kubeconfig", "")["kubeconfig"])
+}
+
+func expandTildePath(path string) string {
+	if path != "~" && !strings.HasPrefix(path, "~/") && !strings.HasPrefix(path, `~\`) {
+		return path
+	}
+	home, err := os.UserHomeDir()
+	if err != nil || home == "" {
+		return path
+	}
+	if path == "~" {
+		return home
+	}
+	return filepath.Join(home, filepath.FromSlash(path[2:]))
 }
 
 func kubectlConnectionArgs(req Request) []string {
