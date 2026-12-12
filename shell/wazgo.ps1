@@ -501,15 +501,19 @@ Register-ArgumentCompleter -Native -CommandName $wazgoCommands -ScriptBlock $scr
 # does not expose predictor subsystems, so it keeps the Tab popup only.
 if ($env:WAZGO_PREDICTOR -ne '0' -and $PSVersionTable.PSVersion -ge [version]'7.2') {
     try {
-        Import-Module PSReadLine -ErrorAction Stop
-        $psReadLineVersion = (Get-Module PSReadLine).Version
+        $psReadLineModule = Get-Module PSReadLine
+        if (-not $psReadLineModule) {
+            Import-Module PSReadLine -ErrorAction Stop
+            $psReadLineModule = Get-Module PSReadLine
+        }
+        $psReadLineVersion = $psReadLineModule.Version
         if ($psReadLineVersion -and $psReadLineVersion -ge [version]'2.2.2') {
             $predictorTypeName = 'Wazgo.PowerShell.WazgoPredictor'
             $predictorType = $predictorTypeName -as [type]
             if (-not $predictorType) {
-                $predictorSource = [System.Text.Encoding]::UTF8.GetString(
-                    [System.Convert]::FromBase64String('__WAZGO_PREDICTOR_CS_B64__'))
-                Add-Type -TypeDefinition $predictorSource -ReferencedAssemblies @(
+                $predictorSourceBytes = [System.Convert]::FromBase64String('__WAZGO_PREDICTOR_CS_B64__')
+                $predictorSource = [System.Text.Encoding]::UTF8.GetString($predictorSourceBytes)
+                $predictorRefs = @(
                     'System.Management.Automation',
                     'System.Collections',
                     'System.Console',
@@ -517,7 +521,53 @@ if ($env:WAZGO_PREDICTOR -ne '0' -and $PSVersionTable.PSVersion -ge [version]'7.
                     'System.Threading',
                     'System.Threading.Thread',
                     'System.ComponentModel.Primitives'
-                ) -ErrorAction Stop
+                )
+
+                # Runtime compilation takes hundreds of milliseconds, so cache a
+                # source-hash-keyed DLL per user. Concurrent shells use unique
+                # temporary names and whichever process moves its DLL first wins.
+                $sha256 = [System.Security.Cryptography.SHA256]::Create()
+                $predictorHash = ([System.BitConverter]::ToString(
+                    $sha256.ComputeHash($predictorSourceBytes))).Replace('-', '').Substring(0, 16)
+                $sha256.Dispose()
+                $cacheRoot = $env:LOCALAPPDATA
+                if ([string]::IsNullOrWhiteSpace($cacheRoot)) {
+                    $cacheRoot = [System.IO.Path]::GetTempPath()
+                }
+                $predictorCacheDir = Join-Path $cacheRoot 'wazgo\predictor'
+                $predictorDll = Join-Path $predictorCacheDir "wazgo-predictor-$predictorHash.dll"
+
+                try {
+                    if (-not (Test-Path -LiteralPath $predictorDll -PathType Leaf)) {
+                        New-Item -ItemType Directory -Force -Path $predictorCacheDir | Out-Null
+                        $temporaryDll = Join-Path $predictorCacheDir (
+                            "wazgo-predictor-$predictorHash-$([Guid]::NewGuid().ToString('N')).dll")
+                        try {
+                            Add-Type -TypeDefinition $predictorSource -ReferencedAssemblies $predictorRefs `
+                                -OutputAssembly $temporaryDll -ErrorAction Stop
+                            if (Test-Path -LiteralPath $temporaryDll -PathType Leaf) {
+                                try {
+                                    Move-Item -LiteralPath $temporaryDll -Destination $predictorDll -ErrorAction Stop
+                                } catch {
+                                    if (-not (Test-Path -LiteralPath $predictorDll -PathType Leaf)) {
+                                        throw
+                                    }
+                                }
+                                if (Test-Path -LiteralPath $temporaryDll -PathType Leaf) {
+                                    Remove-Item -LiteralPath $temporaryDll -Force -ErrorAction SilentlyContinue
+                                }
+                            }
+                        } finally {
+                            if ($temporaryDll -and (Test-Path -LiteralPath $temporaryDll -PathType Leaf)) {
+                                Remove-Item -LiteralPath $temporaryDll -Force -ErrorAction SilentlyContinue
+                            }
+                        }
+                    }
+                    Add-Type -Path $predictorDll -ErrorAction Stop
+                } catch {
+                    Remove-Item -LiteralPath $predictorDll -Force -ErrorAction SilentlyContinue
+                    Add-Type -TypeDefinition $predictorSource -ReferencedAssemblies $predictorRefs -ErrorAction Stop
+                }
                 $predictorType = $predictorTypeName -as [type]
             }
 
