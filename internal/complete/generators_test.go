@@ -105,6 +105,19 @@ clean:
 	}
 }
 
+func TestKubectlKubeconfigTildeExpansionMatchesShellForm(t *testing.T) {
+	home, err := os.UserHomeDir()
+	if err != nil || home == "" {
+		t.Skip("home directory unavailable")
+	}
+	if got := kubectlKubeconfig(Request{Line: "kubectl --kubeconfig ~/.kube/staging.yaml get pods/", Shell: "bash"}); got != filepath.Join(home, ".kube", "staging.yaml") {
+		t.Fatalf("separate kubeconfig tilde expanded to %q", got)
+	}
+	if got := kubectlKubeconfig(Request{Line: "kubectl --kubeconfig=~/.kube/staging.yaml get pods/", Shell: "bash"}); got != "~/.kube/staging.yaml" {
+		t.Fatalf("attached kubeconfig tilde should stay literal, got %q", got)
+	}
+}
+
 func TestExpandTildePath(t *testing.T) {
 	home, err := os.UserHomeDir()
 	if err != nil || home == "" {

@@ -984,7 +984,26 @@ func kubectlContext(req Request) string {
 }
 
 func kubectlKubeconfig(req Request) string {
-	return expandTildePath(kubectlFlagValues(req, "--kubeconfig", "")["kubeconfig"])
+	tokens, _ := tokenizeForCompletion(req.Line, req.Shell)
+	value := ""
+	attached := false
+	for i, token := range tokens {
+		if token == "--kubeconfig" && i+1 < len(tokens) {
+			value = tokens[i+1]
+			attached = false
+			continue
+		}
+		if v, ok := strings.CutPrefix(token, "--kubeconfig="); ok {
+			value = v
+			attached = true
+		}
+	}
+	// Shells expand a tilde when it starts a separate word, but not when it
+	// follows `=` inside `--kubeconfig=~/path`.
+	if attached {
+		return value
+	}
+	return expandTildePath(value)
 }
 
 func expandTildePath(path string) string {
