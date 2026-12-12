@@ -5,11 +5,13 @@ set -gx WAZGO_SESSION_ID (command wazgo session-id)
 
 # --- Record commands ---
 function _wazgo_postexec --on-event fish_postexec
+    # Capture first: every fish statement (including set) overwrites $status.
+    set -l exit_code $status
     set -l cmd $argv[1]
     if string match -q 'wazgo*' -- $cmd
         return
     end
-    command wazgo record --cwd "$PWD" --session "$WAZGO_SESSION_ID" --exit-code "$status" -- "$cmd" &>/dev/null &
+    command wazgo record --cwd "$PWD" --session "$WAZGO_SESSION_ID" --exit-code "$exit_code" -- "$cmd" &>/dev/null &
     disown 2>/dev/null
 end
 
@@ -17,7 +19,7 @@ end
 function _wazgo_fill_prediction
     set -l buf (commandline)
     set -l prediction
-    if test -z (string trim -- "$buf")
+    if test -z (string trim -- "$buf" | string collect)
         set prediction (command wazgo predict --cwd "$PWD" --session "$WAZGO_SESSION_ID" 2>/dev/null)
     else
         set prediction (command wazgo predict --cwd "$PWD" --session "$WAZGO_SESSION_ID" --prefix "$buf" --fast 2>/dev/null)
@@ -26,8 +28,8 @@ function _wazgo_fill_prediction
         commandline --replace "$prediction"
     end
 end
-bind \c@ _wazgo_fill_prediction 2>/dev/null
-bind \cx\cP _wazgo_fill_prediction
+bind ctrl-space _wazgo_fill_prediction 2>/dev/null
+bind \cx\cp _wazgo_fill_prediction
 
 # --- Spec-driven completion ---
 # Fish dynamically evaluates completion candidates for any command via a

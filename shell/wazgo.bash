@@ -10,7 +10,9 @@ _wazgo_record() {
     local cmd
     cmd=$(HISTTIMEFORMAT= history 1 | sed 's/^ *[0-9]* *//')
     if [[ -n "$cmd" && "$cmd" != "$_wazgo_last_cmd" && "$cmd" != wazgo* ]]; then
-        command wazgo record --cwd "$PWD" --session "$WAZGO_SESSION_ID" --exit-code "$exit_code" -- "$cmd" &>/dev/null &
+        # Subshell-wrapped so the job never appears in bash's job table:
+        # otherwise every prompt prints a noisy "[1]+ Done ..." notification.
+        (command wazgo record --cwd "$PWD" --session "$WAZGO_SESSION_ID" --exit-code "$exit_code" -- "$cmd" &>/dev/null &)
         _wazgo_last_cmd="$cmd"
     fi
 }
