@@ -95,8 +95,9 @@ $script:wazgoQuoteCompletionText = {
     param($value, $wordToComplete)
     $startsSingleQuoted = $wordToComplete.StartsWith("'")
     $startsDoubleQuoted = $wordToComplete.StartsWith('"')
-    $specialChars = [char[]]@(' ', "`t", "'", '"', '`', '$', '&', '(', ')', '{', '}', ';', '#', '@', ',', '=')
-    $needsQuote = $value.IndexOfAny($specialChars) -ge 0
+    $specialChars = [char[]]@(' ', "`t", "`r", "`n", "'", '"', '`', '$', '&', '(', ')', '{', '}', ';', ',', '|', '<', '>')
+    $needsQuote = $value.IndexOfAny($specialChars) -ge 0 -or
+        $value.StartsWith('#') -or $value.StartsWith('@')
     if (($startsSingleQuoted -or $startsDoubleQuoted -or $needsQuote) -and
             ($value.StartsWith('~/') -or $value.StartsWith('~\'))) {
         # `~` does not expand inside quotes, so quoted completions need the
