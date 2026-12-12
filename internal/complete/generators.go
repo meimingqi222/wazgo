@@ -3,9 +3,11 @@ package complete
 import (
 	"context"
 	"encoding/json"
+	"net"
 	"os"
 	"os/exec"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"time"
 )
@@ -17,27 +19,68 @@ type Generator func(cwd string) []Suggestion
 // dynamic generators referenced by name in the command specs. Unknown names
 // simply yield no dynamic candidates.
 var builtinGenerators = map[string]Generator{
-	"local_branches":            gitBranches,
-	"branches":                  gitBranches,
-	"remotes":                   gitRemotes,
-	"listremotes":               gitRemotes,
-	"tags":                      gitTags,
-	"commits":                   gitCommits,
-	"revs":                      gitRevs,
-	"staged_files":              gitStagedFiles,
-	"modified_files":            gitModifiedFiles,
+	// git
+	"local_branches":       gitBranches,
+	"branches":             gitBranches,
+	"remote_branches":      gitRemoteBranches,
+	"refs_remote_branches": gitRemoteBranches,
+	"remotes":              gitRemotes,
+	"listremotes":          gitRemotes,
+	"tags":                 gitTags,
+	"commits":              gitCommits,
+	"revs":                 gitRevs,
+	"stashes":              gitStashes,
+	"staged_files":         gitStagedFiles,
+	"modified_files":       gitModifiedFiles,
+	// docker
 	"running_docker_containers": dockerRunningContainers,
 	"docker_containers":         dockerAllContainers,
+	"all_docker_containers":     dockerAllContainers,
 	"image_with_tags":           dockerImages,
 	"compose_services":          dockerComposeServices,
-	"formulae_generator":        brewFormulae,
-	"npm_scripts":               npmScripts,
-	"get_scripts_generator":     npmScripts,
-	"scripts":                   npmScripts,
-	"cargo_bins":                cargoBins,
-	"bin_list":                  cargoBins,
-	"ssh_hosts":                 sshHosts,
-	"hosts":                     sshHosts,
+	"list_docker_swarm_nodes":   dockerSwarmNodes,
+	"list_docker_services":      dockerSwarmServices,
+	"list_docker_plugins":       dockerPlugins,
+	"all_docker_contexts":       dockerContexts,
+	// node / package managers
+	"npm_scripts":                  npmScripts,
+	"get_scripts_generator":        npmScripts,
+	"scripts":                      npmScripts,
+	"workspace_generator":          npmWorkspaces,
+	"workspace_packages_generator": npmWorkspaces,
+	"dependencies_generator":       npmDependencies,
+	"formulae_generator":           brewFormulae,
+	"services":                     brewServices,
+	// rust
+	"cargo_bins":          cargoBins,
+	"bin_list":            cargoBins,
+	"target_list":         rustupTargets,
+	"features_generators": cargoFeatures,
+	"test_targets":        cargoTestTargets,
+	// system
+	"ssh_hosts":          sshHosts,
+	"hosts":              sshHosts,
+	"network_interfaces": networkInterfaces,
+	"netns":              netnsList,
+	"units":              systemdUnits,
+	"python_versions":    pythonVersions,
+	"entries":            passEntries,
+	"emulators":          androidEmulators,
+	"installed_plugins":  asdfPlugins,
+	"installed_versions": asdfVersions,
+	"shims":              asdfShims,
+	"list_pr":            ghPrs,
+	"context":            kubectlContexts,
+	"deployments":        kubectlDeployments,
+	"list_prefix":        dpkgPackages,
+	"address_list":       terraformAddresses,
+	// tmux
+	"target_session": tmuxSessions,
+	"target_client":  tmuxClients,
+	"window_name":    tmuxWindows,
+	"src_pane":       tmuxPanes,
+	"target_pane":    tmuxPanes,
+	"buffer_name":    tmuxBuffers,
 }
 
 func runCommand(cwd, name string, args ...string) string {
@@ -203,6 +246,428 @@ func sshHosts(cwd string) []Suggestion {
 				}
 			}
 		}
+	}
+	return out
+}
+
+func gitRemoteBranches(cwd string) []Suggestion {
+	out := runCommand(cwd, "git", "branch", "-r", "--format=%(refname:short)")
+	var res []Suggestion
+	for _, line := range strings.Split(out, "\n") {
+		line = strings.TrimSpace(line)
+		if line == "" || strings.Contains(line, "HEAD") {
+			continue
+		}
+		res = append(res, Suggestion{Value: line, Display: line, Description: "remote branch", Type: TypeArgument})
+	}
+	return res
+}
+
+func gitStashes(cwd string) []Suggestion {
+	out := runCommand(cwd, "git", "stash", "list", "--format=%gd %s")
+	var res []Suggestion
+	for _, line := range strings.Split(out, "\n") {
+		line = strings.TrimSpace(line)
+		if line == "" {
+			continue
+		}
+		ref, subj, _ := strings.Cut(line, " ")
+		res = append(res, Suggestion{Value: ref, Display: line, Description: subj, Type: TypeArgument})
+	}
+	return res
+}
+
+func dockerSwarmNodes(cwd string) []Suggestion {
+	return linesToSuggestions(runCommand(cwd, "docker", "node", "ls", "--format", "{{.Hostname}}"), "swarm node")
+}
+
+func dockerSwarmServices(cwd string) []Suggestion {
+	return linesToSuggestions(runCommand(cwd, "docker", "service", "ls", "--format", "{{.Name}}"), "swarm service")
+}
+
+func dockerPlugins(cwd string) []Suggestion {
+	return linesToSuggestions(runCommand(cwd, "docker", "plugin", "ls", "--format", "{{.Name}}"), "plugin")
+}
+
+func dockerContexts(cwd string) []Suggestion {
+	return linesToSuggestions(runCommand(cwd, "docker", "context", "ls", "--format", "{{.Name}}"), "context")
+}
+
+func readPackageJSON(cwd string) map[string]any {
+	data, err := os.ReadFile(filepath.Join(cwd, "package.json"))
+	if err != nil {
+		return nil
+	}
+	var pkg map[string]any
+	if json.Unmarshal(data, &pkg) != nil {
+		return nil
+	}
+	return pkg
+}
+
+func npmWorkspaces(cwd string) []Suggestion {
+	pkg := readPackageJSON(cwd)
+	if pkg == nil {
+		return nil
+	}
+	var names []string
+	switch ws := pkg["workspaces"].(type) {
+	case []any:
+		for _, w := range ws {
+			if s, ok := w.(string); ok {
+				names = append(names, s)
+			}
+		}
+	case map[string]any:
+		if arr, ok := ws["packages"].([]any); ok {
+			for _, w := range arr {
+				if s, ok := w.(string); ok {
+					names = append(names, s)
+				}
+			}
+		}
+	}
+	// Workspace globs like "packages/*" — expand one level against the filesystem.
+	var out []Suggestion
+	for _, pattern := range names {
+		matches, _ := filepath.Glob(filepath.Join(cwd, filepath.FromSlash(pattern)))
+		if len(matches) == 0 {
+			out = append(out, Suggestion{Value: pattern, Display: pattern, Description: "workspace", Type: TypeArgument})
+			continue
+		}
+		for _, m := range matches {
+			if sub := readPackageJSON(m); sub != nil {
+				if name, ok := sub["name"].(string); ok {
+					out = append(out, Suggestion{Value: name, Display: name, Description: "workspace package", Type: TypeArgument})
+					continue
+				}
+			}
+			rel, _ := filepath.Rel(cwd, m)
+			out = append(out, Suggestion{Value: rel, Display: rel, Description: "workspace", Type: TypeArgument})
+		}
+	}
+	return out
+}
+
+func npmDependencies(cwd string) []Suggestion {
+	pkg := readPackageJSON(cwd)
+	if pkg == nil {
+		return nil
+	}
+	var out []Suggestion
+	for _, field := range []string{"dependencies", "devDependencies"} {
+		if deps, ok := pkg[field].(map[string]any); ok {
+			for name, ver := range deps {
+				desc := field
+				if v, ok := ver.(string); ok {
+					desc = field + " " + v
+				}
+				out = append(out, Suggestion{Value: name, Display: name, Description: desc, Type: TypeArgument})
+			}
+		}
+	}
+	return out
+}
+
+func brewServices(cwd string) []Suggestion {
+	out := runCommand(cwd, "brew", "services", "list")
+	var res []Suggestion
+	for i, line := range strings.Split(out, "\n") {
+		if i == 0 || strings.TrimSpace(line) == "" {
+			continue // header row: Name Status User File
+		}
+		fields := strings.Fields(line)
+		if len(fields) > 0 {
+			res = append(res, Suggestion{Value: fields[0], Display: fields[0], Description: "brew service", Type: TypeArgument})
+		}
+	}
+	return res
+}
+
+func rustupTargets(cwd string) []Suggestion {
+	out := runCommand(cwd, "rustup", "target", "list", "--installed")
+	return linesToSuggestions(out, "installed target")
+}
+
+func cargoTomlSection(cwd, section string) []string {
+	data, err := os.ReadFile(filepath.Join(cwd, "Cargo.toml"))
+	if err != nil {
+		return nil
+	}
+	var keys []string
+	inSection := false
+	for _, line := range strings.Split(string(data), "\n") {
+		trimmed := strings.TrimSpace(line)
+		if strings.HasPrefix(trimmed, "[") {
+			inSection = trimmed == "["+section+"]"
+			continue
+		}
+		if inSection {
+			if key, _, ok := strings.Cut(trimmed, "="); ok {
+				key = strings.Trim(strings.TrimSpace(key), `"`)
+				if key != "" && !strings.Contains(key, " ") {
+					keys = append(keys, key)
+				}
+			}
+		}
+	}
+	return keys
+}
+
+func cargoFeatures(cwd string) []Suggestion {
+	var out []Suggestion
+	for _, f := range cargoTomlSection(cwd, "features") {
+		out = append(out, Suggestion{Value: f, Display: f, Description: "feature", Type: TypeArgument})
+	}
+	return out
+}
+
+func cargoTestTargets(cwd string) []Suggestion {
+	var out []Suggestion
+	for _, dir := range []string{"tests", "benches", "examples"} {
+		entries, err := os.ReadDir(filepath.Join(cwd, dir))
+		if err != nil {
+			continue
+		}
+		for _, e := range entries {
+			if strings.HasSuffix(e.Name(), ".rs") {
+				name := strings.TrimSuffix(e.Name(), ".rs")
+				out = append(out, Suggestion{Value: name, Display: name, Description: strings.TrimSuffix(dir, "s"), Type: TypeArgument})
+			}
+		}
+	}
+	return out
+}
+
+func networkInterfaces(cwd string) []Suggestion {
+	ifaces, err := net.Interfaces()
+	if err != nil {
+		return nil
+	}
+	var out []Suggestion
+	for _, iface := range ifaces {
+		out = append(out, Suggestion{Value: iface.Name, Display: iface.Name, Description: "network interface", Type: TypeArgument})
+	}
+	return out
+}
+
+func netnsList(cwd string) []Suggestion {
+	return linesToSuggestions(runCommand(cwd, "ip", "netns", "list"), "netns")
+}
+
+func systemdUnits(cwd string) []Suggestion {
+	out := runCommand(cwd, "systemctl", "list-units", "--all", "--no-legend", "--no-pager")
+	var res []Suggestion
+	for _, line := range strings.Split(out, "\n") {
+		fields := strings.Fields(line)
+		if len(fields) > 0 && strings.Contains(fields[0], ".") {
+			res = append(res, Suggestion{Value: fields[0], Display: fields[0], Description: "unit", Type: TypeArgument})
+		}
+	}
+	return res
+}
+
+func pythonVersions(cwd string) []Suggestion {
+	seen := map[string]bool{}
+	var out []Suggestion
+	add := func(v, desc string) {
+		if v != "" && !seen[v] {
+			seen[v] = true
+			out = append(out, Suggestion{Value: v, Display: v, Description: desc, Type: TypeArgument})
+		}
+	}
+	if home, err := os.UserHomeDir(); err == nil {
+		if entries, err := os.ReadDir(filepath.Join(home, ".pyenv", "versions")); err == nil {
+			for _, e := range entries {
+				add(e.Name(), "pyenv version")
+			}
+		}
+	}
+	for _, dir := range filepath.SplitList(os.Getenv("PATH")) {
+		entries, err := os.ReadDir(dir)
+		if err != nil {
+			continue
+		}
+		for _, e := range entries {
+			name := e.Name()
+			if name == "python" || name == "python3" || (strings.HasPrefix(name, "python3.") && !strings.HasSuffix(name, "m")) {
+				if len(strings.TrimPrefix(name, "python3.")) <= 2 {
+					add(name, "python")
+				}
+			}
+		}
+	}
+	return out
+}
+
+func passEntries(cwd string) []Suggestion {
+	home, err := os.UserHomeDir()
+	if err != nil {
+		return nil
+	}
+	root := os.Getenv("PASSWORD_STORE_DIR")
+	if root == "" {
+		root = filepath.Join(home, ".password-store")
+	}
+	var out []Suggestion
+	filepath.Walk(root, func(path string, info os.FileInfo, err error) error {
+		if err != nil || info.IsDir() {
+			return nil
+		}
+		if strings.HasSuffix(path, ".gpg") {
+			rel, _ := filepath.Rel(root, path)
+			name := strings.TrimSuffix(filepath.ToSlash(rel), ".gpg")
+			out = append(out, Suggestion{Value: name, Display: name, Description: "password entry", Type: TypeArgument})
+		}
+		if len(out) > 500 {
+			return filepath.SkipAll
+		}
+		return nil
+	})
+	return out
+}
+
+func androidEmulators(cwd string) []Suggestion {
+	return linesToSuggestions(runCommand(cwd, "emulator", "-list-avds"), "emulator")
+}
+
+func asdfPlugins(cwd string) []Suggestion {
+	return linesToSuggestions(runCommand(cwd, "asdf", "plugin", "list"), "asdf plugin")
+}
+
+func asdfVersions(cwd string) []Suggestion {
+	out := runCommand(cwd, "asdf", "list")
+	var res []Suggestion
+	for _, line := range strings.Split(out, "\n") {
+		for _, v := range strings.Fields(line) {
+			res = append(res, Suggestion{Value: v, Display: v, Description: "installed version", Type: TypeArgument})
+		}
+	}
+	return res
+}
+
+func asdfShims(cwd string) []Suggestion {
+	home, err := os.UserHomeDir()
+	if err != nil {
+		return nil
+	}
+	entries, err := os.ReadDir(filepath.Join(home, ".asdf", "shims"))
+	if err != nil {
+		return nil
+	}
+	var out []Suggestion
+	for _, e := range entries {
+		out = append(out, Suggestion{Value: e.Name(), Display: e.Name(), Description: "asdf shim", Type: TypeArgument})
+	}
+	return out
+}
+
+func ghPrs(cwd string) []Suggestion {
+	out := runCommand(cwd, "gh", "pr", "list", "--limit", "30", "--json", "number,title,headRefName")
+	var prs []struct {
+		Number int    `json:"number"`
+		Title  string `json:"title"`
+		Branch string `json:"headRefName"`
+	}
+	if json.Unmarshal([]byte(out), &prs) != nil {
+		return nil
+	}
+	var res []Suggestion
+	for _, pr := range prs {
+		num := strconv.Itoa(pr.Number)
+		res = append(res, Suggestion{Value: num, Display: num + " " + pr.Title, Description: pr.Branch, Type: TypeArgument})
+	}
+	return res
+}
+
+func kubectlContexts(cwd string) []Suggestion {
+	return linesToSuggestions(runCommand(cwd, "kubectl", "config", "get-contexts", "-o", "name"), "context")
+}
+
+func kubectlDeployments(cwd string) []Suggestion {
+	out := runCommand(cwd, "kubectl", "get", "deployments", "-o", "name")
+	var res []Suggestion
+	for _, s := range linesToSuggestions(out, "deployment") {
+		s.Value = strings.TrimPrefix(s.Value, "deployment.apps/")
+		s.Display = s.Value
+		res = append(res, s)
+	}
+	return res
+}
+
+func dpkgPackages(cwd string) []Suggestion {
+	return linesToSuggestions(runCommand(cwd, "dpkg-query", "-W", "-f=${Package}\n"), "installed package")
+}
+
+func terraformAddresses(cwd string) []Suggestion {
+	return linesToSuggestions(runCommand(cwd, "terraform", "state", "list"), "resource address")
+}
+
+func tmuxSessions(cwd string) []Suggestion {
+	return linesToSuggestions(runCommand(cwd, "tmux", "list-sessions", "-F", "#{session_name}"), "session")
+}
+
+func tmuxClients(cwd string) []Suggestion {
+	return linesToSuggestions(runCommand(cwd, "tmux", "list-clients", "-F", "#{client_name}"), "client")
+}
+
+func tmuxWindows(cwd string) []Suggestion {
+	return linesToSuggestions(runCommand(cwd, "tmux", "list-windows", "-a", "-F", "#{window_name}"), "window")
+}
+
+func tmuxPanes(cwd string) []Suggestion {
+	out := runCommand(cwd, "tmux", "list-panes", "-a", "-F", "#{session_name}:#{window_index}.#{pane_index}")
+	return linesToSuggestions(out, "pane")
+}
+
+func tmuxTargets(cwd string) []Suggestion {
+	return append(tmuxSessions(cwd), tmuxWindows(cwd)...)
+}
+
+func tmuxBuffers(cwd string) []Suggestion {
+	return linesToSuggestions(runCommand(cwd, "tmux", "list-buffers", "-F", "#{buffer_name}"), "buffer")
+}
+
+func azResourceGroups(cwd string) []Suggestion {
+	out := runCommand(cwd, "az", "group", "list", "--query", "[].name", "-o", "tsv")
+	return linesToSuggestions(out, "resource group")
+}
+
+func kubectlResources(cwd string) []Suggestion {
+	out := runCommand(cwd, "kubectl", "api-resources", "--no-headers", "--cached=true")
+	var res []Suggestion
+	seen := map[string]bool{}
+	for _, line := range strings.Split(out, "\n") {
+		fields := strings.Fields(line)
+		if len(fields) == 0 || seen[fields[0]] {
+			continue
+		}
+		seen[fields[0]] = true
+		res = append(res, Suggestion{Value: fields[0], Display: fields[0], Description: "resource type", Type: TypeArgument})
+	}
+	if len(res) == 0 {
+		// Fallback static list when the cluster is unreachable.
+		for _, r := range []string{"pods", "services", "deployments", "nodes", "namespaces", "configmaps", "secrets", "ingress", "jobs", "cronjobs", "statefulsets", "daemonsets", "persistentvolumeclaims"} {
+			res = append(res, Suggestion{Value: r, Display: r, Description: "resource type", Type: TypeArgument})
+		}
+	}
+	return res
+}
+
+func installedPackages(cwd string) []Suggestion {
+	if out := runCommand(cwd, "pacman", "-Qq"); out != "" {
+		return linesToSuggestions(out, "installed package")
+	}
+	if out := runCommand(cwd, "rpm", "-qa", "--qf", "%{NAME}\n"); out != "" {
+		return linesToSuggestions(out, "installed package")
+	}
+	return dpkgPackages(cwd)
+}
+
+func esbuildLoaders(cwd string) []Suggestion {
+	var out []Suggestion
+	for _, l := range []string{"js", "ts", "jsx", "tsx", "css", "json", "text", "base64", "dataurl", "file", "binary", "copy", "empty"} {
+		out = append(out, Suggestion{Value: l, Display: l, Description: "loader", Type: TypeArgument})
 	}
 	return out
 }
