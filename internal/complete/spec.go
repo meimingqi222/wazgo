@@ -40,6 +40,31 @@ type Opt struct {
 // IsSwitch reports whether the option takes no argument.
 func (o Opt) IsSwitch() bool { return len(o.Args) == 0 }
 
+// TakesSeparateValue reports whether the option consumes the next shell word
+// as its value. Boolean-style options commonly accept `--flag=false` but are
+// also valid bare, so the next word remains positional.
+func (o Opt) TakesSeparateValue() bool {
+	if o.IsSwitch() {
+		return false
+	}
+	if len(o.Args) == 1 {
+		arg := o.Args[0]
+		if arg.IsOptional {
+			return false
+		}
+		if len(arg.Suggestions) == 2 {
+			values := map[string]bool{}
+			for _, s := range arg.Suggestions {
+				values[strings.ToLower(s.Name)] = true
+			}
+			if values["true"] && values["false"] {
+				return false
+			}
+		}
+	}
+	return true
+}
+
 // StaticSuggestion is a literal suggestion from the spec.
 type StaticSuggestion struct {
 	Name        string

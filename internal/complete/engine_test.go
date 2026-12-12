@@ -58,6 +58,16 @@ func TestBashOptionValueAfterEqualsReplacesOnlyValue(t *testing.T) {
 	}
 }
 
+func TestBooleanStyleOptionDoesNotConsumePositional(t *testing.T) {
+	res := engine().Complete(Request{Line: "kubectl get --warnings-as-errors ", Cwd: t.TempDir()})
+	if !containsValue(res, "pods") {
+		t.Fatalf("expected resource completion after bare boolean flag, got %v", values(res))
+	}
+	if containsValue(res, "true") || containsValue(res, "false") {
+		t.Fatalf("boolean values should require equals form, got %v", values(res))
+	}
+}
+
 func TestPersistentOptionInheritedBySubcommand(t *testing.T) {
 	res := engine().Complete(Request{Line: "kubectl get --name", Cwd: t.TempDir()})
 	if !containsValue(res, "--namespace") {

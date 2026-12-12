@@ -186,7 +186,7 @@ func (e *Engine) argumentSuggestions(completed []string, trailingSpace bool, que
 			continue
 		}
 		if !st.optionsDone && strings.HasPrefix(tok, "-") && tok != "-" {
-			if opt := st.findOption(tok); opt != nil && !opt.IsSwitch() && !strings.Contains(tok, "=") {
+			if opt := st.findOption(tok); opt != nil && opt.TakesSeparateValue() && !strings.Contains(tok, "=") {
 				st.pendingOpt = opt
 			}
 			continue
