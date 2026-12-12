@@ -29,11 +29,12 @@ type Arg struct {
 
 // Opt is a flag/option.
 type Opt struct {
-	Names       []string
-	Description string
-	Args        []Arg
-	Required    bool
-	Hidden      bool
+	Names        []string
+	Description  string
+	Args         []Arg
+	Required     bool
+	Hidden       bool
+	IsPersistent bool
 }
 
 // IsSwitch reports whether the option takes no argument.
@@ -63,11 +64,12 @@ type rawSpec struct {
 }
 
 type rawOpt struct {
-	Name        json.RawMessage `json:"name"`
-	Description string          `json:"description"`
-	Args        json.RawMessage `json:"args"`
-	Required    any             `json:"required"`
-	Hidden      bool            `json:"hidden"`
+	Name         json.RawMessage `json:"name"`
+	Description  string          `json:"description"`
+	Args         json.RawMessage `json:"args"`
+	Required     any             `json:"required"`
+	Hidden       bool            `json:"hidden"`
+	IsPersistent bool            `json:"isPersistent"`
 }
 
 type rawArg struct {
@@ -224,11 +226,12 @@ func convertSpec(rs *rawSpec) *Spec {
 			req = v
 		}
 		s.Options = append(s.Options, Opt{
-			Names:       parseNames(ro.Name),
-			Description: ro.Description,
-			Args:        parseArgs(ro.Args),
-			Required:    req,
-			Hidden:      ro.Hidden,
+			Names:        parseNames(ro.Name),
+			Description:  ro.Description,
+			Args:         parseArgs(ro.Args),
+			Required:     req,
+			Hidden:       ro.Hidden,
+			IsPersistent: ro.IsPersistent,
 		})
 	}
 	for i := range rs.Subcommands {

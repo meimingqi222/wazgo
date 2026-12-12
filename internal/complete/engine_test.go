@@ -51,6 +51,20 @@ func TestCompleteGitOptionValueAfterEquals(t *testing.T) {
 	}
 }
 
+func TestBashOptionValueAfterEqualsReplacesOnlyValue(t *testing.T) {
+	res := engine().Complete(Request{Line: "git log --pretty=fu", Cwd: t.TempDir(), Shell: "bash"})
+	if len(res) == 0 || res[0].Value != "full" {
+		t.Fatalf("expected bash to replace only the value fragment, got %v", values(res))
+	}
+}
+
+func TestPersistentOptionInheritedBySubcommand(t *testing.T) {
+	res := engine().Complete(Request{Line: "kubectl get --name", Cwd: t.TempDir()})
+	if !containsValue(res, "--namespace") {
+		t.Fatalf("expected inherited --namespace option, got %v", values(res))
+	}
+}
+
 func TestCompleteGitOptions(t *testing.T) {
 	res := engine().Complete(Request{Line: "git commit --a", Cwd: t.TempDir()})
 	if !containsValue(res, "--amend") && !containsValue(res, "--all") {

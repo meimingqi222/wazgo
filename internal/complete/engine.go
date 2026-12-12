@@ -85,7 +85,13 @@ func (e *Engine) Complete(req Request) []Suggestion {
 	default:
 		raw = e.argumentSuggestions(completed, trailingSpace, query, req)
 	}
-	return rankFilter(raw, query)
+	rankQuery := query
+	if strings.EqualFold(req.Shell, "bash") && strings.HasPrefix(query, "-") {
+		if idx := strings.IndexByte(query, '='); idx >= 0 {
+			rankQuery = query[idx+1:]
+		}
+	}
+	return rankFilter(raw, rankQuery)
 }
 
 func (e *Engine) commandSuggestions() []Suggestion {
@@ -117,9 +123,45 @@ type walkState struct {
 	spec        *Spec
 	positionals int
 	optionsDone bool
+	persistent  []*Opt
 	// option awaiting its argument value, set when the previous completed
 	// token was a flag like `--branch` that takes a value.
 	pendingOpt *Opt
+}
+
+func (st *walkState) inheritPersistentOptions() {
+	for i := range st.spec.Options {
+		if st.spec.Options[i].IsPersistent {
+			st.persistent = append(st.persistent, &st.spec.Options[i])
+		}
+	}
+}
+
+func (st *walkState) findOption(token string) *Opt {
+	if opt := findOption(st.spec, token); opt != nil {
+		return opt
+	}
+	name := token
+	if idx := strings.IndexByte(name, '='); idx >= 0 {
+		name = name[:idx]
+	}
+	for _, opt := range st.persistent {
+		for _, n := range opt.Names {
+			if n == name {
+				return opt
+			}
+		}
+	}
+	return nil
+}
+
+func (st *walkState) options() []*Opt {
+	out := make([]*Opt, 0, len(st.spec.Options)+len(st.persistent))
+	for i := range st.spec.Options {
+		out = append(out, &st.spec.Options[i])
+	}
+	out = append(out, st.persistent...)
+	return out
 }
 
 // argumentSuggestions produces candidates after the command token.
@@ -144,7 +186,7 @@ func (e *Engine) argumentSuggestions(completed []string, trailingSpace bool, que
 			continue
 		}
 		if !st.optionsDone && strings.HasPrefix(tok, "-") && tok != "-" {
-			if opt := findOption(st.spec, tok); opt != nil && !opt.IsSwitch() && !strings.Contains(tok, "=") {
+			if opt := st.findOption(tok); opt != nil && !opt.IsSwitch() && !strings.Contains(tok, "=") {
 				st.pendingOpt = opt
 			}
 			continue
@@ -152,6 +194,7 @@ func (e *Engine) argumentSuggestions(completed []string, trailingSpace bool, que
 		// Subcommand descent.
 		if st.positionals == 0 {
 			if sub := findSubcommand(st.spec, tok); sub != nil {
+				st.inheritPersistentOptions()
 				st.spec = sub
 				st.positionals = 0
 				continue
@@ -171,12 +214,14 @@ func (e *Engine) argumentSuggestions(completed []string, trailingSpace bool, que
 	// shell replacement of the whole token remains correct.
 	if !trailingSpace {
 		if idx := strings.IndexByte(query, '='); idx > 0 && strings.HasPrefix(query, "-") {
-			if opt := findOption(st.spec, query[:idx]); opt != nil && len(opt.Args) > 0 {
+			if opt := st.findOption(query[:idx]); opt != nil && len(opt.Args) > 0 {
 				prefix := query[:idx+1]
 				valueQuery := query[idx+1:]
 				values := argValueSuggestions(&opt.Args[0], valueQuery, req)
-				for i := range values {
-					values[i].Value = prefix + values[i].Value
+				if !strings.EqualFold(req.Shell, "bash") {
+					for i := range values {
+						values[i].Value = prefix + values[i].Value
+					}
 				}
 				return values
 			}
@@ -187,7 +232,7 @@ func (e *Engine) argumentSuggestions(completed []string, trailingSpace bool, que
 
 	// Cursor is on a new or partial positional/flag token.
 	if !st.optionsDone {
-		for _, opt := range st.spec.Options {
+		for _, opt := range st.options() {
 			if opt.Hidden {
 				continue
 			}

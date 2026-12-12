@@ -40,7 +40,7 @@ bind -x '"\C-x\C-p": _wazgo_fill_prediction'
 _wazgo_complete_handler() {
     local line="${COMP_LINE:0:COMP_POINT}"
     local -a results
-    mapfile -t results < <(command wazgo complete --cwd "$PWD" --format simple -- "$line" 2>/dev/null)
+    mapfile -t results < <(command wazgo complete --cwd "$PWD" --format simple --shell bash -- "$line" 2>/dev/null)
     COMPREPLY=("${results[@]}")
 }
 complete -o nospace -o filenames -D -F _wazgo_complete_handler 2>/dev/null
