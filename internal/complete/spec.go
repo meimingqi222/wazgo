@@ -40,29 +40,32 @@ type Opt struct {
 // IsSwitch reports whether the option takes no argument.
 func (o Opt) IsSwitch() bool { return len(o.Args) == 0 }
 
-// TakesSeparateValue reports whether the option consumes the next shell word
-// as its value. Boolean-style options commonly accept `--flag=false` but are
-// also valid bare, so the next word remains positional.
-func (o Opt) TakesSeparateValue() bool {
-	if o.IsSwitch() {
+// TakesSeparateValue reports whether the option can consume the next shell
+// word as its value. Some of those options are also valid bare; the engine
+// tracks that distinction separately because specs do not encode the exact
+// command-line parser each CLI uses.
+func (o Opt) TakesSeparateValue() bool { return len(o.Args) > 0 }
+
+// HasOptionalSeparateValue reports whether a following word may either be the
+// option's value or a positional argument. Boolean-style options commonly
+// accept `--flag=false` but are valid bare, while some parsers also accept a
+// separate boolean value.
+func (o Opt) HasOptionalSeparateValue() bool {
+	if len(o.Args) != 1 {
 		return false
 	}
-	if len(o.Args) == 1 {
-		arg := o.Args[0]
-		if arg.IsOptional {
-			return false
-		}
-		if len(arg.Suggestions) == 2 {
-			values := map[string]bool{}
-			for _, s := range arg.Suggestions {
-				values[strings.ToLower(s.Name)] = true
-			}
-			if values["true"] && values["false"] {
-				return false
-			}
-		}
+	arg := o.Args[0]
+	if arg.IsOptional {
+		return true
 	}
-	return true
+	if len(arg.Suggestions) != 2 {
+		return false
+	}
+	values := map[string]bool{}
+	for _, s := range arg.Suggestions {
+		values[strings.ToLower(s.Name)] = true
+	}
+	return values["true"] && values["false"]
 }
 
 // StaticSuggestion is a literal suggestion from the spec.

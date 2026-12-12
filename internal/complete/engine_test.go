@@ -63,8 +63,17 @@ func TestBooleanStyleOptionDoesNotConsumePositional(t *testing.T) {
 	if !containsValue(res, "pods") {
 		t.Fatalf("expected resource completion after bare boolean flag, got %v", values(res))
 	}
-	if containsValue(res, "true") || containsValue(res, "false") {
-		t.Fatalf("boolean values should require equals form, got %v", values(res))
+	if !containsValue(res, "true") || !containsValue(res, "false") {
+		t.Fatalf("expected boolean values to remain available after the flag, got %v", values(res))
+	}
+}
+
+func TestOptionalOptionValueOffersValuesAndPositionals(t *testing.T) {
+	res := engine().Complete(Request{Line: "git rebase --empty ", Cwd: t.TempDir()})
+	for _, want := range []string{"drop", "keep", "ask"} {
+		if !containsValue(res, want) {
+			t.Fatalf("expected %q after optional-valued flag, got %v", want, values(res))
+		}
 	}
 }
 

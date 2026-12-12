@@ -126,7 +126,8 @@ type walkState struct {
 	persistent  []*Opt
 	// option awaiting its argument value, set when the previous completed
 	// token was a flag like `--branch` that takes a value.
-	pendingOpt *Opt
+	pendingOpt      *Opt
+	pendingOptional bool
 }
 
 func (st *walkState) inheritPersistentOptions() {
@@ -178,8 +179,16 @@ func (e *Engine) argumentSuggestions(completed []string, trailingSpace bool, que
 	st := &walkState{spec: spec}
 	for _, tok := range args {
 		if st.pendingOpt != nil {
+			opt := st.pendingOpt
+			optional := st.pendingOptional
 			st.pendingOpt = nil
-			continue
+			st.pendingOptional = false
+			if !optional || completedValueMatches(opt, tok) {
+				continue
+			}
+			// Optional values are ambiguous in Fig-style specs. When the word
+			// is not one of the declared values, treat it as the positional or
+			// option it syntactically is instead of swallowing it.
 		}
 		if tok == "--" && !st.optionsDone {
 			st.optionsDone = true
@@ -188,6 +197,7 @@ func (e *Engine) argumentSuggestions(completed []string, trailingSpace bool, que
 		if !st.optionsDone && strings.HasPrefix(tok, "-") && tok != "-" {
 			if opt := st.findOption(tok); opt != nil && opt.TakesSeparateValue() && !strings.Contains(tok, "=") {
 				st.pendingOpt = opt
+				st.pendingOptional = opt.HasOptionalSeparateValue()
 			}
 			continue
 		}
@@ -203,10 +213,17 @@ func (e *Engine) argumentSuggestions(completed []string, trailingSpace bool, que
 		st.positionals++
 	}
 
+	var out []Suggestion
+
 	// If the last completed token was a value-taking option, the cursor is on
-	// that option's value.
+	// that option's value. Optional values remain ambiguous, so offer those
+	// values alongside the positional completions instead of hiding either.
 	if st.pendingOpt != nil && len(st.pendingOpt.Args) > 0 {
-		return argValueSuggestions(&st.pendingOpt.Args[0], query, req)
+		values := argValueSuggestions(&st.pendingOpt.Args[0], query, req)
+		if !st.pendingOptional {
+			return values
+		}
+		out = append(out, values...)
 	}
 
 	// `--option=value` keeps the option and its partial value in the token
@@ -227,8 +244,6 @@ func (e *Engine) argumentSuggestions(completed []string, trailingSpace bool, que
 			}
 		}
 	}
-
-	var out []Suggestion
 
 	// Cursor is on a new or partial positional/flag token.
 	if !st.optionsDone {
@@ -255,6 +270,25 @@ func (e *Engine) argumentSuggestions(completed []string, trailingSpace bool, que
 		out = append(out, fileSuggestions(req.Cwd, query)...)
 	}
 	return out
+}
+
+func completedValueMatches(opt *Opt, token string) bool {
+	if len(opt.Args) == 0 {
+		return false
+	}
+	suggestions := opt.Args[0].Suggestions
+	if len(suggestions) == 0 {
+		// Dynamic and free-form values cannot be distinguished from positionals;
+		// treating the word as the value is the safer parse once the user has
+		// already typed it.
+		return true
+	}
+	for _, suggestion := range suggestions {
+		if suggestion.Name == token {
+			return true
+		}
+	}
+	return false
 }
 
 // positionalArg finds the spec argument at index, handling variadic repeats.
