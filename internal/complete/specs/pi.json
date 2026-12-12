@@ -1,0 +1,173 @@
+{
+    "name": "pi",
+    "description": "Pi coding agent for the terminal",
+    "args": {
+        "name": "message",
+        "description": "Initial prompt or @file reference",
+        "isOptional": true,
+        "isVariadic": true
+    },
+    "options": [
+        {"name": ["-p", "--print"], "description": "Print the final assistant text and exit"},
+        {"name": "--mode", "description": "Select output interface", "args": {"name": "mode", "suggestions": ["text", "json", "rpc"]}},
+        {"name": "--export", "description": "Export a session file to HTML and exit", "args": {"name": "input", "template": "filepaths", "isOptional": true}},
+        {"name": "--provider", "description": "Restrict model lookup to one provider", "args": {"name": "provider"}},
+        {"name": "--model", "description": "Select a model by exact or fuzzy ID/name", "args": {"name": "model"}},
+        {"name": "--api-key", "description": "Use a non-persistent API key override", "args": {"name": "key"}},
+        {"name": "--thinking", "description": "Set thinking level", "args": {"name": "level", "suggestions": ["off", "minimal", "low", "medium", "high", "xhigh", "max"]}},
+        {"name": "--models", "description": "Set comma-separated model scope", "args": {"name": "patterns"}},
+        {"name": "--list-models", "description": "List available models and exit", "args": {"name": "search", "isOptional": true}},
+        {"name": ["-c", "--continue"], "description": "Continue the most recent session for this directory"},
+        {"name": ["-r", "--resume"], "description": "Open the session selector and resume a session"},
+        {"name": "--session", "description": "Open a session by path or ID", "args": {"name": "path|id"}},
+        {"name": "--session-id", "description": "Open or create a session with the given ID", "args": {"name": "id"}},
+        {"name": "--fork", "description": "Fork a session into the current directory", "args": {"name": "path|id"}},
+        {"name": "--session-dir", "description": "Override session storage and lookup directory", "args": {"name": "dir", "template": "folders"}},
+        {"name": "--agent-dir", "description": "Use an alternate Pi agent config directory", "args": {"name": "dir", "template": "folders"}},
+        {"name": "--no-session", "description": "Use an in-memory session"},
+        {"name": ["-n", "--name"], "description": "Set the session display name", "args": {"name": "name"}},
+        {"name": ["-t", "--tools"], "description": "Set comma-separated tool allowlist or tool delta", "args": {"name": "list"}},
+        {"name": ["-xt", "--exclude-tools"], "description": "Disable comma-separated tool names or patterns", "args": {"name": "list"}},
+        {"name": ["-nbt", "--no-builtin-tools"], "description": "Disable default built-in tools"},
+        {"name": ["-nt", "--no-tools"], "description": "Disable all tools"},
+        {"name": ["-e", "--extension"], "description": "Load an extension file, directory, or builtin extension", "args": {"name": "path", "template": "filepaths"}},
+        {"name": ["-ne", "--no-extensions"], "description": "Disable discovered and configured extensions"},
+        {"name": "--no-mcp", "description": "Disable built-in MCP support"},
+        {"name": "--skill", "description": "Load a skill file or directory", "args": {"name": "path", "template": "filepaths"}},
+        {"name": ["-ns", "--no-skills"], "description": "Disable discovered and configured skills"},
+        {"name": "--prompt-template", "description": "Load a prompt-template file or directory", "args": {"name": "path", "template": "filepaths"}},
+        {"name": ["-np", "--no-prompt-templates"], "description": "Disable discovered and configured prompt templates"},
+        {"name": "--theme", "description": "Load a theme file or directory", "args": {"name": "path", "template": "filepaths"}},
+        {"name": "--use-theme", "description": "Select the initial interactive theme", "args": {"name": "name"}},
+        {"name": "--no-themes", "description": "Disable discovered and configured themes"},
+        {"name": ["-nc", "--no-context-files"], "description": "Disable AGENTS.md and CLAUDE.md discovery"},
+        {"name": "--system-prompt", "description": "Replace the default system prompt with text or a file", "args": {"name": "text|path"}},
+        {"name": "--append-system-prompt", "description": "Append text or a file to the system prompt", "args": {"name": "text|path"}},
+        {"name": "--tui-mode", "description": "Select terminal UI mode", "args": {"name": "mode", "suggestions": ["fullscreen", "regular"]}},
+        {"name": "--verbose", "description": "Show verbose interactive startup information"},
+        {"name": ["-a", "--approve"], "description": "Trust project-local configuration and resources for this process"},
+        {"name": ["-na", "--no-approve"], "description": "Ignore trust-gated project-local configuration and resources"},
+        {"name": "--offline", "description": "Disable automatic network activity"},
+        {"name": ["-h", "--help"], "description": "Show help"},
+        {"name": ["-v", "--version"], "description": "Show version"}
+    ],
+    "subcommands": [
+        {
+            "name": "install",
+            "description": "Install a Pi package",
+            "args": {"name": "source", "description": "Package source such as npm:@scope/package"},
+            "options": [
+                {"name": ["-l", "--local"], "description": "Use project settings instead of global settings"},
+                {"name": ["-a", "--approve"], "description": "Trust project-local files for this command"},
+                {"name": ["-na", "--no-approve"], "description": "Ignore trust-gated project-local files"}
+            ]
+        },
+        {
+            "name": ["remove", "uninstall"],
+            "description": "Remove a Pi package",
+            "args": {"name": "source"},
+            "options": [
+                {"name": ["-l", "--local"], "description": "Use project settings instead of global settings"},
+                {"name": ["-a", "--approve"], "description": "Trust project-local files for this command"},
+                {"name": ["-na", "--no-approve"], "description": "Ignore trust-gated project-local files"}
+            ]
+        },
+        {
+            "name": "update",
+            "description": "Update Pi, installed packages, or model catalogs",
+            "args": {"name": "target", "isOptional": true},
+            "options": [
+                {"name": "--extensions", "description": "Update all installed packages"},
+                {"name": "--models", "description": "Refresh model catalogs"},
+                {"name": "--all", "description": "Update Pi and all installed packages"},
+                {"name": "--force", "description": "Reinstall Pi when the update includes Pi"},
+                {"name": "--self", "description": "Update Pi itself"},
+                {"name": "--extension", "description": "Update one installed package", "args": {"name": "source"}}
+            ]
+        },
+        {"name": "list", "description": "List configured packages"},
+        {
+            "name": "config",
+            "description": "Configure which package resources load",
+            "options": [
+                {"name": ["-l", "--local"], "description": "Use project settings instead of global settings"},
+                {"name": ["-a", "--approve"], "description": "Trust project-local files for this command"},
+                {"name": ["-na", "--no-approve"], "description": "Ignore trust-gated project-local files"}
+            ]
+        },
+        {
+            "name": "auth",
+            "description": "Manage provider credentials",
+            "subcommands": [
+                {
+                    "name": "login",
+                    "description": "Log in to a provider",
+                    "args": {"name": "provider"},
+                    "options": [
+                        {"name": "--api-key", "description": "Save an API key instead of account sign-in"},
+                        {"name": "--no-browser", "description": "Do not open a browser"}
+                    ]
+                },
+                {"name": "logout", "description": "Remove stored provider credentials", "args": {"name": "provider"}},
+                {
+                    "name": "check",
+                    "description": "Check credential readiness",
+                    "options": [
+                        {"name": "--provider", "args": {"name": "provider"}},
+                        {"name": "--model", "args": {"name": "model"}},
+                        {"name": "--json"},
+                        {"name": "--credentials"},
+                        {"name": "--no-refresh"}
+                    ]
+                },
+                {
+                    "name": "print-api-key",
+                    "description": "Print the resolved API key",
+                    "options": [
+                        {"name": "--provider", "args": {"name": "provider"}},
+                        {"name": "--model", "args": {"name": "model"}}
+                    ]
+                },
+                {
+                    "name": "print-bearer-token",
+                    "description": "Print a resolved OAuth bearer token",
+                    "options": [
+                        {"name": "--provider", "args": {"name": "provider"}},
+                        {"name": "--model", "args": {"name": "model"}},
+                        {"name": "--min-expiry", "args": {"name": "duration"}}
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "mcp",
+            "description": "Manage MCP servers",
+            "subcommands": [
+                {
+                    "name": "add",
+                    "description": "Add or replace an MCP server",
+                    "args": {"name": "server"},
+                    "options": [
+                        {"name": ["-l", "--local"]},
+                        {"name": "--env", "args": {"name": "KEY=VALUE"}},
+                        {"name": "--cwd", "args": {"name": "dir", "template": "folders"}},
+                        {"name": "--url", "args": {"name": "url"}},
+                        {"name": "--header", "args": {"name": "KEY=VALUE"}},
+                        {"name": "--bearer-token-env-var", "args": {"name": "NAME"}},
+                        {"name": "--oauth-client-id", "args": {"name": "id"}},
+                        {"name": "--oauth-client-secret", "args": {"name": "secret"}},
+                        {"name": "--oauth-callback-port", "args": {"name": "port"}},
+                        {"name": "--oauth-client-name", "args": {"name": "name"}},
+                        {"name": "--oauth-client-registration", "args": {"name": "mode", "suggestions": ["auto", "cimd", "dcr"]}},
+                        {"name": "--exposure", "args": {"name": "mode"}},
+                        {"name": "--description", "args": {"name": "text"}}
+                    ]
+                },
+                {"name": "remove", "description": "Remove an MCP server", "args": {"name": "server"}, "options": [{"name": ["-l", "--local"]}]},
+                {"name": "list", "description": "List MCP server state and tools", "options": [{"name": "--json"}]},
+                {"name": "login", "description": "Sign in to an OAuth MCP server", "args": {"name": "server"}, "options": [{"name": ["-l", "--local"]}, {"name": "--timeout", "args": {"name": "seconds"}}]},
+                {"name": "logout", "description": "Delete stored OAuth credentials for an MCP server", "args": {"name": "server"}, "options": [{"name": ["-l", "--local"]}]}
+            ]
+        }
+    ]
+}

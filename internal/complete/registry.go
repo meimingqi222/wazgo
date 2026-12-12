@@ -46,9 +46,22 @@ func (r *Registry) Lookup(command string) *Spec {
 	if s, ok := r.specs[command]; ok {
 		return s
 	}
+	if s, ok := r.specs[strings.ToLower(command)]; ok {
+		return s
+	}
 	data, err := specFS.ReadFile("specs/" + command + ".json")
 	if err != nil {
-		return nil
+		// PowerShell cmdlets are conventionally typed with capitals while the
+		// imported signature files use lowercase names.
+		lower := strings.ToLower(command)
+		if lower == command {
+			return nil
+		}
+		data, err = specFS.ReadFile("specs/" + lower + ".json")
+		if err != nil {
+			return nil
+		}
+		command = lower
 	}
 	s, err := parseSpec(data)
 	if err != nil {

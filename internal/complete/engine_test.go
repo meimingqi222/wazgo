@@ -4,6 +4,7 @@ import (
 	"os"
 	"path/filepath"
 	"runtime"
+	"strings"
 	"testing"
 )
 
@@ -90,6 +91,44 @@ func TestOptionalOptionValueOffersValuesAndPositionals(t *testing.T) {
 	res = engine().Complete(Request{Line: "git grep --color=a", Cwd: t.TempDir()})
 	if !containsValue(res, "--color=always") {
 		t.Fatalf("expected attached optional value completion, got %v", values(res))
+	}
+}
+
+func TestAllEmbeddedSpecsParse(t *testing.T) {
+	entries, err := specFS.ReadDir("specs")
+	if err != nil {
+		t.Fatal(err)
+	}
+	jsonCount := 0
+	for _, entry := range entries {
+		if entry.IsDir() || !strings.HasSuffix(entry.Name(), ".json") {
+			continue
+		}
+		jsonCount++
+		data, err := specFS.ReadFile("specs/" + entry.Name())
+		if err != nil {
+			t.Fatalf("read %s: %v", entry.Name(), err)
+		}
+		spec, err := parseSpec(data)
+		if err != nil {
+			t.Fatalf("parse %s: %v", entry.Name(), err)
+		}
+		if spec == nil || len(spec.Names) == 0 {
+			t.Fatalf("parse %s: missing command name", entry.Name())
+		}
+	}
+	if jsonCount < 1000 {
+		t.Fatalf("expected full imported spec set, got %d specs", jsonCount)
+	}
+}
+
+func TestPowerShellCmdletLookupIsCaseInsensitive(t *testing.T) {
+	if GlobalRegistry().Lookup("Add-AppxPackage") == nil {
+		t.Fatal("expected capitalized PowerShell cmdlet spec lookup to succeed")
+	}
+	res := engine().Complete(Request{Line: "Add-AppxPackage -Pa", Cwd: t.TempDir()})
+	if !containsValue(res, "-Path") {
+		t.Fatalf("expected PowerShell cmdlet parameter completion, got %v", values(res))
 	}
 }
 
