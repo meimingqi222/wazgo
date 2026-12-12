@@ -27,7 +27,7 @@ $global:_wazgoHook = {
                 }
             }
             try {
-                & wazgo record --cwd (Get-Location).Path --session $env:WAZGO_SESSION_ID --exit-code $exitCode -- $cmd 2>$null | Out-Null
+                $cmd | & wazgo record --cwd (Get-Location).Path --session $env:WAZGO_SESSION_ID --exit-code $exitCode 2>$null | Out-Null
             } catch {
                 # Never let prediction/history infrastructure break the user's prompt.
             }

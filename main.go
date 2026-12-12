@@ -5,6 +5,7 @@ import (
 	_ "embed"
 	"flag"
 	"fmt"
+	"io"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -114,6 +115,15 @@ func cmdRecord(args []string) error {
 		rest = rest[1:]
 	}
 	command := strings.Join(rest, " ")
+	if command == "" {
+		if st, err := os.Stdin.Stat(); err == nil && st.Mode()&os.ModeCharDevice == 0 {
+			data, err := io.ReadAll(io.LimitReader(os.Stdin, 1<<20))
+			if err != nil {
+				return err
+			}
+			command = strings.TrimRight(string(data), "\r\n")
+		}
+	}
 	if command == "" {
 		return nil
 	}
