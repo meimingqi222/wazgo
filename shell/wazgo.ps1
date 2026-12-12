@@ -18,7 +18,8 @@ $global:_wazgoHook = {
     if ($last -and $last.Id -ne $global:_wazgoLastId) {
         $global:_wazgoLastId = $last.Id
         $cmd = $last.CommandLine
-        if ($cmd -and $cmd -notmatch '^wazgo(\s|$)' -and $cmd -notmatch 'wazgo\s+init\s+(powershell|pwsh|ps1)') {
+        $isInitCommand = $cmd -match '^\s*(Invoke-Expression|iex)\s*\(\s*&?\s*wazgo\s+init\s+(powershell|pwsh|ps1)\b'
+        if ($cmd -and $cmd -notmatch '^wazgo(\s|$)' -and -not $isInitCommand) {
             $exitCode = 0
             if (-not $commandSucceeded) {
                 if ($nativeExitCode -is [int] -and $nativeExitCode -ne 0) {
