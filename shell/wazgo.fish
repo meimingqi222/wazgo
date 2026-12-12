@@ -36,10 +36,17 @@ bind \cx\cp _wazgo_fill_prediction
 # fallback completion.
 function _wazgo_complete
     set -l line (commandline --current-buffer)
-    command wazgo complete --cwd "$PWD" -- "$line" 2>/dev/null | while read -l row
+    command wazgo complete --cwd "$PWD" --shell fish -- "$line" 2>/dev/null | while read -l row
         set -l parts (string split \t -- $row)
-        if test (count $parts) -ge 3 -a -n "$parts[3]"
-            echo "$parts[1]"\t"$parts[3]"
+        set -l desc ''
+        if test (count $parts) -ge 3
+            set desc "$parts[3]"
+        end
+        if test -z "$desc"; and test (count $parts) -ge 2; and test "$parts[2]" != argument
+            set desc "$parts[2]"
+        end
+        if test -n "$parts[1]"; and test -n "$desc"
+            echo "$parts[1]"\t"$desc"
         else if test -n "$parts[1]"
             echo "$parts[1]"
         end
@@ -47,7 +54,9 @@ function _wazgo_complete
 end
 
 complete -c wazgo-fallback -f 2>/dev/null
-# Fallback for unknown commands is limited in fish; every embedded spec gets rich completions.
+# Fish ships extensive native completions for some commands. Fish may merge or
+# prefer those where they exist; wazgo supplies consistent spec completions for
+# commands without native coverage and file candidates itself (hence -f).
 for spec in __WAZGO_SPEC_COMMANDS__
     complete -c $spec -f -a '(_wazgo_complete)' 2>/dev/null
 end

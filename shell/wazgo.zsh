@@ -230,38 +230,66 @@ bindkey '^[[C' _wazgo_accept
 bindkey '^[f'  _wazgo_accept_word
 
 # --- Spec-driven completion via compsys ---
-# Pressing Tab on any command falls through to wazgo's completion engine when
-# the shell's own completer has nothing better, or use Ctrl-X Ctrl-W to force it.
+# wazgo owns completion for commands it has specs for, so Tab gets the same
+# candidates/descriptions across shells instead of depending on whether the
+# user has a native zsh completion installed. Set WAZGO_ZSH_COMPDEF=0 before
+# loading this file to keep existing compdefs and use only Ctrl-X Ctrl-W.
+typeset -a _WAZGO_SPEC_COMMANDS
+_WAZGO_SPEC_COMMANDS=(
+__WAZGO_SPEC_COMMANDS__
+)
+
+if (( ! ${+functions[compdef]} )); then
+    autoload -Uz compinit
+    compinit -i
+fi
+
+# Enable zsh's selectable menu when the user has not already configured one.
+# Set WAZGO_ZSH_MENU=0 before loading this file to leave completion UI alone.
+if [[ "${WAZGO_ZSH_MENU:-1}" != "0" ]]; then
+    zmodload -i zsh/complist 2>/dev/null
+    # In menu-select mode Ctrl+C otherwise only dismisses the menu on some
+    # zsh versions, leaving the highlighted candidate inserted. Make it abort
+    # the completion and restore the original buffer, consistent with Ctrl+G.
+    bindkey -M menuselect '^C' send-break 2>/dev/null
+    typeset -a _wazgo_existing_menu
+    zstyle -g _wazgo_existing_menu ':completion:*' menu 2>/dev/null
+    if (( ${#_wazgo_existing_menu[@]} == 0 )); then
+        zstyle ':completion:*' menu yes select=2
+    fi
+fi
 
 _wazgo_complete() {
-    local -a items
-    local line="$BUFFER"
+    local line="$LBUFFER"
     local raw
-    raw=$(command wazgo complete --cwd "$PWD" -- "$line" 2>/dev/null)
+    raw=$(command wazgo complete --cwd "$PWD" --shell zsh -- "$line" 2>/dev/null)
     [[ -z "$raw" ]] && return 1
 
-    local -a values descriptions
-    local v t d
+    local -a items
+    local v t d label escaped
     while IFS=$'\t' read -r v t d; do
         [[ -z "$v" ]] && continue
-        values+=("$v")
-        if [[ -n "$d" ]]; then
-            items+=("$v:$d")
+        label="$d"
+        if [[ -z "$label" && -n "$t" && "$t" != "argument" ]]; then
+            label="$t"
+        fi
+        # _describe separates candidate from description at the first unescaped colon.
+        escaped="${v//:/\\:}"
+        if [[ -n "$label" ]]; then
+            items+=("$escaped:$label")
         else
-            items+=("$v")
+            items+=("$escaped")
         fi
     done <<< "$raw"
 
     (( ${#items[@]} )) || return 1
-    # Replace only the current word.
-    local prefix="${LBUFFER##* }"
-    if [[ "$LBUFFER" == *[[:space:]] || -z "$LBUFFER" ]]; then
-        prefix=""
-    fi
-    compadd -Q -d descriptions -- "${items[@]}" 2>/dev/null && return 0
-    compadd -Q -- "${values[@]}"
+    _describe -t wazgo-values -V 'wazgo completion' items
 }
 
-# Bind Ctrl-X Ctrl-W to force wazgo completion.
+if [[ "${WAZGO_ZSH_COMPDEF:-1}" != "0" ]]; then
+    compdef _wazgo_complete "${_WAZGO_SPEC_COMMANDS[@]}" 2>/dev/null
+fi
+
+# Ctrl-X Ctrl-W forces wazgo completion even when compdef registration is disabled.
 zle -C wazgo-complete complete-word _wazgo_complete
 bindkey '^X^W' wazgo-complete

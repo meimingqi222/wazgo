@@ -36,6 +36,18 @@ bind -x '"\C-@": _wazgo_fill_prediction' 2>/dev/null || bind -x '"\C-x\C-p": _wa
 bind -x '"\C-x\C-p": _wazgo_fill_prediction'
 
 # --- Spec-driven completion ---
+# Bash/Readline cannot render per-candidate descriptions separately from the
+# inserted text. These settings are the closest native UX: show ambiguous
+# candidates immediately and mark/color file types in the list. Set
+# WAZGO_BASH_READLINE=0 before loading this file to leave Readline settings unchanged.
+if [[ "${WAZGO_BASH_READLINE:-1}" != "0" ]]; then
+    bind 'set show-all-if-ambiguous on' 2>/dev/null
+    bind 'set visible-stats on' 2>/dev/null
+    bind 'set mark-directories on' 2>/dev/null
+    bind 'set mark-symlinked-directories on' 2>/dev/null
+    bind 'set colored-stats on' 2>/dev/null
+fi
+
 # Bash invokes wazgo for programmable completion of every command via completion -D.
 _wazgo_complete_handler() {
     local line="${COMP_LINE:0:COMP_POINT}"

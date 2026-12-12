@@ -1,0 +1,6 @@
+# POSIX shell and fish init files are embedded into the Go binary verbatim;
+# keep them LF-only even when contributors build from a Windows checkout.
+shell/*.bash text eol=lf
+shell/*.zsh text eol=lf
+shell/*.fish text eol=lf
+scripts/install.sh text eol=lf

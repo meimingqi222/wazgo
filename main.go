@@ -87,7 +87,7 @@ func cmdInit(args []string) error {
 	}
 	switch args[0] {
 	case "zsh":
-		fmt.Print(zshInit)
+		fmt.Print(strings.Replace(zshInit, "__WAZGO_SPEC_COMMANDS__", strings.Join(complete.GlobalRegistry().SpecNames(), "\n"), 1))
 	case "bash":
 		fmt.Print(bashInit)
 	case "fish":
