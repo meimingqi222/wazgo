@@ -10,10 +10,18 @@ if (-not $env:WAZGO_SESSION_ID) {
 # command. Record synchronously there: wazgo's local write is only a few
 # milliseconds, and deferring it races with the next prompt's prediction.
 $global:_wazgoLastId = 0
+$global:_wazgoLastError = if ($global:Error.Count -gt 0) { $global:Error[0] } else { $null }
 $global:_wazgoHook = {
     $commandSucceeded = $?
     $hadNativeExitCode = Test-Path variable:global:LASTEXITCODE
     $nativeExitCode = $global:LASTEXITCODE
+    $latestError = if ($global:Error.Count -gt 0) { $global:Error[0] } else { $null }
+    $hasNewErrorRecord = $null -ne $latestError -and -not [object]::ReferenceEquals($latestError, $global:_wazgoLastError)
+    $isReadLineArtifact = $hasNewErrorRecord -and
+        $latestError.ScriptStackTrace -like 'at PSConsoleHostReadLine*' -and
+        $latestError.InvocationInfo.Line -match 'PSConsoleReadLine.*ReadLine'
+    $hasNewPowerShellError = $hasNewErrorRecord -and -not $isReadLineArtifact
+    $isNativeError = $hasNewPowerShellError -and $latestError.FullyQualifiedErrorId -like 'NativeCommandError*'
     $last = Get-History -Count 1
     if ($last -and $last.Id -ne $global:_wazgoLastId) {
         $global:_wazgoLastId = $last.Id
@@ -22,7 +30,9 @@ $global:_wazgoHook = {
         if ($cmd -and $cmd -notmatch '^wazgo(\s|$)' -and -not $isInitCommand) {
             $exitCode = 0
             if (-not $commandSucceeded) {
-                if ($nativeExitCode -is [int] -and $nativeExitCode -ne 0) {
+                if ($hasNewPowerShellError -and -not $isNativeError) {
+                    $exitCode = 1
+                } elseif ($nativeExitCode -is [int] -and $nativeExitCode -ne 0) {
                     $exitCode = $nativeExitCode
                 } else {
                     $exitCode = 1
@@ -46,6 +56,7 @@ $global:_wazgoHook = {
             }
         }
     }
+    $global:_wazgoLastError = $latestError
 }
 
 if (-not $global:_wazgoOriginalPrompt) {
