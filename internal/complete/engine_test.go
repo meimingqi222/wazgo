@@ -44,6 +44,13 @@ func TestCompleteGitSubcommands(t *testing.T) {
 	}
 }
 
+func TestCompleteGitOptionValueAfterEquals(t *testing.T) {
+	res := engine().Complete(Request{Line: "git log --pretty=fu", Cwd: t.TempDir()})
+	if len(res) == 0 || res[0].Value != "--pretty=full" {
+		t.Fatalf("expected --pretty=full, got %v", values(res))
+	}
+}
+
 func TestCompleteGitOptions(t *testing.T) {
 	res := engine().Complete(Request{Line: "git commit --a", Cwd: t.TempDir()})
 	if !containsValue(res, "--amend") && !containsValue(res, "--all") {

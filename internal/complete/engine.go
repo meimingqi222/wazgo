@@ -166,6 +166,23 @@ func (e *Engine) argumentSuggestions(completed []string, trailingSpace bool, que
 		return argValueSuggestions(&st.pendingOpt.Args[0], query, req)
 	}
 
+	// `--option=value` keeps the option and its partial value in the token
+	// being completed. Expand the value, then re-attach the option prefix so
+	// shell replacement of the whole token remains correct.
+	if !trailingSpace {
+		if idx := strings.IndexByte(query, '='); idx > 0 && strings.HasPrefix(query, "-") {
+			if opt := findOption(st.spec, query[:idx]); opt != nil && len(opt.Args) > 0 {
+				prefix := query[:idx+1]
+				valueQuery := query[idx+1:]
+				values := argValueSuggestions(&opt.Args[0], valueQuery, req)
+				for i := range values {
+					values[i].Value = prefix + values[i].Value
+				}
+				return values
+			}
+		}
+	}
+
 	var out []Suggestion
 
 	// Cursor is on a new or partial positional/flag token.
