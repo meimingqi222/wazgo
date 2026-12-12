@@ -93,6 +93,25 @@ func TestOptionalOptionValueOffersValuesAndPositionals(t *testing.T) {
 	}
 }
 
+func TestFreeformOptionalFlagDoesNotSwallowPositional(t *testing.T) {
+	reg := &Registry{specs: map[string]*Spec{}, names: []string{"testcmd"}}
+	reg.specs["testcmd"] = &Spec{
+		Names:   []string{"testcmd"},
+		Options: []Opt{{Names: []string{"--lease"}, Args: []Arg{{Name: "lease", IsOptional: true}}}},
+		Args: []Arg{
+			{Name: "remote", Suggestions: []StaticSuggestion{{Name: "origin"}}},
+			{Name: "refspec", Suggestions: []StaticSuggestion{{Name: "main"}}},
+		},
+	}
+	res := NewEngine(reg).Complete(Request{Line: "testcmd --lease origin ", Cwd: t.TempDir()})
+	if !containsValue(res, "main") {
+		t.Fatalf("expected refspec completion after remote positional, got %v", values(res))
+	}
+	if containsValue(res, "origin") {
+		t.Fatalf("free-form optional value should not consume origin, got %v", values(res))
+	}
+}
+
 func TestBareOptionalFlagDoesNotSwallowFollowingFlag(t *testing.T) {
 	reg := &Registry{specs: map[string]*Spec{}, names: []string{"testcmd"}}
 	reg.specs["testcmd"] = &Spec{

@@ -281,10 +281,10 @@ func completedValueMatches(opt *Opt, token string) bool {
 	}
 	suggestions := opt.Args[0].Suggestions
 	if len(suggestions) == 0 {
-		// Dynamic and free-form values cannot be distinguished from positionals;
-		// treating the word as the value is the safer parse once the user has
-		// already typed it.
-		return true
+		// Free-form optional values are normally attached (`--flag=value`).
+		// Without declared values there is no evidence this separate word was
+		// intended as the value, so keep it available for positional parsing.
+		return false
 	}
 	for _, suggestion := range suggestions {
 		if suggestion.Name == token {
