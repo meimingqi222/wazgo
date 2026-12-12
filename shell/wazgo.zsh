@@ -9,6 +9,7 @@ typeset -g _WAZGO_LAST_CMD=""
 
 _wazgo_preexec() {
     _WAZGO_LAST_CMD="$1"
+    _wazgo_close_pred_fd
 }
 
 _wazgo_precmd() {
@@ -26,12 +27,69 @@ _wazgo_precmd() {
         command wazgo record --cwd "$PWD" --session "$WAZGO_SESSION_ID" --exit-code "$exit_code" -- "$_WAZGO_LAST_CMD" &>/dev/null
         _WAZGO_LAST_CMD=""
     fi
+    _wazgo_start_async_predict
     _WAZGO_SHOW_PROACTIVE=1
 }
 
 autoload -Uz add-zsh-hook
 add-zsh-hook preexec _wazgo_preexec
 add-zsh-hook precmd _wazgo_precmd
+
+# --- Async prediction prefetch ---
+# precmd launches `wazgo predict` in the background with stdout on an fd
+# registered with zle -F. While the user reads the fresh empty prompt the
+# local tiers answer in ~10ms and even an LLM round-trip (~500ms) usually
+# finishes before the first keystroke. The handler fires mid-editing and
+# paints the ghost text live, so prediction latency never blocks the prompt.
+typeset -g _WAZGO_PRED_FD=""
+typeset -g _WAZGO_PRED_REGISTERED=""
+typeset -g _WAZGO_ASYNC_PREDICTION=""
+
+# zle -F only works inside a zle widget; calling it from precmd/preexec
+# outright crashes zsh. So the fd lifecycle is split: precmd opens the
+# process-substitution fd (plain shell, safe), and zle-line-init — always a
+# widget — registers the handler.
+_wazgo_close_pred_fd() {
+    if [[ -n "$_WAZGO_PRED_FD" ]]; then
+        # Native zsh close: eval "exec N<&-" inside a zle widget kills the shell.
+        exec {_WAZGO_PRED_FD}<&- 2>/dev/null
+        _WAZGO_PRED_FD=""
+        _WAZGO_PRED_REGISTERED=""
+    fi
+}
+
+_wazgo_start_async_predict() {
+    _wazgo_close_pred_fd
+    _WAZGO_ASYNC_PREDICTION=""
+    local fd
+    exec {fd}< <(command wazgo predict --cwd "$PWD" --session "$WAZGO_SESSION_ID" 2>/dev/null)
+    _WAZGO_PRED_FD=$fd
+    _WAZGO_PRED_REGISTERED=""
+}
+
+_wazgo_register_pred_fd() {
+    if [[ -n "$_WAZGO_PRED_FD" && -z "$_WAZGO_PRED_REGISTERED" ]]; then
+        zle -F "$_WAZGO_PRED_FD" _wazgo_prediction_ready 2>/dev/null && _WAZGO_PRED_REGISTERED=1
+    fi
+}
+
+_wazgo_prediction_ready() {
+    local fd=$1
+    zle -F "$fd" 2>/dev/null
+    local pred=""
+    IFS= read -r pred <&$fd 2>/dev/null
+    exec {fd}<&- 2>/dev/null
+    [[ "$fd" == "$_WAZGO_PRED_FD" ]] && _WAZGO_PRED_FD=""
+    [[ -z "$pred" ]] && return
+    _WAZGO_ASYNC_PREDICTION="$pred"
+    # Paint only if the user is still sitting at an empty buffer.
+    if [[ -z "${BUFFER// /}" && -z "$POSTDISPLAY" ]]; then
+        _WAZGO_SUGGESTION="$pred"
+        POSTDISPLAY="$pred"
+        region_highlight+=("0 ${#pred} fg=#6c6c6c")
+        zle -R 2>/dev/null
+    fi
+}
 
 # --- Ghost text prediction via ZLE ---
 typeset -g _WAZGO_SUGGESTION=""
@@ -48,8 +106,13 @@ _wazgo_suggest() {
     local prediction
 
     if [[ -z "${buf// /}" ]]; then
-        # Empty buffer: proactive prediction (includes LLM tier when configured)
-        prediction=$(command wazgo predict --cwd "$PWD" --session "$WAZGO_SESSION_ID" 2>/dev/null)
+        # Empty buffer: instant local-tier prediction synchronously; the LLM
+        # tier never blocks here because the async prefetch started in precmd
+        # repaints the ghost text via zle -F when it lands.
+        prediction="$_WAZGO_ASYNC_PREDICTION"
+        if [[ -z "$prediction" ]]; then
+            prediction=$(command wazgo predict --cwd "$PWD" --session "$WAZGO_SESSION_ID" --fast 2>/dev/null)
+        fi
     elif (( ${#buf} >= _WAZGO_MIN_CHARS )); then
         # Fast local prediction only — no network calls while typing
         prediction=$(command wazgo predict --cwd "$PWD" --session "$WAZGO_SESSION_ID" --prefix "$buf" --fast 2>/dev/null)
@@ -90,6 +153,7 @@ if (( ${+functions[zle-line-init]} )); then
     functions[_wazgo_original_line_init]=$functions[zle-line-init]
     _wazgo_line_init() {
         _wazgo_original_line_init "$@"
+        _wazgo_register_pred_fd
         if [[ -n "$_WAZGO_SHOW_PROACTIVE" ]]; then
             _WAZGO_SHOW_PROACTIVE=""
             _wazgo_suggest
@@ -97,6 +161,7 @@ if (( ${+functions[zle-line-init]} )); then
     }
 else
     _wazgo_line_init() {
+        _wazgo_register_pred_fd
         if [[ -n "$_WAZGO_SHOW_PROACTIVE" ]]; then
             _WAZGO_SHOW_PROACTIVE=""
             _wazgo_suggest

@@ -42,7 +42,7 @@ func ConfigFromEnv() *Provider {
 		return &Provider{Kind: "openai", BaseURL: base, Model: envOr("OPENAI_MODEL", "gpt-4o-mini"), APIKey: key}
 	}
 	if key := os.Getenv("DEEPSEEK_API_KEY"); key != "" {
-		return &Provider{Kind: "openai", BaseURL: "https://api.deepseek.com/v1", Model: "deepseek-chat", APIKey: key}
+		return &Provider{Kind: "openai", BaseURL: "https://api.deepseek.com/v1", Model: envOr("DEEPSEEK_MODEL", "deepseek-chat"), APIKey: key}
 	}
 	if key := os.Getenv("ANTHROPIC_API_KEY"); key != "" {
 		return &Provider{Kind: "anthropic", BaseURL: "https://api.anthropic.com", Model: "claude-sonnet-4-5", APIKey: key}
