@@ -20,6 +20,11 @@ func init() {
 	registerGenerator(msbuildTargets, "msbuild_targets")
 }
 
+func cleanWSLLine(line string) string {
+	line = strings.ReplaceAll(line, "\x00", "")
+	return strings.TrimSpace(line)
+}
+
 func wslDistributions(cwd string) []Suggestion {
 	out := cachedGlobalCommand(time.Minute, cwd, "wsl", "--list", "--quiet")
 	var res []Suggestion
