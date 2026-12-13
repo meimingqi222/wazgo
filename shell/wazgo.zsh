@@ -113,18 +113,31 @@ _wazgo_server_stop() {
     _WAZGO_SRV_READY=""
 }
 
+_wazgo_disown_pid() {
+    local pid="$1" job
+    zmodload -i zsh/parameter 2>/dev/null || return 1
+    for job in ${(k)jobstates}; do
+        if [[ "${jobstates[$job]}" == *":$pid="* ]]; then
+            disown "%$job" 2>/dev/null
+            return 0
+        fi
+    done
+    return 1
+}
+
 _wazgo_server_start() {
     [[ "${WAZGO_ZSH_SERVER:-1}" == "0" ]] && return 1
     [[ -n "$_WAZGO_SRV_IN" && -n "$_WAZGO_SRV_OUT" ]] && return 0
     _wazgo_server_stop
     setopt local_options no_monitor no_notify
     coproc command wazgo complete-server --shell zsh 2>/dev/null || return 1
-    disown 2>/dev/null
+    local server_pid=$!
+    _wazgo_disown_pid "$server_pid"
     local in_fd out_fd
     exec {out_fd}>&p {in_fd}<&p 2>/dev/null || return 1
     # Detach zsh's shared coproc slot immediately so user coproc commands stay free.
     # Disown both coproc jobs; otherwise zsh prints done/broken-pipe noise at the prompt.
-    coproc : 2>/dev/null && disown 2>/dev/null
+    coproc : 2>/dev/null && _wazgo_disown_pid $!
     _WAZGO_SRV_OUT="$out_fd"
     _WAZGO_SRV_IN="$in_fd"
     _WAZGO_SRV_READY=""

@@ -82,7 +82,8 @@ func TestCmdInitZshServerIntegrationGuards(t *testing.T) {
 	})
 	for _, want := range []string{
 		"_wazgo_server_start 2>/dev/null || true",
-		"coproc : 2>/dev/null && disown 2>/dev/null",
+		"_wazgo_disown_pid \"$server_pid\"",
+		"coproc : 2>/dev/null && _wazgo_disown_pid $!",
 		"timeout=1.0",
 		"${(@ps:$_WAZGO_RS:)_WAZGO_SRV_REPLY}",
 	} {
