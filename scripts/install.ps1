@@ -87,6 +87,16 @@ try {
         throw "installed binary failed to run: $exe"
     }
 
+    # Generate the shell integration once at install time. Dot-sourcing this
+    # file avoids launching the 40+ MB wazgo executable merely to print a
+    # static init script every time PowerShell starts.
+    $initScript = Join-Path $InstallDir 'wazgo-init.ps1'
+    $initOutput = (& $exe init powershell --extract-dir $InstallDir | Out-String)
+    if ($LASTEXITCODE -ne 0 -or [string]::IsNullOrWhiteSpace($initOutput)) {
+        throw "installed binary failed to generate PowerShell integration: $exe"
+    }
+    [System.IO.File]::WriteAllText($initScript, $initOutput, (New-Object System.Text.UTF8Encoding -ArgumentList $false))
+
     if (-not $NoPath) {
         $userPath = [Environment]::GetEnvironmentVariable('Path', 'User')
         $parts = @()
@@ -115,22 +125,39 @@ try {
             if (Test-Path $ProfilePath) {
                 $existing = Get-Content -LiteralPath $ProfilePath -Raw -ErrorAction SilentlyContinue
             }
+
+            $escapedInitScript = $initScript.Replace("'", "''")
+            $blockLines = @(
+                '# >>> wazgo >>>',
+                '$wazgoInitScript = ' + "'" + $escapedInitScript + "'",
+                'if (Test-Path -LiteralPath $wazgoInitScript -PathType Leaf) {',
+                '    . $wazgoInitScript',
+                '} elseif (Get-Command wazgo -ErrorAction SilentlyContinue) {',
+                '    Invoke-Expression (& wazgo init powershell | Out-String)',
+                '}',
+                '# <<< wazgo <<<'
+            )
+            $block = ($blockLines -join "`n")
+
             if ($existing -and $existing -like '*# >>> wazgo >>>*') {
-                return $false
+                $backup = "$ProfilePath.bak-wazgo-$(Get-Date -Format yyyyMMddHHmmss)"
+                Copy-Item -LiteralPath $ProfilePath -Destination $backup
+                # Regex replacement treats $ sequences specially; doubling them
+                # preserves the literal PowerShell variables in the profile.
+                $replacement = $block.Replace('$', '$$')
+                $updated = [regex]::Replace(
+                    $existing,
+                    '(?s)# >>> wazgo >>>.*?# <<< wazgo <<<',
+                    $replacement)
+                [System.IO.File]::WriteAllText($ProfilePath, $updated, (New-Object System.Text.UTF8Encoding -ArgumentList $false))
+                return $true
             }
+
             if ((Test-Path $ProfilePath) -and $existing) {
                 $backup = "$ProfilePath.bak-wazgo-$(Get-Date -Format yyyyMMddHHmmss)"
                 Copy-Item -LiteralPath $ProfilePath -Destination $backup
             }
-            $block = @'
-
-# >>> wazgo >>>
-if (Get-Command wazgo -ErrorAction SilentlyContinue) {
-    Invoke-Expression (& wazgo init powershell | Out-String)
-}
-# <<< wazgo <<<
-'@
-            Add-Content -LiteralPath $ProfilePath -Value $block -Encoding UTF8
+            Add-Content -LiteralPath $ProfilePath -Value ("`n" + $block + "`n") -Encoding UTF8
             return $true
         }
 

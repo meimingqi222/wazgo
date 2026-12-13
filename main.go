@@ -37,6 +37,9 @@ var powershellInit string
 //go:embed shell/wazgo-predictor.cs
 var powershellPredictorSource string
 
+//go:embed shell/wazgo-popup.ps1
+var powershellPopupSource string
+
 func main() {
 	if len(os.Args) < 2 {
 		usage()
@@ -79,7 +82,7 @@ func usage() {
 	fmt.Println(`wazgo — Warp-style prediction and completion for any terminal
 
 Usage:
-  wazgo init <zsh|bash|fish|powershell>   print shell integration script
+  wazgo init <zsh|bash|fish|powershell> [--extract-dir D]   print shell integration script
   wazgo session-id                        print a new session id
   wazgo record --cwd D --session S --exit-code N -- <command>
   wazgo predict --cwd D --session S [--prefix P] [--fast]
@@ -92,6 +95,13 @@ func cmdInit(args []string) error {
 	if len(args) < 1 {
 		return fmt.Errorf("init requires a shell name")
 	}
+	extractDir := ""
+	for i := 1; i < len(args); i++ {
+		if args[i] == "--extract-dir" && i+1 < len(args) {
+			extractDir = args[i+1]
+			i++
+		}
+	}
 	switch args[0] {
 	case "zsh":
 		fmt.Print(strings.Replace(zshInit, "__WAZGO_SPEC_COMMANDS__", strings.Join(complete.GlobalRegistry().SpecNames(), "\n"), 1))
@@ -101,12 +111,34 @@ func cmdInit(args []string) error {
 		fmt.Print(strings.Replace(fishInit, "__WAZGO_SPEC_COMMANDS__", strings.Join(complete.GlobalRegistry().SpecNames(), " "), 1))
 	case "powershell", "pwsh", "ps1":
 		init := strings.Replace(powershellInit, "__WAZGO_SPEC_COMMANDS__", powershellSpecCommandList(), 1)
-		init = strings.Replace(init, "__WAZGO_PREDICTOR_CS_B64__", base64.StdEncoding.EncodeToString([]byte(powershellPredictorSource)), 1)
+		popupLoader := "[System.Text.Encoding]::UTF8.GetString([System.Convert]::FromBase64String('" + base64.StdEncoding.EncodeToString([]byte(powershellPopupSource)) + "'))"
+		predictorBytesLoader := "[System.Convert]::FromBase64String('" + base64.StdEncoding.EncodeToString([]byte(powershellPredictorSource)) + "')"
+		if extractDir != "" {
+			if err := os.MkdirAll(extractDir, 0o755); err != nil {
+				return err
+			}
+			popupPath := filepath.Join(extractDir, "wazgo-popup.ps1")
+			predictorPath := filepath.Join(extractDir, "wazgo-predictor.cs")
+			if err := os.WriteFile(popupPath, []byte(powershellPopupSource), 0o644); err != nil {
+				return err
+			}
+			if err := os.WriteFile(predictorPath, []byte(powershellPredictorSource), 0o644); err != nil {
+				return err
+			}
+			popupLoader = "[System.IO.File]::ReadAllText('" + powershellSingleQuote(popupPath) + "', [System.Text.Encoding]::UTF8)"
+			predictorBytesLoader = "[System.IO.File]::ReadAllBytes('" + powershellSingleQuote(predictorPath) + "')"
+		}
+		init = strings.Replace(init, "__WAZGO_POPUP_SOURCE_LOADER__", popupLoader, 1)
+		init = strings.Replace(init, "__WAZGO_PREDICTOR_BYTES_LOADER__", predictorBytesLoader, 1)
 		fmt.Print(init)
 	default:
 		return fmt.Errorf("unsupported shell: %s", args[0])
 	}
 	return nil
+}
+
+func powershellSingleQuote(value string) string {
+	return strings.ReplaceAll(value, "'", "''")
 }
 
 func powershellSpecCommandList() string {
