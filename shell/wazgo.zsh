@@ -130,14 +130,23 @@ _wazgo_server_start() {
     [[ -n "$_WAZGO_SRV_IN" && -n "$_WAZGO_SRV_OUT" ]] && return 0
     _wazgo_server_stop
     setopt local_options no_monitor no_notify
-    coproc command wazgo complete-server --shell zsh 2>/dev/null || return 1
+    local dir
+    dir=$(command mktemp -d "${TMPDIR:-/tmp}/wazgo-server.XXXXXX" 2>/dev/null) || return 1
+    command mkfifo "$dir/in" "$dir/out" 2>/dev/null || { command rm -rf "$dir" 2>/dev/null; return 1; }
+    # FIFOs give the server a private bidirectional channel without occupying
+    # zsh's single coproc slot, which remains available for user commands.
+    command wazgo complete-server --shell zsh <"$dir/in" >"$dir/out" 2>/dev/null &
     local server_pid=$!
     _wazgo_disown_pid "$server_pid"
     local in_fd out_fd
-    exec {out_fd}>&p {in_fd}<&p 2>/dev/null || return 1
-    # Detach zsh's shared coproc slot immediately so user coproc commands stay free.
-    # Disown both coproc jobs; otherwise zsh prints done/broken-pipe noise at the prompt.
-    coproc : 2>/dev/null && _wazgo_disown_pid $!
+    if ! exec {out_fd}>"$dir/in" {in_fd}<"$dir/out" 2>/dev/null; then
+        kill "$server_pid" 2>/dev/null
+        command rm -rf "$dir" 2>/dev/null
+        return 1
+    fi
+    # The open descriptors keep both FIFOs alive after their directory entries
+    # are removed, so no other process can attach to the private channel.
+    command rm -rf "$dir" 2>/dev/null
     _WAZGO_SRV_OUT="$out_fd"
     _WAZGO_SRV_IN="$in_fd"
     _WAZGO_SRV_READY=""
