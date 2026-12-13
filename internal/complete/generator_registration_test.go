@@ -21,11 +21,31 @@ func collectSpecGenerators(spec *Spec, out map[string]bool) {
 }
 
 func TestGeneratorRegistrationsAreCompleteAndNonNil(t *testing.T) {
-	if len(builtinRequestGenerators) != 26 {
-		t.Fatalf("request generator registration count = %d, want 26", len(builtinRequestGenerators))
+	if len(builtinRequestGenerators) < 16 {
+		t.Fatalf("request generator registration count = %d, want at least 16", len(builtinRequestGenerators))
 	}
-	if len(builtinGenerators) != 161 {
-		t.Fatalf("generator registration count = %d, want 161", len(builtinGenerators))
+	if len(builtinGenerators) < 161 {
+		t.Fatalf("generator registration count = %d, want at least 161", len(builtinGenerators))
+	}
+	scopedCount := 0
+	for cmd, byName := range scopedGenerators {
+		for name, fn := range byName {
+			if fn == nil {
+				t.Fatalf("scoped generator %s:%q is nil", cmd, name)
+			}
+			scopedCount++
+		}
+	}
+	for cmd, byName := range scopedRequestGenerators {
+		for name, fn := range byName {
+			if fn == nil {
+				t.Fatalf("scoped request generator %s:%q is nil", cmd, name)
+			}
+			scopedCount++
+		}
+	}
+	if scopedCount < 20 {
+		t.Fatalf("scoped generator registration count = %d, want at least 20", scopedCount)
 	}
 	for name, fn := range builtinRequestGenerators {
 		if fn == nil {
@@ -48,11 +68,11 @@ func TestImplementedGeneratorCoverageDoesNotRegress(t *testing.T) {
 	}
 	implemented := 0
 	for name := range referenced {
-		if builtinGenerators[name] != nil || builtinRequestGenerators[name] != nil {
+		if hasRegisteredGenerator(name) {
 			implemented++
 		}
 	}
-	if implemented < 174 {
-		t.Fatalf("implemented referenced generators = %d, want at least 174", implemented)
+	if implemented < 175 {
+		t.Fatalf("implemented referenced generators = %d, want at least 175", implemented)
 	}
 }

@@ -11,6 +11,7 @@ func init() {
 
 func init() {
 	registerGenerator(brewFormulae, "formulae_generator")
+	registerGenerator(brewOutdatedFormulae, "outdated_formula_generator")
 	registerGenerator(brewServices, "services")
 	registerGenerator(dpkgPackages, "list_prefix")
 	registerGenerator(pipPackages, "list_packages", "pip_installed_packages")
@@ -27,6 +28,14 @@ var brewFormulae = commandOutputGenerator(commandOutputSpec{
 	command:     "brew",
 	args:        []string{"list", "-1"},
 	cacheTTL:    5 * time.Minute,
+	globalCache: true,
+})
+
+var brewOutdatedFormulae = commandOutputGenerator(commandOutputSpec{
+	description: "outdated formula",
+	command:     "brew",
+	args:        []string{"outdated", "--quiet"},
+	cacheTTL:    2 * time.Minute,
 	globalCache: true,
 })
 

@@ -1,6 +1,8 @@
 package complete
 
 import (
+	"archive/zip"
+	"bytes"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -96,30 +98,130 @@ func TestOptionalOptionValueOffersValuesAndPositionals(t *testing.T) {
 }
 
 func TestAllEmbeddedSpecsParse(t *testing.T) {
-	entries, err := specFS.ReadDir("specs")
+	zr, err := zip.NewReader(bytes.NewReader(specsZip), int64(len(specsZip)))
 	if err != nil {
 		t.Fatal(err)
 	}
 	jsonCount := 0
-	for _, entry := range entries {
-		if entry.IsDir() || !strings.HasSuffix(entry.Name(), ".json") {
+	for _, f := range zr.File {
+		if !strings.HasSuffix(f.Name, ".json") {
 			continue
 		}
 		jsonCount++
-		data, err := specFS.ReadFile("specs/" + entry.Name())
+		data, err := readZipFile(f)
 		if err != nil {
-			t.Fatalf("read %s: %v", entry.Name(), err)
+			t.Fatalf("read %s: %v", f.Name, err)
 		}
 		spec, err := parseSpec(data)
 		if err != nil {
-			t.Fatalf("parse %s: %v", entry.Name(), err)
+			t.Fatalf("parse %s: %v", f.Name, err)
 		}
 		if spec == nil || len(spec.Names) == 0 {
-			t.Fatalf("parse %s: missing command name", entry.Name())
+			t.Fatalf("parse %s: missing command name", f.Name)
 		}
 	}
 	if jsonCount < 1000 {
 		t.Fatalf("expected full imported spec set, got %d specs", jsonCount)
+	}
+}
+
+func TestSpecsZipMatchesSourceDir(t *testing.T) {
+	entries, err := os.ReadDir("specs")
+	if err != nil {
+		t.Fatal(err)
+	}
+	src := map[string][]byte{}
+	for _, entry := range entries {
+		if entry.IsDir() || !strings.HasSuffix(entry.Name(), ".json") {
+			continue
+		}
+		data, err := os.ReadFile(filepath.Join("specs", entry.Name()))
+		if err != nil {
+			t.Fatalf("read specs/%s: %v", entry.Name(), err)
+		}
+		src[entry.Name()] = data
+	}
+	zr, err := zip.NewReader(bytes.NewReader(specsZip), int64(len(specsZip)))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(zr.File) != len(src) {
+		t.Fatalf("specs.zip has %d entries, specs/ has %d json files; run `go generate ./internal/complete`", len(zr.File), len(src))
+	}
+	for _, f := range zr.File {
+		want, ok := src[f.Name]
+		if !ok {
+			t.Fatalf("unexpected entry %s in specs.zip; run `go generate ./internal/complete`", f.Name)
+		}
+		got, err := readZipFile(f)
+		if err != nil {
+			t.Fatalf("read zip entry %s: %v", f.Name, err)
+		}
+		if !bytes.Equal(got, want) {
+			t.Fatalf("specs.zip entry %s differs from specs/%s; run `go generate ./internal/complete`", f.Name, f.Name)
+		}
+	}
+}
+
+func TestExternalSpecDirOverridesAndAddsSpecs(t *testing.T) {
+	dir := t.TempDir()
+	customSpec := `{"name":"myinternalcli","description":"Internal tool","subcommands":[{"name":"deploy","description":"Deploy service"}]}`
+	if err := os.WriteFile(filepath.Join(dir, "myinternalcli.json"), []byte(customSpec), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	overrideGit := `{"name":"git","description":"Overridden git","subcommands":[{"name":"custom-sub","description":"Custom"}]}`
+	if err := os.WriteFile(filepath.Join(dir, "git.json"), []byte(overrideGit), 0o644); err != nil {
+		t.Fatal(err)
+	}
+
+	reg := NewRegistryWithDirs(dir)
+	eng := NewEngine(reg)
+
+	res := eng.Complete(Request{Line: "myinternalcli de", Cwd: dir})
+	if !containsValue(res, "deploy") {
+		t.Fatalf("expected external spec subcommand deploy, got %v", values(res))
+	}
+	res = eng.Complete(Request{Line: "git cust", Cwd: dir})
+	if !containsValue(res, "custom-sub") {
+		t.Fatalf("expected overridden git subcommand custom-sub, got %v", values(res))
+	}
+}
+
+func TestNestedIsCommandCompletionDelegatesRecursivelyAndKeepsExtraCommands(t *testing.T) {
+	eng := engine()
+	eng.ExtraCommandProvider = func() []string { return []string{"mycustombin"} }
+
+	res := eng.Complete(Request{Line: "sudo mycustom", Cwd: t.TempDir()})
+	if !containsValue(res, "mycustombin") {
+		t.Fatalf("expected ExtraCommandProvider command after sudo, got %v", values(res))
+	}
+
+	res = eng.Complete(Request{Line: "sudo git che", Cwd: t.TempDir()})
+	if len(res) == 0 || res[0].Value != "checkout" {
+		t.Fatalf("expected recursive nested git subcommand completion after sudo, got %v", values(res))
+	}
+
+	res = eng.Complete(Request{Line: "uv run git che", Cwd: t.TempDir()})
+	if len(res) == 0 || res[0].Value != "checkout" {
+		t.Fatalf("expected recursive nested completion after uv run, got %v", values(res))
+	}
+}
+
+func TestEngineExtraGeneratorsOverrideBuiltin(t *testing.T) {
+	reg := &Registry{specs: map[string]*Spec{}, names: []string{"demo"}}
+	reg.specs["demo"] = &Spec{
+		Names: []string{"demo"},
+		Args:  []Arg{{Name: "target", Generators: []string{"custom_gen"}}},
+	}
+	eng := NewEngine(reg)
+	eng.ExtraGenerators = map[string]Generator{
+		"custom_gen": func(cwd string) []Suggestion {
+			return []Suggestion{{Value: "alpha", Display: "alpha", Type: TypeArgument}}
+		},
+	}
+	res := eng.Complete(Request{Line: "demo al", Cwd: t.TempDir()})
+	if !containsValue(res, "alpha") {
+		t.Fatalf("expected custom engine generator output, got %v", values(res))
 	}
 }
 

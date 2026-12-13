@@ -1,0 +1,74 @@
+{
+  "name": "glab",
+  "description": "A GitLab CLI tool",
+  "options": [
+    {"name": ["--help", "-h"], "description": "Show help for this command"},
+    {"name": ["--version", "-v"], "description": "Show glab version information"}
+  ],
+  "subcommands": [
+    {
+      "name": "auth",
+      "description": "Manage glab's authentication state",
+      "subcommands": [
+        {"name": "login", "description": "Authenticate with a GitLab instance"},
+        {"name": "logout", "description": "Logout from a GitLab instance"},
+        {"name": "status", "description": "View authentication status"}
+      ]
+    },
+    {
+      "name": "mr",
+      "description": "Create, view, and manage merge requests",
+      "subcommands": [
+        {"name": "list", "description": "List merge requests", "options": [{"name": ["-a", "--all"], "description": "Get all merge requests"}, {"name": "--draft", "description": "Filter by draft merge requests"}, {"name": ["-A", "--assignee"], "description": "Get only merge requests assigned to users", "args": {"name": "user"}}]},
+        {"name": "create", "description": "Create a new merge request", "options": [{"name": ["-t", "--title"], "description": "Supply a title", "args": {"name": "title"}}, {"name": ["-d", "--description"], "description": "Supply a description", "args": {"name": "description"}}, {"name": ["-b", "--target-branch"], "description": "The target or base branch", "args": {"name": "branch", "generatorName": "git_branch"}}, {"name": "--draft", "description": "Mark merge request as a draft"}, {"name": ["-f", "--fill"], "description": "Do not prompt for title/description"}, {"name": ["-w", "--web"], "description": "Continue merge request creation on web"}]},
+        {"name": "checkout", "description": "Check out an open merge request", "args": {"name": "mr"}},
+        {"name": "view", "description": "Display the title, body, and other information about a merge request", "options": [{"name": ["-w", "--web"], "description": "Open merge request in a browser"}], "args": {"name": "mr", "isOptional": true}},
+        {"name": "merge", "description": "Merge or accept a merge request", "options": [{"name": ["-s", "--squash"], "description": "Squash commits on merge"}, {"name": ["-d", "--remove-source-branch"], "description": "Remove source branch on merge"}], "args": {"name": "mr", "isOptional": true}},
+        {"name": "diff", "description": "View changes in a merge request", "args": {"name": "mr", "isOptional": true}},
+        {"name": "approve", "description": "Approve merge requests", "args": {"name": "mr", "isOptional": true}},
+        {"name": "close", "description": "Close a merge request", "args": {"name": "mr", "isOptional": true}}
+      ]
+    },
+    {
+      "name": "issue",
+      "description": "Work with GitLab issues",
+      "subcommands": [
+        {"name": "list", "description": "List project issues"},
+        {"name": "create", "description": "Create an issue", "options": [{"name": ["-t", "--title"], "description": "Issue title", "args": {"name": "title"}}, {"name": ["-d", "--description"], "description": "Issue description", "args": {"name": "description"}}]},
+        {"name": "view", "description": "View an issue", "args": {"name": "issue"}},
+        {"name": "close", "description": "Close an issue", "args": {"name": "issue"}}
+      ]
+    },
+    {
+      "name": "ci",
+      "description": "Work with GitLab CI/CD pipelines and jobs",
+      "subcommands": [
+        {"name": "status", "description": "View a running CI/CD pipeline on current or other branch"},
+        {"name": "view", "description": "View, run, trace, log, and cancel CI/CD job's current pipeline"},
+        {"name": "list", "description": "Get the list of CI/CD pipelines"},
+        {"name": "trace", "description": "Trace a CI/CD job log in real time", "args": {"name": "job", "isOptional": true}},
+        {"name": "run", "description": "Create or run a new CI/CD pipeline"},
+        {"name": "lint", "description": "Checks if your .gitlab-ci.yml file is valid"}
+      ]
+    },
+    {
+      "name": "repo",
+      "description": "Work with GitLab repositories and projects",
+      "subcommands": [
+        {"name": "clone", "description": "Clone a GitLab repository or project", "args": {"name": "repo"}},
+        {"name": "create", "description": "Create a new GitLab project/repository", "args": {"name": "path", "isOptional": true}},
+        {"name": "fork", "description": "Fork a GitLab repository"},
+        {"name": "view", "description": "View a project or repository", "options": [{"name": ["-w", "--web"], "description": "Open a project in the browser"}]}
+      ]
+    },
+    {
+      "name": "release",
+      "description": "Manage GitLab releases",
+      "subcommands": [
+        {"name": "list", "description": "List releases in a repository"},
+        {"name": "create", "description": "Create a new GitLab release", "args": {"name": "tag", "generatorName": "tags"}},
+        {"name": "view", "description": "View information about a GitLab release", "args": {"name": "tag", "generatorName": "tags"}}
+      ]
+    }
+  ]
+}

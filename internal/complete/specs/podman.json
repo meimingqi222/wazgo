@@ -1,0 +1,177 @@
+{
+  "name": "podman",
+  "description": "Daemonless container engine for managing OCI containers and pods",
+  "options": [
+    {"name": ["--connection", "-c"], "description": "Connection to use for remote Podman service", "args": {"name": "connection"}},
+    {"name": ["--log-level"], "description": "Log messages above specified level", "args": {"name": "level", "suggestions": ["trace", "debug", "info", "warn", "error", "fatal", "panic"]}},
+    {"name": ["--remote", "-r"], "description": "Access remote Podman service"},
+    {"name": ["--version", "-v"], "description": "Version of Podman"},
+    {"name": ["--help", "-h"], "description": "Help for podman"}
+  ],
+  "subcommands": [
+    {
+      "name": "run",
+      "description": "Run a command in a new container",
+      "options": [
+        {"name": ["--detach", "-d"], "description": "Run container in background"},
+        {"name": ["--interactive", "-i"], "description": "Keep STDIN open even if not attached"},
+        {"name": ["--tty", "-t"], "description": "Allocate a pseudo-TTY"},
+        {"name": "--rm", "description": "Remove container and any anonymous volumes after exit"},
+        {"name": "--name", "description": "Assign a name to the container", "args": {"name": "name"}},
+        {"name": ["--publish", "-p"], "description": "Publish a container's port(s) to the host", "args": {"name": "port"}},
+        {"name": ["--volume", "-v"], "description": "Bind mount a volume into the container", "args": {"name": "volume"}},
+        {"name": ["--env", "-e"], "description": "Set environment variables in container", "args": {"name": "env"}},
+        {"name": ["--workdir", "-w"], "description": "Working directory inside the container", "args": {"name": "dir"}},
+        {"name": "--network", "description": "Connect a container to a network", "args": {"name": "network"}},
+        {"name": "--entrypoint", "description": "Overwrite the default ENTRYPOINT", "args": {"name": "entrypoint"}}
+      ],
+      "args": [
+        {"name": "image", "generatorName": "podman_images"},
+        {"name": "command", "isOptional": true, "isVariadic": true}
+      ]
+    },
+    {
+      "name": "exec",
+      "description": "Run a process in a running container",
+      "options": [
+        {"name": ["--interactive", "-i"], "description": "Keep STDIN open"},
+        {"name": ["--tty", "-t"], "description": "Allocate a pseudo-TTY"},
+        {"name": ["--env", "-e"], "description": "Set environment variables", "args": {"name": "env"}},
+        {"name": ["--user", "-u"], "description": "Sets the username or UID", "args": {"name": "user"}},
+        {"name": ["--workdir", "-w"], "description": "Working directory inside the container", "args": {"name": "dir"}}
+      ],
+      "args": [
+        {"name": "container", "generatorName": "podman_running_containers"},
+        {"name": "command", "isVariadic": true}
+      ]
+    },
+    {
+      "name": "ps",
+      "description": "List containers",
+      "options": [
+        {"name": ["--all", "-a"], "description": "Show all containers"},
+        {"name": ["--quiet", "-q"], "description": "Print only container IDs"},
+        {"name": ["--format"], "description": "Pretty-print containers using a Go template", "args": {"name": "format"}},
+        {"name": ["--filter", "-f"], "description": "Filter output based on conditions", "args": {"name": "filter"}}
+      ]
+    },
+    {
+      "name": "images",
+      "description": "List images in local storage",
+      "options": [
+        {"name": ["--all", "-a"], "description": "Show all images"},
+        {"name": ["--quiet", "-q"], "description": "Display only image IDs"},
+        {"name": "--format", "description": "Change the output format", "args": {"name": "format"}}
+      ]
+    },
+    {
+      "name": "build",
+      "description": "Build an image using instructions from Containerfiles",
+      "options": [
+        {"name": ["--tag", "-t"], "description": "Tagged name to apply to the built image", "args": {"name": "tag"}},
+        {"name": ["--file", "-f"], "description": "Pathname or URL of a Containerfile", "args": {"name": "file", "template": "filepaths"}},
+        {"name": "--no-cache", "description": "Do not use existing cached images"},
+        {"name": "--platform", "description": "Set the OS/ARCH/VARIANT of the image", "args": {"name": "platform"}},
+        {"name": "--build-arg", "description": "Set build-time variables", "args": {"name": "arg"}}
+      ],
+      "args": {"name": "context", "template": "folders", "isOptional": true}
+    },
+    {"name": "pull", "description": "Pull an image from a registry", "args": {"name": "image", "generatorName": "podman_images"}},
+    {"name": "push", "description": "Push an image to a specified destination", "args": {"name": "image", "generatorName": "podman_images"}},
+    {"name": "start", "description": "Start one or more containers", "args": {"name": "container", "isVariadic": true, "generatorName": "podman_containers"}},
+    {"name": "stop", "description": "Stop one or more containers", "args": {"name": "container", "isVariadic": true, "generatorName": "podman_running_containers"}},
+    {"name": "restart", "description": "Restart one or more containers", "args": {"name": "container", "isVariadic": true, "generatorName": "podman_containers"}},
+    {
+      "name": "rm",
+      "description": "Remove one or more containers",
+      "options": [
+        {"name": ["--force", "-f"], "description": "Force removal of a running or unusable container"},
+        {"name": ["--all", "-a"], "description": "Remove all containers"}
+      ],
+      "args": {"name": "container", "isVariadic": true, "generatorName": "podman_containers"}
+    },
+    {
+      "name": "rmi",
+      "description": "Remove one or more images from local storage",
+      "options": [
+        {"name": ["--force", "-f"], "description": "Force removal of the image"},
+        {"name": ["--all", "-a"], "description": "Remove all images"}
+      ],
+      "args": {"name": "image", "isVariadic": true, "generatorName": "podman_images"}
+    },
+    {
+      "name": "logs",
+      "description": "Fetch the logs of one or more containers",
+      "options": [
+        {"name": ["--follow", "-f"], "description": "Follow log output"},
+        {"name": "--tail", "description": "Output the specified number of LINES", "args": {"name": "lines"}},
+        {"name": ["--timestamps", "-t"], "description": "Output the timestamps in the log"}
+      ],
+      "args": {"name": "container", "generatorName": "podman_containers"}
+    },
+    {"name": "inspect", "description": "Display the configuration of object denoted by ID", "args": {"name": "object", "isVariadic": true, "generatorName": "podman_containers"}},
+    {
+      "name": "compose",
+      "description": "Run compose workloads via an external provider",
+      "subcommands": [
+        {"name": "up", "description": "Create and start containers", "options": [{"name": ["--detach", "-d"], "description": "Detached mode"}, {"name": "--build", "description": "Build images before starting"}]},
+        {"name": "down", "description": "Stop and remove containers and networks", "options": [{"name": ["-v", "--volumes"], "description": "Remove named volumes"}]},
+        {"name": "ps", "description": "List containers"},
+        {"name": "logs", "description": "View output from containers", "options": [{"name": ["-f", "--follow"], "description": "Follow log output"}]},
+        {"name": "build", "description": "Build or rebuild services"}
+      ]
+    },
+    {
+      "name": "pod",
+      "description": "Manage pods",
+      "subcommands": [
+        {"name": "create", "description": "Create a new empty pod"},
+        {"name": "ps", "description": "List pods"},
+        {"name": "start", "description": "Start one or more pods"},
+        {"name": "stop", "description": "Stop one or more pods"},
+        {"name": "rm", "description": "Remove one or more stopped pods"}
+      ]
+    },
+    {
+      "name": "machine",
+      "description": "Manage a virtual machine",
+      "subcommands": [
+        {"name": "init", "description": "Initialize a virtual machine"},
+        {"name": "start", "description": "Start an existing machine"},
+        {"name": "stop", "description": "Stop an existing machine"},
+        {"name": "list", "description": "List machines"},
+        {"name": "ssh", "description": "SSH into an existing machine"},
+        {"name": "rm", "description": "Remove an existing machine"}
+      ]
+    },
+    {
+      "name": "volume",
+      "description": "Manage volumes",
+      "subcommands": [
+        {"name": "ls", "description": "List volumes"},
+        {"name": "create", "description": "Create a new volume"},
+        {"name": "rm", "description": "Remove one or more volumes"},
+        {"name": "prune", "description": "Remove all unused volumes"}
+      ]
+    },
+    {
+      "name": "network",
+      "description": "Manage networks",
+      "subcommands": [
+        {"name": "ls", "description": "List networks"},
+        {"name": "create", "description": "Create a network"},
+        {"name": "rm", "description": "Remove one or more networks"},
+        {"name": "inspect", "description": "Inspect a network"}
+      ]
+    },
+    {
+      "name": "system",
+      "description": "Manage podman",
+      "subcommands": [
+        {"name": "info", "description": "Display podman system information"},
+        {"name": "df", "description": "Show podman disk usage"},
+        {"name": "prune", "description": "Remove unused data", "options": [{"name": ["--all", "-a"], "description": "Remove all unused images"}, {"name": ["--force", "-f"], "description": "Do not prompt"}]}
+      ]
+    }
+  ]
+}

@@ -1,13 +1,15 @@
 # wazgo one-command installer for Windows PowerShell / PowerShell 7+.
 # Usage:
 #   irm https://raw.githubusercontent.com/meimingqi222/wazgo/main/scripts/install.ps1 | iex
-# Optional local flags: -Version v0.1.0, -InstallDir <dir>, -NoPath, -NoProfile
+# Optional local flags: -Version v0.1.0, -InstallDir <dir>, -Local, -SourceDir <dir>, -NoPath, -NoProfile
 
 [CmdletBinding()]
 param(
     [string]$InstallDir = (Join-Path $env:LOCALAPPDATA 'Programs\wazgo'),
     [string]$Version = 'latest',
     [string]$Ref = 'main',
+    [switch]$Local,
+    [string]$SourceDir = '',
     [switch]$NoPath,
     [switch]$NoProfile
 )
@@ -31,6 +33,102 @@ switch ($processorArchitecture.ToUpperInvariant()) {
     default { throw "unsupported Windows architecture: $processorArchitecture" }
 }
 
+function Stop-WazgoProcesses {
+    param([string]$TargetExe)
+    $normalizedTarget = ''
+    if (-not [string]::IsNullOrWhiteSpace($TargetExe)) {
+        try {
+            $normalizedTarget = [System.IO.Path]::GetFullPath($TargetExe)
+        } catch {
+            $normalizedTarget = $TargetExe
+        }
+    }
+
+    $procs = @(Get-Process -Name 'wazgo' -ErrorAction SilentlyContinue)
+    if ($procs.Count -eq 0) {
+        return
+    }
+
+    $toStop = @()
+    foreach ($proc in $procs) {
+        $procPath = $null
+        try {
+            $procPath = $proc.Path
+        } catch {
+            $procPath = $null
+        }
+        if ([string]::IsNullOrWhiteSpace($normalizedTarget) -or
+                [string]::IsNullOrWhiteSpace($procPath) -or
+                [string]::Equals([System.IO.Path]::GetFullPath($procPath), $normalizedTarget, [System.StringComparison]::OrdinalIgnoreCase)) {
+            $toStop += $proc
+        }
+    }
+
+    if ($toStop.Count -eq 0) {
+        return
+    }
+
+    Write-Host ("Stopping {0} running wazgo background process(es)..." -f $toStop.Count)
+    foreach ($proc in $toStop) {
+        try {
+            Stop-Process -Id $proc.Id -Force -ErrorAction SilentlyContinue
+        } catch {
+        }
+    }
+    foreach ($proc in $toStop) {
+        try {
+            if (-not $proc.HasExited) {
+                [void]$proc.WaitForExit(3000)
+            }
+        } catch {
+        }
+    }
+    Start-Sleep -Milliseconds 150
+}
+
+function Install-WazgoBinary {
+    param(
+        [string]$SourceExe,
+        [string]$TargetExe
+    )
+    # Clean up any leftover .old files from earlier in-place upgrades.
+    $targetDir = Split-Path -Parent $TargetExe
+    Get-ChildItem -LiteralPath $targetDir -Filter 'wazgo.exe.old*' -File -ErrorAction SilentlyContinue | ForEach-Object {
+        Remove-Item -LiteralPath $_.FullName -Force -ErrorAction SilentlyContinue
+    }
+
+    Stop-WazgoProcesses -TargetExe $TargetExe
+
+    $lastError = $null
+    for ($attempt = 1; $attempt -le 5; $attempt++) {
+        try {
+            Copy-Item -LiteralPath $SourceExe -Destination $TargetExe -Force -ErrorAction Stop
+            return
+        } catch {
+            $lastError = $_
+            Stop-WazgoProcesses -TargetExe $TargetExe
+            Start-Sleep -Milliseconds (150 * $attempt)
+        }
+    }
+
+    # Windows allows renaming a running executable even if another handle still
+    # lingers briefly; move the old binary aside, place the new one, and try to
+    # delete the old file opportunistically.
+    if (Test-Path -LiteralPath $TargetExe -PathType Leaf) {
+        $backupExe = "$TargetExe.old.$([Guid]::NewGuid().ToString('N').Substring(0, 8))"
+        try {
+            Move-Item -LiteralPath $TargetExe -Destination $backupExe -Force -ErrorAction Stop
+            Copy-Item -LiteralPath $SourceExe -Destination $TargetExe -Force -ErrorAction Stop
+            Remove-Item -LiteralPath $backupExe -Force -ErrorAction SilentlyContinue
+            return
+        } catch {
+            $lastError = $_
+        }
+    }
+
+    throw "failed to install $TargetExe (is another wazgo process locking the file?): $lastError"
+}
+
 $asset = "wazgo_windows_$arch.zip"
 if ($Version -eq 'latest') {
     $url = "https://github.com/meimingqi222/wazgo/releases/latest/download/$asset"
@@ -44,43 +142,67 @@ $tmp = Join-Path ([System.IO.Path]::GetTempPath()) ("wazgo-install-" + [System.G
 New-Item -ItemType Directory -Force -Path $tmp | Out-Null
 
 try {
-    $downloaded = $false
-    $zip = Join-Path $tmp $asset
-    try {
-        Write-Host "Downloading $url"
-        Invoke-WebRequest -Uri $url -OutFile $zip -UseBasicParsing
-        Expand-Archive -LiteralPath $zip -DestinationPath $tmp -Force
-        $releaseExe = Join-Path $tmp 'wazgo.exe'
-        if (Test-Path $releaseExe) {
-            Copy-Item -LiteralPath $releaseExe -Destination $exe -Force
-            $downloaded = $true
+    $stagedExe = Join-Path $tmp 'wazgo.exe'
+    $prepared = $false
+
+    if ($Local -or -not [string]::IsNullOrWhiteSpace($SourceDir)) {
+        $repoDir = $SourceDir
+        if ([string]::IsNullOrWhiteSpace($repoDir)) {
+            if ($PSScriptRoot -and (Test-Path -LiteralPath (Join-Path (Split-Path -Parent $PSScriptRoot) 'go.mod') -PathType Leaf)) {
+                $repoDir = Split-Path -Parent $PSScriptRoot
+            } else {
+                $repoDir = (Get-Location).Path
+            }
         }
-    } catch {
-        $downloaded = $false
+        $goCommand = (Get-Command go.exe, go -ErrorAction SilentlyContinue | Select-Object -First 1).Source
+        if (-not $goCommand) {
+            throw 'Go is required for -Local / -SourceDir installation'
+        }
+        Write-Host "Building wazgo from local source: $repoDir"
+        Push-Location $repoDir
+        try {
+            & $goCommand build -trimpath -ldflags='-s -w' -o $stagedExe .
+            if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $stagedExe -PathType Leaf)) {
+                throw 'local go build failed'
+            }
+            $prepared = $true
+        } finally {
+            Pop-Location
+        }
+    } else {
+        $zip = Join-Path $tmp $asset
+        try {
+            Write-Host "Downloading $url"
+            Invoke-WebRequest -Uri $url -OutFile $zip -UseBasicParsing
+            Expand-Archive -LiteralPath $zip -DestinationPath $tmp -Force
+            if (Test-Path -LiteralPath $stagedExe -PathType Leaf) {
+                $prepared = $true
+            }
+        } catch {
+            $prepared = $false
+        }
+
+        if (-not $prepared) {
+            $goCommand = (Get-Command go.exe, go -ErrorAction SilentlyContinue | Select-Object -First 1).Source
+            if (-not $goCommand) {
+                throw "release asset is unavailable and Go is not installed; install Go or publish a release first"
+            }
+            Write-Host "Release asset unavailable; building with go install github.com/meimingqi222/wazgo@$Ref"
+            & $goCommand install "github.com/meimingqi222/wazgo@$Ref"
+            if ($LASTEXITCODE -ne 0) {
+                throw 'go install failed'
+            }
+            $goPath = (& $goCommand env GOPATH | Select-Object -First 1)
+            $builtExe = Join-Path $goPath 'bin\wazgo.exe'
+            if (-not (Test-Path -LiteralPath $builtExe -PathType Leaf)) {
+                throw "go install did not produce $builtExe"
+            }
+            Copy-Item -LiteralPath $builtExe -Destination $stagedExe -Force
+            $prepared = $true
+        }
     }
 
-    if (-not $downloaded) {
-        $goCommand = $null
-        if (Get-Command go.exe -ErrorAction SilentlyContinue) {
-            $goCommand = (Get-Command go.exe).Source
-        } elseif (Get-Command go -ErrorAction SilentlyContinue) {
-            $goCommand = (Get-Command go).Source
-        }
-        if (-not $goCommand) {
-            throw "release asset is unavailable and Go is not installed; install Go or publish a release first"
-        }
-        Write-Host "Release asset unavailable; building with go install github.com/meimingqi222/wazgo@$Ref"
-        & $goCommand install "github.com/meimingqi222/wazgo@$Ref"
-        if ($LASTEXITCODE -ne 0) {
-            throw 'go install failed'
-        }
-        $goPath = (& $goCommand env GOPATH | Select-Object -First 1)
-        $builtExe = Join-Path $goPath 'bin\wazgo.exe'
-        if (-not (Test-Path $builtExe)) {
-            throw "go install did not produce $builtExe"
-        }
-        Copy-Item -LiteralPath $builtExe -Destination $exe -Force
-    }
+    Install-WazgoBinary -SourceExe $stagedExe -TargetExe $exe
 
     & $exe session-id | Out-Null
     if ($LASTEXITCODE -ne 0) {
@@ -88,8 +210,8 @@ try {
     }
 
     # Generate the shell integration once at install time. Dot-sourcing this
-    # file avoids launching the 40+ MB wazgo executable merely to print a
-    # static init script every time PowerShell starts.
+    # file avoids launching the wazgo executable merely to print a static init
+    # script every time PowerShell starts.
     $initScript = Join-Path $InstallDir 'wazgo-init.ps1'
     $initOutput = (& $exe init powershell --extract-dir $InstallDir | Out-String)
     if ($LASTEXITCODE -ne 0 -or [string]::IsNullOrWhiteSpace($initOutput)) {
@@ -133,6 +255,10 @@ try {
                         -OutputAssembly $temporaryDll -ErrorAction Stop
                     Move-Item -LiteralPath $temporaryDll -Destination $predictorDll -ErrorAction Stop
                 }
+                # Prune stale predictor DLLs from older installations.
+                Get-ChildItem -LiteralPath $predictorCacheDir -Filter 'wazgo-predictor-*.dll' -ErrorAction SilentlyContinue |
+                    Where-Object { $_.FullName -ne $predictorDll } |
+                    Remove-Item -Force -ErrorAction SilentlyContinue
             }
         } catch {
             # Shell startup retains its own compile-and-cache fallback.

@@ -1,0 +1,48 @@
+{
+  "name": "nix",
+  "description": "A purely functional package manager",
+  "options": [
+    {"name": "--extra-experimental-features", "description": "Enable additional experimental features", "args": {"name": "features", "suggestions": ["nix-command flakes", "nix-command", "flakes"]}},
+    {"name": ["-v", "--verbose"], "description": "Increase verbosity level"},
+    {"name": "--show-trace", "description": "Show detailed location information on evaluation errors"},
+    {"name": "--impure", "description": "Allow access to mutable paths and repositories"},
+    {"name": "--offline", "description": "Disable substituters and consider all previously downloaded files up-to-date"},
+    {"name": "--help", "description": "Show usage information"},
+    {"name": "--version", "description": "Show version information"}
+  ],
+  "subcommands": [
+    {"name": "build", "description": "Build a derivation or fetch a store path", "options": [{"name": "--no-link", "description": "Do not create symlinks to the build results"}, {"name": "--print-out-paths", "description": "Print the resulting output paths"}], "args": {"name": "installables", "isOptional": true, "isVariadic": true}},
+    {"name": "run", "description": "Run a Nix application", "args": [{"name": "installable"}, {"name": "args", "isOptional": true, "isVariadic": true}]},
+    {"name": "shell", "description": "Run a shell in which the specified packages are available", "options": [{"name": ["-c", "--command"], "description": "Command and arguments to be executed", "args": {"name": "command", "isCommand": true}}], "args": {"name": "installables", "isOptional": true, "isVariadic": true}},
+    {"name": "develop", "description": "Run a bash shell that provides the build environment of a derivation", "options": [{"name": ["-c", "--command"], "description": "Command and arguments to be executed", "args": {"name": "command", "isCommand": true}}], "args": {"name": "installable", "isOptional": true}},
+    {"name": "search", "description": "Search for packages", "args": [{"name": "installable", "suggestions": ["nixpkgs"]}, {"name": "regex", "isOptional": true, "isVariadic": true}]},
+    {
+      "name": "flake",
+      "description": "Manage Nix flakes",
+      "subcommands": [
+        {"name": "init", "description": "Create a flake in the current directory from a template"},
+        {"name": "new", "description": "Create a flake in the specified directory from a template", "args": {"name": "dir", "template": "folders"}},
+        {"name": "update", "description": "Update flake lock file", "args": {"name": "inputs", "isOptional": true, "isVariadic": true}},
+        {"name": "check", "description": "Check whether the flake evaluates and run its checks"},
+        {"name": "show", "description": "Show the outputs provided by a flake"},
+        {"name": "metadata", "description": "Show flake metadata"},
+        {"name": "lock", "description": "Create missing lock file entries"}
+      ]
+    },
+    {
+      "name": "profile",
+      "description": "Manage Nix profiles",
+      "subcommands": [
+        {"name": "install", "description": "Install a package into a profile", "args": {"name": "installables", "isVariadic": true}},
+        {"name": "list", "description": "List installed packages"},
+        {"name": "remove", "description": "Remove packages from a profile", "args": {"name": "elements", "isVariadic": true}},
+        {"name": "upgrade", "description": "Upgrade packages using their most recent flake", "args": {"name": "elements", "isOptional": true, "isVariadic": true}},
+        {"name": "rollback", "description": "Roll back to the previous version or a specified version of a profile"}
+      ]
+    },
+    {"name": "eval", "description": "Evaluate a Nix expression", "options": [{"name": "--raw", "description": "Print strings without quotes"}, {"name": "--json", "description": "Print output as JSON"}, {"name": "--expr", "description": "Interpret installables as attribute paths relative to this expression", "args": {"name": "expr"}}]},
+    {"name": "fmt", "description": "Reformat your code in the standard style"},
+    {"name": "repl", "description": "Start an interactive environment for evaluating Nix expressions"},
+    {"name": "store", "description": "Manipulate a Nix store", "subcommands": [{"name": "gc", "description": "Perform garbage collection on a Nix store"}, {"name": "optimise", "description": "Replace identical files in the store by hard links"}, {"name": "verify", "description": "Verify the integrity of store contents"}]}
+  ]
+}

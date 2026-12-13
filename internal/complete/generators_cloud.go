@@ -12,6 +12,7 @@ import (
 
 func init() {
 	registerRequestGenerator(terraformWorkspacesForRequest, "workspace_list", "terraform_workspace_list")
+	registerCommandGenerator([]string{"tofu"}, tofuWorkspaces, "list_workspaces")
 }
 
 func init() {
@@ -68,6 +69,18 @@ var terraformAddresses = commandOutputGenerator(commandOutputSpec{
 	args:        []string{"state", "list"},
 	cacheTTL:    10 * time.Second,
 })
+
+func tofuWorkspaces(cwd string) []Suggestion {
+	out := cachedCommand(10*time.Second, cwd, "tofu", "workspace", "list")
+	var res []Suggestion
+	for _, line := range strings.Split(out, "\n") {
+		name := strings.TrimSpace(strings.TrimPrefix(strings.TrimSpace(line), "*"))
+		if name != "" {
+			res = append(res, Suggestion{Value: name, Display: name, Description: "workspace", Type: TypeArgument})
+		}
+	}
+	return res
+}
 
 func terraformOutputs(cwd string) []Suggestion {
 	out := cachedCommand(10*time.Second, cwd, "terraform", "output", "-json")

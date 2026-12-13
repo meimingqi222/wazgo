@@ -18,7 +18,7 @@ _wazgo_precmd() {
         case "$_WAZGO_LAST_CMD" in
             wazgo|wazgo\ *)
                 _WAZGO_LAST_CMD=""
-                return
+                return $exit_code
                 ;;
         esac
         # Synchronous on purpose: the proactive empty-prompt prediction runs
@@ -29,6 +29,7 @@ _wazgo_precmd() {
     fi
     _wazgo_start_async_predict
     _WAZGO_SHOW_PROACTIVE=1
+    return $exit_code
 }
 
 autoload -Uz add-zsh-hook
@@ -62,7 +63,7 @@ _wazgo_start_async_predict() {
     _wazgo_close_pred_fd
     _WAZGO_ASYNC_PREDICTION=""
     local fd
-    exec {fd}< <(command wazgo predict --cwd "$PWD" --session "$WAZGO_SESSION_ID" 2>/dev/null)
+    exec {fd}< <(command wazgo predict --cwd "$PWD" --session "$WAZGO_SESSION_ID" --shell zsh 2>/dev/null)
     _WAZGO_PRED_FD=$fd
     _WAZGO_PRED_REGISTERED=""
 }
@@ -91,6 +92,60 @@ _wazgo_prediction_ready() {
     fi
 }
 
+# --- Persistent zero-fork complete-server (1ms hot path) ---
+# Set WAZGO_ZSH_SERVER=0 before loading to disable the persistent server and
+# fall back to short-lived `wazgo` invocations.
+typeset -g _WAZGO_SRV_IN=""
+typeset -g _WAZGO_SRV_OUT=""
+typeset -g _WAZGO_US=$'\x1f'
+typeset -g _WAZGO_RS=$'\x1e'
+
+_wazgo_server_stop() {
+    if [[ -n "$_WAZGO_SRV_OUT" ]]; then
+        exec {_WAZGO_SRV_OUT}>&- 2>/dev/null
+        _WAZGO_SRV_OUT=""
+    fi
+    if [[ -n "$_WAZGO_SRV_IN" ]]; then
+        exec {_WAZGO_SRV_IN}<&- 2>/dev/null
+        _WAZGO_SRV_IN=""
+    fi
+}
+
+_wazgo_server_start() {
+    [[ "${WAZGO_ZSH_SERVER:-1}" == "0" ]] && return 1
+    [[ -n "$_WAZGO_SRV_IN" && -n "$_WAZGO_SRV_OUT" ]] && return 0
+    _wazgo_server_stop
+    setopt local_options no_monitor no_notify
+    coproc command wazgo complete-server --shell zsh 2>/dev/null || return 1
+    local in_fd out_fd
+    exec {out_fd}>&p {in_fd}<&p 2>/dev/null || return 1
+    # Detach zsh's shared coproc slot immediately so user coproc commands stay free.
+    coproc : 2>/dev/null
+    _WAZGO_SRV_OUT="$out_fd"
+    _WAZGO_SRV_IN="$in_fd"
+    return 0
+}
+
+_wazgo_server_query() {
+    local frame="$1"
+    local timeout="${2:-0.15}"
+    _WAZGO_SRV_REPLY=""
+    [[ "${WAZGO_ZSH_SERVER:-1}" == "0" ]] && return 1
+    _wazgo_server_start || return 1
+    if ! print -r -u "$_WAZGO_SRV_OUT" -- "$frame" 2>/dev/null; then
+        _wazgo_server_stop
+        _wazgo_server_start || return 1
+        print -r -u "$_WAZGO_SRV_OUT" -- "$frame" 2>/dev/null || { _wazgo_server_stop; return 1; }
+    fi
+    if ! IFS= read -r -t "$timeout" -u "$_WAZGO_SRV_IN" _WAZGO_SRV_REPLY 2>/dev/null; then
+        _wazgo_server_stop
+        return 1
+    fi
+    return 0
+}
+
+add-zsh-hook zshexit _wazgo_server_stop
+
 # --- Ghost text prediction via ZLE ---
 typeset -g _WAZGO_SUGGESTION=""
 typeset -g _WAZGO_SHOW_PROACTIVE=""
@@ -103,7 +158,7 @@ _wazgo_suggest() {
     region_highlight=("${(@)region_highlight:#*fg=#6c6c6c*}")
 
     local buf="$BUFFER"
-    local prediction
+    local prediction=""
 
     if [[ -z "${buf// /}" ]]; then
         # Empty buffer: instant local-tier prediction synchronously; the LLM
@@ -111,11 +166,20 @@ _wazgo_suggest() {
         # repaints the ghost text via zle -F when it lands.
         prediction="$_WAZGO_ASYNC_PREDICTION"
         if [[ -z "$prediction" ]]; then
-            prediction=$(command wazgo predict --cwd "$PWD" --session "$WAZGO_SESSION_ID" --fast 2>/dev/null)
+            if _wazgo_server_query "predict-plain${_WAZGO_US}${PWD}${_WAZGO_US}${WAZGO_SESSION_ID}${_WAZGO_US}" 0.12; then
+                prediction="${_WAZGO_SRV_REPLY%%${_WAZGO_US}*}"
+            else
+                prediction=$(command wazgo predict --cwd "$PWD" --session "$WAZGO_SESSION_ID" --shell zsh --fast 2>/dev/null)
+            fi
         fi
     elif (( ${#buf} >= _WAZGO_MIN_CHARS )); then
-        # Fast local prediction only — no network calls while typing
-        prediction=$(command wazgo predict --cwd "$PWD" --session "$WAZGO_SESSION_ID" --prefix "$buf" --fast 2>/dev/null)
+        # Fast local prediction only — zero-fork persistent server when enabled.
+        local clean_buf="${buf//$'\n'/ }"
+        if _wazgo_server_query "predict-plain${_WAZGO_US}${PWD}${_WAZGO_US}${WAZGO_SESSION_ID}${_WAZGO_US}${clean_buf}" 0.12; then
+            prediction="${_WAZGO_SRV_REPLY%%${_WAZGO_US}*}"
+        else
+            prediction=$(command wazgo predict --cwd "$PWD" --session "$WAZGO_SESSION_ID" --shell zsh --prefix "$buf" --fast 2>/dev/null)
+        fi
     else
         return
     fi
@@ -169,15 +233,31 @@ else
     }
 fi
 
-_wazgo_self_insert() {
-    zle .self-insert
-    _wazgo_suggest
-}
+if (( ${+widgets[self-insert]} )) && [[ "${widgets[self-insert]}" != "user:_wazgo_self_insert" && "${widgets[self-insert]}" != "builtin" ]]; then
+    zle -A self-insert _wazgo_orig_self_insert
+    _wazgo_self_insert() {
+        zle _wazgo_orig_self_insert "$@"
+        _wazgo_suggest
+    }
+else
+    _wazgo_self_insert() {
+        zle .self-insert "$@"
+        _wazgo_suggest
+    }
+fi
 
-_wazgo_backward_delete() {
-    zle .backward-delete-char
-    _wazgo_suggest
-}
+if (( ${+widgets[backward-delete-char]} )) && [[ "${widgets[backward-delete-char]}" != "user:_wazgo_backward_delete" && "${widgets[backward-delete-char]}" != "builtin" ]]; then
+    zle -A backward-delete-char _wazgo_orig_backward_delete
+    _wazgo_backward_delete() {
+        zle _wazgo_orig_backward_delete "$@"
+        _wazgo_suggest
+    }
+else
+    _wazgo_backward_delete() {
+        zle .backward-delete-char "$@"
+        _wazgo_suggest
+    }
+fi
 
 # Accept full suggestion (right arrow)
 _wazgo_accept() {
@@ -227,6 +307,7 @@ zle -N zle-line-init _wazgo_line_init
 zle -N zle-line-pre-redraw _wazgo_pre_redraw
 
 bindkey '^[[C' _wazgo_accept
+bindkey '^[OC' _wazgo_accept
 bindkey '^[f'  _wazgo_accept_word
 
 # --- Spec-driven completion via compsys ---
@@ -244,8 +325,9 @@ if (( ! ${+functions[compdef]} )); then
     compinit -i
 fi
 
-# Enable zsh's selectable menu when the user has not already configured one.
-# Set WAZGO_ZSH_MENU=0 before loading this file to leave completion UI alone.
+# Enable zsh's selectable menu and Warp-inspired neutral styling when the user
+# has not already configured them.
+# Set WAZGO_ZSH_MENU=0 or WAZGO_ZSH_THEME=0 before loading to keep defaults.
 if [[ "${WAZGO_ZSH_MENU:-1}" != "0" ]]; then
     zmodload -i zsh/complist 2>/dev/null
     # In menu-select mode Ctrl+C otherwise only dismisses the menu on some
@@ -259,35 +341,98 @@ if [[ "${WAZGO_ZSH_MENU:-1}" != "0" ]]; then
     fi
 fi
 
+if [[ "${WAZGO_ZSH_THEME:-1}" != "0" ]]; then
+    zmodload -i zsh/complist 2>/dev/null
+    # Keep wazgo's visual styling scoped to wazgo completion tags so user
+    # LS_COLORS / custom zstyles for other completers remain untouched.
+    zstyle ':completion:*:wazgo-*' list-separator '  '
+    zstyle ':completion:*:wazgo-subcommands' list-colors 'ma=48;5;237;38;5;255;1' '=(#b)(*)  (*)=0=38;5;253=38;5;244' '=*=38;5;253'
+    zstyle ':completion:*:wazgo-options' list-colors 'ma=48;5;237;38;5;255;1' '=(#b)(*)  (*)=0=38;5;114=38;5;244' '=*=38;5;114'
+    zstyle ':completion:*:wazgo-directories' list-colors 'ma=48;5;237;38;5;255;1' '=(#b)(*)  (*)=0=38;5;110=38;5;244' '=*=38;5;110'
+    zstyle ':completion:*:wazgo-files' list-colors 'ma=48;5;237;38;5;255;1' '=(#b)(*)  (*)=0=38;5;180=38;5;244' '=*=38;5;180'
+    zstyle ':completion:*:wazgo-values' list-colors 'ma=48;5;237;38;5;255;1' '=(#b)(*)  (*)=0=38;5;252=38;5;244' '=*=38;5;252'
+    zstyle ':completion:*:descriptions' format '%F{244}%d%f'
+fi
+
 _wazgo_complete() {
     local line="$LBUFFER"
-    local raw
-    raw=$(command wazgo complete --cwd "$PWD" --shell zsh -- "$line" 2>/dev/null)
-    [[ -z "$raw" ]] && return 1
+    local -a subcmds opts dirs files vals
+    local v t d label escaped entry
 
-    local -a items
-    local v t d label escaped
-    while IFS=$'\t' read -r v t d; do
-        [[ -z "$v" ]] && continue
-        label="$d"
-        if [[ -z "$label" && -n "$t" && "$t" != "argument" ]]; then
-            label="$t"
-        fi
-        # _describe separates candidate from description at the first unescaped colon.
-        escaped="${v//:/\\:}"
-        if [[ -n "$label" ]]; then
-            items+=("$escaped:$label")
-        else
-            items+=("$escaped")
-        fi
-    done <<< "$raw"
+    local clean_line="${line//$'\n'/ }"
+    if _wazgo_server_query "complete-plain${_WAZGO_US}${PWD}${_WAZGO_US}${clean_line}" 0.35; then
+        [[ -z "$_WAZGO_SRV_REPLY" ]] && return 1
+        local -a recs
+        recs=("${(@s:$_WAZGO_RS:)_WAZGO_SRV_REPLY}")
+        local rec
+        for rec in "${recs[@]}"; do
+            [[ -z "$rec" ]] && continue
+            IFS="$_WAZGO_US" read -r v t d <<< "$rec"
+            [[ -z "$v" ]] && continue
+            label="$d"
+            if [[ -z "$label" && -n "$t" && "$t" != "argument" ]]; then
+                label="$t"
+            fi
+            escaped="${v//:/\\:}"
+            if [[ -n "$label" ]]; then
+                entry="$escaped:$label"
+            else
+                entry="$escaped"
+            fi
+            case "$t" in
+                subcommand|command) subcmds+=("$entry") ;;
+                option)             opts+=("$entry") ;;
+                directory)          dirs+=("$entry") ;;
+                file)               files+=("$entry") ;;
+                *)                  vals+=("$entry") ;;
+            esac
+        done
+    else
+        local raw
+        raw=$(command wazgo complete --cwd "$PWD" --shell zsh -- "$line" 2>/dev/null)
+        [[ -z "$raw" ]] && return 1
+        while IFS=$'\t' read -r v t d; do
+            [[ -z "$v" ]] && continue
+            label="$d"
+            if [[ -z "$label" && -n "$t" && "$t" != "argument" ]]; then
+                label="$t"
+            fi
+            # _describe separates candidate from description at the first unescaped colon.
+            escaped="${v//:/\\:}"
+            if [[ -n "$label" ]]; then
+                entry="$escaped:$label"
+            else
+                entry="$escaped"
+            fi
+            case "$t" in
+                subcommand|command) subcmds+=("$entry") ;;
+                option)             opts+=("$entry") ;;
+                directory)          dirs+=("$entry") ;;
+                file)               files+=("$entry") ;;
+                *)                  vals+=("$entry") ;;
+            esac
+        done <<< "$raw"
+    fi
 
-    (( ${#items[@]} )) || return 1
-    _describe -t wazgo-values -V 'wazgo completion' items
+    local ret=1
+    (( ${#subcmds[@]} )) && _describe -t wazgo-subcommands -V 'commands' subcmds && ret=0
+    (( ${#opts[@]} ))    && _describe -t wazgo-options -V 'options' opts && ret=0
+    (( ${#dirs[@]} ))    && _describe -t wazgo-directories -V 'directories' dirs && ret=0
+    (( ${#files[@]} ))   && _describe -t wazgo-files -V 'files' files && ret=0
+    (( ${#vals[@]} ))    && _describe -t wazgo-values -V 'arguments' vals && ret=0
+    return $ret
 }
 
 if [[ "${WAZGO_ZSH_COMPDEF:-1}" != "0" ]]; then
     compdef _wazgo_complete "${_WAZGO_SPEC_COMMANDS[@]}" 2>/dev/null
+    if [[ -n "${WAZGO_ALIASES:-}" && "${WAZGO_ALIASES}" != \{* ]]; then
+        typeset _wazgo_pair _wazgo_alias_name
+        for _wazgo_pair in ${(s:;:)WAZGO_ALIASES}; do
+            _wazgo_alias_name="${${_wazgo_pair%%=*}// /}"
+            [[ -n "$_wazgo_alias_name" ]] && compdef _wazgo_complete "$_wazgo_alias_name" 2>/dev/null
+        done
+        unset _wazgo_pair _wazgo_alias_name
+    fi
 fi
 
 # Ctrl-X Ctrl-W forces wazgo completion even when compdef registration is disabled.

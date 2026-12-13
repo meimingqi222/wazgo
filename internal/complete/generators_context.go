@@ -10,26 +10,37 @@ import (
 )
 
 func init() {
-	registerRequestGenerator(mcpServersForRequest, "mcp_servers")
-	registerRequestGenerator(contextListForRequest, "list")
-	registerRequestGenerator(completionsForRequest, "completions")
-	registerRequestGenerator(projectsForRequest, "projects")
-	registerRequestGenerator(logValuesForRequest, "log")
-	registerRequestGenerator(statusValuesForRequest, "status")
-	registerRequestGenerator(lsGeneratorForRequest, "ls")
-	registerRequestGenerator(pluginListForRequest, "plugin_list")
-	registerRequestGenerator(nodesForRequest, "nodes")
-	registerRequestGenerator(ros2Topics, "topics")
-}
+	registerCommandGenerator([]string{"claude"}, claudeMCPServers, "mcp_servers")
+	registerCommandGenerator([]string{"codex"}, codexMCPServers, "mcp_servers")
 
-func mcpServersForRequest(req Request, query string) []Suggestion {
-	switch requestCommandName(req) {
-	case "claude":
-		return claudeMCPServers(req.Cwd)
-	case "codex":
-		return codexMCPServers(req.Cwd)
-	}
-	return nil
+	registerCommandGenerator([]string{"apt", "apt-get", "aptitude"}, installedPackages, "list")
+
+	registerCommandGenerator([]string{"oc"}, ocProjects, "projects")
+	registerCommandGenerator([]string{"tmuxinator"}, tmuxinatorProjects, "projects")
+	registerCommandGenerator([]string{"watson"}, watsonProjects, "projects")
+
+	registerCommandGenerator([]string{"hub"}, gitCommits, "log")
+	registerCommandGenerator([]string{"watson"}, watsonFrames, "log")
+
+	registerCommandGenerator([]string{"hub"}, gitModifiedFiles, "status")
+	registerCommandGenerator([]string{"tailscale"}, tailscalePeers, "status")
+	registerCommandGenerator([]string{"tailscale"}, tailscalePeersColon, "peers_colon")
+
+	registerCommandGenerator([]string{"ansible-doc"}, ansiblePlugins, "completions")
+	registerCommandGenerator([]string{"bat"}, batThemes, "completions")
+	registerCommandGenerator([]string{"ffmpeg"}, ffmpegCodecs, "completions")
+	registerCommandRequestGenerator([]string{"gpg"}, gpgAlgorithmsForRequest, "completions")
+	registerCommandRequestGenerator([]string{"pandoc"}, pandocFormatsForRequest, "completions")
+	registerCommandGenerator([]string{"softwareupdate"}, softwareUpdateLabels, "completions")
+	registerCommandGenerator([]string{"sysctl"}, sysctlVariables, "completions")
+
+	registerCommandGenerator([]string{"fnm"}, fnmVersions, "ls")
+	registerCommandGenerator([]string{"lerna"}, npmWorkspaces, "ls")
+	registerCommandGenerator([]string{"vite"}, viteModes, "ls")
+
+	registerCommandGenerator([]string{"cordova"}, cordovaPlugins, "plugin_list")
+	registerCommandGenerator([]string{"ros2"}, ros2Nodes, "nodes")
+	registerCommandGenerator([]string{"ros2"}, ros2TopicList, "topics")
 }
 
 func claudeMCPServers(cwd string) []Suggestion {
@@ -119,126 +130,99 @@ func codexMCPServers(cwd string) []Suggestion {
 	return out
 }
 
-func contextListForRequest(req Request, query string) []Suggestion {
-	switch requestCommandName(req) {
-	case "apt", "apt-get", "aptitude":
-		return installedPackages(req.Cwd)
+func ocProjects(cwd string) []Suggestion {
+	out := kubeNames(cwd, "oc", "projects")
+	for i := range out {
+		out[i].Value = strings.TrimPrefix(out[i].Value, "project.project.openshift.io/")
+		out[i].Display = out[i].Value
 	}
-	return nil
+	return out
 }
 
-func projectsForRequest(req Request, query string) []Suggestion {
-	switch requestCommandName(req) {
-	case "oc":
-		out := kubeNames(req.Cwd, "oc", "projects")
-		for i := range out {
-			out[i].Value = strings.TrimPrefix(out[i].Value, "project.project.openshift.io/")
-			out[i].Display = out[i].Value
+func tmuxinatorProjects(cwd string) []Suggestion {
+	out := runCommand(cwd, "tmuxinator", "list")
+	var res []Suggestion
+	for _, line := range strings.Split(out, "\n") {
+		line = strings.TrimSpace(line)
+		if line == "" || strings.HasPrefix(strings.ToLower(line), "tmuxinator") {
+			continue
 		}
-		return out
-	case "tmuxinator":
-		out := runCommand(req.Cwd, "tmuxinator", "list")
-		var res []Suggestion
-		for _, line := range strings.Split(out, "\n") {
-			line = strings.TrimSpace(line)
-			if line == "" || strings.HasPrefix(strings.ToLower(line), "tmuxinator") {
-				continue
-			}
-			for _, name := range strings.Fields(line) {
-				res = append(res, Suggestion{Value: name, Display: name, Description: "tmuxinator project", Type: TypeArgument})
-			}
+		for _, name := range strings.Fields(line) {
+			res = append(res, Suggestion{Value: name, Display: name, Description: "tmuxinator project", Type: TypeArgument})
 		}
-		return res
-	case "watson":
-		return linesToSuggestions(runCommand(req.Cwd, "watson", "projects"), "project")
 	}
-	return nil
+	return res
 }
 
-func logValuesForRequest(req Request, query string) []Suggestion {
-	switch requestCommandName(req) {
-	case "hub":
-		return gitCommits(req.Cwd)
-	case "watson":
-		out := runCommand(req.Cwd, "watson", "frames")
-		var res []Suggestion
-		for _, line := range strings.Split(out, "\n") {
-			fields := strings.Fields(line)
-			if len(fields) > 0 {
-				res = append(res, Suggestion{Value: fields[0], Display: line, Description: "frame", Type: TypeArgument})
-			}
-		}
-		return res
-	}
-	return nil
+func watsonProjects(cwd string) []Suggestion {
+	return linesToSuggestions(runCommand(cwd, "watson", "projects"), "project")
 }
 
-func statusValuesForRequest(req Request, query string) []Suggestion {
-	switch requestCommandName(req) {
-	case "hub":
-		return gitModifiedFiles(req.Cwd)
-	case "tailscale":
-		out := runCommand(req.Cwd, "tailscale", "status")
-		var res []Suggestion
-		for _, line := range strings.Split(out, "\n") {
-			fields := strings.Fields(line)
-			if len(fields) >= 2 && net.ParseIP(fields[0]) != nil {
-				res = append(res, Suggestion{Value: fields[1], Display: line, Description: "tailscale peer", Type: TypeArgument})
-			}
+func watsonFrames(cwd string) []Suggestion {
+	out := runCommand(cwd, "watson", "frames")
+	var res []Suggestion
+	for _, line := range strings.Split(out, "\n") {
+		fields := strings.Fields(line)
+		if len(fields) > 0 {
+			res = append(res, Suggestion{Value: fields[0], Display: line, Description: "frame", Type: TypeArgument})
 		}
-		return res
 	}
-	return nil
+	return res
 }
 
-func completionsForRequest(req Request, query string) []Suggestion {
-	switch requestCommandName(req) {
-	case "ansible-doc":
-		return ansiblePlugins(req.Cwd)
-	case "bat":
-		return batThemes(req.Cwd)
-	case "ffmpeg":
-		return ffmpegCodecs(req.Cwd)
-	case "gpg":
-		return gpgAlgorithms(req)
-	case "pandoc":
-		if strings.Contains(req.Line, "--from") || strings.Contains(req.Line, "--read") {
-			return pandocFormats(req.Cwd, true)
+func tailscalePeers(cwd string) []Suggestion {
+	out := runCommand(cwd, "tailscale", "status")
+	var res []Suggestion
+	for _, line := range strings.Split(out, "\n") {
+		fields := strings.Fields(line)
+		if len(fields) >= 2 && net.ParseIP(fields[0]) != nil {
+			res = append(res, Suggestion{Value: fields[1], Display: line, Description: "tailscale peer", Type: TypeArgument})
 		}
-		return pandocFormats(req.Cwd, false)
-	case "softwareupdate":
-		return softwareUpdateLabels(req.Cwd)
-	case "sysctl":
-		return linesToSuggestions(runCommand(req.Cwd, "sysctl", "-aN"), "sysctl variable")
 	}
-	return nil
+	return res
 }
 
-func lsGeneratorForRequest(req Request, query string) []Suggestion {
-	switch requestCommandName(req) {
-	case "fnm":
-		out := runCommand(req.Cwd, "fnm", "list")
-		var res []Suggestion
-		for _, line := range strings.Split(out, "\n") {
-			fields := strings.Fields(strings.TrimPrefix(strings.TrimSpace(line), "*"))
-			if len(fields) > 0 {
-				res = append(res, Suggestion{Value: fields[0], Display: strings.TrimSpace(line), Description: "installed Node version", Type: TypeArgument})
-			}
-		}
-		return res
-	case "lerna":
-		return npmWorkspaces(req.Cwd)
-	case "vite":
-		return staticValues("mode", "development", "production", "test")
+func tailscalePeersColon(cwd string) []Suggestion {
+	peers := tailscalePeers(cwd)
+	for i := range peers {
+		peers[i].Value = peers[i].Value + ":"
 	}
-	return nil
+	return peers
 }
 
-func pluginListForRequest(req Request, query string) []Suggestion {
-	if requestCommandName(req) != "cordova" {
-		return nil
+func gpgAlgorithmsForRequest(req Request, query string) []Suggestion {
+	return gpgAlgorithms(req)
+}
+
+func pandocFormatsForRequest(req Request, query string) []Suggestion {
+	if strings.Contains(req.Line, "--from") || strings.Contains(req.Line, "--read") {
+		return pandocFormats(req.Cwd, true)
 	}
-	out := runCommand(req.Cwd, "cordova", "plugin", "ls")
+	return pandocFormats(req.Cwd, false)
+}
+
+func sysctlVariables(cwd string) []Suggestion {
+	return linesToSuggestions(runCommand(cwd, "sysctl", "-aN"), "sysctl variable")
+}
+
+func fnmVersions(cwd string) []Suggestion {
+	out := runCommand(cwd, "fnm", "list")
+	var res []Suggestion
+	for _, line := range strings.Split(out, "\n") {
+		fields := strings.Fields(strings.TrimPrefix(strings.TrimSpace(line), "*"))
+		if len(fields) > 0 {
+			res = append(res, Suggestion{Value: fields[0], Display: strings.TrimSpace(line), Description: "installed Node version", Type: TypeArgument})
+		}
+	}
+	return res
+}
+
+func viteModes(cwd string) []Suggestion {
+	return staticValues("mode", "development", "production", "test")
+}
+
+func cordovaPlugins(cwd string) []Suggestion {
+	out := runCommand(cwd, "cordova", "plugin", "ls")
 	var res []Suggestion
 	for _, line := range strings.Split(out, "\n") {
 		fields := strings.Fields(line)
@@ -249,13 +233,10 @@ func pluginListForRequest(req Request, query string) []Suggestion {
 	return res
 }
 
-func nodesForRequest(req Request, query string) []Suggestion {
-	if requestCommandName(req) != "ros2" {
-		return nil
-	}
-	return linesToSuggestions(runCommand(req.Cwd, "ros2", "node", "list"), "ROS node")
+func ros2Nodes(cwd string) []Suggestion {
+	return linesToSuggestions(runCommand(cwd, "ros2", "node", "list"), "ROS node")
 }
 
-func ros2Topics(req Request, query string) []Suggestion {
-	return linesToSuggestions(runCommand(req.Cwd, "ros2", "topic", "list"), "ROS topic")
+func ros2TopicList(cwd string) []Suggestion {
+	return linesToSuggestions(runCommand(cwd, "ros2", "topic", "list"), "ROS topic")
 }

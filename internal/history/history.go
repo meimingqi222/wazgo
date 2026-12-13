@@ -7,6 +7,8 @@ import (
 	"os"
 	"path/filepath"
 	"runtime"
+	"strconv"
+	"strings"
 	"time"
 
 	_ "modernc.org/sqlite"
@@ -52,6 +54,9 @@ func DataDir() string {
 
 // DefaultPath is the default history database path.
 func DefaultPath() string {
+	if p := strings.TrimSpace(os.Getenv("WAZGO_DB")); p != "" {
+		return p
+	}
 	return filepath.Join(DataDir(), "history.db")
 }
 
@@ -85,7 +90,14 @@ CREATE TABLE IF NOT EXISTS commands (
 CREATE INDEX IF NOT EXISTS idx_commands_cwd ON commands(cwd);
 CREATE INDEX IF NOT EXISTS idx_commands_session ON commands(session_id, timestamp, id);
 CREATE INDEX IF NOT EXISTS idx_commands_ts ON commands(timestamp DESC);
+CREATE INDEX IF NOT EXISTS idx_commands_seq_cwd ON commands(exit_code, cwd, session_id, timestamp, id);
+CREATE INDEX IF NOT EXISTS idx_commands_seq_global ON commands(exit_code, session_id, timestamp, id);
+CREATE INDEX IF NOT EXISTS idx_commands_prefix_global ON commands(exit_code, command, timestamp DESC);
 CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS ignored_suggestions (
+  command TEXT PRIMARY KEY,
+  created_at INTEGER NOT NULL
+);
 `)
 	if err != nil {
 		return err
@@ -139,6 +151,35 @@ func (db *DB) InsertAt(command, cwd, sessionID string, exitCode int, ts int64) e
 	return err
 }
 
+// InsertBatch inserts many entries inside a single SQLite transaction.
+func (db *DB) InsertBatch(entries []Entry) (int, error) {
+	if len(entries) == 0 {
+		return 0, nil
+	}
+	tx, err := db.conn.Begin()
+	if err != nil {
+		return 0, err
+	}
+	stmt, err := tx.Prepare(`INSERT INTO commands (command, cwd, timestamp, session_id, exit_code) VALUES (?,?,?,?,?)`)
+	if err != nil {
+		_ = tx.Rollback()
+		return 0, err
+	}
+	defer stmt.Close()
+	count := 0
+	for _, e := range entries {
+		if _, err := stmt.Exec(e.Command, e.Cwd, e.Timestamp, e.SessionID, e.ExitCode); err != nil {
+			_ = tx.Rollback()
+			return count, err
+		}
+		count++
+	}
+	if err := tx.Commit(); err != nil {
+		return 0, err
+	}
+	return count, nil
+}
+
 // LastCommand returns the most recent command in a session, including failures.
 func (db *DB) LastCommand(sessionID string) (string, int, bool) {
 	var cmd string
@@ -168,6 +209,73 @@ func (db *DB) RecentByCwd(cwd, prefix string, limit int) []string {
 			 GROUP BY command ORDER BY MAX(timestamp) DESC, MAX(id) DESC LIMIT ?`,
 			cwd, limit)
 	}
+	if err != nil {
+		return nil
+	}
+	defer rows.Close()
+	var out []string
+	for rows.Next() {
+		var c string
+		if rows.Scan(&c) == nil {
+			out = append(out, c)
+		}
+	}
+	return out
+}
+
+// RecentGlobal returns deduplicated successful commands across all directories
+// matching prefix, most recent first. Empty prefix returns nil to avoid noisy
+// cross-directory suggestions on an empty prompt.
+func (db *DB) RecentGlobal(prefix string, limit int) []string {
+	if prefix == "" || limit <= 0 {
+		return nil
+	}
+	rows, err := db.conn.Query(
+		`SELECT command FROM commands WHERE exit_code=0 AND command LIKE ? ESCAPE '\'
+		 GROUP BY command ORDER BY MAX(timestamp) DESC, MAX(id) DESC LIMIT ?`,
+		shellutil.LikeEscape(prefix)+"%", limit)
+	if err != nil {
+		return nil
+	}
+	defer rows.Close()
+	var out []string
+	for rows.Next() {
+		var c string
+		if rows.Scan(&c) == nil {
+			out = append(out, c)
+		}
+	}
+	return out
+}
+
+// IgnoreCommand adds command to the persisted ignored suggestions list.
+func (db *DB) IgnoreCommand(command string) error {
+	command = strings.TrimSpace(command)
+	if command == "" {
+		return nil
+	}
+	_, err := db.conn.Exec(
+		`INSERT OR REPLACE INTO ignored_suggestions (command, created_at) VALUES (?, ?)`,
+		command, time.Now().Unix())
+	return err
+}
+
+// UnignoreCommand removes command from the ignored suggestions list.
+func (db *DB) UnignoreCommand(command string) error {
+	_, err := db.conn.Exec(`DELETE FROM ignored_suggestions WHERE command = ?`, strings.TrimSpace(command))
+	return err
+}
+
+// IsIgnored reports whether command is in the persisted ignored suggestions list.
+func (db *DB) IsIgnored(command string) bool {
+	var one int
+	err := db.conn.QueryRow(`SELECT 1 FROM ignored_suggestions WHERE command = ?`, command).Scan(&one)
+	return err == nil
+}
+
+// ListIgnored returns all ignored commands ordered by most recently ignored.
+func (db *DB) ListIgnored() []string {
+	rows, err := db.conn.Query(`SELECT command FROM ignored_suggestions ORDER BY created_at DESC, command ASC`)
 	if err != nil {
 		return nil
 	}
@@ -270,4 +378,187 @@ func (db *DB) Count() int {
 		return 0
 	}
 	return n
+}
+
+// DefaultShellHistoryPath returns the default history file location for shell.
+func DefaultShellHistoryPath(shell string) (string, error) {
+	home, err := os.UserHomeDir()
+	if err != nil {
+		return "", err
+	}
+	switch strings.ToLower(shell) {
+	case "zsh":
+		if p := os.Getenv("HISTFILE"); p != "" {
+			return p, nil
+		}
+		return filepath.Join(home, ".zsh_history"), nil
+	case "bash":
+		if p := os.Getenv("HISTFILE"); p != "" {
+			return p, nil
+		}
+		return filepath.Join(home, ".bash_history"), nil
+	case "fish":
+		if xdg := os.Getenv("XDG_DATA_HOME"); xdg != "" {
+			return filepath.Join(xdg, "fish", "fish_history"), nil
+		}
+		return filepath.Join(home, ".local", "share", "fish", "fish_history"), nil
+	case "powershell", "pwsh", "ps1":
+		if runtime.GOOS == "windows" {
+			if appData := os.Getenv("APPDATA"); appData != "" {
+				return filepath.Join(appData, "Microsoft", "Windows", "PowerShell", "PSReadLine", "ConsoleHost_history.txt"), nil
+			}
+			return filepath.Join(home, "AppData", "Roaming", "Microsoft", "Windows", "PowerShell", "PSReadLine", "ConsoleHost_history.txt"), nil
+		}
+		if xdg := os.Getenv("XDG_DATA_HOME"); xdg != "" {
+			return filepath.Join(xdg, "powershell", "PSReadLine", "ConsoleHost_history.txt"), nil
+		}
+		return filepath.Join(home, ".local", "share", "powershell", "PSReadLine", "ConsoleHost_history.txt"), nil
+	default:
+		return "", fmt.Errorf("unsupported shell: %s", shell)
+	}
+}
+
+// ParseShellHistory parses shell history file contents into Entry slices.
+// Supported shells: zsh, bash, fish, powershell (pwsh/ps1).
+func ParseShellHistory(shell string, data []byte, defaultCwd string, baseTS int64) ([]Entry, error) {
+	recordSecrets := os.Getenv("WAZGO_RECORD_SECRETS") == "1"
+	keep := func(raw string) (string, bool) {
+		if !recordSecrets && shellutil.IsSensitiveCommand(raw) {
+			return "", false
+		}
+		cmd := strings.TrimSpace(raw)
+		if cmd == "" || strings.HasPrefix(cmd, "wazgo") {
+			return "", false
+		}
+		return cmd, true
+	}
+
+	var entries []Entry
+	ts := baseTS
+	appendEntry := func(raw string, explicitTS int64) {
+		cmd, ok := keep(raw)
+		if !ok {
+			return
+		}
+		useTS := explicitTS
+		if useTS <= 0 {
+			useTS = ts
+			ts++
+		}
+		entries = append(entries, Entry{
+			Command:   cmd,
+			Cwd:       defaultCwd,
+			SessionID: "imported",
+			ExitCode:  0,
+			Timestamp: useTS,
+		})
+	}
+
+	text := strings.ReplaceAll(string(data), "\r\n", "\n")
+	lines := strings.Split(text, "\n")
+
+	switch strings.ToLower(shell) {
+	case "zsh":
+		for _, line := range lines {
+			var explicitTS int64
+			raw := line
+			// zsh extended format: ": 1699999999:0;command"
+			if strings.HasPrefix(raw, ": ") {
+				if semi := strings.IndexByte(raw, ';'); semi >= 0 {
+					meta := raw[2:semi]
+					if colon := strings.IndexByte(meta, ':'); colon > 0 {
+						if parsed, err := strconv.ParseInt(strings.TrimSpace(meta[:colon]), 10, 64); err == nil {
+							explicitTS = parsed
+						}
+					}
+					raw = raw[semi+1:]
+				}
+			}
+			appendEntry(raw, explicitTS)
+		}
+	case "bash":
+		var pendingTS int64
+		for _, line := range lines {
+			// bash HISTTIMEFORMAT stores `#1699999999` on the line preceding the command.
+			if strings.HasPrefix(line, "#") {
+				if parsed, err := strconv.ParseInt(strings.TrimSpace(line[1:]), 10, 64); err == nil && parsed > 1_000_000_000 {
+					pendingTS = parsed
+					continue
+				}
+			}
+			appendEntry(line, pendingTS)
+			pendingTS = 0
+		}
+	case "fish":
+		// fish_history format:
+		//   - cmd: git status
+		//     when: 1700000000
+		var curCmd string
+		var curTS int64
+		flush := func() {
+			if curCmd != "" {
+				appendEntry(curCmd, curTS)
+				curCmd = ""
+				curTS = 0
+			}
+		}
+		for _, line := range lines {
+			if rest, ok := strings.CutPrefix(line, "- cmd: "); ok {
+				flush()
+				curCmd = unescapeFishHistory(rest)
+				continue
+			}
+			trimmed := strings.TrimSpace(line)
+			if rest, ok := strings.CutPrefix(trimmed, "when:"); ok && curCmd != "" {
+				if parsed, err := strconv.ParseInt(strings.TrimSpace(rest), 10, 64); err == nil {
+					curTS = parsed
+				}
+			}
+		}
+		flush()
+	case "powershell", "pwsh", "ps1":
+		var pending strings.Builder
+		for _, line := range lines {
+			// PSReadLine encodes multi-line commands with a trailing backtick.
+			if strings.HasSuffix(line, "`") {
+				pending.WriteString(strings.TrimSuffix(line, "`"))
+				pending.WriteByte('\n')
+				continue
+			}
+			if pending.Len() > 0 {
+				pending.WriteString(line)
+				appendEntry(pending.String(), 0)
+				pending.Reset()
+				continue
+			}
+			appendEntry(line, 0)
+		}
+		if pending.Len() > 0 {
+			appendEntry(pending.String(), 0)
+		}
+	default:
+		return nil, fmt.Errorf("unsupported shell: %s", shell)
+	}
+	return entries, nil
+}
+
+func unescapeFishHistory(s string) string {
+	var b strings.Builder
+	b.Grow(len(s))
+	for i := 0; i < len(s); i++ {
+		if s[i] == '\\' && i+1 < len(s) {
+			switch s[i+1] {
+			case 'n':
+				b.WriteByte('\n')
+				i++
+				continue
+			case '\\':
+				b.WriteByte('\\')
+				i++
+				continue
+			}
+		}
+		b.WriteByte(s[i])
+	}
+	return b.String()
 }

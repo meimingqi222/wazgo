@@ -9,23 +9,28 @@ _wazgo_record() {
     local exit_code=$?
     local cmd
     cmd=$(HISTTIMEFORMAT= history 1 | sed 's/^ *[0-9]* *//')
-    if [[ -n "$cmd" && "$cmd" != "$_wazgo_last_cmd" && "$cmd" != wazgo* ]]; then
+    if [[ -n "${cmd// /}" && "$cmd" != "$_wazgo_last_cmd" && "$cmd" != wazgo* ]]; then
         # Subshell-wrapped so the job never appears in bash's job table:
         # otherwise every prompt prints a noisy "[1]+ Done ..." notification.
         (command wazgo record --cwd "$PWD" --session "$WAZGO_SESSION_ID" --exit-code "$exit_code" -- "$cmd" &>/dev/null &)
         _wazgo_last_cmd="$cmd"
     fi
+    return "$exit_code"
 }
-PROMPT_COMMAND="_wazgo_record${PROMPT_COMMAND:+;$PROMPT_COMMAND}"
+if declare -p PROMPT_COMMAND 2>/dev/null | grep -q 'declare -a'; then
+    PROMPT_COMMAND=(_wazgo_record "${PROMPT_COMMAND[@]}")
+else
+    PROMPT_COMMAND="_wazgo_record${PROMPT_COMMAND:+;$PROMPT_COMMAND}"
+fi
 shopt -s histappend
 
 # --- Ctrl-Space: fill prediction into the readline buffer ---
 _wazgo_fill_prediction() {
     local prediction
     if [[ -z "${READLINE_LINE// /}" ]]; then
-        prediction=$(command wazgo predict --cwd "$PWD" --session "$WAZGO_SESSION_ID" 2>/dev/null)
+        prediction=$(command wazgo predict --cwd "$PWD" --session "$WAZGO_SESSION_ID" --shell bash 2>/dev/null)
     else
-        prediction=$(command wazgo predict --cwd "$PWD" --session "$WAZGO_SESSION_ID" --prefix "$READLINE_LINE" --fast 2>/dev/null)
+        prediction=$(command wazgo predict --cwd "$PWD" --session "$WAZGO_SESSION_ID" --shell bash --prefix "$READLINE_LINE" --fast 2>/dev/null)
     fi
     if [[ -n "$prediction" && "$prediction" != "$READLINE_LINE" ]]; then
         READLINE_LINE="$prediction"

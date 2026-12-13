@@ -1,0 +1,22 @@
+{
+  "name": "k9s",
+  "description": "Kubernetes CLI to manage clusters in style",
+  "options": [
+    {"name": "--context", "description": "Name of the kubeconfig context to use", "args": {"name": "context", "generatorName": "context"}},
+    {"name": ["--namespace", "-n"], "description": "Kubernetes namespace to scope k9s to", "args": {"name": "namespace", "generatorName": "namespace"}},
+    {"name": ["--all-namespaces", "-A"], "description": "Launch k9s in all namespaces"},
+    {"name": ["--command", "-c"], "description": "Default resource command to launch with", "args": {"name": "resource", "generatorName": "resource_type"}},
+    {"name": "--kubeconfig", "description": "Path to the kubeconfig file", "args": {"name": "file", "template": "filepaths"}},
+    {"name": "--readonly", "description": "Sets readOnly mode by overriding readOnly configuration setting"},
+    {"name": "--headless", "description": "Turn k9s header off"},
+    {"name": "--crumbsless", "description": "Turn k9s crumbs off"},
+    {"name": "--splashless", "description": "Turn k9s splash screen off"},
+    {"name": ["--logLevel", "-l"], "description": "Specify a log level", "args": {"name": "level", "suggestions": ["debug", "info", "warn", "error", "fatal", "panic"]}},
+    {"name": ["--refresh", "-r"], "description": "Specify the default refresh rate as an integer (sec)", "args": {"name": "seconds"}},
+    {"name": ["--help", "-h"], "description": "Help for k9s"}
+  ],
+  "subcommands": [
+    {"name": "info", "description": "Print configuration info"},
+    {"name": "version", "description": "Print version/build info"}
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "name": "yq",
+  "description": "A lightweight and portable command-line YAML, JSON, and XML processor",
+  "options": [
+    {"name": ["-i", "--inplace"], "description": "Update the file in place of first file given"},
+    {"name": ["-p", "--input-format"], "description": "Parse format for input", "args": {"name": "format", "suggestions": ["auto", "yaml", "json", "props", "csv", "tsv", "xml", "toml", "ini", "hcl"]}},
+    {"name": ["-o", "--output-format"], "description": "Output format type", "args": {"name": "format", "suggestions": ["auto", "yaml", "json", "props", "csv", "tsv", "xml", "toml", "ini", "shell"]}},
+    {"name": ["-r", "--unwrapScalar"], "description": "Unwrap scalar, print the value with no quotes"},
+    {"name": ["-e", "--exit-status"], "description": "Set exit status if there are no matches or null or false is returned"},
+    {"name": ["-n", "--null-input"], "description": "Don't read input, simply evaluate the expression given"},
+    {"name": ["-P", "--prettyPrint"], "description": "Pretty print, shorthand for '... style = \"\"'"},
+    {"name": ["-I", "--indent"], "description": "Sets indent level for output", "args": {"name": "level"}},
+    {"name": ["-C", "--colors"], "description": "Force print with colors"},
+    {"name": ["-M", "--no-colors"], "description": "Force print with no colors"},
+    {"name": ["--from-file"], "description": "Load expression from specified file", "args": {"name": "file", "template": "filepaths"}},
+    {"name": ["-h", "--help"], "description": "Help for yq"},
+    {"name": ["-V", "--version"], "description": "Print version information and quit"}
+  ],
+  "subcommands": [
+    {"name": "eval", "description": "Apply the expression to each document in each yaml file in sequence"},
+    {"name": "eval-all", "description": "Loads all yaml documents of all yaml file and runs expression once"}
+  ],
+  "args": [
+    {"name": "expression", "isOptional": true},
+    {"name": "file", "isOptional": true, "isVariadic": true, "template": "filepaths"}
+  ]
+}

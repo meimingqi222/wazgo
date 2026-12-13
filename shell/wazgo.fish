@@ -1,7 +1,9 @@
 # wazgo — command prediction + completion for fish
 # Usage: wazgo init fish | source
 
-set -gx WAZGO_SESSION_ID (command wazgo session-id)
+if not set -q WAZGO_SESSION_ID; or test -z "$WAZGO_SESSION_ID"
+    set -gx WAZGO_SESSION_ID (command wazgo session-id)
+end
 
 # --- Record commands ---
 function _wazgo_postexec --on-event fish_postexec
@@ -20,9 +22,9 @@ function _wazgo_fill_prediction
     set -l buf (commandline)
     set -l prediction
     if test -z (string trim -- "$buf" | string collect)
-        set prediction (command wazgo predict --cwd "$PWD" --session "$WAZGO_SESSION_ID" 2>/dev/null)
+        set prediction (command wazgo predict --cwd "$PWD" --session "$WAZGO_SESSION_ID" --shell fish 2>/dev/null)
     else
-        set prediction (command wazgo predict --cwd "$PWD" --session "$WAZGO_SESSION_ID" --prefix "$buf" --fast 2>/dev/null)
+        set prediction (command wazgo predict --cwd "$PWD" --session "$WAZGO_SESSION_ID" --shell fish --prefix "$buf" --fast 2>/dev/null)
     end
     if test -n "$prediction"; and test "$prediction" != "$buf"
         commandline --replace "$prediction"
@@ -32,10 +34,8 @@ bind ctrl-space _wazgo_fill_prediction 2>/dev/null
 bind \cx\cp _wazgo_fill_prediction
 
 # --- Spec-driven completion ---
-# Fish dynamically evaluates completion candidates for any command via a
-# fallback completion.
 function _wazgo_complete
-    set -l line (commandline --current-buffer)
+    set -l line (commandline --cut-at-cursor)
     command wazgo complete --cwd "$PWD" --shell fish -- "$line" 2>/dev/null | while read -l row
         set -l parts (string split \t -- $row)
         set -l desc ''
@@ -53,10 +53,35 @@ function _wazgo_complete
     end
 end
 
-complete -c wazgo-fallback -f 2>/dev/null
+# --- Warp-inspired pager & autosuggestion theme (session-local) ---
+# Set WAZGO_FISH_THEME=0 before loading this file to preserve your existing theme.
+if test "$WAZGO_FISH_THEME" != "0"
+    set -g fish_pager_color_prefix f8f8fc --bold
+    set -g fish_pager_color_completion c4c8d0
+    set -g fish_pager_color_description 848892
+    set -g fish_pager_color_selected_background --background=323238
+    set -g fish_pager_color_selected_prefix ffffff --bold
+    set -g fish_pager_color_selected_completion e8ebf2
+    set -g fish_pager_color_selected_description a6aab3
+    set -g fish_pager_color_progress 9ca0a8 --background=26262a
+    set -g fish_color_autosuggestion 70747c
+end
+
 # Fish ships extensive native completions for some commands. Fish may merge or
 # prefer those where they exist; wazgo supplies consistent spec completions for
 # commands without native coverage and file candidates itself (hence -f).
-for spec in __WAZGO_SPEC_COMMANDS__
-    complete -c $spec -f -a '(_wazgo_complete)' 2>/dev/null
+# Set WAZGO_FISH_COMPLETIONS=0 before loading this file to keep existing fish
+# completions untouched.
+if test "$WAZGO_FISH_COMPLETIONS" != "0"
+    for spec in __WAZGO_SPEC_COMMANDS__
+        complete -c $spec -f -a '(_wazgo_complete)' 2>/dev/null
+    end
+    if set -q WAZGO_ALIASES; and not string match -q '{*' -- (string trim -- "$WAZGO_ALIASES")
+        for pair in (string split ';' -- "$WAZGO_ALIASES")
+            set -l key (string trim -- (string split -m 1 '=' -- "$pair")[1])
+            if test -n "$key"
+                complete -c $key -f -a '(_wazgo_complete)' 2>/dev/null
+            end
+        end
+    end
 end

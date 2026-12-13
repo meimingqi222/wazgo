@@ -34,13 +34,15 @@ type Suggestion struct {
 	Display     string
 	Description string
 	Type        SuggestionType
+	Priority    int // 0 means default (50); Fig priority scale is 0..100
 }
 
 // Request describes a completion invocation.
 type Request struct {
-	Line  string // full input line up to the cursor
-	Cwd   string
-	Shell string // optional syntax mode: powershell/pwsh/ps1, or POSIX shell syntax when empty
+	Line    string            // full input line up to the cursor
+	Cwd     string
+	Shell   string            // optional syntax mode: powershell/pwsh/ps1, or POSIX shell syntax when empty
+	Aliases map[string]string // optional shell alias overrides for this request
 }
 
 // Engine produces completions.
@@ -51,6 +53,17 @@ type Engine struct {
 	// by the CLI so PATH scanning does not slow argument-only completions.
 	ExtraCommands        []string
 	ExtraCommandProvider func() []string
+	// ExtraGenerators and ExtraRequestGenerators allow callers or tests to
+	// register or override dynamic generators on a specific Engine instance.
+	ExtraGenerators        map[string]Generator
+	ExtraRequestGenerators map[string]RequestGenerator
+	// Aliases maps shell alias names to expansions. When nil, the engine falls
+	// back to WAZGO_ALIASES and the cached aliases.json file.
+	Aliases map[string]string
+	// EnvProvider overrides os.Environ() when completing variable references.
+	EnvProvider func() []string
+	// DisableCache turns off in-memory generator/directory TTL caching (useful in tests).
+	DisableCache bool
 }
 
 func NewEngine(reg *Registry) *Engine {
@@ -70,7 +83,11 @@ func tokenizeForCompletion(line, shell string) (tokens []string, trailingSpace b
 
 // Complete returns filtered, ranked suggestions for the input.
 func (e *Engine) Complete(req Request) []Suggestion {
-	tokens, trailingSpace := tokenizeForCompletion(req.Line, req.Shell)
+	activeLine := shellutil.ExtractActiveSegment(req.Line, req.Shell)
+	activeReq := req
+	activeReq.Line = activeLine
+
+	tokens, trailingSpace := tokenizeForCompletion(activeLine, req.Shell)
 	var query string
 	completed := tokens
 	if len(tokens) > 0 && !trailingSpace {
@@ -78,15 +95,21 @@ func (e *Engine) Complete(req Request) []Suggestion {
 		completed = tokens[:len(tokens)-1]
 	}
 
+	if !trailingSpace {
+		if vars, ok := e.variableSuggestions(query, req.Shell); ok {
+			return rankFilter(vars, query)
+		}
+	}
+
+	aliases := e.resolveAliases(req)
 	var raw []Suggestion
 	switch {
-	case len(completed) == 0 && !trailingSpace:
+	case len(completed) == 0:
 		// Completing the command name itself.
-		raw = e.commandSuggestions(query)
-	case len(completed) == 0 && trailingSpace:
-		raw = e.commandSuggestions(query)
+		raw = e.commandSuggestions(query, aliases)
 	default:
-		raw = e.argumentSuggestions(completed, trailingSpace, query, req)
+		completed = expandAliasTokens(completed, req.Shell, aliases)
+		raw = e.argumentSuggestions(completed, trailingSpace, query, activeReq)
 	}
 	rankQuery := query
 	if strings.EqualFold(req.Shell, "bash") && strings.HasPrefix(query, "-") {
@@ -97,9 +120,48 @@ func (e *Engine) Complete(req Request) []Suggestion {
 	return rankFilter(raw, rankQuery)
 }
 
-func (e *Engine) commandSuggestions(query string) []Suggestion {
+// FirstLineSuggestion returns a single full-line completion when the top
+// strict-prefix suggestion extends the current token (used as the final local
+// autosuggestion fallback, mirroring Warp's completer fallback).
+func (e *Engine) FirstLineSuggestion(line, cwd, shell string) string {
+	if strings.TrimSpace(line) == "" {
+		return ""
+	}
+	activeLine := shellutil.ExtractActiveSegment(line, shell)
+	tokens, trailingSpace := tokenizeForCompletion(activeLine, shell)
+	var query string
+	if len(tokens) > 0 && !trailingSpace {
+		query = tokens[len(tokens)-1]
+	}
+	suggestions := e.Complete(Request{Line: line, Cwd: cwd, Shell: shell})
+	for _, s := range suggestions {
+		val := s.Value
+		if val == "" || val == query {
+			continue
+		}
+		if query != "" && !strings.HasPrefix(strings.ToLower(val), strings.ToLower(query)) {
+			continue
+		}
+		if trailingSpace {
+			return line + val
+		}
+		if len(line) >= len(query) && strings.EqualFold(line[len(line)-len(query):], query) {
+			return line[:len(line)-len(query)] + val
+		}
+	}
+	return ""
+}
+
+func (e *Engine) commandSuggestions(query string, aliases map[string]string) []Suggestion {
 	seen := map[string]bool{}
 	var out []Suggestion
+	for name, exp := range aliases {
+		if seen[name] {
+			continue
+		}
+		seen[name] = true
+		out = append(out, Suggestion{Value: name, Display: name, Description: "alias: " + exp, Type: TypeCommand})
+	}
 	for _, name := range e.registry.SpecNames() {
 		if seen[name] {
 			continue
@@ -137,11 +199,56 @@ type walkState struct {
 	optionsDone            bool
 	caseInsensitiveOptions bool
 	persistent             []*Opt
+	usedOpts               map[*Opt]bool
+	usedOptNames           map[string]bool
 	// option awaiting its argument value, set when the previous completed
 	// token was a flag like `--branch` that takes a value.
 	pendingOpt      *Opt
 	pendingOptional bool
 	pendingArgIndex int
+}
+
+func (st *walkState) markOptionUsed(opt *Opt, rawToken string) {
+	if st.usedOpts == nil {
+		st.usedOpts = make(map[*Opt]bool)
+		st.usedOptNames = make(map[string]bool)
+	}
+	if opt != nil {
+		st.usedOpts[opt] = true
+		for _, n := range opt.Names {
+			st.usedOptNames[n] = true
+			if st.caseInsensitiveOptions {
+				st.usedOptNames[strings.ToLower(n)] = true
+			}
+		}
+		return
+	}
+	// Clustered short flags such as `-rf`: mark each individual short flag used.
+	if len(rawToken) > 2 && rawToken[0] == '-' && rawToken[1] != '-' && !strings.ContainsRune(rawToken, '=') {
+		for i := 1; i < len(rawToken); i++ {
+			short := "-" + string(rawToken[i])
+			if subOpt := st.findOption(short); subOpt != nil {
+				st.markOptionUsed(subOpt, short)
+			}
+		}
+	}
+}
+
+func (st *walkState) isOptionSuppressed(opt *Opt) bool {
+	if opt == nil {
+		return true
+	}
+	if st.usedOpts != nil && st.usedOpts[opt] && !opt.IsRepeatable {
+		return true
+	}
+	if st.usedOptNames != nil && len(opt.ExclusiveOn) > 0 {
+		for _, ex := range opt.ExclusiveOn {
+			if st.usedOptNames[ex] || (st.caseInsensitiveOptions && st.usedOptNames[strings.ToLower(ex)]) {
+				return true
+			}
+		}
+	}
+	return false
 }
 
 func (st *walkState) inheritPersistentOptions() {
@@ -181,7 +288,23 @@ func (st *walkState) options() []*Opt {
 
 // argumentSuggestions produces candidates after the command token.
 func (e *Engine) argumentSuggestions(completed []string, trailingSpace bool, query string, req Request) []Suggestion {
+	return e.argumentSuggestionsDepth(completed, trailingSpace, query, req, 0)
+}
+
+func normalizeCommandName(raw string) string {
+	name := strings.ReplaceAll(raw, "\\", "/")
+	if idx := strings.LastIndexByte(name, '/'); idx >= 0 {
+		name = name[idx+1:]
+	}
+	return strings.TrimSuffix(strings.ToLower(name), ".exe")
+}
+
+func (e *Engine) argumentSuggestionsDepth(completed []string, trailingSpace bool, query string, req Request, depth int) []Suggestion {
+	if len(completed) == 0 || depth > 8 {
+		return nil
+	}
 	cmd := completed[0]
+	cmdKey := normalizeCommandName(cmd)
 	spec := e.registry.Lookup(cmd)
 	args := completed[1:]
 
@@ -191,7 +314,7 @@ func (e *Engine) argumentSuggestions(completed []string, trailingSpace bool, que
 	}
 
 	st := &walkState{spec: spec, caseInsensitiveOptions: spec.AlwaysCaseInsensitive}
-	for _, tok := range args {
+	for i, tok := range args {
 		if st.pendingOpt != nil {
 			opt := st.pendingOpt
 			optional := st.pendingOptional
@@ -216,7 +339,9 @@ func (e *Engine) argumentSuggestions(completed []string, trailingSpace bool, que
 			continue
 		}
 		if !st.optionsDone && strings.HasPrefix(tok, "-") && tok != "-" {
-			if opt := st.findOption(tok); opt != nil && opt.TakesSeparateValue() && !strings.Contains(tok, "=") {
+			opt := st.findOption(tok)
+			st.markOptionUsed(opt, tok)
+			if opt != nil && opt.TakesSeparateValue() && !strings.Contains(tok, "=") {
 				st.pendingOpt = opt
 				st.pendingOptional = opt.HasOptionalSeparateValue()
 				st.pendingArgIndex = 0
@@ -235,6 +360,19 @@ func (e *Engine) argumentSuggestions(completed []string, trailingSpace bool, que
 				continue
 			}
 		}
+		// Nested command delegation (e.g. `sudo git ch<Tab>`, `uv run pytest --<Tab>`):
+		// once the wrapped command token is reached, hand the remainder to the
+		// engine so subcommands, flags, and arguments of the inner command resolve.
+		if posArg := positionalArg(st.spec, st.positionals); posArg != nil && posArg.IsCommand {
+			nestedReq := req
+			nestedReq.Line = strings.Join(args[i:], " ")
+			if trailingSpace {
+				nestedReq.Line += " "
+			} else if query != "" {
+				nestedReq.Line += " " + query
+			}
+			return e.argumentSuggestionsDepth(args[i:], trailingSpace, query, nestedReq, depth+1)
+		}
 		st.positionals++
 	}
 
@@ -244,7 +382,7 @@ func (e *Engine) argumentSuggestions(completed []string, trailingSpace bool, que
 	// that option's value. Optional values remain ambiguous, so offer those
 	// values alongside the positional completions instead of hiding either.
 	if st.pendingOpt != nil && len(st.pendingOpt.Args) > st.pendingArgIndex {
-		values := argValueSuggestions(&st.pendingOpt.Args[st.pendingArgIndex], query, req)
+		values := e.argValueSuggestions(cmdKey, &st.pendingOpt.Args[st.pendingArgIndex], query, req)
 		if !st.pendingOptional {
 			return values
 		}
@@ -259,7 +397,7 @@ func (e *Engine) argumentSuggestions(completed []string, trailingSpace bool, que
 			if opt := st.findOption(query[:idx]); opt != nil && len(opt.Args) > 0 {
 				prefix := query[:idx+1]
 				valueQuery := query[idx+1:]
-				values := argValueSuggestions(&opt.Args[0], valueQuery, req)
+				values := e.argValueSuggestions(cmdKey, &opt.Args[0], valueQuery, req)
 				if !strings.EqualFold(req.Shell, "bash") {
 					for i := range values {
 						values[i].Value = prefix + values[i].Value
@@ -273,12 +411,15 @@ func (e *Engine) argumentSuggestions(completed []string, trailingSpace bool, que
 	// Cursor is on a new or partial positional/flag token.
 	if !st.optionsDone {
 		for _, opt := range st.options() {
-			if opt.Hidden {
+			if opt.Hidden || st.isOptionSuppressed(opt) {
 				continue
 			}
 			for _, name := range opt.Names {
-				out = append(out, Suggestion{Value: name, Display: name, Description: opt.Description, Type: TypeOption})
+				out = append(out, Suggestion{Value: name, Display: name, Description: opt.Description, Type: TypeOption, Priority: opt.Priority})
 			}
+		}
+		if !trailingSpace {
+			out = append(out, shortFlagClusterSuggestions(st, query)...)
 		}
 	}
 	for _, sub := range st.spec.Subcommands {
@@ -286,11 +427,11 @@ func (e *Engine) argumentSuggestions(completed []string, trailingSpace bool, que
 			continue
 		}
 		name := sub.CanonicalName()
-		out = append(out, Suggestion{Value: name, Display: name, Description: sub.Description, Type: TypeSubcommand})
+		out = append(out, Suggestion{Value: name, Display: name, Description: sub.Description, Type: TypeSubcommand, Priority: sub.Priority})
 	}
 	positional := positionalArg(st.spec, st.positionals)
 	if positional != nil {
-		out = append(out, argValueSuggestions(positional, query, req)...)
+		out = append(out, e.argValueSuggestions(cmdKey, positional, query, req)...)
 	} else if len(st.spec.Subcommands) == 0 {
 		out = append(out, fileSuggestions(req.Cwd, query)...)
 	}
@@ -358,9 +499,98 @@ func findOption(spec *Spec, token string, caseInsensitive bool) *Opt {
 	return nil
 }
 
+// shortFlagClusterSuggestions expands grouped short flags such as `tar -xv`
+// into `-xvf`, `-xvz`, etc., omitting flags already present in the cluster.
+// It only triggers when every letter already typed matches a known single-char
+// flag that does not require an immediate argument, so multi-character single
+// dash flags (e.g. `find -name`, `go -race`) remain untouched.
+func shortFlagClusterSuggestions(st *walkState, query string) []Suggestion {
+	if len(query) < 2 || query[0] != '-' || query[1] == '-' || strings.ContainsRune(query, '=') {
+		return nil
+	}
+	typed := query[1:]
+
+	// Index single-character short options on the active command.
+	type shortInfo struct {
+		opt *Opt
+	}
+	shorts := make(map[byte]shortInfo)
+	order := make([]byte, 0, 16)
+	for _, opt := range st.options() {
+		if opt.Hidden {
+			continue
+		}
+		for _, n := range opt.Names {
+			if len(n) == 2 && n[0] == '-' && n[1] != '-' {
+				ch := n[1]
+				if _, exists := shorts[ch]; !exists {
+					shorts[ch] = shortInfo{opt: opt}
+					order = append(order, ch)
+				}
+			}
+		}
+	}
+	if len(shorts) == 0 {
+		return nil
+	}
+
+	used := make(map[byte]bool, len(typed))
+	for i := 0; i < len(typed); i++ {
+		ch := typed[i]
+		info, ok := shorts[ch]
+		if !ok {
+			return nil
+		}
+		// Only non-value-taking flags can be followed by additional clustered flags.
+		if info.opt.TakesSeparateValue() && !info.opt.HasOptionalSeparateValue() {
+			return nil
+		}
+		used[ch] = true
+	}
+
+	out := make([]Suggestion, 0, len(order))
+	for _, ch := range order {
+		if used[ch] || st.isOptionSuppressed(shorts[ch].opt) {
+			continue
+		}
+		val := query + string(ch)
+		out = append(out, Suggestion{
+			Value:       val,
+			Display:     val,
+			Description: shorts[ch].opt.Description,
+			Type:        TypeOption,
+			Priority:    shorts[ch].opt.Priority,
+		})
+	}
+	return out
+}
+
+func (e *Engine) lookupGenerators(cmd, name string) (RequestGenerator, Generator) {
+	if fn := e.ExtraRequestGenerators[name]; fn != nil {
+		return fn, nil
+	}
+	if fn := e.ExtraGenerators[name]; fn != nil {
+		return nil, fn
+	}
+	if byName := scopedRequestGenerators[cmd]; byName != nil {
+		if fn := byName[name]; fn != nil {
+			return fn, nil
+		}
+	}
+	if byName := scopedGenerators[cmd]; byName != nil {
+		if fn := byName[name]; fn != nil {
+			return nil, fn
+		}
+	}
+	if fn := builtinRequestGenerators[name]; fn != nil {
+		return fn, nil
+	}
+	return nil, builtinGenerators[name]
+}
+
 // argValueSuggestions expands an argument's static suggestions, dynamic
 // generators, and file/folder templates.
-func argValueSuggestions(arg *Arg, query string, req Request) []Suggestion {
+func (e *Engine) argValueSuggestions(cmd string, arg *Arg, query string, req Request) []Suggestion {
 	var out []Suggestion
 	out = append(out, staticToSuggestions(arg.Suggestions)...)
 	if len(arg.Generators) > 0 {
@@ -370,21 +600,36 @@ func argValueSuggestions(arg *Arg, query string, req Request) []Suggestion {
 		results := make([][]Suggestion, len(arg.Generators))
 		var wg sync.WaitGroup
 		for i, gen := range arg.Generators {
-			fn, ok := builtinRequestGenerators[gen]
-			if ok {
+			isCustom := e.ExtraRequestGenerators[gen] != nil || e.ExtraGenerators[gen] != nil
+			reqFn, fn := e.lookupGenerators(cmd, gen)
+			if reqFn != nil {
 				wg.Add(1)
-				go func(i int, fn RequestGenerator) {
+				go func(i int, genName string, isCustom bool, fn RequestGenerator) {
 					defer wg.Done()
-					results[i] = fn(req, query)
-				}(i, fn)
+					if e.DisableCache || isCustom {
+						results[i] = fn(req, query)
+						return
+					}
+					cacheKey := "req\x00" + cmd + "\x00" + genName + "\x00" + req.Cwd + "\x00" + req.Line
+					results[i] = defaultCache.getOrComputeGenerator(cacheKey, generatorTTL(cmd), func() []Suggestion {
+						return fn(req, query)
+					})
+				}(i, gen, isCustom, reqFn)
 				continue
 			}
-			if fn, ok := builtinGenerators[gen]; ok {
+			if fn != nil {
 				wg.Add(1)
-				go func(i int, fn Generator) {
+				go func(i int, genName string, isCustom bool, fn Generator) {
 					defer wg.Done()
-					results[i] = fn(req.Cwd)
-				}(i, fn)
+					if e.DisableCache || isCustom {
+						results[i] = fn(req.Cwd)
+						return
+					}
+					cacheKey := "gen\x00" + cmd + "\x00" + genName + "\x00" + req.Cwd
+					results[i] = defaultCache.getOrComputeGenerator(cacheKey, generatorTTL(cmd), func() []Suggestion {
+						return fn(req.Cwd)
+					})
+				}(i, gen, isCustom, fn)
 			}
 		}
 		wg.Wait()
@@ -395,13 +640,13 @@ func argValueSuggestions(arg *Arg, query string, req Request) []Suggestion {
 	for _, tmpl := range arg.Templates {
 		switch tmpl {
 		case "filepaths":
-			out = append(out, fileSuggestions(req.Cwd, query)...)
+			out = append(out, e.pathSuggestionsCached(req.Cwd, query, false)...)
 		case "folders":
-			out = append(out, folderSuggestions(req.Cwd, query)...)
+			out = append(out, e.pathSuggestionsCached(req.Cwd, query, true)...)
 		}
 	}
 	if arg.IsCommand {
-		out = append(out, NewEngine(GlobalRegistry()).commandSuggestions(query)...)
+		out = append(out, e.commandSuggestions(query, e.resolveAliases(req))...)
 	}
 	if len(out) == 0 && len(arg.Templates) == 0 && len(arg.Generators) == 0 && len(arg.Suggestions) == 0 {
 		// No metadata: files are the safest guess for free-form arguments.
@@ -415,23 +660,27 @@ func argValueSuggestions(arg *Arg, query string, req Request) []Suggestion {
 func staticToSuggestions(in []StaticSuggestion) []Suggestion {
 	out := make([]Suggestion, 0, len(in))
 	for _, s := range in {
-		out = append(out, Suggestion{Value: s.Name, Display: s.Name, Description: s.Description, Type: TypeArgument})
+		out = append(out, Suggestion{Value: s.Name, Display: s.Name, Description: s.Description, Type: TypeArgument, Priority: s.Priority})
 	}
 	return out
+}
+
+func (e *Engine) pathSuggestionsCached(dir, query string, dirsOnly bool) []Suggestion {
+	return pathSuggestionsWithCache(dir, query, dirsOnly, !e.DisableCache)
 }
 
 // fileSuggestions lists files and directories matching the query's directory
 // prefix (non-recursive). Values include the typed path prefix so the shell can
 // replace the current token directly.
 func fileSuggestions(dir, query string) []Suggestion {
-	return pathSuggestions(dir, query, false)
+	return pathSuggestionsWithCache(dir, query, false, true)
 }
 
 func folderSuggestions(dir, query string) []Suggestion {
-	return pathSuggestions(dir, query, true)
+	return pathSuggestionsWithCache(dir, query, true, true)
 }
 
-func pathSuggestions(dir, query string, dirsOnly bool) []Suggestion {
+func pathSuggestionsWithCache(dir, query string, dirsOnly, useCache bool) []Suggestion {
 	if dir == "" {
 		dir, _ = os.Getwd()
 	}
@@ -464,18 +713,37 @@ func pathSuggestions(dir, query string, dirsOnly bool) []Suggestion {
 			listDir = joinPathNoClean(dir, nativePrefix)
 		}
 	}
-	entries, err := os.ReadDir(listDir)
+	var entries []dirEntryInfo
+	var err error
+	if useCache {
+		entries, err = defaultCache.readDir(listDir)
+	} else {
+		var raw []os.DirEntry
+		raw, err = os.ReadDir(listDir)
+		if err == nil {
+			entries = make([]dirEntryInfo, 0, len(raw))
+			for _, ent := range raw {
+				isDir := ent.IsDir()
+				if !isDir && ent.Type()&os.ModeSymlink != 0 {
+					if info, statErr := os.Stat(filepath.Join(listDir, ent.Name())); statErr == nil && info.IsDir() {
+						isDir = true
+					}
+				}
+				entries = append(entries, dirEntryInfo{Name: ent.Name(), IsDir: isDir})
+			}
+		}
+	}
 	if err != nil {
 		return nil
 	}
 	var out []Suggestion
 	for _, ent := range entries {
-		name := ent.Name()
+		name := ent.Name
 		if strings.HasPrefix(name, ".") && !showHidden {
 			continue
 		}
 		value := pathPrefix + name
-		if ent.IsDir() {
+		if ent.IsDir {
 			out = append(out, Suggestion{Value: value + "/", Display: value + "/", Type: TypeDirectory})
 		} else if !dirsOnly {
 			out = append(out, Suggestion{Value: value, Display: value, Type: TypeFile})
@@ -565,9 +833,19 @@ func rankFilter(candidates []Suggestion, query string) []Suggestion {
 		}
 		return 5
 	}
+	effectivePriority := func(p int) int {
+		if p <= 0 {
+			return 50
+		}
+		return p
+	}
 	sort.SliceStable(matches, func(i, j int) bool {
 		if matches[i].score != matches[j].score {
 			return matches[i].score > matches[j].score
+		}
+		pi, pj := effectivePriority(matches[i].s.Priority), effectivePriority(matches[j].s.Priority)
+		if pi != pj {
+			return pi > pj
 		}
 		if typeRank(matches[i].s.Type) != typeRank(matches[j].s.Type) {
 			return typeRank(matches[i].s.Type) < typeRank(matches[j].s.Type)

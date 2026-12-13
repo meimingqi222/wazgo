@@ -83,6 +83,11 @@ if (-not $global:_wazgoOriginalPrompt) {
     $global:_wazgoOriginalPrompt = $function:prompt
 }
 function global:prompt {
+    if ($global:_wazgoDeferredInit) {
+        $initBlock = $global:_wazgoDeferredInit
+        $global:_wazgoDeferredInit = $null
+        . $initBlock
+    }
     & $global:_wazgoHook
     if ($global:_wazgoOriginalPrompt) {
         & $global:_wazgoOriginalPrompt
@@ -91,6 +96,7 @@ function global:prompt {
     }
 }
 
+$script:wazgoSetupReadLine = {
 # --- Prediction on Ctrl+Space via PSReadLine ---
 Set-PSReadLineKeyHandler -Key Ctrl+Spacebar -ScriptBlock {
     $line = $null
@@ -98,9 +104,9 @@ Set-PSReadLineKeyHandler -Key Ctrl+Spacebar -ScriptBlock {
     [Microsoft.PowerShell.PSConsoleReadLine]::GetBufferState([ref]$line, [ref]$cursor)
     $cwd = (Get-Location).Path
     if ([string]::IsNullOrWhiteSpace($line)) {
-        $prediction = (& wazgo predict --cwd $cwd --session $env:WAZGO_SESSION_ID 2>$null)
+        $prediction = (& wazgo predict --cwd $cwd --session $env:WAZGO_SESSION_ID --shell powershell 2>$null)
     } else {
-        $prediction = (& wazgo predict --cwd $cwd --session $env:WAZGO_SESSION_ID --prefix $line --fast 2>$null)
+        $prediction = (& wazgo predict --cwd $cwd --session $env:WAZGO_SESSION_ID --shell powershell --prefix $line --fast 2>$null)
     }
     if ($prediction -and $prediction -ne $line) {
         [Microsoft.PowerShell.PSConsoleReadLine]::RevertLine()
@@ -142,12 +148,16 @@ if ($script:wazgoUseFancyMenu) {
     # Native fallback: less attractive, but entirely owned by PSReadLine.
     Set-PSReadLineKeyHandler -Key Tab -Function MenuComplete
 }
+}
 
 # --- Spec-driven completion ---
 $script:wazgoQuoteCompletionText = {
     param($value, $wordToComplete)
     $startsSingleQuoted = $wordToComplete.StartsWith("'")
     $startsDoubleQuoted = $wordToComplete.StartsWith('"')
+    if (-not $startsSingleQuoted -and -not $startsDoubleQuoted -and $value -match '^\$env:[A-Za-z0-9_]+$') {
+        return $value
+    }
     $specialChars = [char[]]@(' ', "`t", "`r", "`n", "'", '"', '`', '$', '&', '(', ')', '{', '}', ';', ',', '|', '<', '>')
     $needsQuote = $value.IndexOfAny($specialChars) -ge 0 -or
         $value.StartsWith('#') -or $value.StartsWith('@')
@@ -196,7 +206,20 @@ $script:wazgoCompleter = {
         return
     }
     $cwd = (Get-Location).Path
-    $rows = & wazgo complete --cwd $cwd --shell powershell -- "$line" 2>$null
+    $rows = $null
+    if ($script:wazgoCommandPredictor) {
+        try {
+            $serverRaw = [Wazgo.PowerShell.WazgoPredictor]::Complete($line, $cwd, 450)
+            if ($null -ne $serverRaw) {
+                $rows = if ($serverRaw.Length -eq 0) { @() } else { $serverRaw -split "`r?`n" }
+            }
+        } catch {
+            $rows = $null
+        }
+    }
+    if ($null -eq $rows) {
+        $rows = & wazgo complete --cwd $cwd --shell powershell -- "$line" 2>$null
+    }
     foreach ($row in $rows) {
         $parts = $row -split "`t", 3
         if ($parts[0]) {
@@ -236,8 +259,35 @@ $script:wazgoCompleter = {
     }
 }
 
-# Register every command covered by wazgo's embedded specs.
-$wazgoCommands = @(__WAZGO_SPEC_COMMANDS__)
+# Register every command covered by wazgo's embedded specs (plus runtime WAZGO_ALIASES keys).
+[string[]]$wazgoCommands = @(__WAZGO_SPEC_COMMANDS__)
+if ($env:WAZGO_ALIASES) {
+    $wazgoExtra = New-Object 'System.Collections.Generic.List[string]'
+    $rawAliases = $env:WAZGO_ALIASES.Trim()
+    if ($rawAliases.StartsWith('{')) {
+        try {
+            $parsed = $rawAliases | ConvertFrom-Json -ErrorAction Stop
+            foreach ($prop in $parsed.PSObject.Properties) {
+                if ($prop.Name) {
+                    [void]$wazgoExtra.Add($prop.Name)
+                }
+            }
+        } catch {}
+    } else {
+        foreach ($pair in ($rawAliases -split '[;\r\n]+')) {
+            $eq = $pair.IndexOf('=')
+            if ($eq -gt 0) {
+                $aliasKey = $pair.Substring(0, $eq).Trim()
+                if ($aliasKey) {
+                    [void]$wazgoExtra.Add($aliasKey)
+                }
+            }
+        }
+    }
+    if ($wazgoExtra.Count -gt 0) {
+        $wazgoCommands = $wazgoCommands + $wazgoExtra.ToArray()
+    }
+}
 Register-ArgumentCompleter -Native -CommandName $wazgoCommands -ScriptBlock $script:wazgoCompleter
 
 # --- Automatic prediction subsystem (PowerShell 7.2+ only) ---
@@ -245,6 +295,7 @@ Register-ArgumentCompleter -Native -CommandName $wazgoCommands -ScriptBlock $scr
 # supported approximation of Warp's automatic popup: PSReadLine polls it while
 # typing and renders full-line suggestions in ListView. Windows PowerShell 5.1
 # does not expose predictor subsystems, so it keeps the Tab popup only.
+$script:wazgoSetupPredictor = {
 $wazgoInteractiveConsole = $false
 try {
     $wazgoInteractiveConsole = -not [Console]::IsInputRedirected -and -not [Console]::IsOutputRedirected
@@ -282,9 +333,17 @@ if ($env:WAZGO_PREDICTOR -ne '0' -and $wazgoInteractiveConsole -and $PSVersionTa
                 }
                 $cacheRoot = $env:LOCALAPPDATA
                 if ([string]::IsNullOrWhiteSpace($cacheRoot)) {
-                    $cacheRoot = [System.IO.Path]::GetTempPath()
+                    if ($env:XDG_CACHE_HOME) {
+                        $cacheRoot = $env:XDG_CACHE_HOME
+                    } elseif ($IsMacOS -and $HOME) {
+                        $cacheRoot = Join-Path (Join-Path $HOME 'Library') 'Caches'
+                    } elseif ($HOME) {
+                        $cacheRoot = Join-Path $HOME '.cache'
+                    } else {
+                        $cacheRoot = [System.IO.Path]::GetTempPath()
+                    }
                 }
-                $predictorCacheDir = Join-Path $cacheRoot 'wazgo\predictor'
+                $predictorCacheDir = Join-Path (Join-Path $cacheRoot 'wazgo') 'predictor'
                 $predictorDll = Join-Path $predictorCacheDir "wazgo-predictor-$predictorHash.dll"
 
                 try {
@@ -323,7 +382,8 @@ if ($env:WAZGO_PREDICTOR -ne '0' -and $wazgoInteractiveConsole -and $PSVersionTa
                             }
                         }
                     }
-                    Add-Type -Path $predictorDll -ErrorAction Stop
+                    # Assembly.LoadFrom loads the cached DLL in ~3ms vs ~110ms for Add-Type -Path.
+                    $null = [System.Reflection.Assembly]::LoadFrom($predictorDll)
                 } catch {
                     Remove-Item -LiteralPath $predictorDll -Force -ErrorAction SilentlyContinue
                     if (-not $predictorSource) {
@@ -375,14 +435,18 @@ if ($env:WAZGO_PREDICTOR -ne '0' -and $wazgoInteractiveConsole -and $PSVersionTa
                 }
 
                 $colors = @{}
+                $useTrueColor = $env:WAZGO_TRUECOLOR -ne '0'
                 if (-not $readLineOptions.ListPredictionColor) {
-                    $colors['ListPredictionColor'] = "$([char]27)[38;5;245m"
+                    $colors['ListPredictionColor'] = if ($useTrueColor) { "$([char]27)[38;2;156;160;168m" } else { "$([char]27)[38;5;247m" }
                 }
                 if (-not $readLineOptions.ListPredictionSelectedColor) {
-                    $colors['ListPredictionSelectedColor'] = "$([char]27)[48;5;24m$([char]27)[97m"
+                    $colors['ListPredictionSelectedColor'] = if ($useTrueColor) { "$([char]27)[48;2;47;47;51m$([char]27)[38;2;245;245;247m" } else { "$([char]27)[48;5;237m$([char]27)[97m" }
                 }
                 if (-not $readLineOptions.ListPredictionTooltipColor) {
-                    $colors['ListPredictionTooltipColor'] = "$([char]27)[38;5;245m"
+                    $colors['ListPredictionTooltipColor'] = if ($useTrueColor) { "$([char]27)[38;2;118;122;130m" } else { "$([char]27)[38;5;243m" }
+                }
+                if (-not $readLineOptions.InlinePredictionColor) {
+                    $colors['InlinePredictionColor'] = if ($useTrueColor) { "$([char]27)[38;2;112;116;124m" } else { "$([char]27)[38;5;242m" }
                 }
                 if ($colors.Count -gt 0) {
                     $setReadLineOptions['Colors'] = $colors
@@ -396,4 +460,15 @@ if ($env:WAZGO_PREDICTOR -ne '0' -and $wazgoInteractiveConsole -and $PSVersionTa
         # Prediction is an enhancement, never a shell startup blocker. It can
         # legitimately fail in redirected consoles or older PowerShell builds.
     }
+}
+}
+
+$global:_wazgoDeferredInit = {
+    . $script:wazgoSetupReadLine
+    . $script:wazgoSetupPredictor
+}
+if ($env:WAZGO_DEFER_INIT -eq '0') {
+    $initBlock = $global:_wazgoDeferredInit
+    $global:_wazgoDeferredInit = $null
+    . $initBlock
 }

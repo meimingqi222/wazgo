@@ -15,6 +15,24 @@ func TokenizePowerShell(line string) []string {
 	return tokenizeWithEscape(line, '`')
 }
 
+// IsPowerShell reports whether shell names a PowerShell dialect.
+func IsPowerShell(shell string) bool {
+	switch strings.ToLower(shell) {
+	case "powershell", "pwsh", "ps1":
+		return true
+	default:
+		return false
+	}
+}
+
+// TokenizeForShell tokenizes a command line using the syntax rules for shell.
+func TokenizeForShell(line, shell string) []string {
+	if IsPowerShell(shell) {
+		return TokenizePowerShell(line)
+	}
+	return Tokenize(line)
+}
+
 func tokenizeWithEscape(line string, escape rune) []string {
 	var tokens []string
 	var cur strings.Builder
@@ -107,7 +125,7 @@ func endsWithUnquotedWhitespace(line string, escape rune) bool {
 	return false
 }
 
-// ShellQuote quotes an argument for safe reuse in a shell command.
+// ShellQuote quotes an argument for safe reuse in a POSIX shell command.
 func ShellQuote(arg string) string {
 	if arg == "" {
 		return "''"
@@ -124,6 +142,79 @@ func ShellQuote(arg string) string {
 		return arg
 	}
 	return "'" + strings.ReplaceAll(arg, "'", `'\''`) + "'"
+}
+
+// ShellQuoteForShell quotes an argument according to the target shell's syntax.
+func ShellQuoteForShell(arg, shell string) string {
+	switch strings.ToLower(shell) {
+	case "powershell", "pwsh", "ps1":
+		if arg == "" {
+			return "''"
+		}
+		safe := true
+		for _, c := range arg {
+			if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' ||
+				strings.ContainsRune(`-_./\:@+=`, c)) {
+				safe = false
+				break
+			}
+		}
+		if safe && !strings.HasPrefix(arg, "#") && !strings.HasPrefix(arg, "@") {
+			return arg
+		}
+		return "'" + strings.ReplaceAll(arg, "'", "''") + "'"
+	default:
+		return ShellQuote(arg)
+	}
+}
+
+// IsSensitiveCommand reports whether a command should be excluded from local
+// history recording by default: leading whitespace (shell ignorespace
+// convention) or obvious inline credential assignments/flags.
+func IsSensitiveCommand(command string) bool {
+	if command == "" {
+		return false
+	}
+	if command[0] == ' ' || command[0] == '\t' {
+		return true
+	}
+	tokens := Tokenize(command)
+	for i, tok := range tokens {
+		upper := strings.ToUpper(tok)
+		if eq := strings.IndexByte(upper, '='); eq > 0 {
+			key := strings.TrimLeft(upper[:eq], "-")
+			val := tok[eq+1:]
+			if val != "" && !strings.HasPrefix(val, "$") && isSecretKey(key) {
+				return true
+			}
+			continue
+		}
+		if strings.HasPrefix(tok, "-") && i+1 < len(tokens) {
+			flagKey := strings.TrimLeft(upper, "-")
+			nextVal := tokens[i+1]
+			if nextVal != "" && !strings.HasPrefix(nextVal, "-") && !strings.HasPrefix(nextVal, "$") && isSecretFlag(flagKey) {
+				return true
+			}
+		}
+	}
+	return false
+}
+
+func isSecretKey(key string) bool {
+	for _, marker := range []string{"API_KEY", "APIKEY", "SECRET", "TOKEN", "PASSWORD", "PASSWD", "PRIVATE_KEY", "ACCESS_KEY"} {
+		if strings.Contains(key, marker) {
+			return true
+		}
+	}
+	return false
+}
+
+func isSecretFlag(flagKey string) bool {
+	switch flagKey {
+	case "PASSWORD", "PASSWD", "TOKEN", "API-KEY", "API_KEY", "SECRET", "CLIENT-SECRET", "ACCESS-TOKEN":
+		return true
+	}
+	return false
 }
 
 // SequenceKey reduces a command to its binary+subcommand identity so that
@@ -204,4 +295,152 @@ func looksLikeValue(tok string) bool {
 func LikeEscape(s string) string {
 	r := strings.NewReplacer(`\`, `\\`, `%`, `\%`, `_`, `\_`)
 	return r.Replace(s)
+}
+
+// ExtractActiveSegment slices line down to the active command segment after
+// the last unquoted command separator (;, |, &&, ||, &) and, for POSIX shells,
+// strips leading temporary environment variable assignments (`FOO=bar cmd ...`)
+// once a command token follows them.
+func ExtractActiveSegment(line, shell string) string {
+	isPS := IsPowerShell(shell)
+	var quote byte
+	escaped := false
+	segStart := 0
+
+	for i := 0; i < len(line); i++ {
+		c := line[i]
+		if escaped {
+			escaped = false
+			continue
+		}
+		if quote != 0 {
+			if quote == '"' {
+				if isPS && c == '`' {
+					escaped = true
+					continue
+				}
+				if !isPS && c == '\\' {
+					escaped = true
+					continue
+				}
+			}
+			if c == quote {
+				quote = 0
+			}
+			continue
+		}
+		if isPS && c == '`' {
+			escaped = true
+			continue
+		}
+		if !isPS && c == '\\' {
+			escaped = true
+			continue
+		}
+		if c == '\'' || c == '"' {
+			quote = c
+			continue
+		}
+		switch c {
+		case ';':
+			segStart = i + 1
+		case '|':
+			if i+1 < len(line) && line[i+1] == '|' {
+				i++
+			}
+			segStart = i + 1
+		case '&':
+			if i+1 < len(line) && line[i+1] == '&' {
+				i++
+				segStart = i + 1
+			} else if !isPS {
+				// Avoid splitting redirections like 2>&1 or &>file.
+				prevIsRedir := i > 0 && (line[i-1] == '>' || line[i-1] == '<')
+				nextIsRedir := i+1 < len(line) && line[i+1] == '>'
+				if !prevIsRedir && !nextIsRedir {
+					segStart = i + 1
+				}
+			}
+		}
+	}
+
+	seg := strings.TrimLeft(line[segStart:], " \t")
+	if isPS || seg == "" {
+		return seg
+	}
+	return stripLeadingEnvAssignments(seg)
+}
+
+func stripLeadingEnvAssignments(seg string) string {
+	cur := seg
+	for {
+		end, hasSpace := nextWordEndPOSIX(cur)
+		if !hasSpace || end == 0 {
+			return cur
+		}
+		word := cur[:end]
+		if !isPOSIXEnvAssignment(word) {
+			return cur
+		}
+		rest := strings.TrimLeft(cur[end:], " \t")
+		if rest == "" {
+			return cur
+		}
+		cur = rest
+	}
+}
+
+func nextWordEndPOSIX(s string) (end int, hasTrailingSpace bool) {
+	var quote byte
+	escaped := false
+	for i := 0; i < len(s); i++ {
+		c := s[i]
+		if escaped {
+			escaped = false
+			continue
+		}
+		if quote != 0 {
+			if quote == '"' && c == '\\' {
+				escaped = true
+				continue
+			}
+			if c == quote {
+				quote = 0
+			}
+			continue
+		}
+		if c == '\\' {
+			escaped = true
+			continue
+		}
+		if c == '\'' || c == '"' {
+			quote = c
+			continue
+		}
+		if c == ' ' || c == '\t' {
+			return i, true
+		}
+	}
+	return len(s), false
+}
+
+func isPOSIXEnvAssignment(word string) bool {
+	eq := strings.IndexByte(word, '=')
+	if eq <= 0 {
+		return false
+	}
+	name := word[:eq]
+	for i := 0; i < len(name); i++ {
+		c := name[i]
+		if i == 0 {
+			if !((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') || c == '_') {
+				return false
+			}
+		} else {
+			if !((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c == '_') {
+				return false
+			}
+		}
+	}
+	return true
 }

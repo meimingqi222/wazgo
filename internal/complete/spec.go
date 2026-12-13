@@ -13,6 +13,7 @@ type Spec struct {
 	Options               []Opt
 	Subcommands           []*Spec
 	Hidden                bool
+	Priority              int
 	AlwaysCaseInsensitive bool
 }
 
@@ -36,6 +37,9 @@ type Opt struct {
 	Required     bool
 	Hidden       bool
 	IsPersistent bool
+	IsRepeatable bool
+	ExclusiveOn  []string
+	Priority     int
 }
 
 // IsSwitch reports whether the option takes no argument.
@@ -73,6 +77,7 @@ func (o Opt) HasOptionalSeparateValue() bool {
 type StaticSuggestion struct {
 	Name        string
 	Description string
+	Priority    int
 }
 
 // --- Fig-style JSON decoding -----------------------------------------------
@@ -84,6 +89,7 @@ type rawSpec struct {
 	Options      []rawOpt        `json:"options"`
 	Subcommands  []rawSpec       `json:"subcommands"`
 	Hidden       bool            `json:"hidden"`
+	Priority     int             `json:"priority"`
 	Requires     []string        `json:"requires"`
 	ParserDirect struct {
 		FlagsArePosixNoncompliant bool `json:"flagsArePosixNoncompliant"`
@@ -99,6 +105,9 @@ type rawOpt struct {
 	Required     any             `json:"required"`
 	Hidden       bool            `json:"hidden"`
 	IsPersistent bool            `json:"isPersistent"`
+	IsRepeatable any             `json:"isRepeatable"`
+	ExclusiveOn  []string        `json:"exclusiveOn"`
+	Priority     int             `json:"priority"`
 }
 
 type rawArg struct {
@@ -188,10 +197,11 @@ func parseSuggestions(raw json.RawMessage) []StaticSuggestion {
 		var obj struct {
 			Name        json.RawMessage `json:"name"`
 			Description string          `json:"description"`
+			Priority    int             `json:"priority"`
 		}
 		if json.Unmarshal(item, &obj) == nil {
 			for _, n := range parseNames(obj.Name) {
-				out = append(out, StaticSuggestion{Name: n, Description: obj.Description})
+				out = append(out, StaticSuggestion{Name: n, Description: obj.Description, Priority: obj.Priority})
 			}
 		}
 	}
@@ -241,12 +251,25 @@ func parseSpec(data []byte) (*Spec, error) {
 	return convertSpec(&rs), nil
 }
 
+func parseRepeatable(v any) bool {
+	switch x := v.(type) {
+	case bool:
+		return x
+	case float64:
+		return x > 1
+	case int:
+		return x > 1
+	}
+	return false
+}
+
 func convertSpec(rs *rawSpec) *Spec {
 	s := &Spec{
 		Names:                 parseNames(rs.Name),
 		Description:           rs.Description,
 		Args:                  parseArgs(rs.Args),
 		Hidden:                rs.Hidden,
+		Priority:              rs.Priority,
 		AlwaysCaseInsensitive: rs.ParserDirect.AlwaysCaseInsensitive,
 	}
 	for _, ro := range rs.Options {
@@ -262,6 +285,9 @@ func convertSpec(rs *rawSpec) *Spec {
 			Required:     req,
 			Hidden:       ro.Hidden,
 			IsPersistent: ro.IsPersistent,
+			IsRepeatable: parseRepeatable(ro.IsRepeatable),
+			ExclusiveOn:  ro.ExclusiveOn,
+			Priority:     ro.Priority,
 		})
 	}
 	for i := range rs.Subcommands {

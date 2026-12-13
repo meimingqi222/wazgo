@@ -6,6 +6,7 @@ func init() {
 	registerGenerator(tmuxWindows, "window_name")
 	registerGenerator(tmuxPanes, "src_pane", "target_pane")
 	registerGenerator(tmuxBuffers, "buffer_name")
+	registerCommandGenerator([]string{"zellij"}, zellijSessions, "zellij_sessions")
 }
 
 func tmuxSessions(cwd string) []Suggestion {
@@ -31,4 +32,8 @@ func tmuxTargets(cwd string) []Suggestion {
 
 func tmuxBuffers(cwd string) []Suggestion {
 	return linesToSuggestions(runCommand(cwd, "tmux", "list-buffers", "-F", "#{buffer_name}"), "buffer")
+}
+
+func zellijSessions(cwd string) []Suggestion {
+	return linesToSuggestions(runCommand(cwd, "zellij", "list-sessions", "--short", "--no-formatting"), "session")
 }

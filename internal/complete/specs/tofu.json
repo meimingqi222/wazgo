@@ -1,0 +1,24 @@
+{
+  "name": "tofu",
+  "description": "OpenTofu infrastructure as code tool",
+  "options": [
+    {"name": "-chdir", "description": "Switch to a different working directory before executing the subcommand", "args": {"name": "dir", "template": "folders"}},
+    {"name": ["-help", "-h"], "description": "Show help output"},
+    {"name": ["-version", "-v"], "description": "Show OpenTofu version"}
+  ],
+  "subcommands": [
+    {"name": "init", "description": "Prepare your working directory for other commands", "options": [{"name": "-upgrade", "description": "Install the latest module and provider versions allowed"}, {"name": "-reconfigure", "description": "Reconfigure a backend, ignoring any saved configuration"}, {"name": "-migrate-state", "description": "Reconfigure a backend, and attempt to migrate any existing state"}]},
+    {"name": "validate", "description": "Check whether the configuration is valid", "options": [{"name": "-json", "description": "Produce output in a machine-readable JSON format"}]},
+    {"name": "plan", "description": "Show changes required by the current configuration", "options": [{"name": "-out", "description": "Write a plan file to the given path", "args": {"name": "file", "template": "filepaths"}}, {"name": "-var", "description": "Set a value for one of the input variables", "args": {"name": "foo=bar"}}, {"name": "-var-file", "description": "Load variable values from the given file", "args": {"name": "file", "template": "filepaths"}}, {"name": "-target", "description": "Limit the planning operation to only the given resource", "args": {"name": "address"}}, {"name": "-destroy", "description": "Select the destroy planning mode"}]},
+    {"name": "apply", "description": "Create or update infrastructure", "options": [{"name": "-auto-approve", "description": "Skip interactive approval of plan before applying"}, {"name": "-var", "description": "Set a value for one of the input variables", "args": {"name": "foo=bar"}}, {"name": "-var-file", "description": "Load variable values from the given file", "args": {"name": "file", "template": "filepaths"}}, {"name": "-target", "description": "Limit the operation to only the given resource", "args": {"name": "address"}}], "args": {"name": "plan", "isOptional": true, "template": "filepaths"}},
+    {"name": "destroy", "description": "Destroy previously-created infrastructure", "options": [{"name": "-auto-approve", "description": "Skip interactive approval before destroying"}, {"name": "-var-file", "description": "Load variable values from the given file", "args": {"name": "file", "template": "filepaths"}}, {"name": "-target", "description": "Limit the operation to only the given resource", "args": {"name": "address"}}]},
+    {"name": "fmt", "description": "Reformat your configuration in the standard style", "options": [{"name": "-recursive", "description": "Also process files in subdirectories"}, {"name": "-check", "description": "Check if the input is formatted"}, {"name": "-diff", "description": "Display diffs of formatting changes"}]},
+    {"name": "output", "description": "Show output values from your root module", "options": [{"name": "-json", "description": "Format output as JSON"}, {"name": "-raw", "description": "Print raw string value"}]},
+    {"name": "providers", "description": "Show the providers required for this configuration"},
+    {"name": "refresh", "description": "Update the state to match remote systems"},
+    {"name": "show", "description": "Show the current state or a saved plan", "options": [{"name": "-json", "description": "Output in JSON format"}], "args": {"name": "file", "isOptional": true, "template": "filepaths"}},
+    {"name": "state", "description": "Advanced state management", "subcommands": [{"name": "list", "description": "List resources in the state"}, {"name": "show", "description": "Show a resource in the state", "args": {"name": "address"}}, {"name": "mv", "description": "Move an item in the state"}, {"name": "rm", "description": "Remove instances from the state"}, {"name": "pull", "description": "Pull current state and output to stdout"}]},
+    {"name": "import", "description": "Associate existing infrastructure with a resource", "args": [{"name": "address"}, {"name": "id"}]},
+    {"name": "workspace", "description": "Workspace management", "subcommands": [{"name": "list", "description": "List workspaces"}, {"name": "select", "description": "Select a workspace", "args": {"name": "workspace", "generatorName": "list_workspaces"}}, {"name": "new", "description": "Create a new workspace", "args": {"name": "workspace"}}, {"name": "delete", "description": "Delete a workspace", "args": {"name": "workspace", "generatorName": "list_workspaces"}}, {"name": "show", "description": "Show the name of the current workspace"}]}
+  ]
+}

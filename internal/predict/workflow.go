@@ -12,19 +12,29 @@ import (
 // WorkflowFollowup returns a deterministic follow-up command for common
 // multi-step workflows, or "" if none applies.
 func WorkflowFollowup(lastCmd, cwd string) string {
-	tokens := shellutil.Tokenize(lastCmd)
+	return WorkflowFollowupForShell(lastCmd, cwd, "")
+}
+
+// WorkflowFollowupForShell returns a deterministic follow-up command using
+// tokenization and quoting rules appropriate for shell.
+func WorkflowFollowupForShell(lastCmd, cwd, shell string) string {
+	tokens := shellutil.TokenizeForShell(lastCmd, shell)
 	if len(tokens) == 0 {
 		return ""
 	}
-	switch tokens[0] {
-	case "mkdir":
-		return mkdirCd(tokens)
+	switch strings.ToLower(tokens[0]) {
+	case "mkdir", "md":
+		return mkdirCd(tokens, shell)
 	case "git":
-		return gitFollowup(tokens, cwd)
+		return gitFollowup(tokens, cwd, shell)
 	case "cargo":
-		return cargoFollowup(tokens)
+		return cargoFollowup(tokens, shell)
 	case "npm", "pnpm", "yarn", "bun":
 		return packageManagerFollowup(tokens, cwd)
+	case "uv":
+		if len(tokens) >= 2 && tokens[1] == "init" {
+			return "uv sync"
+		}
 	case "go":
 		if len(tokens) >= 3 && tokens[1] == "mod" && tokens[2] == "init" {
 			return "go mod tidy"
@@ -33,7 +43,7 @@ func WorkflowFollowup(lastCmd, cwd string) string {
 	return ""
 }
 
-func mkdirCd(tokens []string) string {
+func mkdirCd(tokens []string, shell string) string {
 	dir := ""
 	for _, t := range tokens[1:] {
 		if t == "--" || strings.HasPrefix(t, "-") {
@@ -44,16 +54,16 @@ func mkdirCd(tokens []string) string {
 	if dir == "" {
 		return ""
 	}
-	return "cd " + shellutil.ShellQuote(dir)
+	return "cd " + shellutil.ShellQuoteForShell(dir, shell)
 }
 
-func gitFollowup(tokens []string, cwd string) string {
+func gitFollowup(tokens []string, cwd, shell string) string {
 	if len(tokens) < 2 {
 		return ""
 	}
 	switch tokens[1] {
 	case "clone":
-		return gitCloneCd(tokens)
+		return gitCloneCd(tokens, shell)
 	case "commit":
 		if gitHasRemote(cwd) {
 			return "git push"
@@ -84,7 +94,7 @@ func gitHasRemote(cwd string) bool {
 	}
 }
 
-func gitCloneCd(tokens []string) string {
+func gitCloneCd(tokens []string, shell string) string {
 	var args []string
 	skip := false
 	for _, t := range tokens[2:] {
@@ -113,7 +123,7 @@ func gitCloneCd(tokens []string) string {
 	if dir == "" {
 		return ""
 	}
-	return "cd " + shellutil.ShellQuote(dir)
+	return "cd " + shellutil.ShellQuoteForShell(dir, shell)
 }
 
 func repoNameFromURL(repo string) string {
@@ -129,13 +139,13 @@ func repoNameFromURL(repo string) string {
 	return name
 }
 
-func cargoFollowup(tokens []string) string {
+func cargoFollowup(tokens []string, shell string) string {
 	if len(tokens) < 3 || tokens[1] != "new" {
 		return ""
 	}
 	for _, t := range tokens[2:] {
 		if !strings.HasPrefix(t, "-") {
-			return "cd " + shellutil.ShellQuote(t)
+			return "cd " + shellutil.ShellQuoteForShell(t, shell)
 		}
 	}
 	return ""

@@ -1,0 +1,60 @@
+{
+  "name": "supabase",
+  "description": "Supabase CLI for local development and project management",
+  "options": [
+    {"name": "--workdir", "description": "Path to a Supabase project directory", "args": {"name": "dir", "template": "folders"}},
+    {"name": "--debug", "description": "Output debug logs to stderr"},
+    {"name": ["-h", "--help"], "description": "Help for supabase"},
+    {"name": ["-v", "--version"], "description": "Version for supabase"}
+  ],
+  "subcommands": [
+    {"name": "init", "description": "Initialize a local project"},
+    {"name": "login", "description": "Authenticate using an access token"},
+    {"name": "link", "description": "Link to a Supabase project", "options": [{"name": "--project-ref", "description": "Project ref of the Supabase project", "args": {"name": "ref"}}]},
+    {"name": "start", "description": "Start containers for Supabase local development"},
+    {"name": "stop", "description": "Stop all local Supabase containers", "options": [{"name": "--no-backup", "description": "Deletes all data volumes after stopping"}]},
+    {"name": "status", "description": "Show status of local Supabase containers"},
+    {
+      "name": "db",
+      "description": "Manage local Postgres databases",
+      "subcommands": [
+        {"name": "diff", "description": "Diffs the local database for schema changes"},
+        {"name": "dump", "description": "Dumps data or schemas from the remote database"},
+        {"name": "lint", "description": "Checks local database for typing error"},
+        {"name": "pull", "description": "Pull schema from the remote database"},
+        {"name": "push", "description": "Push new migrations to the remote database"},
+        {"name": "reset", "description": "Resets the local database to current migrations"}
+      ]
+    },
+    {
+      "name": "migration",
+      "description": "Manage database migration scripts",
+      "subcommands": [
+        {"name": "list", "description": "List local and remote migrations"},
+        {"name": "new", "description": "Create an empty migration script", "args": {"name": "name"}},
+        {"name": "up", "description": "Apply pending migrations to local database"},
+        {"name": "repair", "description": "Repair the migration history table"}
+      ]
+    },
+    {
+      "name": "functions",
+      "description": "Manage Supabase Edge functions",
+      "subcommands": [
+        {"name": "new", "description": "Create a new Function locally", "args": {"name": "name"}},
+        {"name": "serve", "description": "Serve all Functions locally"},
+        {"name": "deploy", "description": "Deploy a Function to Supabase", "args": {"name": "name", "isOptional": true}},
+        {"name": "delete", "description": "Delete a Function from Supabase", "args": {"name": "name"}},
+        {"name": "list", "description": "List all Functions in Supabase"}
+      ]
+    },
+    {
+      "name": "gen",
+      "description": "Run code generation tools",
+      "subcommands": [
+        {"name": "types", "description": "Generate types from Postgres schema"}
+      ]
+    },
+    {"name": "secrets", "description": "Manage Supabase secrets", "subcommands": [{"name": "list", "description": "List all secrets on Supabase"}, {"name": "set", "description": "Set a secret(s) on Supabase"}, {"name": "unset", "description": "Unset a secret(s) on Supabase"}]},
+    {"name": "projects", "description": "Manage Supabase projects", "subcommands": [{"name": "list", "description": "List all Supabase projects"}, {"name": "create", "description": "Create a project on Supabase"}]}
+  ]
+}

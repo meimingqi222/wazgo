@@ -1,0 +1,52 @@
+{
+  "name": "jj",
+  "description": "Jujutsu (Git-compatible VCS)",
+  "options": [
+    {"name": ["--repository", "-R"], "description": "Path to repository to operate on", "args": {"name": "path", "template": "folders"}},
+    {"name": "--color", "description": "When to colorize output", "args": {"name": "when", "suggestions": ["always", "never", "debug", "auto"]}},
+    {"name": "--no-pager", "description": "Disable the pager"},
+    {"name": ["--help", "-h"], "description": "Print help"},
+    {"name": ["--version", "-V"], "description": "Print version"}
+  ],
+  "subcommands": [
+    {"name": "status", "description": "Show high-level repo status"},
+    {"name": "log", "description": "Show revision history", "options": [{"name": ["-r", "--revisions"], "description": "Which revisions to show", "args": {"name": "revset"}}, {"name": ["-n", "--limit"], "description": "Limit number of revisions", "args": {"name": "count"}}, {"name": "--no-graph", "description": "Don't show the graph"}]},
+    {"name": "diff", "description": "Compare file contents between two revisions", "options": [{"name": ["-r", "--revision"], "description": "Show changes in this revision", "args": {"name": "revset"}}, {"name": "--stat", "description": "Show a histogram of the changes"}], "args": {"name": "paths", "isOptional": true, "isVariadic": true, "template": "filepaths"}},
+    {"name": "new", "description": "Create a new, empty change and edit it", "options": [{"name": ["-m", "--message"], "description": "The change description to use", "args": {"name": "message"}}], "args": {"name": "revisions", "isOptional": true, "isVariadic": true}},
+    {"name": "describe", "description": "Update the change description or other metadata", "options": [{"name": ["-m", "--message"], "description": "The change description to use", "args": {"name": "message"}}, {"name": "--no-edit", "description": "Don't open an editor"}], "args": {"name": "revision", "isOptional": true}},
+    {"name": "commit", "description": "Update the description and create a new change on top", "options": [{"name": ["-m", "--message"], "description": "The change description to use", "args": {"name": "message"}}, {"name": ["-i", "--interactive"], "description": "Interactively choose which changes to include"}]},
+    {"name": "edit", "description": "Sets the specified revision as the working-copy revision", "args": {"name": "revision"}},
+    {"name": "squash", "description": "Move changes from a revision into another revision", "options": [{"name": ["-r", "--revision"], "description": "Revision to squash", "args": {"name": "revset"}}, {"name": ["-i", "--interactive"], "description": "Interactively choose which parts to squash"}, {"name": ["-m", "--message"], "description": "The description to use", "args": {"name": "message"}}]},
+    {"name": "split", "description": "Split a revision in two", "options": [{"name": ["-r", "--revision"], "description": "The revision to split", "args": {"name": "revset"}}]},
+    {"name": "rebase", "description": "Move revisions to different parent(s)", "options": [{"name": ["-r", "--revisions"], "description": "Revisions to rebase", "args": {"name": "revset"}}, {"name": ["-s", "--source"], "description": "Rebase specified revision and descendants", "args": {"name": "revset"}}, {"name": ["-b", "--branch"], "description": "Rebase whole branch", "args": {"name": "revset"}}, {"name": ["-d", "--destination"], "description": "Destination revision(s)", "args": {"name": "revset"}}]},
+    {"name": "abandon", "description": "Abandon a revision", "args": {"name": "revisions", "isOptional": true, "isVariadic": true}},
+    {"name": "restore", "description": "Restore paths from another revision", "options": [{"name": "--from", "description": "Revision to restore from", "args": {"name": "revset"}}], "args": {"name": "paths", "isOptional": true, "isVariadic": true, "template": "filepaths"}},
+    {"name": "undo", "description": "Undo an operation"},
+    {"name": "show", "description": "Show commit description and changes in a revision", "args": {"name": "revision", "isOptional": true}},
+    {"name": "resolve", "description": "Resolve a conflicted file with an external merge tool", "args": {"name": "paths", "isOptional": true, "isVariadic": true, "template": "filepaths"}},
+    {
+      "name": "bookmark",
+      "description": "Manage bookmarks",
+      "subcommands": [
+        {"name": "list", "description": "List bookmarks and their targets"},
+        {"name": "create", "description": "Create a new bookmark", "args": {"name": "name"}},
+        {"name": "set", "description": "Create or update a bookmark to point to a revision", "args": {"name": "name"}},
+        {"name": "delete", "description": "Delete an existing bookmark", "args": {"name": "name"}},
+        {"name": "track", "description": "Start tracking given remote bookmarks", "args": {"name": "bookmark"}}
+      ]
+    },
+    {
+      "name": "git",
+      "description": "Commands for working with Git remotes and the underlying Git repo",
+      "subcommands": [
+        {"name": "init", "description": "Create a new Git backed repo", "options": [{"name": "--colocate", "description": "Colocate Jujutsu and Git repos"}]},
+        {"name": "clone", "description": "Create a new repo backed by a clone of a Git repo", "options": [{"name": "--colocate", "description": "Colocate Jujutsu and Git repos"}], "args": [{"name": "source"}, {"name": "destination", "isOptional": true}]},
+        {"name": "fetch", "description": "Fetch from a Git remote", "options": [{"name": "--all-remotes", "description": "Fetch from all remotes"}, {"name": "--remote", "description": "The remote to fetch from", "args": {"name": "remote", "generatorName": "remotes"}}]},
+        {"name": "push", "description": "Push to a Git remote", "options": [{"name": "--all", "description": "Push all bookmarks"}, {"name": "--tracked", "description": "Push all tracked bookmarks"}, {"name": ["-b", "--bookmark"], "description": "Push only this bookmark", "args": {"name": "bookmark"}}, {"name": ["-c", "--change"], "description": "Push this commit by creating a bookmark", "args": {"name": "revset"}}]},
+        {"name": "remote", "description": "Manage Git remotes"}
+      ]
+    },
+    {"name": "op", "description": "Commands for working with the operation log", "subcommands": [{"name": "log", "description": "Show the operation log"}, {"name": "restore", "description": "Restore to an operation", "args": {"name": "operation"}}]},
+    {"name": "workspace", "description": "Commands for working with workspaces", "subcommands": [{"name": "list", "description": "List workspaces"}, {"name": "add", "description": "Add a workspace", "args": {"name": "destination", "template": "folders"}}, {"name": "forget", "description": "Stop tracking a workspace's working-copy commit"}]}
+  ]
+}

@@ -17,13 +17,56 @@ namespace Wazgo.PowerShell
         private static readonly Guid PredictorId = new Guid("5d1ed3f5-9ef3-47f1-930e-63a62efb596c");
         private const int MaxSuggestions = 8;
         private const int ResponseWaitMilliseconds = 120;
+        private const int PredictWaitMilliseconds = 60;
+        private static readonly object serverLock = new object();
         private static int busy;
         private static Process serverProcess;
         private static Task<string> pendingResponse;
 
         public Guid Id => PredictorId;
         public string Name => "wazgo";
-        public string Description => "wazgo spec-driven completion predictions";
+        public string Description => "wazgo spec-driven completion and local command predictions";
+
+        /// <summary>
+        /// Exposes the persistent wazgo complete-server to PowerShell's Tab
+        /// completer so Tab and popup filtering avoid per-key process spawns.
+        /// Returns null when the persistent server is unavailable or busy so
+        /// callers can transparently fall back to invoking `wazgo complete`.
+        /// </summary>
+        public static string Complete(string input, string cwd, int timeoutMs = 450)
+        {
+            if (input == null)
+            {
+                return string.Empty;
+            }
+            if (timeoutMs < 50)
+            {
+                timeoutMs = 50;
+            }
+            bool lockTaken = false;
+            try
+            {
+                Monitor.TryEnter(serverLock, timeoutMs, ref lockTaken);
+                if (!lockTaken)
+                {
+                    return null;
+                }
+                string frame = Convert.ToBase64String(Encoding.UTF8.GetBytes(cwd ?? string.Empty)) + "\t" +
+                    Convert.ToBase64String(Encoding.UTF8.GetBytes(input)) + "\n";
+                return SendFrameLocked(frame, timeoutMs, CancellationToken.None);
+            }
+            catch
+            {
+                return null;
+            }
+            finally
+            {
+                if (lockTaken)
+                {
+                    Monitor.Exit(serverLock);
+                }
+            }
+        }
 
         public SuggestionPackage GetSuggestion(PredictionClient client, PredictionContext context, CancellationToken cancellationToken)
         {
@@ -33,10 +76,8 @@ namespace Wazgo.PowerShell
                 return default(SuggestionPackage);
             }
 
-            // PSReadLine may call predictors for every keystroke. wazgo itself is
-            // fast, but a previous process can still be outstanding on a cold or
-            // network-backed completion; skip overlapping calls instead of
-            // accumulating processes.
+            // PSReadLine may call predictors for every keystroke. Skip
+            // overlapping calls instead of queuing stale work.
             if (Interlocked.Exchange(ref busy, 1) != 0)
             {
                 return default(SuggestionPackage);
@@ -59,15 +100,51 @@ namespace Wazgo.PowerShell
         private static SuggestionPackage GetSuggestions(string input, PredictionClient client, PredictionContext context, CancellationToken cancellationToken)
         {
             string cwd = client.CurrentLocation == null ? string.Empty : client.CurrentLocation.Path;
+            var suggestions = new List<PredictiveSuggestion>(MaxSuggestions);
+            var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+            // 1. Fast local prediction (sequence / workflow / retry / cwd history)
+            //    via the persistent server's reused SQLite connection.
+            string session = Environment.GetEnvironmentVariable("WAZGO_SESSION_ID") ?? string.Empty;
+            if (!cancellationToken.IsCancellationRequested)
+            {
+                string predOut = RunWazgoPredict(input, cwd, session, cancellationToken);
+                if (!string.IsNullOrEmpty(predOut))
+                {
+                    using (var reader = new StringReader(predOut))
+                    {
+                        string predLine = reader.ReadLine();
+                        if (!string.IsNullOrEmpty(predLine))
+                        {
+                            string[] parts = predLine.Split(new[] { '\t' }, 2);
+                            string cmd = parts[0];
+                            string tier = parts.Length >= 2 ? parts[1] : string.Empty;
+                            if (!string.IsNullOrEmpty(cmd) &&
+                                !string.Equals(cmd, input, StringComparison.Ordinal) &&
+                                cmd.StartsWith(input, StringComparison.OrdinalIgnoreCase) &&
+                                seen.Add(cmd))
+                            {
+                                suggestions.Add(new PredictiveSuggestion(cmd, FormatTierTooltip(tier)));
+                            }
+                        }
+                    }
+                }
+            }
+
+            // 2. Spec-driven + dynamic generator + filesystem completions.
+            if (cancellationToken.IsCancellationRequested || suggestions.Count >= MaxSuggestions)
+            {
+                return suggestions.Count == 0 ? default(SuggestionPackage) : new SuggestionPackage(suggestions);
+            }
+
             string output = RunWazgoComplete(input, cwd, cancellationToken);
             if (string.IsNullOrEmpty(output) || cancellationToken.IsCancellationRequested)
             {
-                return default(SuggestionPackage);
+                return suggestions.Count == 0 ? default(SuggestionPackage) : new SuggestionPackage(suggestions);
             }
 
             int replacementStart = GetReplacementStart(input, context);
             string typedPrefix = input.Substring(replacementStart);
-            var suggestions = new List<PredictiveSuggestion>(MaxSuggestions);
             string head = input.Substring(0, replacementStart);
 
             using (var reader = new StringReader(output))
@@ -102,7 +179,7 @@ namespace Wazgo.PowerShell
 
                     string completion = QuoteCompletion(parts[0], typedPrefix);
                     string suggestion = head + completion;
-                    if (string.Equals(input, suggestion, StringComparison.Ordinal))
+                    if (string.Equals(input, suggestion, StringComparison.Ordinal) || !seen.Add(suggestion))
                     {
                         continue;
                     }
@@ -122,22 +199,111 @@ namespace Wazgo.PowerShell
             return suggestions.Count == 0 ? default(SuggestionPackage) : new SuggestionPackage(suggestions);
         }
 
-        private static string RunWazgoComplete(string input, string cwd, CancellationToken cancellationToken)
+        private static string FormatTierTooltip(string tier)
         {
-            if (!EnsureServer())
+            switch (tier)
+            {
+                case "sequence":
+                    return "next in sequence";
+                case "workflow":
+                    return "workflow";
+                case "retry":
+                    return "retry failed command";
+                case "cwd_history":
+                    return "recent in directory";
+                case "global_history":
+                    return "recent command";
+                case "completer":
+                    return "completion";
+                default:
+                    return "predicted";
+            }
+        }
+
+        private static string RunWazgoPredict(string prefix, string cwd, string session, CancellationToken cancellationToken)
+        {
+            bool lockTaken = false;
+            try
+            {
+                Monitor.TryEnter(serverLock, 25, ref lockTaken);
+                if (!lockTaken)
+                {
+                    return string.Empty;
+                }
+                string frame = "predict\t" +
+                    Convert.ToBase64String(Encoding.UTF8.GetBytes(cwd ?? string.Empty)) + "\t" +
+                    Convert.ToBase64String(Encoding.UTF8.GetBytes(session ?? string.Empty)) + "\t" +
+                    Convert.ToBase64String(Encoding.UTF8.GetBytes(prefix ?? string.Empty)) + "\n";
+                return SendFrameLocked(frame, PredictWaitMilliseconds, cancellationToken) ?? string.Empty;
+            }
+            catch
             {
                 return string.Empty;
             }
+            finally
+            {
+                if (lockTaken)
+                {
+                    Monitor.Exit(serverLock);
+                }
+            }
+        }
 
-            // The server is strictly request/response ordered. If PowerShell
-            // cancelled the previous prediction before its response arrived,
-            // drain that response first; if it is still running, skip this key
-            // and let the server finish/cache that work in the background.
+        private static string RunWazgoComplete(string input, string cwd, CancellationToken cancellationToken)
+        {
+            bool lockTaken = false;
+            try
+            {
+                Monitor.TryEnter(serverLock, 30, ref lockTaken);
+                if (!lockTaken)
+                {
+                    return string.Empty;
+                }
+                string frame = Convert.ToBase64String(Encoding.UTF8.GetBytes(cwd ?? string.Empty)) + "\t" +
+                    Convert.ToBase64String(Encoding.UTF8.GetBytes(input)) + "\n";
+                return SendFrameLocked(frame, ResponseWaitMilliseconds, cancellationToken) ?? string.Empty;
+            }
+            catch
+            {
+                return string.Empty;
+            }
+            finally
+            {
+                if (lockTaken)
+                {
+                    Monitor.Exit(serverLock);
+                }
+            }
+        }
+
+        // Caller must hold serverLock. Returns null on transport/timeout failure
+        // and empty string when the server responded with an empty payload.
+        private static string SendFrameLocked(string frame, int waitMs, CancellationToken cancellationToken)
+        {
+            if (!EnsureServerLocked())
+            {
+                return null;
+            }
+
+            // The server is strictly request/response ordered. If an earlier
+            // call timed out or was cancelled before its response arrived,
+            // drain that response first; if it is still running, wait briefly
+            // or skip so frames never get out of sync.
             if (pendingResponse != null)
             {
                 if (!pendingResponse.IsCompleted)
                 {
-                    return string.Empty;
+                    try
+                    {
+                        if (!pendingResponse.Wait(Math.Min(waitMs, 40), cancellationToken))
+                        {
+                            return null;
+                        }
+                    }
+                    catch
+                    {
+                        return null;
+                    }
                 }
                 try
                 {
@@ -151,26 +317,24 @@ namespace Wazgo.PowerShell
 
             try
             {
-                string frame = Convert.ToBase64String(Encoding.UTF8.GetBytes(cwd ?? string.Empty)) + "\t" +
-                    Convert.ToBase64String(Encoding.UTF8.GetBytes(input)) + "\n";
                 serverProcess.StandardInput.Write(frame);
                 serverProcess.StandardInput.Flush();
                 pendingResponse = serverProcess.StandardOutput.ReadLineAsync();
             }
             catch
             {
-                RestartServer();
-                return string.Empty;
+                RestartServerLocked();
+                return null;
             }
 
             bool completed;
             try
             {
-                completed = pendingResponse.Wait(ResponseWaitMilliseconds, cancellationToken);
+                completed = pendingResponse.Wait(waitMs, cancellationToken);
             }
             catch (OperationCanceledException)
             {
-                return string.Empty;
+                return null;
             }
             catch
             {
@@ -181,7 +345,7 @@ namespace Wazgo.PowerShell
             {
                 // Do not kill the server: expensive dynamic generators finish
                 // asynchronously and populate wazgo's cache for the next key.
-                return string.Empty;
+                return null;
             }
 
             string response;
@@ -193,11 +357,16 @@ namespace Wazgo.PowerShell
             catch
             {
                 pendingResponse = null;
-                RestartServer();
-                return string.Empty;
+                RestartServerLocked();
+                return null;
             }
 
-            if (string.IsNullOrEmpty(response))
+            if (response == null)
+            {
+                RestartServerLocked();
+                return null;
+            }
+            if (response.Length == 0)
             {
                 return string.Empty;
             }
@@ -207,21 +376,21 @@ namespace Wazgo.PowerShell
             }
             catch
             {
-                RestartServer();
-                return string.Empty;
+                RestartServerLocked();
+                return null;
             }
         }
 
-        private static bool EnsureServer()
+        private static bool EnsureServerLocked()
         {
             if (serverProcess != null && !serverProcess.HasExited)
             {
                 return true;
             }
-            return RestartServer();
+            return RestartServerLocked();
         }
 
-        private static bool RestartServer()
+        private static bool RestartServerLocked()
         {
             if (serverProcess != null)
             {
@@ -323,6 +492,12 @@ namespace Wazgo.PowerShell
         {
             bool startsSingleQuoted = typedPrefix.StartsWith("'", StringComparison.Ordinal);
             bool startsDoubleQuoted = typedPrefix.StartsWith("\"", StringComparison.Ordinal);
+            if (!startsSingleQuoted && !startsDoubleQuoted &&
+                value.StartsWith("$env:", StringComparison.OrdinalIgnoreCase) &&
+                value.IndexOfAny(new[] { ' ', '\t', '\r', '\n', '\'', '"' }) < 0)
+            {
+                return value;
+            }
             const string specialChars = " \t\r\n'`$&(){};,|<>\"";
             bool needsQuote = value.IndexOfAny(specialChars.ToCharArray()) >= 0 ||
                 value.StartsWith("#", StringComparison.Ordinal) ||

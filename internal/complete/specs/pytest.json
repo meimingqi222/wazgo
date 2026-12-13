@@ -1,0 +1,32 @@
+{
+  "name": "pytest",
+  "description": "Simple powerful testing with Python",
+  "options": [
+    {"name": ["-k"], "description": "Only run tests which match the given substring expression", "args": {"name": "expression"}},
+    {"name": ["-m"], "description": "Only run tests matching given mark expression", "args": {"name": "markexpr"}},
+    {"name": ["-v", "--verbose"], "description": "Increase verbosity"},
+    {"name": ["-q", "--quiet"], "description": "Decrease verbosity"},
+    {"name": ["-s"], "description": "Shortcut for --capture=no"},
+    {"name": ["-x", "--exitfirst"], "description": "Exit instantly on first error or failed test"},
+    {"name": "--maxfail", "description": "Exit after first num failures or errors", "args": {"name": "num"}},
+    {"name": ["--lf", "--last-failed"], "description": "Rerun only the tests that failed at the last run"},
+    {"name": ["--ff", "--failed-first"], "description": "Run all tests, but run the last failures first"},
+    {"name": "--tb", "description": "Traceback print mode", "args": {"name": "style", "suggestions": ["auto", "long", "short", "line", "native", "no"]}},
+    {"name": "--capture", "description": "Per-test capturing method", "args": {"name": "method", "suggestions": ["fd", "sys", "no", "tee-sys"]}},
+    {"name": "--pdb", "description": "Start the interactive Python debugger on errors or KeyboardInterrupt"},
+    {"name": "--cov", "description": "Measure coverage for filesystem path (pytest-cov)", "args": {"name": "path", "isOptional": true, "template": "folders"}},
+    {"name": ["-n", "--numprocesses"], "description": "Number of workers to run tests in parallel (pytest-xdist)", "args": {"name": "num", "suggestions": ["auto", "logical", "2", "4", "8"]}},
+    {"name": "--collect-only", "description": "Only collect tests, don't execute them"},
+    {"name": "--durations", "description": "Show N slowest setup/test durations", "args": {"name": "N"}},
+    {"name": ["-c"], "description": "Load configuration from file", "args": {"name": "file", "template": "filepaths"}},
+    {"name": ["-W", "--pythonwarnings"], "description": "Set which warnings to report", "args": {"name": "action"}},
+    {"name": ["--help", "-h"], "description": "Show help message and configuration info"},
+    {"name": ["--version", "-V"], "description": "Display pytest version and information"}
+  ],
+  "args": {
+    "name": "file_or_dir",
+    "isOptional": true,
+    "isVariadic": true,
+    "template": "filepaths"
+  }
+}

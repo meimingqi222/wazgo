@@ -1,0 +1,24 @@
+{
+  "name": "zellij",
+  "description": "A terminal workspace with batteries included",
+  "options": [
+    {"name": ["-s", "--session"], "description": "Specify name of a new session", "args": {"name": "session"}},
+    {"name": ["-l", "--layout"], "description": "Name of a predefined layout or path to a layout file", "args": {"name": "layout", "template": "filepaths"}},
+    {"name": ["-c", "--config"], "description": "Change where zellij looks for the configuration file", "args": {"name": "file", "template": "filepaths"}},
+    {"name": "--config-dir", "description": "Change where zellij looks for the configuration directory", "args": {"name": "dir", "template": "folders"}},
+    {"name": ["-h", "--help"], "description": "Print help"},
+    {"name": ["-V", "--version"], "description": "Print version"}
+  ],
+  "subcommands": [
+    {"name": ["attach", "a"], "description": "Attach to a session", "options": [{"name": ["-c", "--create"], "description": "Create a session if one does not exist"}], "args": {"name": "session", "isOptional": true, "generatorName": "zellij_sessions"}},
+    {"name": ["list-sessions", "ls"], "description": "List active sessions", "options": [{"name": ["-s", "--short"], "description": "Print just the session name"}, {"name": ["-n", "--no-formatting"], "description": "Do not add colors and formatting"}]},
+    {"name": ["kill-session", "k"], "description": "Kill a specific session", "args": {"name": "session", "generatorName": "zellij_sessions"}},
+    {"name": ["kill-all-sessions", "ka"], "description": "Kill all sessions", "options": [{"name": ["-y", "--yes"], "description": "Automatic yes to prompts"}]},
+    {"name": ["delete-session", "d"], "description": "Delete a specific session", "options": [{"name": ["-f", "--force"], "description": "Kill the session if it is running"}], "args": {"name": "session", "generatorName": "zellij_sessions"}},
+    {"name": ["delete-all-sessions", "da"], "description": "Delete all sessions"},
+    {"name": ["run", "r"], "description": "Run a command in a new pane", "options": [{"name": ["-d", "--direction"], "description": "Direction to open the new pane", "args": {"name": "dir", "suggestions": ["right", "down"]}}, {"name": ["-f", "--floating"], "description": "Open the new pane in floating mode"}, {"name": ["-n", "--name"], "description": "Name of the new pane", "args": {"name": "name"}}, {"name": "--cwd", "description": "Change the working directory of the new pane", "args": {"name": "dir", "template": "folders"}}], "args": {"name": "command", "isCommand": true, "isVariadic": true}},
+    {"name": "edit", "description": "Edit file with default $EDITOR in a new pane", "args": {"name": "file", "template": "filepaths"}},
+    {"name": "action", "description": "Send actions to a specific session"},
+    {"name": "setup", "description": "Setup zellij and check its configuration", "options": [{"name": "--dump-config", "description": "Dump the default configuration file to stdout"}, {"name": "--check", "description": "Check the configuration"}]}
+  ]
+}

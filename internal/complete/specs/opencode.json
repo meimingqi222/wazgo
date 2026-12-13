@@ -1,0 +1,33 @@
+{
+  "name": "opencode",
+  "description": "Open source AI coding agent for the terminal",
+  "options": [
+    {"name": ["-m", "--model"], "description": "Model to use in provider/model format", "args": {"name": "model"}},
+    {"name": ["-c", "--continue"], "description": "Continue the last session"},
+    {"name": ["-s", "--session"], "description": "Session ID to continue", "args": {"name": "session"}},
+    {"name": ["-p", "--prompt"], "description": "Prompt to use", "args": {"name": "prompt"}},
+    {"name": "--agent", "description": "Agent to use", "args": {"name": "agent"}},
+    {"name": "--port", "description": "Port to listen on", "args": {"name": "port"}},
+    {"name": "--hostname", "description": "Hostname to listen on", "args": {"name": "hostname"}},
+    {"name": ["-h", "--help"], "description": "Show help"},
+    {"name": ["-v", "--version"], "description": "Show version number"}
+  ],
+  "subcommands": [
+    {"name": "run", "description": "Run opencode with a message", "options": [{"name": ["-m", "--model"], "description": "Model to use", "args": {"name": "model"}}, {"name": ["-f", "--file"], "description": "File(s) to attach to message", "args": {"name": "file", "template": "filepaths"}}, {"name": "--format", "description": "Output format", "args": {"name": "format", "suggestions": ["default", "json"]}}], "args": {"name": "message", "isOptional": true, "isVariadic": true}},
+    {"name": "auth", "description": "Manage credentials", "subcommands": [{"name": "login", "description": "Log in to a provider"}, {"name": "logout", "description": "Log out from a configured provider"}, {"name": "list", "description": "List providers"}]},
+    {"name": "models", "description": "List all available models"},
+    {"name": "serve", "description": "Starts a headless opencode server"},
+    {"name": "web", "description": "Start opencode server and open web interface"},
+    {"name": "attach", "description": "Attach to a running opencode server", "args": {"name": "url"}},
+    {"name": "mcp", "description": "Manage MCP servers", "subcommands": [{"name": "list", "description": "List MCP servers"}, {"name": "add", "description": "Add an MCP server"}, {"name": "auth", "description": "Authenticate with an OAuth-enabled MCP server"}]},
+    {"name": "agent", "description": "Manage agents", "subcommands": [{"name": "create", "description": "Create a new agent"}, {"name": "list", "description": "List available agents"}]},
+    {"name": "session", "description": "Manage sessions", "subcommands": [{"name": "list", "description": "List sessions"}]},
+    {"name": "stats", "description": "Show token usage and cost statistics"},
+    {"name": "upgrade", "description": "Upgrade opencode to the latest or a specific version"}
+  ],
+  "args": {
+    "name": "project",
+    "isOptional": true,
+    "template": "folders"
+  }
+}

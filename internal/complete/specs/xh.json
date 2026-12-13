@@ -1,0 +1,26 @@
+{
+  "name": "xh",
+  "description": "Friendly and fast tool for sending HTTP requests",
+  "options": [
+    {"name": ["-j", "--json"], "description": "Serialize data items as a JSON object"},
+    {"name": ["-f", "--form"], "description": "Serialize data items as form values"},
+    {"name": ["-m", "--multipart"], "description": "Send a multipart/form-data request"},
+    {"name": ["-a", "--auth"], "description": "Specify a username:password pair for authentication", "args": {"name": "user:pass"}},
+    {"name": ["-A", "--auth-type"], "description": "Specify the auth mechanism", "args": {"name": "type", "suggestions": ["basic", "bearer", "digest"]}},
+    {"name": ["-b", "--body"], "description": "Print only the response body"},
+    {"name": ["-h", "--headers"], "description": "Print only the response headers"},
+    {"name": ["-v", "--verbose"], "description": "Print the whole request as well as the response"},
+    {"name": ["-d", "--download"], "description": "Download the body to a file instead of printing"},
+    {"name": ["-o", "--output"], "description": "Save output to FILE instead of stdout", "args": {"name": "file", "template": "filepaths"}},
+    {"name": ["-F", "--follow"], "description": "Do follow redirects"},
+    {"name": "--verify", "description": "Set to 'no' to skip checking the host's SSL certificate", "args": {"name": "verify", "suggestions": ["yes", "no"]}},
+    {"name": "--timeout", "description": "Connection timeout in seconds", "args": {"name": "seconds"}},
+    {"name": "--curl", "description": "Print a translation to a curl command"},
+    {"name": "--help", "description": "Print help"},
+    {"name": ["-V", "--version"], "description": "Print version"}
+  ],
+  "args": [
+    {"name": "method_or_url", "suggestions": ["GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS"]},
+    {"name": "url_or_items", "isOptional": true, "isVariadic": true}
+  ]
+}

@@ -16,6 +16,9 @@ func init() {
 	registerGenerator(dockerVolumes, "docker_volumes", "list_docker_volumes")
 	registerGenerator(dockerSecrets, "list_docker_secrets")
 	registerGenerator(dockerStacks, "list_docker_stacks")
+	registerCommandGenerator([]string{"podman"}, podmanRunningContainers, "podman_running_containers")
+	registerCommandGenerator([]string{"podman"}, podmanAllContainers, "podman_containers")
+	registerCommandGenerator([]string{"podman"}, podmanImages, "podman_images")
 }
 
 var dockerRunningContainers = commandOutputGenerator(commandOutputSpec{
@@ -32,6 +35,29 @@ var dockerAllContainers = commandOutputGenerator(commandOutputSpec{
 
 func dockerImages(cwd string) []Suggestion {
 	out := runCommand(cwd, "docker", "images", "--format", "{{.Repository}}:{{.Tag}}")
+	var res []Suggestion
+	for _, s := range linesToSuggestions(out, "image") {
+		if !strings.HasSuffix(s.Value, ":<none>") && s.Value != "<none>:<none>" {
+			res = append(res, s)
+		}
+	}
+	return res
+}
+
+var podmanRunningContainers = commandOutputGenerator(commandOutputSpec{
+	description: "running container",
+	command:     "podman",
+	args:        []string{"ps", "--format", "{{.Names}}"},
+})
+
+var podmanAllContainers = commandOutputGenerator(commandOutputSpec{
+	description: "container",
+	command:     "podman",
+	args:        []string{"ps", "-a", "--format", "{{.Names}}"},
+})
+
+func podmanImages(cwd string) []Suggestion {
+	out := runCommand(cwd, "podman", "images", "--format", "{{.Repository}}:{{.Tag}}")
 	var res []Suggestion
 	for _, s := range linesToSuggestions(out, "image") {
 		if !strings.HasSuffix(s.Value, ":<none>") && s.Value != "<none>:<none>" {

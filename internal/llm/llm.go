@@ -20,10 +20,12 @@ const systemPrompt = "You are a shell command predictor. Respond with ONLY the p
 
 // Provider is a configured LLM endpoint.
 type Provider struct {
-	Kind    string // openai, anthropic, gemini, ollama
-	BaseURL string
-	Model   string
-	APIKey  string
+	Kind       string // openai, anthropic, gemini, ollama
+	BaseURL    string
+	Model      string
+	APIKey     string
+	Timeout    time.Duration
+	HTTPClient *http.Client
 }
 
 // ConfigFromEnv builds a provider from environment variables, or nil.
@@ -81,8 +83,6 @@ func BuildPrompt(recentCommands []string, cwd, prefix string) string {
 
 // Interactive use demands a short budget: ghost text that arrives seconds
 // late is worthless. WAZGO_LLM_TIMEOUT_MS overrides the default.
-var client = &http.Client{Timeout: timeoutFromEnv()}
-
 func timeoutFromEnv() time.Duration {
 	if v := os.Getenv("WAZGO_LLM_TIMEOUT_MS"); v != "" {
 		if ms, err := strconv.Atoi(v); err == nil && ms > 0 {
@@ -90,6 +90,20 @@ func timeoutFromEnv() time.Duration {
 		}
 	}
 	return 2500 * time.Millisecond
+}
+
+func (p *Provider) httpClient() *http.Client {
+	if p.HTTPClient != nil {
+		return p.HTTPClient
+	}
+	timeout := p.Timeout
+	if timeout <= 0 {
+		timeout = timeoutFromEnv()
+	}
+	return &http.Client{
+		Timeout:   timeout,
+		Transport: http.DefaultTransport,
+	}
 }
 
 // Complete returns a single predicted command string.
@@ -123,7 +137,7 @@ func cleanResponse(s string) string {
 	return strings.TrimSpace(s)
 }
 
-func doJSON(req *http.Request, body any) ([]byte, error) {
+func (p *Provider) doJSON(req *http.Request, body any) ([]byte, error) {
 	data, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
@@ -131,7 +145,7 @@ func doJSON(req *http.Request, body any) ([]byte, error) {
 	req.Body = io.NopCloser(bytes.NewReader(data))
 	req.ContentLength = int64(len(data))
 	req.Header.Set("Content-Type", "application/json")
-	resp, err := client.Do(req)
+	resp, err := p.httpClient().Do(req)
 	if err != nil {
 		return nil, err
 	}
@@ -165,7 +179,7 @@ func (p *Provider) callOpenAI(prompt string) (string, error) {
 		"max_tokens":  100,
 		"stop":        []string{"\n"},
 	}
-	raw, err := doJSON(req, body)
+	raw, err := p.doJSON(req, body)
 	if err != nil {
 		return "", err
 	}
@@ -196,7 +210,7 @@ func (p *Provider) callAnthropic(prompt string) (string, error) {
 		"system":     systemPrompt,
 		"messages":   []map[string]string{{"role": "user", "content": prompt}},
 	}
-	raw, err := doJSON(req, body)
+	raw, err := p.doJSON(req, body)
 	if err != nil {
 		return "", err
 	}
@@ -228,7 +242,7 @@ func (p *Provider) callGemini(prompt string) (string, error) {
 			"stopSequences":   []string{"\n"},
 		},
 	}
-	raw, err := doJSON(req, body)
+	raw, err := p.doJSON(req, body)
 	if err != nil {
 		return "", err
 	}
@@ -264,7 +278,7 @@ func (p *Provider) callOllama(prompt string) (string, error) {
 			"stop":        []string{"\n"},
 		},
 	}
-	raw, err := doJSON(req, body)
+	raw, err := p.doJSON(req, body)
 	if err != nil {
 		return "", err
 	}

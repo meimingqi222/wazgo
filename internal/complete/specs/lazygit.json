@@ -1,0 +1,21 @@
+{
+  "name": "lazygit",
+  "description": "Simple terminal UI for git commands",
+  "options": [
+    {"name": ["-p", "--path"], "description": "Path of git repo", "args": {"name": "path", "template": "folders"}},
+    {"name": ["-f", "--filter"], "description": "Path to filter on in `git log -- <path>`", "args": {"name": "path", "template": "filepaths"}},
+    {"name": ["-g", "--git-dir"], "description": "Equivalent of the --git-dir git argument", "args": {"name": "dir", "template": "folders"}},
+    {"name": ["-w", "--work-tree"], "description": "Equivalent of the --work-tree git argument", "args": {"name": "dir", "template": "folders"}},
+    {"name": ["-ucd", "--use-config-dir"], "description": "Override default config directory with provided directory", "args": {"name": "dir", "template": "folders"}},
+    {"name": ["-ucf", "--use-config-file"], "description": "Comma separated list to custom config file(s)", "args": {"name": "files", "template": "filepaths"}},
+    {"name": ["-d", "--debug"], "description": "Run in debug mode with logging"},
+    {"name": ["-v", "--version"], "description": "Print the current version"},
+    {"name": ["-h", "--help"], "description": "Display help"}
+  ],
+  "subcommands": [
+    {"name": "status", "description": "Start directly in the status panel"},
+    {"name": "branch", "description": "Start directly in the branches panel"},
+    {"name": "log", "description": "Start directly in the commits panel"},
+    {"name": "stash", "description": "Start directly in the stash panel"}
+  ]
+}

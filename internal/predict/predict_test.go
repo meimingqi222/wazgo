@@ -146,3 +146,100 @@ func TestPackageManagerWorkflow(t *testing.T) {
 		t.Fatalf("expected npm run dev, got %q", got)
 	}
 }
+
+func TestWorkflowPowerShellBackslashAndQuoting(t *testing.T) {
+	got := WorkflowFollowupForShell(`mkdir sub\dir`, `C:\proj`, "powershell")
+	if got != `cd sub\dir` {
+		t.Fatalf("expected backslash path preserved in PowerShell, got %q", got)
+	}
+	got = WorkflowFollowupForShell(`mkdir "it's dir"`, `C:\proj`, "powershell")
+	if got != `cd 'it''s dir'` {
+		t.Fatalf("expected PowerShell single-quote escaping, got %q", got)
+	}
+	if got := WorkflowFollowupForShell("uv init", "/proj", "zsh"); got != "uv sync" {
+		t.Fatalf("expected uv sync after uv init, got %q", got)
+	}
+}
+
+func TestIsPlausibleCommandCrossShell(t *testing.T) {
+	hasSpec := func(name string) bool {
+		return name == "Get-ChildItem" || name == "git"
+	}
+	if !IsPlausibleCommand("Get-ChildItem -Path .", hasSpec) {
+		t.Fatal("expected capitalized PowerShell cmdlet spec to be plausible")
+	}
+	if !IsPlausibleCommand("& git status", hasSpec) {
+		t.Fatal("expected PowerShell call operator command to be plausible")
+	}
+	if !IsPlausibleCommand("gci", nil) {
+		t.Fatal("expected common PowerShell alias gci to be plausible")
+	}
+	if IsPlausibleCommand("definitely_not_a_real_binary_xyz_9876", nil) {
+		t.Fatal("expected bogus command to be rejected")
+	}
+}
+
+type countingStore struct {
+	*history.DB
+	lastCalls int
+}
+
+func (c *countingStore) LastCommand(sessionID string) (string, int, bool) {
+	c.lastCalls++
+	return c.DB.LastCommand(sessionID)
+}
+
+func TestPredictQueriesLastCommandOnlyOnce(t *testing.T) {
+	db := testDB(t)
+	db.InsertAt("echo hi", "/tmp", "s1", 0, 100)
+	cs := &countingStore{DB: db}
+	_ = NewEngine(cs).Predict("s1", "/tmp", "")
+	if cs.lastCalls != 1 {
+		t.Fatalf("Predict called LastCommand %d times, want 1", cs.lastCalls)
+	}
+}
+
+func TestPredictValidationIgnoreGlobalAndCompleterFallback(t *testing.T) {
+	db := testDB(t)
+	db.InsertAt("cat deleted.txt", "/proj", "s1", 0, 200)
+	db.InsertAt("cat existing.txt", "/proj", "s1", 0, 100)
+	db.InsertAt("kubectl get pods -A", "/other", "s2", 0, 300)
+
+	eng := NewEngine(db)
+	eng.ValidateCommand = func(cmd, cwd, shell string) bool {
+		return cmd != "cat deleted.txt"
+	}
+	eng.CompletionFallback = func(prefix, cwd, shell string) string {
+		if prefix == "git che" {
+			return "git checkout"
+		}
+		return ""
+	}
+
+	// Stale history command is skipped in favor of next valid command.
+	p := eng.PredictForShell("s1", "/proj", "cat ", "zsh")
+	if p == nil || p.Command != "cat existing.txt" || p.Tier != TierCwdHistory {
+		t.Fatalf("expected valid fallback 'cat existing.txt', got %+v", p)
+	}
+
+	// Ignoring the remaining cwd match falls through.
+	if err := db.IgnoreCommand("cat existing.txt"); err != nil {
+		t.Fatal(err)
+	}
+	p = eng.PredictForShell("s1", "/proj", "cat ", "zsh")
+	if p != nil {
+		t.Fatalf("expected nil after ignoring valid candidate, got %+v", p)
+	}
+
+	// Global history prefix fallback when cwd has no match.
+	p = eng.PredictForShell("s1", "/proj", "kubectl ", "zsh")
+	if p == nil || p.Command != "kubectl get pods -A" || p.Tier != TierGlobalHistory {
+		t.Fatalf("expected global history fallback, got %+v", p)
+	}
+
+	// Completer fallback when neither cwd nor global history matches.
+	p = eng.PredictForShell("s1", "/proj", "git che", "zsh")
+	if p == nil || p.Command != "git checkout" || p.Tier != TierCompleter {
+		t.Fatalf("expected completer fallback, got %+v", p)
+	}
+}
