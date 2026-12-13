@@ -97,6 +97,48 @@ try {
     }
     [System.IO.File]::WriteAllText($initScript, $initOutput, (New-Object System.Text.UTF8Encoding -ArgumentList $false))
 
+    # Compile the PowerShell 7 predictor once during installation when possible.
+    # Otherwise the first interactive pwsh shell pays the C# compiler cost and
+    # the startup optimization looks ineffective exactly when users first test it.
+    if ($PSVersionTable.PSVersion -ge [version]'7.2') {
+        try {
+            $predictorSourcePath = Join-Path $InstallDir 'wazgo-predictor.cs'
+            if (Test-Path -LiteralPath $predictorSourcePath -PathType Leaf) {
+                $predictorSourceBytes = [System.IO.File]::ReadAllBytes($predictorSourcePath)
+                $sha256 = [System.Security.Cryptography.SHA256]::Create()
+                $predictorHash = ([System.BitConverter]::ToString(
+                    $sha256.ComputeHash($predictorSourceBytes))).Replace('-', '').Substring(0, 16)
+                $sha256.Dispose()
+                $cacheRoot = $env:LOCALAPPDATA
+                if ([string]::IsNullOrWhiteSpace($cacheRoot)) {
+                    $cacheRoot = [System.IO.Path]::GetTempPath()
+                }
+                $predictorCacheDir = Join-Path $cacheRoot 'wazgo\predictor'
+                $predictorDll = Join-Path $predictorCacheDir "wazgo-predictor-$predictorHash.dll"
+                if (-not (Test-Path -LiteralPath $predictorDll -PathType Leaf)) {
+                    New-Item -ItemType Directory -Force -Path $predictorCacheDir | Out-Null
+                    $temporaryDll = Join-Path $predictorCacheDir (
+                        "wazgo-predictor-$predictorHash-$([Guid]::NewGuid().ToString('N')).dll")
+                    $predictorRefs = @(
+                        'System.Management.Automation',
+                        'System.Collections',
+                        'System.Console',
+                        'System.Diagnostics.Process',
+                        'System.Threading',
+                        'System.Threading.Thread',
+                        'System.ComponentModel.Primitives'
+                    )
+                    $predictorSource = [System.Text.Encoding]::UTF8.GetString($predictorSourceBytes)
+                    Add-Type -TypeDefinition $predictorSource -ReferencedAssemblies $predictorRefs `
+                        -OutputAssembly $temporaryDll -ErrorAction Stop
+                    Move-Item -LiteralPath $temporaryDll -Destination $predictorDll -ErrorAction Stop
+                }
+            }
+        } catch {
+            # Shell startup retains its own compile-and-cache fallback.
+        }
+    }
+
     if (-not $NoPath) {
         $userPath = [Environment]::GetEnvironmentVariable('Path', 'User')
         $parts = @()

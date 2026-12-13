@@ -416,16 +416,10 @@ $script:wazgoInvokeCompletionPopup = {
                     $state.Completion.ReplacementIndex,
                     $state.Completion.ReplacementLength,
                     $completionText)
-                # Accepting a directory should immediately offer its children,
-                # matching the drill-down behavior users expect from file paths.
-                if ($candidate.ResultType -eq [System.Management.Automation.CompletionResultType]::ProviderContainer) {
-                    $state = & $script:wazgoGetCompletionState
-                    if ($state.Candidates.Count -gt 0) {
-                        $selected = 0
-                        $popupLines = 0
-                        continue
-                    }
-                }
+                # Enter confirms the completion and closes the menu. Users can
+                # press Tab again if they want to continue into the trailing
+                # separator added for a directory; keeping the menu open here
+                # makes acceptance look like it did nothing.
                 $done = $true
             } elseif ($key.Key -eq [System.ConsoleKey]::Backspace) {
                 & $script:wazgoClearCompletionPopup $popupLines
