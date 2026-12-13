@@ -1,0 +1,150 @@
+{
+  "name": "aider",
+  "description": "AI pair programming in your terminal",
+  "args": {
+    "name": "files",
+    "description": "Files to add to the chat for editing",
+    "isOptional": true,
+    "isVariadic": true,
+    "template": "filepaths"
+  },
+  "options": [
+    {
+      "name": "--model",
+      "description": "Specify the main LLM model to use",
+      "priority": 90,
+      "args": { "name": "model" }
+    },
+    {
+      "name": ["-m", "--message"],
+      "description": "Specify a single message to send to the LLM, process reply then exit",
+      "priority": 86,
+      "args": { "name": "message" }
+    },
+    {
+      "name": ["-f", "--message-file"],
+      "description": "Specify a file containing the message to send to the LLM, then exit",
+      "args": { "name": "file", "template": "filepaths" }
+    },
+    {
+      "name": "--architect",
+      "description": "Use architect edit format for the main chat",
+      "priority": 82
+    },
+    {
+      "name": "--editor-model",
+      "description": "Specify the model to use for editor tasks in architect mode",
+      "args": { "name": "model" }
+    },
+    {
+      "name": "--weak-model",
+      "description": "Specify the model to use for commit messages and chat summarization",
+      "args": { "name": "model" }
+    },
+    {
+      "name": "--edit-format",
+      "description": "Specify what edit format the LLM should use",
+      "args": {
+        "name": "format",
+        "suggestions": ["whole", "diff", "diff-fenced", "udiff", "architect"]
+      }
+    },
+    {
+      "name": "--read",
+      "description": "Specify a read-only file to include in context",
+      "isRepeatable": true,
+      "args": { "name": "file", "template": "filepaths" }
+    },
+    {
+      "name": "--yes-always",
+      "description": "Always say yes to every confirmation",
+      "priority": 78
+    },
+    {
+      "name": "--auto-commits",
+      "description": "Enable auto commit of LLM changes",
+      "exclusiveOn": ["--no-auto-commits"]
+    },
+    {
+      "name": "--no-auto-commits",
+      "description": "Disable auto commit of LLM changes",
+      "exclusiveOn": ["--auto-commits"]
+    },
+    {
+      "name": "--watch-files",
+      "description": "Enable watching files for AI coding comments"
+    },
+    {
+      "name": "--auto-lint",
+      "description": "Enable automatic linting after changes",
+      "exclusiveOn": ["--no-auto-lint"]
+    },
+    {
+      "name": "--no-auto-lint",
+      "description": "Disable automatic linting after changes",
+      "exclusiveOn": ["--auto-lint"]
+    },
+    {
+      "name": "--auto-test",
+      "description": "Enable automatic testing after changes"
+    },
+    {
+      "name": "--test-cmd",
+      "description": "Specify command to run tests",
+      "args": { "name": "command" }
+    },
+    {
+      "name": "--lint-cmd",
+      "description": "Specify lint commands to run for given languages",
+      "args": { "name": "command" }
+    },
+    {
+      "name": "--restore-chat-history",
+      "description": "Restore the previous chat history messages"
+    },
+    {
+      "name": "--reasoning-effort",
+      "description": "Set the reasoning_effort API parameter",
+      "args": {
+        "name": "effort",
+        "suggestions": ["low", "medium", "high"]
+      }
+    },
+    {
+      "name": "--api-key",
+      "description": "Set an API key for a provider (provider=key)",
+      "isRepeatable": true,
+      "args": { "name": "provider=key" }
+    },
+    {
+      "name": "--config",
+      "description": "Specify the config file path",
+      "args": { "name": "file", "template": "filepaths" }
+    },
+    {
+      "name": "--list-models",
+      "description": "List known models matching a partial name",
+      "args": { "name": "query" }
+    },
+    {
+      "name": "--browser",
+      "description": "Launch the experimental web browser UI"
+    },
+    {
+      "name": "--check-update",
+      "description": "Check for new aider versions on launch"
+    },
+    {
+      "name": ["-v", "--verbose"],
+      "description": "Enable verbose output"
+    },
+    {
+      "name": ["-h", "--help"],
+      "description": "Show help message and exit"
+    },
+    {
+      "name": "--version",
+      "description": "Show the version number and exit"
+    }
+  ]
+}

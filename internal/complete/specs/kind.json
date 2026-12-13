@@ -1,0 +1,69 @@
+{
+  "name": "kind",
+  "description": "Kubernetes IN Docker — run local Kubernetes clusters using Docker containers",
+  "options": [
+    { "name": ["-q", "--quiet"], "description": "Silence all stderr output", "isPersistent": true },
+    { "name": ["-v", "--verbosity"], "description": "Info log verbosity", "isPersistent": true, "args": { "name": "level" } },
+    { "name": ["-h", "--help"], "description": "Help for kind", "isPersistent": true }
+  ],
+  "subcommands": [
+    {
+      "name": "create",
+      "description": "Creates one of [cluster]",
+      "priority": 92,
+      "subcommands": [
+        {
+          "name": "cluster",
+          "description": "Creates a local Kubernetes cluster",
+          "options": [
+            { "name": "--name", "description": "Cluster name (default: kind)", "args": { "name": "name" } },
+            { "name": "--config", "description": "Path to a kind config file", "args": { "name": "file", "template": "filepaths" } },
+            { "name": "--image", "description": "Node docker image to use for booting the cluster", "args": { "name": "image" } },
+            { "name": "--kubeconfig", "description": "Sets kubeconfig path instead of $KUBECONFIG", "args": { "name": "path", "template": "filepaths" } },
+            { "name": "--wait", "description": "Wait for control plane node to be ready (e.g. 5m)", "args": { "name": "duration" } },
+            { "name": "--retain", "description": "Retain nodes for debugging when cluster creation fails" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "delete",
+      "description": "Deletes one of [cluster, clusters]",
+      "priority": 88,
+      "subcommands": [
+        { "name": "cluster", "description": "Deletes a cluster", "options": [{ "name": "--name", "description": "Cluster name", "args": { "name": "name" } }] },
+        { "name": "clusters", "description": "Deletes one or more clusters", "args": { "name": "names", "isOptional": true, "isVariadic": true }, "options": [{ "name": ["-A", "--all"], "description": "Delete all clusters" }] }
+      ]
+    },
+    {
+      "name": "get",
+      "description": "Gets one of [clusters, nodes, kubeconfig]",
+      "priority": 86,
+      "subcommands": [
+        { "name": "clusters", "description": "Lists existing kind clusters by their name" },
+        { "name": "nodes", "description": "Lists existing kind nodes by their name", "options": [{ "name": "--name", "description": "Cluster name", "args": { "name": "name" } }] },
+        { "name": "kubeconfig", "description": "Prints cluster kubeconfig", "options": [{ "name": "--name", "description": "Cluster name", "args": { "name": "name" } }, { "name": "--internal", "description": "Use internal address instead of external" }] }
+      ]
+    },
+    {
+      "name": "load",
+      "description": "Loads images into nodes",
+      "priority": 84,
+      "subcommands": [
+        { "name": "docker-image", "description": "Loads docker image from host into nodes", "args": { "name": "images", "isVariadic": true }, "options": [{ "name": "--name", "description": "Cluster name", "args": { "name": "name" } }, { "name": "--nodes", "description": "Comma separated list of nodes", "args": { "name": "nodes" } }] },
+        { "name": "image-archive", "description": "Loads docker image from archive into nodes", "args": { "name": "archive", "template": "filepaths" }, "options": [{ "name": "--name", "description": "Cluster name", "args": { "name": "name" } }] }
+      ]
+    },
+    {
+      "name": "export",
+      "description": "Exports one of [kubeconfig, logs]",
+      "subcommands": [
+        { "name": "kubeconfig", "description": "Exports cluster kubeconfig", "options": [{ "name": "--name", "description": "Cluster name", "args": { "name": "name" } }] },
+        { "name": "logs", "description": "Exports logs to a temporary directory or [dir]", "args": { "name": "dir", "isOptional": true, "template": "folders" }, "options": [{ "name": "--name", "description": "Cluster name", "args": { "name": "name" } }] }
+      ]
+    },
+    { "name": "build", "description": "Build one of [node-image]", "subcommands": [{ "name": "node-image", "description": "Build the node image" }] },
+    { "name": "completion", "description": "Output shell completion code", "args": { "name": "shell", "suggestions": ["bash", "zsh", "fish", "powershell"] } },
+    { "name": "version", "description": "Prints the kind CLI version" }
+  ]
+}

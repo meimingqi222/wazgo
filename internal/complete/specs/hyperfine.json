@@ -1,0 +1,30 @@
+{
+  "name": "hyperfine",
+  "description": "A command-line benchmarking tool",
+  "args": {
+    "name": "command",
+    "description": "Command(s) to benchmark",
+    "isVariadic": true
+  },
+  "options": [
+    { "name": ["-w", "--warmup"], "description": "Perform NUM warmup runs before the actual benchmark", "priority": 90, "args": { "name": "num" } },
+    { "name": ["-r", "--runs"], "description": "Perform exactly NUM runs for each command", "priority": 88, "args": { "name": "num" } },
+    { "name": ["-m", "--min-runs"], "description": "Perform at least NUM runs for each command", "args": { "name": "num" } },
+    { "name": ["-M", "--max-runs"], "description": "Perform at most NUM runs for each command", "args": { "name": "num" } },
+    { "name": ["-p", "--prepare"], "description": "Execute CMD before each timing run", "priority": 82, "isRepeatable": true, "args": { "name": "cmd" } },
+    { "name": ["-c", "--cleanup"], "description": "Execute CMD after the completion of all benchmarking runs", "args": { "name": "cmd" } },
+    { "name": ["-i", "--ignore-failure"], "description": "Ignore non-zero exit codes of the benchmarked programs", "priority": 80 },
+    { "name": ["-N", "--shell"], "description": "Set the shell to use for executing benchmarked commands (or 'none')", "args": { "name": "shell", "suggestions": ["none", "sh", "bash", "zsh", "fish", "pwsh"] } },
+    { "name": ["-P", "--parameter-scan"], "description": "Perform benchmark runs for each value in the range MIN..MAX", "args": [{ "name": "var" }, { "name": "min" }, { "name": "max" }] },
+    { "name": ["-L", "--parameter-list"], "description": "Perform benchmark runs for each value in a comma-separated list", "args": [{ "name": "var" }, { "name": "values" }] },
+    { "name": ["-n", "--command-name"], "description": "Give a meaningful name to a command", "isRepeatable": true, "args": { "name": "name" } },
+    { "name": "--export-markdown", "description": "Export benchmark results as a Markdown table", "priority": 84, "args": { "name": "file", "template": "filepaths" } },
+    { "name": "--export-json", "description": "Export benchmark results as JSON", "args": { "name": "file", "template": "filepaths" } },
+    { "name": "--export-csv", "description": "Export benchmark results as CSV", "args": { "name": "file", "template": "filepaths" } },
+    { "name": "--show-output", "description": "Print stdout and stderr of the benchmark instead of suppressing it" },
+    { "name": "--style", "description": "Set output style type", "args": { "name": "type", "suggestions": ["auto", "basic", "full", "nocolor", "color", "none"] } },
+    { "name": ["-u", "--time-unit"], "description": "Set the time unit to be used", "args": { "name": "unit", "suggestions": ["millisecond", "second", "microsecond"] } },
+    { "name": ["-h", "--help"], "description": "Print help" },
+    { "name": ["-V", "--version"], "description": "Print version" }
+  ]
+}

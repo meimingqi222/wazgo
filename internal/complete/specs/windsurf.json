@@ -1,0 +1,129 @@
+{
+  "name": "windsurf",
+  "description": "Windsurf AI IDE command-line interface",
+  "args": {
+    "name": "paths",
+    "description": "Files or directories to open in Windsurf",
+    "isOptional": true,
+    "isVariadic": true,
+    "template": ["filepaths", "folders"]
+  },
+  "options": [
+    {
+      "name": ["-d", "--diff"],
+      "description": "Compare two files with each other",
+      "priority": 82,
+      "args": [
+        { "name": "file1", "template": "filepaths" },
+        { "name": "file2", "template": "filepaths" }
+      ]
+    },
+    {
+      "name": ["-m", "--merge"],
+      "description": "Perform a three-way merge",
+      "args": [
+        { "name": "path1", "template": "filepaths" },
+        { "name": "path2", "template": "filepaths" },
+        { "name": "base", "template": "filepaths" },
+        { "name": "result", "template": "filepaths" }
+      ]
+    },
+    {
+      "name": ["-a", "--add"],
+      "description": "Add folder(s) to the last active window",
+      "priority": 78,
+      "args": { "name": "folder", "isVariadic": true, "template": "folders" }
+    },
+    {
+      "name": ["-g", "--goto"],
+      "description": "Open a file at the path on the specified line and character position",
+      "priority": 80,
+      "args": { "name": "file:line:col", "template": "filepaths" }
+    },
+    {
+      "name": ["-n", "--new-window"],
+      "description": "Force to open a new window",
+      "priority": 80,
+      "exclusiveOn": ["-r", "--reuse-window"]
+    },
+    {
+      "name": ["-r", "--reuse-window"],
+      "description": "Force to open a file or folder in an already opened window",
+      "priority": 80,
+      "exclusiveOn": ["-n", "--new-window"]
+    },
+    {
+      "name": ["-w", "--wait"],
+      "description": "Wait for the files to be closed before returning"
+    },
+    {
+      "name": "--profile",
+      "description": "Open the provided folder or workspace with the given profile",
+      "args": { "name": "profileName" }
+    },
+    {
+      "name": "--list-extensions",
+      "description": "List the installed extensions"
+    },
+    {
+      "name": "--show-versions",
+      "description": "Show versions of installed extensions when using --list-extensions"
+    },
+    {
+      "name": "--install-extension",
+      "description": "Install or update an extension by id or vsix path",
+      "isRepeatable": true,
+      "args": { "name": "ext-id-or-vsix", "template": "filepaths" }
+    },
+    {
+      "name": "--uninstall-extension",
+      "description": "Uninstall an extension by id",
+      "isRepeatable": true,
+      "args": { "name": "ext-id" }
+    },
+    {
+      "name": "--disable-extensions",
+      "description": "Disable all installed extensions"
+    },
+    {
+      "name": "--remote",
+      "description": "Open a window with the given remote authority",
+      "args": { "name": "remote" }
+    },
+    {
+      "name": "--status",
+      "description": "Print process usage and diagnostics information"
+    },
+    {
+      "name": "--verbose",
+      "description": "Print verbose output (implies --wait)"
+    },
+    {
+      "name": ["-v", "--version"],
+      "description": "Print version"
+    },
+    {
+      "name": ["-h", "--help"],
+      "description": "Print usage",
+      "isPersistent": true
+    }
+  ],
+  "subcommands": [
+    {
+      "name": "tunnel",
+      "description": "Create a tunnel that's accessible on windsurf.com or from a desktop client"
+    },
+    {
+      "name": "serve-web",
+      "description": "Run a server that displays the editor UI in browsers"
+    },
+    {
+      "name": "status",
+      "description": "Print process usage and diagnostics information"
+    },
+    {
+      "name": "version",
+      "description": "Print version information"
+    }
+  ]
+}

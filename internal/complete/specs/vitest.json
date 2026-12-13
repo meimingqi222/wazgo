@@ -1,0 +1,40 @@
+{
+  "name": "vitest",
+  "description": "Next generation testing framework powered by Vite",
+  "args": {
+    "name": "filters",
+    "description": "Test file name filters",
+    "isOptional": true,
+    "isVariadic": true,
+    "template": "filepaths"
+  },
+  "options": [
+    { "name": ["-r", "--root"], "description": "Root path", "isPersistent": true, "args": { "name": "path", "template": "folders" } },
+    { "name": ["-c", "--config"], "description": "Path to config file", "isPersistent": true, "args": { "name": "path", "template": "filepaths" } },
+    { "name": ["-u", "--update"], "description": "Update snapshots", "isPersistent": true, "priority": 80 },
+    { "name": ["-w", "--watch"], "description": "Enable watch mode", "isPersistent": true, "priority": 82 },
+    { "name": ["-t", "--testNamePattern"], "description": "Run tests with full names matching the specified regexp pattern", "isPersistent": true, "priority": 85, "args": { "name": "pattern" } },
+    { "name": "--ui", "description": "Enable Vitest UI", "isPersistent": true, "priority": 78 },
+    { "name": "--coverage", "description": "Enable code coverage", "isPersistent": true, "priority": 84 },
+    { "name": "--reporter", "description": "Specify reporters", "isPersistent": true, "isRepeatable": true, "args": { "name": "name", "suggestions": ["default", "verbose", "dot", "json", "junit", "html", "tap", "hanging-process"] } },
+    { "name": "--environment", "description": "Runner environment", "isPersistent": true, "args": { "name": "env", "suggestions": ["node", "jsdom", "happy-dom", "edge-runtime"] } },
+    { "name": "--pool", "description": "Specify pool used to run tests", "isPersistent": true, "args": { "name": "pool", "suggestions": ["threads", "forks", "vmThreads", "vmForks"] } },
+    { "name": "--bail", "description": "Stop test execution when given number of tests have failed", "isPersistent": true, "args": { "name": "count" } },
+    { "name": "--project", "description": "Name of the project(s) to run", "isPersistent": true, "isRepeatable": true, "args": { "name": "name" } },
+    { "name": "--changed", "description": "Run tests related to changed files", "isPersistent": true },
+    { "name": "--typecheck", "description": "Enable typechecking alongside tests", "isPersistent": true },
+    { "name": "--silent", "description": "Silent console output from tests", "isPersistent": true },
+    { "name": "--globals", "description": "Inject apis globally", "isPersistent": true },
+    { "name": ["-h", "--help"], "description": "Display help message", "isPersistent": true },
+    { "name": ["-v", "--version"], "description": "Display version number" }
+  ],
+  "subcommands": [
+    { "name": "run", "description": "Perform a single test run without watch mode", "priority": 92, "args": { "name": "filters", "isOptional": true, "isVariadic": true, "template": "filepaths" } },
+    { "name": "watch", "description": "Run all test suites and watch for changes", "priority": 85, "args": { "name": "filters", "isOptional": true, "isVariadic": true, "template": "filepaths" } },
+    { "name": "related", "description": "Run only tests that cover a list of source files", "priority": 78, "args": { "name": "files", "isVariadic": true, "template": "filepaths" } },
+    { "name": "bench", "description": "Run benchmark suites", "priority": 76, "args": { "name": "filters", "isOptional": true, "isVariadic": true, "template": "filepaths" } },
+    { "name": "typecheck", "description": "Run typecheck tests only", "priority": 74 },
+    { "name": "list", "description": "Collect and list matching tests without running them" },
+    { "name": "init", "description": "Initialize a Vitest setup (e.g. browser)", "args": { "name": "preset", "isOptional": true, "suggestions": ["browser"] } }
+  ]
+}

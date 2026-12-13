@@ -1,0 +1,23 @@
+{
+  "name": "zed",
+  "description": "Zed high-performance collaborative code editor CLI",
+  "args": {
+    "name": "paths",
+    "description": "Files or directories to open (supports file:line:col)",
+    "isOptional": true,
+    "isVariadic": true,
+    "template": ["filepaths", "folders"]
+  },
+  "options": [
+    { "name": ["-w", "--wait"], "description": "Wait for all opened paths to be closed before exiting", "priority": 84 },
+    { "name": ["-a", "--add"], "description": "Add files/folders to the current workspace", "priority": 82 },
+    { "name": ["-n", "--new"], "description": "Always open a new workspace window", "priority": 80, "exclusiveOn": ["-r", "--reuse"] },
+    { "name": ["-r", "--reuse"], "description": "Reuse an existing workspace window", "priority": 80, "exclusiveOn": ["-n", "--new"] },
+    { "name": "--diff", "description": "Open a diff view comparing two files", "priority": 78, "args": [{ "name": "old_file", "template": "filepaths" }, { "name": "new_file", "template": "filepaths" }] },
+    { "name": "--foreground", "description": "Run zed in the foreground (useful for debugging)" },
+    { "name": "--user-data-dir", "description": "Specify custom user data directory", "args": { "name": "dir", "template": "folders" } },
+    { "name": "--uninstall", "description": "Uninstall Zed from user system" },
+    { "name": ["-v", "--version"], "description": "Print Zed's version and app path" },
+    { "name": ["-h", "--help"], "description": "Print help" }
+  ]
+}

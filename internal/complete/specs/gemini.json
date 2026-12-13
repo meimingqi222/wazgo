@@ -1,0 +1,152 @@
+{
+  "name": "gemini",
+  "description": "Google Gemini CLI — open-source AI agent in your terminal",
+  "args": {
+    "name": "prompt",
+    "description": "Optional initial prompt",
+    "isOptional": true
+  },
+  "options": [
+    {
+      "name": ["-p", "--prompt"],
+      "description": "Run a prompt non-interactively and print the output",
+      "priority": 88,
+      "args": { "name": "prompt" }
+    },
+    {
+      "name": ["-i", "--prompt-interactive"],
+      "description": "Execute a prompt and continue in interactive mode",
+      "priority": 84,
+      "args": { "name": "prompt" }
+    },
+    {
+      "name": ["-m", "--model"],
+      "description": "Specify the Gemini model to use",
+      "priority": 85,
+      "args": {
+        "name": "model",
+        "suggestions": [
+          { "name": "gemini-2.5-pro", "description": "Gemini 2.5 Pro" },
+          { "name": "gemini-2.5-flash", "description": "Gemini 2.5 Flash" },
+          { "name": "gemini-2.5-flash-lite", "description": "Gemini 2.5 Flash Lite" }
+        ]
+      }
+    },
+    {
+      "name": ["-r", "--resume"],
+      "description": "Resume a previous session (latest or session index/UUID)",
+      "priority": 80,
+      "args": {
+        "name": "session",
+        "isOptional": true,
+        "suggestions": ["latest"]
+      }
+    },
+    {
+      "name": "--list-sessions",
+      "description": "List available sessions for the current project"
+    },
+    {
+      "name": "--delete-session",
+      "description": "Delete a session by index or ID",
+      "args": { "name": "session" }
+    },
+    {
+      "name": ["-s", "--sandbox"],
+      "description": "Run tool execution in a sandbox"
+    },
+    {
+      "name": ["-y", "--yolo"],
+      "description": "Automatically accept all actions (YOLO mode)",
+      "exclusiveOn": ["--approval-mode"]
+    },
+    {
+      "name": "--approval-mode",
+      "description": "Set tool approval mode",
+      "exclusiveOn": ["-y", "--yolo"],
+      "args": {
+        "name": "mode",
+        "suggestions": [
+          { "name": "default", "description": "Prompt for approval" },
+          { "name": "auto_edit", "description": "Auto-approve edit tools" },
+          { "name": "yolo", "description": "Auto-approve all tools" }
+        ]
+      }
+    },
+    {
+      "name": ["-o", "--output-format"],
+      "description": "Output format for headless mode",
+      "args": {
+        "name": "format",
+        "suggestions": ["text", "json", "stream-json"]
+      }
+    },
+    {
+      "name": "--include-directories",
+      "description": "Additional directories to include in the workspace",
+      "isRepeatable": true,
+      "args": {
+        "name": "dir",
+        "template": "folders"
+      }
+    },
+    {
+      "name": ["-e", "--extensions"],
+      "description": "Specify extensions to use",
+      "isRepeatable": true,
+      "args": { "name": "extension" }
+    },
+    {
+      "name": "--list-extensions",
+      "description": "List all available extensions"
+    },
+    {
+      "name": "--allowed-mcp-server-names",
+      "description": "Allowed MCP server names",
+      "isRepeatable": true,
+      "args": { "name": "server" }
+    },
+    {
+      "name": "--checkpointing",
+      "description": "Enable checkpointing of file edits"
+    },
+    {
+      "name": ["-d", "--debug"],
+      "description": "Run in debug mode"
+    },
+    {
+      "name": ["-h", "--help"],
+      "description": "Show help",
+      "isPersistent": true
+    },
+    {
+      "name": ["-v", "--version"],
+      "description": "Show version number"
+    }
+  ],
+  "subcommands": [
+    {
+      "name": "mcp",
+      "description": "Manage MCP servers",
+      "priority": 80,
+      "subcommands": [
+        { "name": "add", "description": "Add an MCP server" },
+        { "name": "remove", "description": "Remove an MCP server", "args": { "name": "name" } },
+        { "name": "list", "description": "List configured MCP servers" }
+      ]
+    },
+    {
+      "name": "extensions",
+      "description": "Manage Gemini CLI extensions",
+      "priority": 75,
+      "subcommands": [
+        { "name": "install", "description": "Install an extension", "args": { "name": "source" } },
+        { "name": "uninstall", "description": "Uninstall an extension", "args": { "name": "name" } },
+        { "name": "list", "description": "List installed extensions" },
+        { "name": "update", "description": "Update extension(s)", "args": { "name": "name", "isOptional": true } },
+        { "name": "enable", "description": "Enable an extension", "args": { "name": "name" } },
+        { "name": "disable", "description": "Disable an extension", "args": { "name": "name" } }
+      ]
+    }
+  ]
+}

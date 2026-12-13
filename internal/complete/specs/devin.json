@@ -1,0 +1,443 @@
+{
+  "name": "devin",
+  "description": "Devin CLI — fast and minimal AI coding agent for terminal and cloud",
+  "args": {
+    "name": "path",
+    "description": "Path(s) to open in Devin Desktop, or pass -- followed by your prompt",
+    "isOptional": true,
+    "isVariadic": true,
+    "template": ["filepaths", "folders"]
+  },
+  "options": [
+    {
+      "name": ["-p", "--print"],
+      "description": "Print response and exit",
+      "priority": 85,
+      "args": {
+        "name": "prompt",
+        "isOptional": true
+      }
+    },
+    {
+      "name": ["-c", "--continue"],
+      "description": "Continue the most recent conversation",
+      "priority": 82,
+      "exclusiveOn": ["-r", "--resume"]
+    },
+    {
+      "name": ["-r", "--resume"],
+      "description": "Resume a conversation by session ID",
+      "priority": 80,
+      "exclusiveOn": ["-c", "--continue"],
+      "args": {
+        "name": "session_id",
+        "isOptional": true
+      }
+    },
+    {
+      "name": "--model",
+      "description": "Model UID or family name to use",
+      "priority": 78,
+      "args": {
+        "name": "model"
+      }
+    },
+    {
+      "name": "--permission-mode",
+      "description": "Permission mode for tool approvals",
+      "priority": 76,
+      "args": {
+        "name": "mode",
+        "suggestions": [
+          { "name": "normal", "description": "Standard permission prompts" },
+          { "name": "accept-edits", "description": "Auto-accept file edits" },
+          { "name": "smart", "description": "Smart approval heuristics" },
+          { "name": "dangerous", "description": "Allow dangerous actions without prompts" },
+          { "name": "autonomous", "description": "Fully autonomous execution" }
+        ]
+      }
+    },
+    {
+      "name": "--cloud",
+      "description": "Drive Devin cloud sessions instead of the local agent",
+      "priority": 72
+    },
+    {
+      "name": "--sandbox",
+      "description": "[Research Preview] Sandbox exec-tool processes",
+      "priority": 65
+    },
+    {
+      "name": "--prompt-file",
+      "description": "Load the initial prompt from a file",
+      "args": {
+        "name": "file",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "--config",
+      "description": "Configuration file path",
+      "args": {
+        "name": "path",
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "--export",
+      "description": "Export conversation to a file",
+      "args": {
+        "name": "path",
+        "isOptional": true,
+        "template": "filepaths"
+      }
+    },
+    {
+      "name": "--verbosity",
+      "description": "Output detail level (0 quiet, 1 compact, 2 detailed, 3 verbose)",
+      "args": {
+        "name": "level",
+        "suggestions": [
+          { "name": "0", "description": "Quiet" },
+          { "name": "1", "description": "Compact" },
+          { "name": "2", "description": "Detailed" },
+          { "name": "3", "description": "Verbose" }
+        ]
+      }
+    },
+    {
+      "name": "--process-model",
+      "description": "Where local agents run",
+      "isPersistent": true,
+      "args": {
+        "name": "process_model",
+        "suggestions": [
+          { "name": "daemon", "description": "Shared background daemon" },
+          { "name": "in-process", "description": "Run inside this command without daemon" }
+        ]
+      }
+    },
+    {
+      "name": "--respect-workspace-trust",
+      "description": "Respect workspace trust settings",
+      "args": {
+        "name": "bool",
+        "isOptional": true,
+        "suggestions": ["true", "false"]
+      }
+    },
+    {
+      "name": ["-h", "--help"],
+      "description": "Print help",
+      "isPersistent": true
+    },
+    {
+      "name": ["-V", "--version"],
+      "description": "Print version"
+    }
+  ],
+  "subcommands": [
+    {
+      "name": ["list", "ls"],
+      "description": "List sessions in the current directory",
+      "priority": 85,
+      "options": [
+        {
+          "name": "--format",
+          "description": "Output format",
+          "args": {
+            "name": "format",
+            "suggestions": [
+              { "name": "interactive", "description": "Interactive session picker (default)" },
+              { "name": "json", "description": "JSON output" },
+              { "name": "csv", "description": "CSV output" }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "rm",
+      "description": "Delete a session by id or name",
+      "priority": 75,
+      "args": {
+        "name": "target",
+        "description": "Session id, name, or unambiguous id prefix"
+      },
+      "options": [
+        {
+          "name": "--force",
+          "description": "Skip the confirmation prompt"
+        }
+      ]
+    },
+    {
+      "name": "cloud",
+      "description": "Start a Devin Cloud session or manage cloud resources",
+      "priority": 80,
+      "subcommands": [
+        {
+          "name": "drs",
+          "description": "Manage Declarative Repo Setup (blueprints, sandbox sessions, builds)"
+        },
+        {
+          "name": "help",
+          "description": "Print help for cloud subcommands"
+        }
+      ]
+    },
+    {
+      "name": "ssh",
+      "description": "SSH into a cloud Devin session's box",
+      "priority": 70,
+      "args": [
+        {
+          "name": "session",
+          "description": "Session id or session URL",
+          "isOptional": true
+        },
+        {
+          "name": "ssh_args",
+          "description": "Extra options passed through to ssh",
+          "isOptional": true,
+          "isVariadic": true
+        }
+      ],
+      "options": [
+        {
+          "name": "--gateway",
+          "description": "SSH gateway host",
+          "args": { "name": "gateway" }
+        }
+      ]
+    },
+    {
+      "name": "forward",
+      "description": "Forward ports from a cloud Devin session's box to localhost",
+      "priority": 68,
+      "args": [
+        {
+          "name": "session",
+          "description": "Session id or session URL"
+        },
+        {
+          "name": "ports",
+          "description": "Port(s) to forward, e.g. 3000 or 8080:3000",
+          "isVariadic": true
+        }
+      ],
+      "options": [
+        {
+          "name": "--gateway",
+          "description": "SSH gateway host",
+          "args": { "name": "gateway" }
+        }
+      ]
+    },
+    {
+      "name": "desktop",
+      "description": "Open Devin Desktop",
+      "args": {
+        "name": "args",
+        "description": "Paths or arguments forwarded to Devin Desktop",
+        "isOptional": true,
+        "isVariadic": true,
+        "template": ["filepaths", "folders"]
+      }
+    },
+    {
+      "name": "mcp",
+      "description": "Connect and log in to MCP servers",
+      "priority": 82,
+      "subcommands": [
+        { "name": "add", "description": "Add a new MCP server" },
+        { "name": "list", "description": "List all configured MCP servers" },
+        { "name": "get", "description": "Get details for a specific MCP server", "args": { "name": "server" } },
+        { "name": "remove", "description": "Remove an MCP server", "args": { "name": "server" } },
+        { "name": "login", "description": "Authenticate with an MCP server via OAuth", "args": { "name": "server" } },
+        { "name": "logout", "description": "Remove stored OAuth credentials for an MCP server", "args": { "name": "server" } },
+        { "name": "enable", "description": "Enable a disabled MCP server", "args": { "name": "server" } },
+        { "name": "disable", "description": "Disable an MCP server without removing it", "args": { "name": "server" } },
+        { "name": "help", "description": "Print help for mcp subcommands" }
+      ]
+    },
+    {
+      "name": "rules",
+      "description": "Manage agent rules",
+      "priority": 72,
+      "subcommands": [
+        { "name": "list", "description": "List all available rules" },
+        { "name": "show", "description": "Show details for a specific rule", "args": { "name": "rule" } },
+        { "name": "paths", "description": "Show rule directory locations" },
+        { "name": "help", "description": "Print help for rules subcommands" }
+      ]
+    },
+    {
+      "name": "skills",
+      "description": "Manage agent skills",
+      "priority": 76,
+      "subcommands": [
+        { "name": "list", "description": "List all available skills" },
+        { "name": "show", "description": "Show details for a specific skill", "args": { "name": "skill" } },
+        { "name": "paths", "description": "Show skill directory locations" },
+        { "name": "help", "description": "Print help for skills subcommands" }
+      ]
+    },
+    {
+      "name": "plugins",
+      "description": "Manage plugins",
+      "priority": 74,
+      "subcommands": [
+        { "name": "install", "description": "Install a plugin from a source", "args": { "name": "source" } },
+        { "name": "list", "description": "List installed plugins" },
+        { "name": "info", "description": "Show a plugin's skills, hooks, rules, and dependencies", "args": { "name": "plugin" } },
+        { "name": "update", "description": "Re-fetch and re-install plugin(s) at latest HEAD", "args": { "name": "plugin", "isOptional": true } },
+        { "name": "remove", "description": "Remove an installed plugin", "args": { "name": "plugin" } },
+        { "name": "prune", "description": "Prune stale repo plugin requirements and garbage-collect" },
+        { "name": "help", "description": "Print help for plugins subcommands" }
+      ]
+    },
+    {
+      "name": "models",
+      "description": "List the models available to your account",
+      "priority": 74,
+      "subcommands": [
+        { "name": "list", "description": "List available models organized by model family" },
+        { "name": "help", "description": "Print help for models subcommands" }
+      ]
+    },
+    {
+      "name": "sandbox",
+      "description": "[Research Preview] Process sandboxing for the exec tool",
+      "subcommands": [
+        { "name": "setup", "description": "Print sandbox prerequisites for the current platform" },
+        { "name": "help", "description": "Print help for sandbox subcommands" }
+      ]
+    },
+    {
+      "name": "setup",
+      "description": "Interactive setup wizard",
+      "options": [
+        {
+          "name": "--force-manual-token-flow",
+          "description": "Skip browser-based auth and paste a token manually"
+        }
+      ]
+    },
+    {
+      "name": "auth",
+      "description": "Authentication related commands",
+      "priority": 75,
+      "subcommands": [
+        { "name": "login", "description": "Log in to Devin" },
+        { "name": "logout", "description": "Log out and remove stored credentials" },
+        { "name": "status", "description": "Check authentication status" },
+        { "name": "help", "description": "Print help for auth subcommands" }
+      ]
+    },
+    {
+      "name": "migrate",
+      "description": "Migrate configuration from other tools",
+      "subcommands": [
+        { "name": "hooks", "description": "Migrate Windsurf hooks to Devin hooks" },
+        { "name": "workflows", "description": "Migrate workflow files into skills" },
+        { "name": "help", "description": "Print help for migrate subcommands" }
+      ]
+    },
+    {
+      "name": "completion",
+      "description": "Print a tab-completion script for your shell",
+      "args": {
+        "name": "shell",
+        "suggestions": ["bash", "zsh", "fish", "powershell"]
+      }
+    },
+    {
+      "name": "doctor",
+      "description": "Diagnose the local Devin configuration",
+      "priority": 72,
+      "options": [
+        {
+          "name": "--json",
+          "description": "Emit machine-readable JSON instead of the text table"
+        }
+      ]
+    },
+    {
+      "name": "update",
+      "description": "Check for updates and optionally install them",
+      "priority": 70,
+      "options": [
+        {
+          "name": "--force",
+          "description": "Force re-install even if already on the latest version"
+        }
+      ]
+    },
+    {
+      "name": "uninstall",
+      "description": "Uninstall and remove data",
+      "options": [
+        { "name": "--clean", "description": "Remove all user data (config, history, custom data)" },
+        { "name": "--force", "description": "Skip confirmation prompt" }
+      ]
+    },
+    {
+      "name": "version",
+      "description": "Print the current version"
+    },
+    {
+      "name": "acp",
+      "description": "Run as an ACP server over stdio",
+      "options": [
+        {
+          "name": "--agent-type",
+          "description": "Type of agent to run",
+          "args": {
+            "name": "agent_type",
+            "suggestions": [
+              { "name": "summarizer", "description": "Tool-less session summarizer agent" },
+              { "name": "review", "description": "Code-review agent with read-only + shell tools" },
+              { "name": "codemap", "description": "Code-map generation agent" },
+              { "name": "lister", "description": "Tool-less session-listing agent" }
+            ]
+          }
+        },
+        {
+          "name": "--model",
+          "description": "Default model for new ACP sessions",
+          "args": { "name": "model" }
+        },
+        {
+          "name": "--refusal-fallback",
+          "description": "Fallback model(s) on provider policy refusal",
+          "args": { "name": "model" }
+        },
+        {
+          "name": "--cloud",
+          "description": "Relay to Devin cloud instead of running the local agent"
+        }
+      ]
+    },
+    {
+      "name": "daemon",
+      "description": "Manage the background agent daemon shared by acp clients",
+      "subcommands": [
+        { "name": "start", "description": "Start the daemon if it is not running" },
+        {
+          "name": "stop",
+          "description": "Stop the daemon and save loaded sessions",
+          "options": [
+            { "name": "--force", "description": "Force stop busy sessions without asking" }
+          ]
+        },
+        { "name": "status", "description": "Show daemon status and active session count" },
+        { "name": "help", "description": "Print help for daemon subcommands" }
+      ]
+    },
+    {
+      "name": "help",
+      "description": "Print help for a command"
+    }
+  ]
+}

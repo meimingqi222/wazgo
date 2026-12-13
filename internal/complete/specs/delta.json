@@ -1,0 +1,28 @@
+{
+  "name": "delta",
+  "description": "A syntax-highlighting pager for git, diff, and grep output",
+  "args": [
+    { "name": "minus_file", "description": "First file to diff", "isOptional": true, "template": "filepaths" },
+    { "name": "plus_file", "description": "Second file to diff", "isOptional": true, "template": "filepaths" }
+  ],
+  "options": [
+    { "name": ["-s", "--side-by-side"], "description": "Display diffs in side-by-side layout", "priority": 90 },
+    { "name": ["-n", "--line-numbers"], "description": "Display line numbers next to the diff", "priority": 88 },
+    { "name": "--syntax-theme", "description": "The syntax-highlighting theme to use", "priority": 84, "args": { "name": "theme" } },
+    { "name": "--dark", "description": "Use default colors appropriate for a dark terminal background", "exclusiveOn": ["--light"] },
+    { "name": "--light", "description": "Use default colors appropriate for a light terminal background", "exclusiveOn": ["--dark"] },
+    { "name": "--navigate", "description": "Activate diff navigation (n/N keys in less)" },
+    { "name": "--hyperlinks", "description": "Render commit hashes, file names, and line numbers as hyperlinks" },
+    { "name": "--features", "description": "Name of delta features to use (whitespace-separated)", "args": { "name": "features" } },
+    { "name": "--diff-so-fancy", "description": "Emulate diff-so-fancy" },
+    { "name": "--color-only", "description": "Do not alter the input structurally in any way" },
+    { "name": "--paging", "description": "Whether to use a pager when displaying output", "args": { "name": "mode", "suggestions": ["auto", "always", "never"] } },
+    { "name": ["-w", "--width"], "description": "The width of underline/overline/box decorations", "args": { "name": "width" } },
+    { "name": "--list-syntax-themes", "description": "List available syntax-highlighting color themes" },
+    { "name": "--list-languages", "description": "List supported languages and associated file extensions" },
+    { "name": "--show-config", "description": "Display the active values for all Delta options" },
+    { "name": "--show-syntax-themes", "description": "Show example diff for available syntax-highlighting themes" },
+    { "name": ["-h", "--help"], "description": "Print help" },
+    { "name": ["-V", "--version"], "description": "Print version" }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "name": "zig",
+  "description": "Zig programming language compiler and build toolchain",
+  "options": [
+    { "name": ["-h", "--help"], "description": "Print help message", "isPersistent": true }
+  ],
+  "subcommands": [
+    {
+      "name": "build",
+      "description": "Build project from build.zig",
+      "priority": 95,
+      "args": { "name": "steps", "isOptional": true, "isVariadic": true, "suggestions": ["install", "run", "test", "uninstall"] },
+      "options": [
+        { "name": "--release", "description": "Request release mode", "args": { "name": "mode", "isOptional": true, "suggestions": ["fast", "safe", "small"] } },
+        { "name": "-Doptimize", "description": "Optimization mode", "args": { "name": "mode", "suggestions": ["Debug", "ReleaseSafe", "ReleaseFast", "ReleaseSmall"] } },
+        { "name": "-Dtarget", "description": "Target triple (e.g. x86_64-linux-gnu)", "args": { "name": "target" } },
+        { "name": "--summary", "description": "Control the printing of the build summary", "args": { "name": "mode", "suggestions": ["all", "new", "failures", "none"] } },
+        { "name": "--watch", "description": "Continuously rebuild when source files are modified" },
+        { "name": ["-l", "--list-steps"], "description": "Print available steps" },
+        { "name": "--verbose", "description": "Print commands before executing them" }
+      ]
+    },
+    {
+      "name": "test",
+      "description": "Perform unit testing on a Zig source file",
+      "priority": 90,
+      "args": { "name": "file", "template": "filepaths" },
+      "options": [
+        { "name": "-O", "description": "Optimization mode", "args": { "name": "mode", "suggestions": ["Debug", "ReleaseSafe", "ReleaseFast", "ReleaseSmall"] } },
+        { "name": "--test-filter", "description": "Skip tests that do not match any filter", "isRepeatable": true, "args": { "name": "text" } },
+        { "name": "-target", "description": "Target architecture and OS", "args": { "name": "target" } }
+      ]
+    },
+    {
+      "name": "run",
+      "description": "Create executable and run immediately",
+      "priority": 88,
+      "args": { "name": "file", "template": "filepaths" },
+      "options": [
+        { "name": "-O", "description": "Optimization mode", "args": { "name": "mode", "suggestions": ["Debug", "ReleaseSafe", "ReleaseFast", "ReleaseSmall"] } },
+        { "name": "-lc", "description": "Link against libc" }
+      ]
+    },
+    {
+      "name": "init",
+      "description": "Initialize a Zig package in the current directory",
+      "priority": 84,
+      "options": [
+        { "name": ["-m", "--minimal"], "description": "Create minimal build.zig and build.zig.zon" }
+      ]
+    },
+    {
+      "name": "fmt",
+      "description": "Reformat Zig source into canonical form",
+      "priority": 82,
+      "args": { "name": "paths", "isOptional": true, "isVariadic": true, "template": ["filepaths", "folders"] },
+      "options": [
+        { "name": "--check", "description": "List non-conforming files and exit with error if any" },
+        { "name": "--stdin", "description": "Format code from stdin and write to stdout" }
+      ]
+    },
+    {
+      "name": "fetch",
+      "description": "Copy a package into global cache and print its hash",
+      "priority": 78,
+      "args": { "name": "url_or_path", "template": "filepaths" },
+      "options": [
+        { "name": "--save", "description": "Add the fetched package as a dependency in build.zig.zon", "args": { "name": "name", "isOptional": true } }
+      ]
+    },
+    { "name": "build-exe", "description": "Create executable from source or object files", "args": { "name": "files", "isVariadic": true, "template": "filepaths" } },
+    { "name": "build-lib", "description": "Create library from source or object files", "args": { "name": "files", "isVariadic": true, "template": "filepaths" } },
+    { "name": "build-obj", "description": "Create object from source or object files", "args": { "name": "files", "isVariadic": true, "template": "filepaths" } },
+    { "name": "cc", "description": "Use Zig as a drop-in C compiler", "args": { "name": "args", "isOptional": true, "isVariadic": true, "template": "filepaths" } },
+    { "name": "c++", "description": "Use Zig as a drop-in C++ compiler", "args": { "name": "args", "isOptional": true, "isVariadic": true, "template": "filepaths" } },
+    { "name": "translate-c", "description": "Convert C code to Zig code", "args": { "name": "file", "template": "filepaths" } },
+    { "name": "targets", "description": "List available compilation targets" },
+    { "name": "env", "description": "Print lib path, std path, cache directory, and version" },
+    { "name": "version", "description": "Print version number and exit" },
+    { "name": "zen", "description": "Print Zen of Zig and exit" }
+  ]
+}

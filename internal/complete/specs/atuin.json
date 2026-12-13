@@ -1,0 +1,81 @@
+{
+  "name": "atuin",
+  "description": "Magical shell history with SQLite storage and encrypted sync",
+  "options": [
+    { "name": ["-h", "--help"], "description": "Print help", "isPersistent": true },
+    { "name": ["-V", "--version"], "description": "Print version" }
+  ],
+  "subcommands": [
+    {
+      "name": "search",
+      "description": "Interactive history search",
+      "priority": 92,
+      "args": { "name": "query", "isOptional": true, "isVariadic": true },
+      "options": [
+        { "name": ["-i", "--interactive"], "description": "Open interactive search UI" },
+        { "name": "--filter-mode", "description": "Filter search results by scope", "args": { "name": "mode", "suggestions": ["global", "host", "session", "directory", "workspace"] } },
+        { "name": "--search-mode", "description": "Search matching algorithm", "args": { "name": "mode", "suggestions": ["prefix", "full-text", "fuzzy", "skim"] } },
+        { "name": ["-c", "--cwd"], "description": "Filter search result by directory", "args": { "name": "dir", "template": "folders" } },
+        { "name": ["-e", "--exit"], "description": "Filter search result by exit code", "args": { "name": "code" } },
+        { "name": "--limit", "description": "How many entries to return at most", "args": { "name": "count" } },
+        { "name": "--delete", "description": "Delete history matching the query" },
+        { "name": "--format", "description": "Custom output format string", "args": { "name": "format" } }
+      ]
+    },
+    {
+      "name": "sync",
+      "description": "Sync with the configured server",
+      "priority": 88,
+      "options": [
+        { "name": ["-f", "--force"], "description": "Force re-download everything" }
+      ]
+    },
+    { "name": "stats", "description": "Calculate statistics for your history", "priority": 84, "args": { "name": "period", "isOptional": true } },
+    {
+      "name": "init",
+      "description": "Output shell setup script",
+      "priority": 82,
+      "args": { "name": "shell", "suggestions": ["zsh", "bash", "fish", "nu", "xonsh", "powershell"] },
+      "options": [
+        { "name": "--disable-ctrl-r", "description": "Disable the binding of CTRL-R to atuin" },
+        { "name": "--disable-up-arrow", "description": "Disable the binding of the Up Arrow key to atuin" }
+      ]
+    },
+    {
+      "name": "import",
+      "description": "Import shell history from file",
+      "priority": 80,
+      "subcommands": [
+        { "name": "auto", "description": "Import history for the current shell" },
+        { "name": "zsh", "description": "Import zsh history" },
+        { "name": "bash", "description": "Import bash history" },
+        { "name": "fish", "description": "Import fish history" },
+        { "name": "nu", "description": "Import nushell history" },
+        { "name": "powershell", "description": "Import PowerShell history" }
+      ]
+    },
+    { "name": "status", "description": "Display sync status and current user", "priority": 78 },
+    { "name": "doctor", "description": "Information for diagnosing Atuin issues", "priority": 76 },
+    { "name": "login", "description": "Login to the configured sync server" },
+    { "name": "logout", "description": "Log out of the sync server" },
+    { "name": "register", "description": "Register a new account with the sync server" },
+    { "name": "key", "description": "Print the encryption key for transfer to another machine" },
+    {
+      "name": "history",
+      "description": "Manipulate shell history",
+      "subcommands": [
+        { "name": "list", "description": "List history entries" },
+        { "name": "last", "description": "Get the last command ran" },
+        { "name": "prune", "description": "Delete history entries matching configured history_filter" }
+      ]
+    },
+    {
+      "name": "dotfiles",
+      "description": "Manage shell aliases and variables via Atuin",
+      "subcommands": [
+        { "name": "alias", "description": "Manage shell aliases" },
+        { "name": "var", "description": "Manage shell variables" }
+      ]
+    }
+  ]
+}

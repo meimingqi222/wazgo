@@ -1,0 +1,81 @@
+{
+  "name": "argocd",
+  "description": "Declarative GitOps continuous delivery CLI for Kubernetes",
+  "options": [
+    { "name": "--server", "description": "Argo CD server address", "isPersistent": true, "args": { "name": "host:port" } },
+    { "name": "--auth-token", "description": "Authentication token", "isPersistent": true, "args": { "name": "token" } },
+    { "name": "--config", "description": "Path to Argo CD config file", "isPersistent": true, "args": { "name": "file", "template": "filepaths" } },
+    { "name": "--grpc-web", "description": "Enables gRPC-web protocol", "isPersistent": true },
+    { "name": "--insecure", "description": "Skip server certificate and domain verification", "isPersistent": true },
+    { "name": "--plaintext", "description": "Disable TLS", "isPersistent": true },
+    { "name": "--port-forward", "description": "Connect to a random argocd-server port using port forwarding", "isPersistent": true },
+    { "name": "--port-forward-namespace", "description": "Namespace name which should be used for port forwarding", "isPersistent": true, "args": { "name": "namespace" } },
+    { "name": ["-h", "--help"], "description": "Help for argocd", "isPersistent": true }
+  ],
+  "subcommands": [
+    {
+      "name": "app",
+      "description": "Manage applications",
+      "priority": 95,
+      "subcommands": [
+        { "name": "list", "description": "List applications", "priority": 90, "options": [{ "name": ["-o", "--output"], "description": "Output format", "args": { "name": "format", "suggestions": ["wide", "name", "json", "yaml"] } }, { "name": ["-l", "--selector"], "description": "Filter by label selector", "args": { "name": "selector" } }, { "name": ["-p", "--project"], "description": "Filter by project", "args": { "name": "project" } }] },
+        { "name": "get", "description": "Get application details", "priority": 88, "args": { "name": "appname" }, "options": [{ "name": ["-o", "--output"], "description": "Output format", "args": { "name": "format", "suggestions": ["wide", "tree", "json", "yaml"] } }, { "name": "--refresh", "description": "Refresh application data" }, { "name": "--hard-refresh", "description": "Hard refresh application data" }] },
+        { "name": "sync", "description": "Sync an application to its target state", "priority": 92, "args": { "name": "appname", "isVariadic": true }, "options": [{ "name": "--prune", "description": "Allow deleting unexpected resources" }, { "name": "--dry-run", "description": "Preview apply without affecting cluster" }, { "name": "--force", "description": "Use a force apply" }, { "name": "--revision", "description": "Sync to a specific revision", "args": { "name": "rev" } }] },
+        { "name": "diff", "description": "Perform a diff against the target and live state", "priority": 84, "args": { "name": "appname" } },
+        { "name": "history", "description": "Show application deployment history", "args": { "name": "appname" } },
+        { "name": "rollback", "description": "Rollback application to a previous deployed version", "args": [{ "name": "appname" }, { "name": "id", "isOptional": true }] },
+        { "name": "create", "description": "Create an application", "args": { "name": "appname" } },
+        { "name": "delete", "description": "Delete an application", "args": { "name": "appname", "isVariadic": true }, "options": [{ "name": "--cascade", "description": "Perform a cascaded deletion" }, { "name": ["-y", "--yes"], "description": "Skip confirmation" }] },
+        { "name": "logs", "description": "Get logs of application pods", "args": { "name": "appname" }, "options": [{ "name": ["-f", "--follow"], "description": "Follow log output" }, { "name": "--tail", "description": "Lines of recent log file to display", "args": { "name": "lines" } }] },
+        { "name": "wait", "description": "Waits for an application to reach synced and healthy state", "args": { "name": "appname", "isVariadic": true } },
+        { "name": "set", "description": "Set application parameters", "args": { "name": "appname" } }
+      ]
+    },
+    {
+      "name": "login",
+      "description": "Log in to Argo CD",
+      "priority": 88,
+      "args": { "name": "server" },
+      "options": [
+        { "name": "--sso", "description": "Perform SSO login" },
+        { "name": "--username", "description": "The username of an account to authenticate", "args": { "name": "user" } },
+        { "name": "--password", "description": "The password of an account to authenticate", "args": { "name": "pass" } }
+      ]
+    },
+    { "name": "logout", "description": "Log out from Argo CD", "args": { "name": "server" } },
+    { "name": "context", "description": "Switch between contexts", "priority": 82, "args": { "name": "context", "isOptional": true } },
+    {
+      "name": "cluster",
+      "description": "Manage cluster credentials",
+      "priority": 80,
+      "subcommands": [
+        { "name": "list", "description": "List configured clusters" },
+        { "name": "add", "description": "Add cluster configuration", "args": { "name": "context" } },
+        { "name": "get", "description": "Get cluster information", "args": { "name": "server" } },
+        { "name": "rm", "description": "Remove cluster credentials", "args": { "name": "server" } }
+      ]
+    },
+    {
+      "name": "repo",
+      "description": "Manage repository connection parameters",
+      "priority": 78,
+      "subcommands": [
+        { "name": "list", "description": "List configured repositories" },
+        { "name": "add", "description": "Add git repository connection parameters", "args": { "name": "url" } },
+        { "name": "rm", "description": "Remove repository credentials", "args": { "name": "url" } }
+      ]
+    },
+    {
+      "name": "proj",
+      "description": "Manage projects",
+      "subcommands": [
+        { "name": "list", "description": "List projects" },
+        { "name": "get", "description": "Get project details", "args": { "name": "project" } },
+        { "name": "create", "description": "Create a project", "args": { "name": "project" } },
+        { "name": "delete", "description": "Delete project", "args": { "name": "project" } }
+      ]
+    },
+    { "name": "account", "description": "Manage account settings", "subcommands": [{ "name": "get-user-info", "description": "Get user info" }, { "name": "list", "description": "List accounts" }, { "name": "update-password", "description": "Update an account's password" }] },
+    { "name": "version", "description": "Print version information" }
+  ]
+}

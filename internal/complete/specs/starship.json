@@ -1,0 +1,44 @@
+{
+  "name": "starship",
+  "description": "The minimal, blazing-fast, and infinitely customizable prompt for any shell",
+  "options": [
+    { "name": ["-h", "--help"], "description": "Print help", "isPersistent": true },
+    { "name": ["-V", "--version"], "description": "Print version" }
+  ],
+  "subcommands": [
+    {
+      "name": "init",
+      "description": "Prints the shell function used to execute starship",
+      "priority": 90,
+      "args": {
+        "name": "shell",
+        "suggestions": ["bash", "zsh", "fish", "powershell", "nushell", "ion", "elvish", "tcsh", "xonsh", "cmd"]
+      },
+      "options": [
+        { "name": "--print-full-init", "description": "Print the main initialization script directly" }
+      ]
+    },
+    {
+      "name": "preset",
+      "description": "Prints a preset config",
+      "priority": 85,
+      "args": {
+        "name": "name",
+        "isOptional": true,
+        "suggestions": ["bracketed-segments", "gruvbox-rainbow", "jetpack", "nerd-font-symbols", "no-empty-icons", "no-nerd-font", "no-runtime-versions", "pastel-powerline", "plain-text-symbols", "pure-preset", "tokyo-night"]
+      },
+      "options": [
+        { "name": ["-l", "--list"], "description": "List all available presets" },
+        { "name": ["-o", "--output"], "description": "Output the preset to a file instead of stdout", "args": { "name": "file", "template": "filepaths" } }
+      ]
+    },
+    { "name": "config", "description": "Edit the starship configuration", "priority": 80, "args": [{ "name": "name", "isOptional": true }, { "name": "value", "isOptional": true }] },
+    { "name": "explain", "description": "Explains the currently showing modules", "priority": 78 },
+    { "name": "timings", "description": "Prints timings of all active modules", "priority": 76 },
+    { "name": "module", "description": "Prints a specific prompt module", "args": { "name": "name" } },
+    { "name": "print-config", "description": "Prints the computed starship configuration", "options": [{ "name": ["-d", "--default"], "description": "Print the default instead of the computed config" }] },
+    { "name": "toggle", "description": "Toggle a given starship module", "args": { "name": "name" } },
+    { "name": "completions", "description": "Generate starship shell completions", "args": { "name": "shell", "suggestions": ["bash", "zsh", "fish", "powershell", "elvish"] } },
+    { "name": "bug-report", "description": "Create a pre-populated GitHub issue with environment info" }
+  ]
+}

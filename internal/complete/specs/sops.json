@@ -1,0 +1,41 @@
+{
+  "name": "sops",
+  "description": "Simple and flexible tool for managing encrypted secrets (YAML, JSON, ENV, INI, binary)",
+  "args": {
+    "name": "file",
+    "description": "File to edit, encrypt, or decrypt",
+    "isOptional": true,
+    "template": "filepaths"
+  },
+  "options": [
+    { "name": ["-d", "--decrypt"], "description": "Decrypt a file and output the result to stdout", "priority": 90, "exclusiveOn": ["-e", "--encrypt"] },
+    { "name": ["-e", "--encrypt"], "description": "Encrypt a file and output the result to stdout", "priority": 90, "exclusiveOn": ["-d", "--decrypt"] },
+    { "name": ["-i", "--in-place"], "description": "Write output back to the same file instead of stdout", "priority": 86 },
+    { "name": ["-r", "--rotate"], "description": "Generate a new data encryption key and re-encrypt all values" },
+    { "name": ["-a", "--age"], "description": "Comma separated list of age recipients", "args": { "name": "recipients" } },
+    { "name": ["-k", "--kms"], "description": "Comma separated list of AWS KMS ARNs", "args": { "name": "arns" } },
+    { "name": "--gcp-kms", "description": "Comma separated list of GCP KMS resource IDs", "args": { "name": "ids" } },
+    { "name": "--azure-kv", "description": "Comma separated list of Azure Key Vault URLs", "args": { "name": "urls" } },
+    { "name": ["-p", "--pgp"], "description": "Comma separated list of PGP fingerprints", "args": { "name": "fingerprints" } },
+    { "name": "--input-type", "description": "Override input format", "args": { "name": "type", "suggestions": ["yaml", "json", "dotenv", "ini", "binary"] } },
+    { "name": "--output-type", "description": "Override output format", "args": { "name": "type", "suggestions": ["yaml", "json", "dotenv", "ini", "binary"] } },
+    { "name": "--output", "description": "Save the output after encryption or decryption to the specified file", "args": { "name": "file", "template": "filepaths" } },
+    { "name": "--config", "description": "Path to .sops.yaml config file", "args": { "name": "file", "template": "filepaths" } },
+    { "name": "--extract", "description": "Extract a specific key or branch from the input document", "args": { "name": "subtree" } },
+    { "name": "--set", "description": "Set a specific key or branch in the input document", "args": { "name": "key_value" } },
+    { "name": "--verbose", "description": "Enable logging output" },
+    { "name": ["-h", "--help"], "description": "Show help", "isPersistent": true },
+    { "name": ["-v", "--version"], "description": "Print the version" }
+  ],
+  "subcommands": [
+    { "name": "encrypt", "description": "Encrypt a file", "priority": 88, "args": { "name": "file", "template": "filepaths" } },
+    { "name": "decrypt", "description": "Decrypt a file", "priority": 88, "args": { "name": "file", "template": "filepaths" } },
+    { "name": "edit", "description": "Edit an encrypted file in $EDITOR", "priority": 86, "args": { "name": "file", "template": "filepaths" } },
+    { "name": "exec-env", "description": "Execute a command with decrypted values as environment variables", "priority": 84, "args": [{ "name": "file", "template": "filepaths" }, { "name": "command" }] },
+    { "name": "exec-file", "description": "Execute a command with decrypted content written to a temporary file", "args": [{ "name": "file", "template": "filepaths" }, { "name": "command" }] },
+    { "name": "updatekeys", "description": "Update the keys of a SOPS file using .sops.yaml", "priority": 82, "args": { "name": "files", "isVariadic": true, "template": "filepaths" } },
+    { "name": "rotate", "description": "Generate a new data encryption key and re-encrypt all values", "args": { "name": "file", "template": "filepaths" } },
+    { "name": "filestatus", "description": "Check whether a file is encrypted with SOPS", "args": { "name": "file", "template": "filepaths" } },
+    { "name": "set", "description": "Set a specific key or branch in an encrypted file", "args": [{ "name": "file", "template": "filepaths" }, { "name": "key" }, { "name": "value" }] }
+  ]
+}

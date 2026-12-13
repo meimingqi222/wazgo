@@ -1,0 +1,122 @@
+{
+  "name": "ollama",
+  "description": "Run and manage local large language models",
+  "options": [
+    {
+      "name": ["-h", "--help"],
+      "description": "Help for ollama",
+      "isPersistent": true
+    },
+    {
+      "name": ["-v", "--version"],
+      "description": "Show version information"
+    }
+  ],
+  "subcommands": [
+    {
+      "name": "run",
+      "description": "Run a model",
+      "priority": 95,
+      "args": [
+        { "name": "model", "description": "Model name (e.g. llama3.2, qwen2.5-coder)" },
+        { "name": "prompt", "description": "Optional prompt", "isOptional": true }
+      ],
+      "options": [
+        { "name": "--format", "description": "Response format (e.g. json)", "args": { "name": "format", "suggestions": ["json"] } },
+        { "name": "--keepalive", "description": "Duration to keep a model loaded (e.g. 5m)", "args": { "name": "duration" } },
+        { "name": "--nowordwrap", "description": "Don't wrap words to the next line automatically" },
+        { "name": "--verbose", "description": "Show timings for response" },
+        { "name": "--insecure", "description": "Use an insecure registry" },
+        { "name": "--think", "description": "Enable thinking mode", "args": { "name": "mode", "isOptional": true, "suggestions": ["true", "false", "low", "medium", "high"] } }
+      ]
+    },
+    {
+      "name": "pull",
+      "description": "Pull a model from a registry",
+      "priority": 90,
+      "args": { "name": "model" },
+      "options": [
+        { "name": "--insecure", "description": "Use an insecure registry" }
+      ]
+    },
+    {
+      "name": ["list", "ls"],
+      "description": "List downloaded models",
+      "priority": 88
+    },
+    {
+      "name": "ps",
+      "description": "List currently running models",
+      "priority": 86
+    },
+    {
+      "name": "serve",
+      "description": "Start the Ollama server",
+      "priority": 84
+    },
+    {
+      "name": "stop",
+      "description": "Stop a running model",
+      "priority": 82,
+      "args": { "name": "model" }
+    },
+    {
+      "name": "rm",
+      "description": "Remove a model",
+      "priority": 78,
+      "args": { "name": "model", "isVariadic": true }
+    },
+    {
+      "name": "show",
+      "description": "Show information for a model",
+      "priority": 76,
+      "args": { "name": "model" },
+      "options": [
+        { "name": "--license", "description": "Show license of a model" },
+        { "name": "--modelfile", "description": "Show Modelfile of a model" },
+        { "name": "--parameters", "description": "Show parameters of a model" },
+        { "name": "--system", "description": "Show system message of a model" },
+        { "name": "--template", "description": "Show template of a model" },
+        { "name": "--verbose", "description": "Show detailed model information" }
+      ]
+    },
+    {
+      "name": "create",
+      "description": "Create a model from a Modelfile",
+      "priority": 74,
+      "args": { "name": "model" },
+      "options": [
+        { "name": ["-f", "--file"], "description": "Path to Modelfile", "args": { "name": "file", "template": "filepaths" } },
+        { "name": ["-q", "--quantize"], "description": "Quantize model to this level (e.g. q4_K_M)", "args": { "name": "level" } }
+      ]
+    },
+    {
+      "name": "cp",
+      "description": "Copy a model",
+      "args": [
+        { "name": "source" },
+        { "name": "destination" }
+      ]
+    },
+    {
+      "name": "push",
+      "description": "Push a model to a registry",
+      "args": { "name": "model" },
+      "options": [
+        { "name": "--insecure", "description": "Use an insecure registry" }
+      ]
+    },
+    {
+      "name": "signin",
+      "description": "Sign in to ollama.com"
+    },
+    {
+      "name": "signout",
+      "description": "Sign out from ollama.com"
+    },
+    {
+      "name": "help",
+      "description": "Help about any command"
+    }
+  ]
+}

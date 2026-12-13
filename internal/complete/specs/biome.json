@@ -1,0 +1,92 @@
+{
+  "name": "biome",
+  "description": "Fast formatter, linter, and analyzer for JavaScript, TypeScript, JSX, JSON, CSS, and GraphQL",
+  "options": [
+    { "name": "--config-path", "description": "Set the filesystem path to the directory of biome.json", "isPersistent": true, "args": { "name": "path", "template": "folders" } },
+    { "name": "--colors", "description": "Set formatting mode for markup", "isPersistent": true, "args": { "name": "mode", "suggestions": ["off", "force"] } },
+    { "name": "--verbose", "description": "Print additional diagnostics", "isPersistent": true },
+    { "name": ["-h", "--help"], "description": "Print help information", "isPersistent": true },
+    { "name": ["-V", "--version"], "description": "Print version information" }
+  ],
+  "subcommands": [
+    {
+      "name": "check",
+      "description": "Runs formatter, linter and import sorting on requested files",
+      "priority": 92,
+      "args": { "name": "paths", "isOptional": true, "isVariadic": true, "template": ["filepaths", "folders"] },
+      "options": [
+        { "name": "--write", "description": "Writes safe fixes, formatting and import sorting", "priority": 88 },
+        { "name": "--unsafe", "description": "Allow to do unsafe fixes (must be used with --write)" },
+        { "name": "--staged", "description": "Only check staged git files" },
+        { "name": "--changed", "description": "Only check files changed relative to --since" },
+        { "name": "--since", "description": "Ref used to determine changed files with --changed", "args": { "name": "ref" } },
+        { "name": "--reporter", "description": "Change how diagnostics are reported", "args": { "name": "reporter", "suggestions": ["default", "json", "json-pretty", "github", "junit", "summary", "gitlab"] } }
+      ]
+    },
+    {
+      "name": "format",
+      "description": "Run the formatter on a set of files",
+      "priority": 88,
+      "args": { "name": "paths", "isOptional": true, "isVariadic": true, "template": ["filepaths", "folders"] },
+      "options": [
+        { "name": "--write", "description": "Writes formatted files to disk", "priority": 88 },
+        { "name": "--staged", "description": "Only format staged git files" },
+        { "name": "--changed", "description": "Only format files changed relative to --since" },
+        { "name": "--indent-style", "description": "The indent style", "args": { "name": "style", "suggestions": ["tab", "space"] } },
+        { "name": "--indent-width", "description": "The size of the indentation", "args": { "name": "width" } },
+        { "name": "--line-width", "description": "Maximum line width", "args": { "name": "width" } }
+      ]
+    },
+    {
+      "name": "lint",
+      "description": "Run various checks on a set of files",
+      "priority": 86,
+      "args": { "name": "paths", "isOptional": true, "isVariadic": true, "template": ["filepaths", "folders"] },
+      "options": [
+        { "name": "--write", "description": "Writes safe fixes", "priority": 85 },
+        { "name": "--unsafe", "description": "Allow unsafe fixes" },
+        { "name": "--staged", "description": "Only lint staged git files" },
+        { "name": "--changed", "description": "Only lint changed files" },
+        { "name": "--only", "description": "Run only the given rule or group", "isRepeatable": true, "args": { "name": "rule" } },
+        { "name": "--skip", "description": "Skip the given rule or group", "isRepeatable": true, "args": { "name": "rule" } }
+      ]
+    },
+    {
+      "name": "ci",
+      "description": "Command to use in CI environments (checks formatting, linting, imports)",
+      "priority": 82,
+      "args": { "name": "paths", "isOptional": true, "isVariadic": true, "template": ["filepaths", "folders"] },
+      "options": [
+        { "name": "--changed", "description": "Only check changed files" },
+        { "name": "--since", "description": "Base git ref for --changed", "args": { "name": "ref" } },
+        { "name": "--reporter", "description": "Diagnostics reporter", "args": { "name": "reporter", "suggestions": ["default", "json", "github", "junit", "summary", "gitlab"] } }
+      ]
+    },
+    {
+      "name": "init",
+      "description": "Bootstraps a new biome.json configuration file",
+      "priority": 80,
+      "options": [
+        { "name": "--jsonc", "description": "Emit biome.jsonc instead of biome.json" }
+      ]
+    },
+    {
+      "name": "migrate",
+      "description": "Updates the configuration when there are breaking changes or migrates from ESLint/Prettier",
+      "priority": 74,
+      "options": [
+        { "name": "--write", "description": "Write migrated configuration to disk" }
+      ],
+      "subcommands": [
+        { "name": "eslint", "description": "Migrate ESLint configuration to Biome" },
+        { "name": "prettier", "description": "Migrate Prettier configuration to Biome" }
+      ]
+    },
+    { "name": "explain", "description": "Shows documentation of various aspects of the CLI", "args": { "name": "topic" } },
+    { "name": "search", "description": "Experimental: searches for GritQL patterns across a project", "args": [{ "name": "pattern" }, { "name": "paths", "isOptional": true, "isVariadic": true, "template": ["filepaths", "folders"] }] },
+    { "name": "lsp-proxy", "description": "Acts as a server for the Language Server Protocol over stdin/stdout" },
+    { "name": "start", "description": "Start the Biome daemon server process" },
+    { "name": "stop", "description": "Stop the Biome daemon server process" },
+    { "name": "version", "description": "Shows the Biome version information and quit" }
+  ]
+}

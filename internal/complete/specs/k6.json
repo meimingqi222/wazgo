@@ -1,0 +1,41 @@
+{
+  "name": "k6",
+  "description": "Modern load testing tool for developers and testers",
+  "options": [
+    { "name": ["-q", "--quiet"], "description": "Disable progress updates", "isPersistent": true },
+    { "name": ["-v", "--verbose"], "description": "Enable verbose logging", "isPersistent": true },
+    { "name": "--log-format", "description": "Log output format", "isPersistent": true, "args": { "name": "format", "suggestions": ["raw", "json"] } },
+    { "name": ["-h", "--help"], "description": "Help for k6", "isPersistent": true }
+  ],
+  "subcommands": [
+    {
+      "name": "run",
+      "description": "Start a load test",
+      "priority": 95,
+      "args": { "name": "script", "template": "filepaths" },
+      "options": [
+        { "name": ["-u", "--vus"], "description": "Number of virtual users", "priority": 90, "args": { "name": "count" } },
+        { "name": ["-d", "--duration"], "description": "Test duration limit (e.g. 30s, 5m)", "priority": 90, "args": { "name": "duration" } },
+        { "name": ["-i", "--iterations"], "description": "Total number of script iterations to execute", "priority": 84, "args": { "name": "count" } },
+        { "name": ["-s", "--stage"], "description": "Add a stage (duration:target, e.g. 10s:20)", "isRepeatable": true, "args": { "name": "stage" } },
+        { "name": ["-e", "--env"], "description": "Add/override environment variable (VAR=value)", "isRepeatable": true, "args": { "name": "key=val" } },
+        { "name": ["-o", "--out"], "description": "URI for an external metrics output (e.g. json=out.json, influxdb=...)", "isRepeatable": true, "args": { "name": "output" } },
+        { "name": "--summary-export", "description": "Output the end-of-test summary report to JSON file", "args": { "name": "file", "template": "filepaths" } },
+        { "name": "--tag", "description": "Add a tag to be applied to all samples (key=value)", "isRepeatable": true, "args": { "name": "key=val" } },
+        { "name": "--http-debug", "description": "Log all HTTP requests and responses", "args": { "name": "mode", "isOptional": true, "suggestions": ["full"] } },
+        { "name": "--insecure-skip-tls-verify", "description": "Skip verification of TLS certificates" },
+        { "name": "--no-thresholds", "description": "Don't run thresholds" }
+      ]
+    },
+    { "name": "new", "description": "Create and initialize a new k6 script", "priority": 82, "args": { "name": "script", "isOptional": true, "template": "filepaths" } },
+    { "name": "cloud", "description": "Run a test on Grafana Cloud k6", "priority": 80, "args": { "name": "script", "template": "filepaths" } },
+    { "name": "inspect", "description": "Inspect a script's resolved options", "args": { "name": "script", "template": "filepaths" } },
+    { "name": "archive", "description": "Create an archive bundle of a test script", "args": { "name": "script", "template": "filepaths" } },
+    { "name": "login", "description": "Authenticate with a service (e.g. cloud)", "subcommands": [{ "name": "cloud", "description": "Authenticate with Grafana Cloud k6" }] },
+    { "name": "status", "description": "Show running k6 instance status" },
+    { "name": "pause", "description": "Pause a running test" },
+    { "name": "resume", "description": "Resume a paused test" },
+    { "name": "scale", "description": "Change active VUs of a running test" },
+    { "name": "version", "description": "Show application version" }
+  ]
+}

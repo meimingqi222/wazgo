@@ -1,0 +1,29 @@
+{
+  "name": "duckdb",
+  "description": "In-process analytical SQL database management system CLI",
+  "args": [
+    { "name": "filename", "description": "Database file path (omit or use :memory: for in-memory)", "isOptional": true, "template": "filepaths" },
+    { "name": "sql", "description": "SQL statement to execute", "isOptional": true }
+  ],
+  "options": [
+    { "name": "-c", "description": "Run SQL command and exit", "priority": 92, "args": { "name": "sql" } },
+    { "name": "-f", "description": "Read and execute SQL from file", "priority": 88, "args": { "name": "file", "template": "filepaths" } },
+    { "name": "-readonly", "description": "Open the database in read-only mode", "priority": 84 },
+    { "name": "-json", "description": "Set output mode to JSON", "priority": 82, "exclusiveOn": ["-csv", "-markdown", "-table", "-box"] },
+    { "name": "-csv", "description": "Set output mode to CSV", "priority": 82, "exclusiveOn": ["-json", "-markdown", "-table", "-box"] },
+    { "name": "-markdown", "description": "Set output mode to Markdown", "exclusiveOn": ["-json", "-csv", "-table", "-box"] },
+    { "name": "-table", "description": "Set output mode to ASCII table", "exclusiveOn": ["-json", "-csv", "-markdown", "-box"] },
+    { "name": "-box", "description": "Set output mode to Unicode box", "exclusiveOn": ["-json", "-csv", "-markdown", "-table"] },
+    { "name": "-jsonlines", "description": "Set output mode to newline-delimited JSON" },
+    { "name": "-header", "description": "Turn headers on" },
+    { "name": "-noheader", "description": "Turn headers off" },
+    { "name": "-init", "description": "Read/process named initialization file", "args": { "name": "file", "template": "filepaths" } },
+    { "name": "-s", "description": "Run SQL command before entering interactive mode", "args": { "name": "sql" } },
+    { "name": "-unsigned", "description": "Allow loading of unsigned extensions" },
+    { "name": "-ui", "description": "Start the local DuckDB web UI" },
+    { "name": "-bail", "description": "Stop after hitting an error" },
+    { "name": "-echo", "description": "Print commands before execution" },
+    { "name": "-version", "description": "Show DuckDB version" },
+    { "name": "-help", "description": "Show help message" }
+  ]
+}
