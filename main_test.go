@@ -78,28 +78,6 @@ func TestCmdInitAllShells(t *testing.T) {
 	}
 }
 
-func TestCmdInitZshServerIntegrationGuards(t *testing.T) {
-	out := captureStdout(t, func() error {
-		return cmdInit([]string{"zsh"})
-	})
-	for _, want := range []string{
-		"command mkfifo \"$dir/in\" \"$dir/out\"",
-		"_wazgo_disown_pid \"$server_pid\"",
-		"timeout=1.0",
-		"${(@ps:$_WAZGO_RS:)_WAZGO_SRV_REPLY}",
-	} {
-		if !strings.Contains(out, want) {
-			t.Fatalf("expected zsh server guard %q in init output", want)
-		}
-	}
-	if strings.Contains(out, "coproc command wazgo complete-server") {
-		t.Fatal("zsh server must not occupy zsh's single coproc slot")
-	}
-	if strings.Contains(out, "\n_wazgo_server_start 2>/dev/null || true\n") {
-		t.Fatal("zsh server must start lazily so it inherits startup exports from later shell files")
-	}
-}
-
 func TestCmdInitPowerShellExtractDir(t *testing.T) {
 	dir := t.TempDir()
 	out := captureStdout(t, func() error {

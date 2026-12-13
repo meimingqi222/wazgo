@@ -7,6 +7,31 @@ export WAZGO_SESSION_ID="${WAZGO_SESSION_ID:-$(command wazgo session-id)}"
 # --- Record commands after execution ---
 typeset -g _WAZGO_LAST_CMD=""
 
+# Ctrl+C is delivered as SIGINT, so no widget gets a chance to erase
+# POSTDISPLAY. Once zsh has moved to the fresh line, precmd can still remove
+# the ghost cells from the interrupted line before drawing the next prompt.
+_wazgo_clear_interrupted_ghost() {
+    [[ -n "$_WAZGO_SUGGESTION" ]] || return 0
+    if (( _WAZGO_LAST_CURSOR == ${#_WAZGO_LAST_BUFFER} )) && [[ -w /dev/tty ]]; then
+        local cols=${COLUMNS:-80} pw=0 col tail
+        if (( ${+functions[_wazgo_menu_prompt_width]} )); then
+            _wazgo_menu_prompt_width
+            pw=$REPLY
+        fi
+        if [[ "$_WAZGO_LAST_BUFFER" == *$'\n'* ]]; then
+            tail="${_WAZGO_LAST_BUFFER##*$'\n'}"
+            col=${(m)#tail}
+        else
+            col=$(( pw + ${(m)#_WAZGO_LAST_BUFFER} ))
+        fi
+        col=$(( col % cols ))
+        print -n -- $'\e7\e[A\e['$(( col + 1 ))$'G\e[J\e8' > /dev/tty 2>/dev/null
+    fi
+    _WAZGO_SUGGESTION=""
+    POSTDISPLAY=""
+    region_highlight=("${(@)region_highlight:#*fg=#6c6c6c*}")
+}
+
 _wazgo_preexec() {
     _WAZGO_LAST_CMD="$1"
     _wazgo_close_pred_fd
@@ -14,6 +39,7 @@ _wazgo_preexec() {
 
 _wazgo_precmd() {
     local exit_code=$?
+    (( exit_code == 130 )) && _wazgo_clear_interrupted_ghost
     # Ctrl+C reaches zsh as SIGINT, not as a key, and aborts the line without
     # running a widget, so an open popup stays drawn. zsh then starts the new
     # prompt right below the card: move up over it and clear before drawing.
@@ -104,10 +130,21 @@ _wazgo_prediction_ready() {
 typeset -g _WAZGO_SRV_IN=""
 typeset -g _WAZGO_SRV_OUT=""
 typeset -g _WAZGO_SRV_READY=""
+typeset -g _WAZGO_SRV_PID=""
+typeset -g _WAZGO_SRV_GRACE_USED=""
+typeset -g _WAZGO_SRV_GRACE_BLOCKED=""
+typeset -gi _WAZGO_SRV_FAILURES=0
+typeset -gi _WAZGO_SRV_RETRY_AFTER=0
 typeset -g _WAZGO_US=$'\x1f'
 typeset -g _WAZGO_RS=$'\x1e'
 
+_wazgo_server_alive() {
+    [[ -n "$_WAZGO_SRV_PID" ]] && kill -0 "$_WAZGO_SRV_PID" 2>/dev/null
+}
+
 _wazgo_server_stop() {
+    setopt local_options no_monitor no_notify
+    local pid="$_WAZGO_SRV_PID"
     if [[ -n "$_WAZGO_SRV_OUT" ]]; then
         exec {_WAZGO_SRV_OUT}>&- 2>/dev/null
         _WAZGO_SRV_OUT=""
@@ -116,7 +153,16 @@ _wazgo_server_stop() {
         exec {_WAZGO_SRV_IN}<&- 2>/dev/null
         _WAZGO_SRV_IN=""
     fi
+    _WAZGO_SRV_PID=""
+    if [[ -n "$pid" ]] && kill -0 "$pid" 2>/dev/null; then
+        kill -TERM "$pid" 2>/dev/null
+        # Give a healthy server a few milliseconds to notice EOF/TERM, then
+        # kill generator-hung processes so they cannot accumulate.
+        zmodload -i zsh/zselect 2>/dev/null && zselect -t 2 2>/dev/null
+        kill -0 "$pid" 2>/dev/null && kill -KILL "$pid" 2>/dev/null
+    fi
     _WAZGO_SRV_READY=""
+    _WAZGO_SRV_GRACE_USED=""
 }
 
 _wazgo_disown_pid() {
@@ -134,52 +180,108 @@ _wazgo_disown_pid() {
 _wazgo_server_start() {
     [[ "${WAZGO_ZSH_SERVER:-1}" == "0" ]] && return 1
     [[ -n "$_WAZGO_SRV_IN" && -n "$_WAZGO_SRV_OUT" ]] && return 0
+    zmodload -i zsh/datetime 2>/dev/null
+    if (( _WAZGO_SRV_RETRY_AFTER > EPOCHSECONDS )); then
+        return 1
+    fi
+    if (( _WAZGO_SRV_RETRY_AFTER )); then
+        _WAZGO_SRV_RETRY_AFTER=0
+        _WAZGO_SRV_FAILURES=0
+    fi
     _wazgo_server_stop
     setopt local_options no_monitor no_notify
     local dir
     dir=$(command mktemp -d "${TMPDIR:-/tmp}/wazgo-server.XXXXXX" 2>/dev/null) || return 1
     command mkfifo "$dir/in" "$dir/out" 2>/dev/null || { command rm -rf "$dir" 2>/dev/null; return 1; }
+    # Open both FIFOs read-write before spawning the server. On macOS and
+    # Linux this never blocks, so a dead server cannot freeze the ZLE widget;
+    # zselect plus the tracked PID below supplies the bounded liveness check
+    # that EOF would otherwise provide.
+    local in_fd out_fd
+    if ! exec {out_fd}<>"$dir/in" {in_fd}<>"$dir/out" 2>/dev/null; then
+        command rm -rf "$dir" 2>/dev/null
+        return 1
+    fi
     # FIFOs give the server a private bidirectional channel without occupying
     # zsh's single coproc slot, which remains available for user commands.
     command wazgo complete-server --shell zsh <"$dir/in" >"$dir/out" 2>/dev/null &
     local server_pid=$!
     _wazgo_disown_pid "$server_pid"
-    local in_fd out_fd
-    if ! exec {out_fd}>"$dir/in" {in_fd}<"$dir/out" 2>/dev/null; then
-        kill "$server_pid" 2>/dev/null
-        command rm -rf "$dir" 2>/dev/null
-        return 1
-    fi
     # The open descriptors keep both FIFOs alive after their directory entries
     # are removed, so no other process can attach to the private channel.
     command rm -rf "$dir" 2>/dev/null
     _WAZGO_SRV_OUT="$out_fd"
     _WAZGO_SRV_IN="$in_fd"
+    _WAZGO_SRV_PID="$server_pid"
     _WAZGO_SRV_READY=""
+    _WAZGO_SRV_GRACE_USED=""
     return 0
+}
+
+_wazgo_server_note_failure() {
+    _wazgo_server_stop
+    (( ++_WAZGO_SRV_FAILURES ))
+    # A timed-out or crashed server must not make every keystroke pay the
+    # cold-start penalty again. After repeated failure, back off briefly and
+    # let callers use their short-lived fallback command instead.
+    _WAZGO_SRV_GRACE_BLOCKED=1
+    if (( _WAZGO_SRV_FAILURES >= 2 )); then
+        zmodload -i zsh/datetime 2>/dev/null
+        _WAZGO_SRV_RETRY_AFTER=$(( EPOCHSECONDS + 5 ))
+    fi
+}
+
+_wazgo_server_read_reply() {
+    local timeout="$1"
+    zmodload -i zsh/datetime zsh/zselect 2>/dev/null || {
+        IFS= read -r -t "$timeout" -u "$_WAZGO_SRV_IN" _WAZGO_SRV_REPLY 2>/dev/null
+        return
+    }
+    local -F deadline=$(( EPOCHREALTIME + timeout ))
+    local -a ready_fds
+    while (( EPOCHREALTIME < deadline )); do
+        ready_fds=()
+        if zselect -r "$_WAZGO_SRV_IN" -t 2 -a ready_fds 2>/dev/null; then
+            IFS= read -r -u "$_WAZGO_SRV_IN" _WAZGO_SRV_REPLY 2>/dev/null
+            return
+        fi
+        # Because the shell holds the FIFOs read-write, server death no longer
+        # creates EOF. Poll the tracked PID so a crashed server fails fast
+        # instead of costing the whole read timeout.
+        _wazgo_server_alive || return 1
+    done
+    return 1
 }
 
 _wazgo_server_query() {
     local frame="$1"
     local timeout="${2:-0.15}"
-    # The first query pays the server's one-time process startup. Keep that
-    # timeout generous; later warm queries keep the original short deadline.
-    if [[ -z "$_WAZGO_SRV_READY" ]]; then
-        timeout=1.0
-    fi
     _WAZGO_SRV_REPLY=""
     [[ "${WAZGO_ZSH_SERVER:-1}" == "0" ]] && return 1
     _wazgo_server_start || return 1
-    if ! print -r -u "$_WAZGO_SRV_OUT" -- "$frame" 2>/dev/null; then
-        _wazgo_server_stop
-        _wazgo_server_start || return 1
-        print -r -u "$_WAZGO_SRV_OUT" -- "$frame" 2>/dev/null || { _wazgo_server_stop; return 1; }
+    # Give each server process one cold-start grace query, and consume that
+    # grace before waiting. Once a query fails, no further 1s wait is allowed
+    # until a server has answered successfully again.
+    if [[ -z "$_WAZGO_SRV_READY" && -z "$_WAZGO_SRV_GRACE_USED" && -z "$_WAZGO_SRV_GRACE_BLOCKED" ]]; then
+        timeout=1.0
+        _WAZGO_SRV_GRACE_USED=1
     fi
-    if ! IFS= read -r -t "$timeout" -u "$_WAZGO_SRV_IN" _WAZGO_SRV_REPLY 2>/dev/null; then
-        _wazgo_server_stop
+    if ! _wazgo_server_alive; then
+        _wazgo_server_note_failure
+        return 1
+    fi
+    if ! print -r -u "$_WAZGO_SRV_OUT" -- "$frame" 2>/dev/null; then
+        _wazgo_server_note_failure
+        return 1
+    fi
+    if ! _wazgo_server_read_reply "$timeout"; then
+        _wazgo_server_note_failure
         return 1
     fi
     _WAZGO_SRV_READY=1
+    _WAZGO_SRV_FAILURES=0
+    _WAZGO_SRV_RETRY_AFTER=0
+    _WAZGO_SRV_GRACE_BLOCKED=""
     return 0
 }
 
@@ -190,6 +292,7 @@ typeset -g _WAZGO_SUGGESTION=""
 typeset -g _WAZGO_SHOW_PROACTIVE=""
 typeset -g _WAZGO_MIN_CHARS=2
 typeset -g _WAZGO_LAST_BUFFER=""
+typeset -gi _WAZGO_LAST_CURSOR=0
 
 _wazgo_suggest() {
     _WAZGO_SUGGESTION=""
@@ -237,6 +340,7 @@ _wazgo_suggest() {
         region_highlight+=("$start $end fg=#6c6c6c")
     fi
     _WAZGO_LAST_BUFFER="$BUFFER"
+    _WAZGO_LAST_CURSOR=$CURSOR
 }
 
 _wazgo_clear() {
@@ -252,6 +356,7 @@ _wazgo_pre_redraw() {
         _wazgo_clear
     fi
     _WAZGO_LAST_BUFFER="$BUFFER"
+    _WAZGO_LAST_CURSOR=$CURSOR
 }
 
 _wazgo_line_init() {
