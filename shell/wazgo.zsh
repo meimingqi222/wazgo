@@ -131,6 +131,7 @@ typeset -g _WAZGO_SRV_IN=""
 typeset -g _WAZGO_SRV_OUT=""
 typeset -g _WAZGO_SRV_READY=""
 typeset -g _WAZGO_SRV_PID=""
+
 typeset -g _WAZGO_SRV_GRACE_USED=""
 typeset -g _WAZGO_SRV_GRACE_BLOCKED=""
 typeset -gi _WAZGO_SRV_FAILURES=0
@@ -142,24 +143,37 @@ _wazgo_server_alive() {
     [[ -n "$_WAZGO_SRV_PID" ]] && kill -0 "$_WAZGO_SRV_PID" 2>/dev/null
 }
 
+_wazgo_close_fds() {
+    local fd
+    for fd in "$@"; do
+        [[ -n "$fd" ]] && exec {fd}>&- 2>/dev/null
+    done
+}
+
 _wazgo_server_stop() {
     setopt local_options no_monitor no_notify
     local pid="$_WAZGO_SRV_PID"
-    if [[ -n "$_WAZGO_SRV_OUT" ]]; then
-        exec {_WAZGO_SRV_OUT}>&- 2>/dev/null
-        _WAZGO_SRV_OUT=""
-    fi
-    if [[ -n "$_WAZGO_SRV_IN" ]]; then
-        exec {_WAZGO_SRV_IN}<&- 2>/dev/null
-        _WAZGO_SRV_IN=""
-    fi
+    _wazgo_close_fds "$_WAZGO_SRV_OUT" "$_WAZGO_SRV_IN"
+    _WAZGO_SRV_OUT=""
+    _WAZGO_SRV_IN=""
     _WAZGO_SRV_PID=""
-    if [[ -n "$pid" ]] && kill -0 "$pid" 2>/dev/null; then
-        kill -TERM "$pid" 2>/dev/null
+    if [[ -n "$pid" ]]; then
+        # complete-server moves itself into its own process group so generator
+        # subprocesses (for example docker) are covered by the same signal.
+        # Fake/older servers may not have a group; fall back to the plain PID.
+        if kill -0 -- "-$pid" 2>/dev/null; then
+            kill -TERM -- "-$pid" 2>/dev/null
+        elif kill -0 "$pid" 2>/dev/null; then
+            kill -TERM "$pid" 2>/dev/null
+        fi
         # Give a healthy server a few milliseconds to notice EOF/TERM, then
         # kill generator-hung processes so they cannot accumulate.
         zmodload -i zsh/zselect 2>/dev/null && zselect -t 2 2>/dev/null
-        kill -0 "$pid" 2>/dev/null && kill -KILL "$pid" 2>/dev/null
+        if kill -0 -- "-$pid" 2>/dev/null; then
+            kill -KILL -- "-$pid" 2>/dev/null
+        elif kill -0 "$pid" 2>/dev/null; then
+            kill -KILL "$pid" 2>/dev/null
+        fi
     fi
     _WAZGO_SRV_READY=""
     _WAZGO_SRV_GRACE_USED=""
@@ -193,22 +207,36 @@ _wazgo_server_start() {
     local dir
     dir=$(command mktemp -d "${TMPDIR:-/tmp}/wazgo-server.XXXXXX" 2>/dev/null) || return 1
     command mkfifo "$dir/in" "$dir/out" 2>/dev/null || { command rm -rf "$dir" 2>/dev/null; return 1; }
-    # Open both FIFOs read-write before spawning the server. On macOS and
-    # Linux this never blocks, so a dead server cannot freeze the ZLE widget;
-    # zselect plus the tracked PID below supplies the bounded liveness check
-    # that EOF would otherwise provide.
-    local in_fd out_fd
-    if ! exec {out_fd}<>"$dir/in" {in_fd}<>"$dir/out" 2>/dev/null; then
+    # Bootstrap both FIFOs read-write, then open the exact one-way ends the
+    # shell and server will use. The RDWR bootstrap opens never block; once
+    # they exist, the one-way opens cannot block either. sysopen marks every
+    # descriptor close-on-exec, so replacing this shell cannot strand them.
+    zmodload -i zsh/system 2>/dev/null || { command rm -rf "$dir" 2>/dev/null; return 1; }
+    local boot_in="" boot_out="" srv_rd="" srv_wr="" in_fd="" out_fd="" open_ok=0
+    {
+        sysopen -rw -o cloexec,nonblock -u boot_in "$dir/in" &&
+        sysopen -w -o cloexec -u out_fd "$dir/in" &&
+        sysopen -r -o cloexec -u srv_rd "$dir/in" &&
+        sysopen -rw -o cloexec,nonblock -u boot_out "$dir/out" &&
+        sysopen -r -o cloexec -u in_fd "$dir/out" &&
+        sysopen -w -o cloexec -u srv_wr "$dir/out"
+    } 2>/dev/null && open_ok=1
+    if (( ! open_ok )); then
+        _wazgo_close_fds "$boot_in" "$boot_out" "$srv_rd" "$srv_wr" "$out_fd" "$in_fd"
         command rm -rf "$dir" 2>/dev/null
         return 1
     fi
+    _wazgo_close_fds "$boot_in" "$boot_out"
     # FIFOs give the server a private bidirectional channel without occupying
-    # zsh's single coproc slot, which remains available for user commands.
-    command wazgo complete-server --shell zsh <"$dir/in" >"$dir/out" 2>/dev/null &
+    # zsh's single coproc slot. Its stdin/stdout are duplicated from one-way
+    # descriptors, and the shell's own descriptors are explicitly closed in
+    # the child, so shell exit/exec still gives the server EOF.
+    command env WAZGO_SERVER_PROCESS_GROUP=1 wazgo complete-server --shell zsh <&$srv_rd >&$srv_wr {out_fd}>&- {in_fd}<&- 2>/dev/null &
     local server_pid=$!
     _wazgo_disown_pid "$server_pid"
-    # The open descriptors keep both FIFOs alive after their directory entries
-    # are removed, so no other process can attach to the private channel.
+    _wazgo_close_fds "$srv_rd" "$srv_wr"
+    # Every needed descriptor is already open in both parent and child, so the
+    # path names can disappear immediately without racing server startup.
     command rm -rf "$dir" 2>/dev/null
     _WAZGO_SRV_OUT="$out_fd"
     _WAZGO_SRV_IN="$in_fd"
@@ -233,21 +261,33 @@ _wazgo_server_note_failure() {
 
 _wazgo_server_read_reply() {
     local timeout="$1"
-    zmodload -i zsh/datetime zsh/zselect 2>/dev/null || {
+    zmodload -i zsh/datetime zsh/system 2>/dev/null || {
         IFS= read -r -t "$timeout" -u "$_WAZGO_SRV_IN" _WAZGO_SRV_REPLY 2>/dev/null
         return
     }
     local -F deadline=$(( EPOCHREALTIME + timeout ))
-    local -a ready_fds
+    local -F remaining slice
+    local data="" chunk=""
+    local -i count=0 sysread_status=0
     while (( EPOCHREALTIME < deadline )); do
-        ready_fds=()
-        if zselect -r "$_WAZGO_SRV_IN" -t 2 -a ready_fds 2>/dev/null; then
-            IFS= read -r -u "$_WAZGO_SRV_IN" _WAZGO_SRV_REPLY 2>/dev/null
-            return
+        remaining=$(( deadline - EPOCHREALTIME ))
+        slice=$remaining
+        (( slice > 0.02 )) && slice=0.02
+        chunk=""
+        sysread -i "$_WAZGO_SRV_IN" -s 8192 -t "$slice" -c count chunk 2>/dev/null
+        sysread_status=$?
+        if (( sysread_status == 0 )); then
+            data+="$chunk"
+            if [[ "$data" == *$'\n'* ]]; then
+                _WAZGO_SRV_REPLY="${data%%$'\n'*}"
+                return 0
+            fi
+        elif (( sysread_status != 4 )); then
+            return 1
         fi
-        # Because the shell holds the FIFOs read-write, server death no longer
-        # creates EOF. Poll the tracked PID so a crashed server fails fast
-        # instead of costing the whole read timeout.
+        # Because the shell holds the FIFOs read-write, server death does not
+        # necessarily create EOF. Poll the tracked PID in short slices so a
+        # crashed server fails fast even after writing only a partial line.
         _wazgo_server_alive || return 1
     done
     return 1

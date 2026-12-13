@@ -208,7 +208,14 @@ func writeFakeWazgo(t *testing.T, realBinary, serverBody string) string {
 
 func pidAlive(pid int) bool {
 	err := syscall.Kill(pid, 0)
-	return err == nil || err == syscall.EPERM
+	if err != nil && err != syscall.EPERM {
+		return false
+	}
+	out, err := exec.Command("ps", "-o", "stat=", "-p", strconv.Itoa(pid)).Output()
+	if err != nil {
+		return false
+	}
+	return !strings.Contains(string(out), "Z")
 }
 
 func readPidFile(t *testing.T, path string) []int {
@@ -437,6 +444,63 @@ func assertNoZshServerJobNoise(t *testing.T, output string) {
 	}
 }
 
+func activateRealServerPTY(t *testing.T, z *zshPTY) {
+	t.Helper()
+	z.write("eval \"$(wazgo init zsh)\"; print -r -- \"INIT:$?\"\r")
+	if !z.waitFor("INIT:0", 3*time.Second) {
+		t.Fatalf("init did not succeed:\n%s", stripANSIPTY(z.output()))
+	}
+	z.write("echo alpha; print -r -- \"ECHO_DONE:$?\"\r")
+	if !z.waitFor("ECHO_DONE:0", 3*time.Second) {
+		t.Fatalf("seed command did not finish:\n%s", stripANSIPTY(z.output()))
+	}
+	z.write("ec")
+	z.waitQuiet(250*time.Millisecond, 2*time.Second)
+}
+
+func writeServerPIDToFilePTY(t *testing.T, z *zshPTY, stateFile string) int {
+	t.Helper()
+	z.write("\x15")
+	z.write("print -r -- \"$_WAZGO_SRV_PID\" >! " + shellQuotePTY(stateFile) + "\r")
+	deadline := time.Now().Add(3 * time.Second)
+	for time.Now().Before(deadline) {
+		if data, err := os.ReadFile(stateFile); err == nil {
+			if pid, err := strconv.Atoi(strings.TrimSpace(string(data))); err == nil && pid > 0 {
+				return pid
+			}
+		}
+		time.Sleep(20 * time.Millisecond)
+	}
+	t.Fatalf("server pid state missing:\n%s", stripANSIPTY(z.output()))
+	return 0
+}
+
+func TestZshServerExitsAfterShellKillPTY(t *testing.T) {
+	realBinary := buildWazgoPTYBinary(t)
+	home := t.TempDir()
+	z := startZshPTY(t, home, filepath.Dir(realBinary)+":/usr/bin:/bin:/usr/sbin:/sbin")
+	activateRealServerPTY(t, z)
+	serverPID := writeServerPIDToFilePTY(t, z, filepath.Join(t.TempDir(), "server-pid"))
+
+	if err := z.cmd.Process.Kill(); err != nil {
+		t.Fatalf("kill zsh: %v", err)
+	}
+	waitPidsDead(t, []int{serverPID}, 2*time.Second)
+}
+
+func TestZshServerExitsAfterExecZshPTY(t *testing.T) {
+	realBinary := buildWazgoPTYBinary(t)
+	home := t.TempDir()
+	z := startZshPTY(t, home, filepath.Dir(realBinary)+":/usr/bin:/bin:/usr/sbin:/sbin")
+	activateRealServerPTY(t, z)
+	serverPID := writeServerPIDToFilePTY(t, z, filepath.Join(t.TempDir(), "server-pid"))
+
+	z.write("exec zsh -f\r")
+	waitPidsDead(t, []int{serverPID}, 2*time.Second)
+	z.write("exit\r")
+	_ = z.waitExit(2 * time.Second)
+}
+
 func TestZshCtrlCClearsInterruptedGhostPTY(t *testing.T) {
 	realBinary := buildWazgoPTYBinary(t)
 	home := t.TempDir()
@@ -453,9 +517,6 @@ func TestZshCtrlCClearsInterruptedGhostPTY(t *testing.T) {
 	z.waitQuiet(300*time.Millisecond, 2*time.Second)
 
 	z.write("git ch")
-	if !z.waitQuiet(250*time.Millisecond, 1500*time.Millisecond) {
-		t.Fatal("ghost text did not settle")
-	}
 	findGitLine := func(lines []string) string {
 		for i := len(lines) - 1; i >= 0; i-- {
 			if strings.Contains(lines[i], "wazgo-test> git ch") {
@@ -464,14 +525,29 @@ func TestZshCtrlCClearsInterruptedGhostPTY(t *testing.T) {
 		}
 		return ""
 	}
-	beforeLine := findGitLine(renderMiniTerm(z.output(), 100, 30))
+	deadline := time.Now().Add(3 * time.Second)
+	beforeLine := ""
+	for time.Now().Before(deadline) {
+		beforeLine = findGitLine(renderMiniTerm(z.output(), 100, 30))
+		if strings.Contains(beforeLine, "git checkout") {
+			break
+		}
+		time.Sleep(20 * time.Millisecond)
+	}
 	if !strings.Contains(beforeLine, "git checkout") {
 		t.Fatalf("test did not start with visible ghost text; line %q\nall:\n%s", beforeLine, strings.Join(renderMiniTerm(z.output(), 100, 30), "\n"))
 	}
 
 	z.write("\x03")
-	z.waitQuiet(300*time.Millisecond, 2*time.Second)
-	afterLine := findGitLine(renderMiniTerm(z.output(), 100, 30))
+	deadline = time.Now().Add(3 * time.Second)
+	afterLine := beforeLine
+	for time.Now().Before(deadline) {
+		afterLine = findGitLine(renderMiniTerm(z.output(), 100, 30))
+		if strings.Contains(afterLine, "git ch") && !strings.Contains(afterLine, "checkout") {
+			break
+		}
+		time.Sleep(20 * time.Millisecond)
+	}
 	if strings.Contains(afterLine, "checkout") || !strings.Contains(afterLine, "git ch") {
 		t.Fatalf("Ctrl+C left ghost text on interrupted line; line %q\nall:\n%s", afterLine, strings.Join(renderMiniTerm(z.output(), 100, 30), "\n"))
 	}
@@ -529,6 +605,10 @@ func TestZshPersistentServerPTY(t *testing.T) {
 		t.Fatalf("persistent server was not active:\n%s", stripANSIPTY(z.output()))
 	}
 	serverPID, _ := strconv.Atoi(match[1])
+	pgidOut, err := exec.Command("ps", "-o", "pgid=", "-p", match[1]).Output()
+	if err != nil || strings.TrimSpace(string(pgidOut)) != match[1] {
+		t.Fatalf("complete-server is not its own process group leader: pgid %q err %v", strings.TrimSpace(string(pgidOut)), err)
+	}
 
 	assertNoZshServerJobNoise(t, z.output())
 
@@ -652,6 +732,79 @@ func TestZshServerRetriesAfterBackoffPTY(t *testing.T) {
 		t.Fatalf("zsh did not exit cleanly: %v", err)
 	}
 	waitPidsDead(t, append(readPidFile(t, pidFile), serverPID), 2*time.Second)
+}
+
+func TestZshTimeoutKillsGeneratorProcessGroupPTY(t *testing.T) {
+	realBinary := buildWazgoPTYBinary(t)
+	tmp := t.TempDir()
+	pidFile := filepath.Join(tmp, "docker-pids")
+	dockerDir := filepath.Join(tmp, "bin")
+	if err := os.MkdirAll(dockerDir, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	dockerScript := "#!/bin/sh\necho $$ >> " + shellQuotePTY(pidFile) + "\nexec sleep 1000\n"
+	if err := os.WriteFile(filepath.Join(dockerDir, "docker"), []byte(dockerScript), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	home := t.TempDir()
+	z := startZshPTY(t, home, dockerDir+":"+filepath.Dir(realBinary)+":/usr/bin:/bin:/usr/sbin:/sbin")
+
+	z.write("eval \"$(wazgo init zsh)\"; print -r -- \"INIT:$?\"\r")
+	if !z.waitFor("INIT:0", 3*time.Second) {
+		t.Fatalf("init did not succeed:\n%s", stripANSIPTY(z.output()))
+	}
+	z.write("docker run \x20")
+	time.Sleep(150 * time.Millisecond)
+	z.write("\t")
+
+	deadline := time.Now().Add(2 * time.Second)
+	var pids []int
+	for time.Now().Before(deadline) {
+		if pids = readPidFile(t, pidFile); len(pids) > 0 {
+			break
+		}
+		time.Sleep(20 * time.Millisecond)
+	}
+	if len(pids) == 0 {
+		t.Fatalf("docker generator never started:\n%s", stripANSIPTY(z.output()))
+	}
+	// The server-side lookup is stopped by the shell deadline. The fallback
+	// short command may start one more lookup, but its own command timeout
+	// also has to reap that child rather than leaving it behind.
+	time.Sleep(2100 * time.Millisecond)
+	pids = readPidFile(t, pidFile)
+	waitPidsDead(t, pids, 2*time.Second)
+	assertNoZshServerJobNoise(t, z.output())
+}
+
+func TestZshPartialReplyDoesNotFreezePTY(t *testing.T) {
+	realBinary := buildWazgoPTYBinary(t)
+	pidFile := filepath.Join(t.TempDir(), "server-pids")
+	fakeDir := writeFakeWazgo(t, realBinary, "echo $$ >> "+shellQuotePTY(pidFile)+"\nexec sh -c 'while IFS= read -r x; do printf partial; exec sleep 1000; done'")
+	home := t.TempDir()
+	z := startZshPTY(t, home, fakeDir+":/usr/bin:/bin:/usr/sbin:/sbin")
+
+	z.write("eval \"$(wazgo init zsh)\"; print -r -- \"INIT:$?\"\r")
+	if !z.waitFor("INIT:0", 3*time.Second) {
+		t.Fatalf("init did not succeed:\n%s", stripANSIPTY(z.output()))
+	}
+	z.write("echo alpha; print -r -- \"ECHO_DONE:$?\"\r")
+	if !z.waitFor("ECHO_DONE:0", 4*time.Second) {
+		t.Fatalf("seed command did not finish:\n%s", stripANSIPTY(z.output()))
+	}
+	z.waitQuiet(350*time.Millisecond, 2*time.Second)
+
+	for _, char := range []string{"e", "c", "x"} {
+		if elapsed := z.typeAndMeasure(char); elapsed > 800*time.Millisecond {
+			t.Fatalf("keystroke %q blocked for %v after partial server reply", char, elapsed)
+		}
+	}
+	pids := readPidFile(t, pidFile)
+	if len(pids) == 0 {
+		t.Fatal("partial-reply fake server never started")
+	}
+	waitPidsDead(t, pids, 2*time.Second)
+	assertNoZshServerJobNoise(t, z.output())
 }
 
 func TestZshHungServerBacksOffAndCleansUpPTY(t *testing.T) {
