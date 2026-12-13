@@ -3,6 +3,7 @@ package main
 
 import (
 	"bufio"
+	"crypto/sha256"
 	_ "embed"
 	"encoding/base64"
 	"flag"
@@ -130,6 +131,8 @@ func cmdInit(args []string) error {
 		}
 		init = strings.Replace(init, "__WAZGO_POPUP_SOURCE_LOADER__", popupLoader, 1)
 		init = strings.Replace(init, "__WAZGO_PREDICTOR_BYTES_LOADER__", predictorBytesLoader, 1)
+		predictorHash := fmt.Sprintf("%X", sha256.Sum256([]byte(powershellPredictorSource)))[:16]
+		init = strings.Replace(init, "__WAZGO_PREDICTOR_HASH__", predictorHash, 1)
 		fmt.Print(init)
 	default:
 		return fmt.Errorf("unsupported shell: %s", args[0])

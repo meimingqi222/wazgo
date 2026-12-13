@@ -253,35 +253,33 @@ try {
 }
 if ($env:WAZGO_PREDICTOR -ne '0' -and $wazgoInteractiveConsole -and $PSVersionTable.PSVersion -ge [version]'7.2') {
     try {
-        $psReadLineModule = Get-Module PSReadLine
-        if (-not $psReadLineModule) {
-            Import-Module PSReadLine -ErrorAction Stop
-            $psReadLineModule = Get-Module PSReadLine
+        # The Tab/Ctrl+Space handlers above have already loaded PSReadLine when
+        # it is available. Reading the assembly version directly avoids another
+        # module enumeration/import during every shell startup.
+        $psReadLineVersion = $null
+        try {
+            $psReadLineVersion = [Microsoft.PowerShell.PSConsoleReadLine].Assembly.GetName().Version
+        } catch {
+            $psReadLineVersion = $null
         }
-        $psReadLineVersion = $psReadLineModule.Version
         if ($psReadLineVersion -and $psReadLineVersion -ge [version]'2.2.2') {
             $predictorTypeName = 'Wazgo.PowerShell.WazgoPredictor'
             $predictorType = $predictorTypeName -as [type]
             if (-not $predictorType) {
-                $predictorSourceBytes = __WAZGO_PREDICTOR_BYTES_LOADER__
-                $predictorSource = [System.Text.Encoding]::UTF8.GetString($predictorSourceBytes)
-                $predictorRefs = @(
-                    'System.Management.Automation',
-                    'System.Collections',
-                    'System.Console',
-                    'System.Diagnostics.Process',
-                    'System.Threading',
-                    'System.Threading.Thread',
-                    'System.ComponentModel.Primitives'
-                )
-
-                # Runtime compilation takes hundreds of milliseconds, so cache a
-                # source-hash-keyed DLL per user. Concurrent shells use unique
-                # temporary names and whichever process moves its DLL first wins.
-                $sha256 = [System.Security.Cryptography.SHA256]::Create()
-                $predictorHash = ([System.BitConverter]::ToString(
-                    $sha256.ComputeHash($predictorSourceBytes))).Replace('-', '').Substring(0, 16)
-                $sha256.Dispose()
+                # Go precomputes this hash while generating the init script.
+                # Avoid creating .NET crypto objects or decoding the C# source
+                # in the common case where the cached DLL already exists.
+                $predictorHash = '__WAZGO_PREDICTOR_HASH__'
+                $predictorSourceBytes = $null
+                $predictorSource = $null
+                $predictorRefs = $null
+                $loadPredictorSource = {
+                    if ($null -eq $script:wazgoPredictorSourceText) {
+                        $script:wazgoPredictorSourceBytes = __WAZGO_PREDICTOR_BYTES_LOADER__
+                        $script:wazgoPredictorSourceText = [System.Text.Encoding]::UTF8.GetString($script:wazgoPredictorSourceBytes)
+                    }
+                    return $script:wazgoPredictorSourceText
+                }
                 $cacheRoot = $env:LOCALAPPDATA
                 if ([string]::IsNullOrWhiteSpace($cacheRoot)) {
                     $cacheRoot = [System.IO.Path]::GetTempPath()
@@ -291,6 +289,16 @@ if ($env:WAZGO_PREDICTOR -ne '0' -and $wazgoInteractiveConsole -and $PSVersionTa
 
                 try {
                     if (-not (Test-Path -LiteralPath $predictorDll -PathType Leaf)) {
+                        $predictorSource = & $loadPredictorSource
+                        $predictorRefs = @(
+                            'System.Management.Automation',
+                            'System.Collections',
+                            'System.Console',
+                            'System.Diagnostics.Process',
+                            'System.Threading',
+                            'System.Threading.Thread',
+                            'System.ComponentModel.Primitives'
+                        )
                         New-Item -ItemType Directory -Force -Path $predictorCacheDir | Out-Null
                         $temporaryDll = Join-Path $predictorCacheDir (
                             "wazgo-predictor-$predictorHash-$([Guid]::NewGuid().ToString('N')).dll")
@@ -318,6 +326,20 @@ if ($env:WAZGO_PREDICTOR -ne '0' -and $wazgoInteractiveConsole -and $PSVersionTa
                     Add-Type -Path $predictorDll -ErrorAction Stop
                 } catch {
                     Remove-Item -LiteralPath $predictorDll -Force -ErrorAction SilentlyContinue
+                    if (-not $predictorSource) {
+                        $predictorSource = & $loadPredictorSource
+                    }
+                    if (-not $predictorRefs) {
+                        $predictorRefs = @(
+                            'System.Management.Automation',
+                            'System.Collections',
+                            'System.Console',
+                            'System.Diagnostics.Process',
+                            'System.Threading',
+                            'System.Threading.Thread',
+                            'System.ComponentModel.Primitives'
+                        )
+                    }
                     Add-Type -TypeDefinition $predictorSource -ReferencedAssemblies $predictorRefs -ErrorAction Stop
                 }
                 $predictorType = $predictorTypeName -as [type]
@@ -338,16 +360,19 @@ if ($env:WAZGO_PREDICTOR -ne '0' -and $wazgoInteractiveConsole -and $PSVersionTa
                     $script:wazgoCommandPredictor)
 
                 $readLineOptions = Get-PSReadLineOption
-                if ($readLineOptions.PredictionSource -eq 'History') {
-                    Set-PSReadLineOption -PredictionSource HistoryAndPlugin -ErrorAction Stop
-                } elseif ($readLineOptions.PredictionSource -notmatch 'Plugin') {
-                    Set-PSReadLineOption -PredictionSource Plugin -ErrorAction Stop
-                }
                 $predictionView = $env:WAZGO_PREDICTOR_VIEW
                 if ([string]::IsNullOrWhiteSpace($predictionView)) {
                     $predictionView = 'ListView'
                 }
-                Set-PSReadLineOption -PredictionViewStyle $predictionView -ErrorAction Stop
+                $setReadLineOptions = @{}
+                if ($readLineOptions.PredictionSource -eq 'History') {
+                    $setReadLineOptions['PredictionSource'] = 'HistoryAndPlugin'
+                } elseif ($readLineOptions.PredictionSource -notmatch 'Plugin') {
+                    $setReadLineOptions['PredictionSource'] = 'Plugin'
+                }
+                if ($readLineOptions.PredictionViewStyle -ne $predictionView) {
+                    $setReadLineOptions['PredictionViewStyle'] = $predictionView
+                }
 
                 $colors = @{}
                 if (-not $readLineOptions.ListPredictionColor) {
@@ -360,7 +385,10 @@ if ($env:WAZGO_PREDICTOR -ne '0' -and $wazgoInteractiveConsole -and $PSVersionTa
                     $colors['ListPredictionTooltipColor'] = "$([char]27)[38;5;245m"
                 }
                 if ($colors.Count -gt 0) {
-                    Set-PSReadLineOption -Colors $colors
+                    $setReadLineOptions['Colors'] = $colors
+                }
+                if ($setReadLineOptions.Count -gt 0) {
+                    Set-PSReadLineOption @setReadLineOptions -ErrorAction Stop
                 }
             }
         }
