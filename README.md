@@ -1,53 +1,79 @@
 # wazgo
-Warp-style command prediction and spec-driven completion in Go — ghost text predictions from history, offline spec completions, optional LLM fallback, for zsh/bash/fish/PowerShell
+
+Warp-style command prediction and spec-driven completion in Go — a single self-contained binary with sub-millisecond warm latency, offline spec completions, multi-tier local prediction, and optional LLM fallback for **zsh, bash, fish, PowerShell (`pwsh` / Windows PowerShell 5.1), and Nushell**.
 
 ## Install
 
-Windows PowerShell 5.1 (`powershell.exe`) or PowerShell 7+ (`pwsh`):
+No Go toolchain is required once a release binary is published; the installers automatically download the matching prebuilt binary (Windows / macOS / Linux on `amd64` / `arm64`) and only fall back to `go install` if no matching asset is available.
+
+**Windows PowerShell 5.1 (`powershell.exe`) or PowerShell 7+ (`pwsh`)**:
 
 ```powershell
 irm https://raw.githubusercontent.com/meimingqi222/wazgo/main/scripts/install.ps1 | iex
 ```
 
-macOS (zsh/bash/fish; the script also supports Linux):
+**macOS / Linux (zsh, bash, fish)**:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/meimingqi222/wazgo/main/scripts/install.sh | bash
 ```
 
-The installer downloads the newest matching release binary, or falls back to `go install github.com/meimingqi222/wazgo@main` when no release asset exists yet and Go is installed. Set `WAZGO_VERSION` to install a specific release tag, and set `WAZGO_REF` to a branch, tag, or commit to change the fallback source. By default it also adds or upgrades a marked `wazgo` block in the shell profile and ensures the install directory is on PATH. On Windows it pre-generates `wazgo-init.ps1` plus lazy-loaded completion/predictor companion files, so a new shell dot-sources a small local script instead of launching the wazgo executable during startup. Use `-NoProfile`/`-NoPath` on Windows or `--no-profile`/`--no-path` on macOS/Linux to skip those changes.
+**Nushell** (after installing the `wazgo` binary):
 
-Release assets are built by `.github/workflows/release.yml` when a `v*` tag is pushed; assets cover Windows, macOS, and Linux on amd64/arm64.
+```nu
+wazgo init nushell | save -f ($nu.default-config-dir | path join "wazgo.nu")
+# then add `source ($nu.default-config-dir | path join "wazgo.nu")` to config.nu
+```
 
-## Usage
+Installer options:
+- Set `WAZGO_VERSION=v0.1.0` to pin a specific release tag, or `WAZGO_REF` to change the fallback source ref.
+- Use `-NoProfile` / `-NoPath` (Windows) or `--no-profile` / `--no-path` (macOS/Linux) to skip profile or `PATH` edits.
+- Use `-Local` / `-SourceDir <dir>` on Windows to build and install directly from a local checkout (automatically stops running `wazgo` background servers before replacing `wazgo.exe`).
+- Release assets are built automatically by `.github/workflows/release.yml` on `v*` tags.
 
-Restart the shell after installation. Use `Tab` for spec completion and `Ctrl+Space` for whole-command prediction from history. In PowerShell 7.2+ with PSReadLine 2.2.2+, wazgo also registers an automatic predictor subsystem, so typing can show spec-driven full-command suggestions without pressing Tab. Candidate insertion never includes the description text.
+## Highlights
 
-| Shell | Tab completion UX | Controls |
+- **Multi-tier local prediction (offline-first)**: `sequence` → `workflow` → `retry` (after non-zero exit) → `cwd_history` → `global_history` → `completer` fallback → optional LLM tier (`OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`, `DEEPSEEK_API_KEY`, `WAZGO_OLLAMA=1`, or `WAZGO_LLM_*`).
+- **Stale suggestion filtering & privacy**: validates file/directory arguments locally before suggesting old commands, filters sensitive commands and redacts secret environment values during variable completion, and supports persistent ignore rules via `wazgo ignore`.
+- **Rich completion engine**:
+  - **1,205 embedded specs** packed in compressed `specs.zip` with lazy loading (including modern CLIs such as `devin`, `agy`, `claude`, `codex`, `gemini`, `ollama`, `aider`, `cursor`, `windsurf`, `opencode`, `jj`, `k9s`, `lazygit`, `zellij`, `podman`, `tofu`, `nix`, `supabase`, `biome`, `vitest`, `zig`, `zed`, `starship`, `atuin`, `delta`, `hyperfine`, `kind`, `argocd`, `redis-cli`, `duckdb`, `k6`, `sops`, `wazgo`, plus PowerShell cmdlets and Windows CLIs).
+  - Compound command parsing (`|`, `&&`, `||`, `;`, leading `KEY=VAL ` env assignments), recursive alias expansion (up to 5 levels, cycle-safe, auto-registered for Tab), short-flag cluster completion (`rm -r` → `-rf`), environment variable completion (`$VAR` / `${VAR}` / `$env:VAR`), symlink-aware path completion, and Fig spec `priority` / `exclusiveOn` / `isRepeatable` / `isPersistent` semantics.
+  - Persistent zero-fork `complete-server` (used by PowerShell and zsh) with tiered LRU+TTL generator caching, in-flight request coalescing, and short-TTL directory caching (~0.05–0.3ms warm round trips, ~22 MB RSS).
+  - Automatic Cobra `__complete` delegation fallback for supported Go CLIs (`kubectl`, `helm`, `gh`, `argocd`, `kind`, `podman`, `ollama`, etc.) when static specs and built-in Go generators yield no argument values (`WAZGO_COBRA_COMPLETE=0` to disable).
+
+## Shell UX & Controls
+
+Restart your shell (or source your profile) after installation.
+
+| Shell | UX | Controls |
 |---|---|---|
-| zsh | wazgo registers spec `compdef`s, uses `_describe` for aligned descriptions/type labels, and enables selectable completion menus when no menu style is configured | `WAZGO_ZSH_MENU=0` leaves menu configuration unchanged; `WAZGO_ZSH_COMPDEF=0` keeps existing compdefs and leaves wazgo on `Ctrl+X Ctrl+W` |
-| fish | uses fish's native completion pager with candidate descriptions; fish may merge or prefer its built-in completions for commands such as `git` | no extra setting |
-| bash | registers spec completions ahead of command-specific bash-completion hooks, shows ambiguous candidates on the first Tab, and marks/colors file types; GNU Readline cannot render per-candidate descriptions independently | `WAZGO_BASH_READLINE=0` leaves Readline settings unchanged; `WAZGO_BASH_COMPLETIONS=0` keeps existing command completions |
-| PowerShell/pwsh | PowerShell 7.2+ can show automatic spec predictions in PSReadLine `ListView`; Tab opens wazgo's bordered ANSI completion popup with colors, icons, descriptions, selection highlight, keyboard filtering, and directory separators for easy continued completion; unsupported editing states fall back to PSReadLine `MenuComplete` | `WAZGO_FANCY_MENU=0` or `WAZGO_MENU_STYLE=native` uses the simpler native `MenuComplete`; `WAZGO_MENU_COMPLETE=0` keeps PowerShell's default inline Tab behavior; `WAZGO_PREDICTOR=0` disables automatic prediction; `WAZGO_PREDICTOR_VIEW` can set another PSReadLine prediction view |
+| **PowerShell / `pwsh`** | PowerShell 7.2+ registers an `ICommandPredictor` backed by a persistent `complete-server` for real-time inline/list predictions (combining local history prediction and spec completion). `Tab` opens a Warp-style bordered charcoal popup with type badges, prefix & fuzzy subsequence bold highlighting, 24-bit gradient description fade, and live keyboard filtering. Precompiled DLL + deferred hook keeps `wazgo-init.ps1` startup around ~30–60ms. | `WAZGO_FANCY_MENU=0` or `WAZGO_MENU_STYLE=native`, `WAZGO_TRUECOLOR=0`, `WAZGO_MENU_COMPLETE=0`, `WAZGO_PREDICTOR=0`, `WAZGO_PREDICTOR_VIEW`, `WAZGO_DEFER_INIT=0` |
+| **zsh** | Real-time inline ghost text (`→` / `Ctrl+E` / `End` to accept, `Alt+f` to accept word, proactive zero-state suggestions) and `Tab` spec menus grouped by type with Warp-inspired charcoal styling, backed by a persistent zero-fork `complete-server` over private FDs. | `WAZGO_ZSH_SERVER=0`, `WAZGO_ZSH_THEME=0`, `WAZGO_ZSH_MENU=0`, `WAZGO_ZSH_COMPDEF=0` (leaves wazgo on `Ctrl+X Ctrl+W`) |
+| **fish** | Native fish pager with aligned descriptions, session-scoped Warp charcoal colors, and `Ctrl+Space` history prediction. | `WAZGO_FISH_THEME=0` |
+| **bash** | Registers spec completions ahead of command-specific hooks with default fallback (`complete -D`) and `Ctrl+Space` prediction. | `WAZGO_BASH_READLINE=0`, `WAZGO_BASH_COMPLETIONS=0` |
+| **Nushell** | Native `external_completer` closure feeding `wazgo complete` values and descriptions directly into Nushell's completion menu. | `wazgo init nushell` |
 
-In the PowerShell popup, `Up`/`Down`/`Tab` move selection, `Enter` inserts the candidate and closes the popup, printable keys keep filtering, `Backspace` edits the query, and `Esc`/`Ctrl+C` closes the popup. Fancy rendering is used only for the common single-line, cursor-at-end case; multi-line input, a mid-line cursor, or a very narrow console falls back to native completion. In zsh menu selection, `Ctrl+C`/`Ctrl+G` aborts the menu and restores the pre-completion text; press `Ctrl+U` afterward if you want an empty command line.
+In the PowerShell popup, `Up`/`Down`/`Tab` navigate, `Enter` inserts and closes, printable keys filter live, `Backspace` edits the filter, and `Esc`/`Ctrl+C` dismisses. In zsh menu selection, `Ctrl+C`/`Ctrl+G` aborts and restores the pre-completion buffer.
 
-The PowerShell popup is still an inline terminal UI rather than Warp's terminal-owned floating overlay: it cannot float above unrelated screen content, and rows it uses may remain in terminal scrollback. The automatic predictor is the closest supported PowerShell approximation of Warp's auto-opening UI. It uses a small runtime-compiled `ICommandPredictor` plus one persistent `wazgo complete-server` child process per interactive pwsh session, so warm completion round trips are usually only a few milliseconds. The predictor assembly is precompiled during installation when possible and otherwise cached by source hash, and the fancy Tab popup is compiled lazily on first use; after the installer-generated profile migration, a fresh interactive pwsh integration load is typically around 100ms instead of the hundreds of milliseconds required to launch and compile through the large native binary, while re-loading it in the same session is typically in the single-digit millisecond range. PSReadLine's prediction latency budget can still cause the very first cold keystroke to be skipped, and PSReadLine may mix `[History]` entries with `[wazgo]` entries when `PredictionSource` is `HistoryAndPlugin`. Automatic wazgo predictions are prefix-filtered for readability; the manual Tab popup retains broader fuzzy matching. Windows PowerShell 5.1 cannot support predictor subsystems and therefore uses the Tab popup only.
+## CLI Utilities
 
-## Completion specs
+```bash
+wazgo doctor                           # inspect binary, DB, specs, aliases, LLM, and shell hooks
+wazgo describe -- "git rebase -i"      # explain the command, subcommand, option, or arg under cursor
+wazgo specs validate [file-or-dir]     # validate custom JSON specs in ~/.config/wazgo/specs/
+wazgo specs list                       # list all 1,205+ available command specs
+wazgo aliases list                     # show active aliases (aliases.json + WAZGO_ALIASES)
+wazgo aliases sync [--shell pwsh|zsh|bash|fish]  # import shell aliases into aliases.json
+wazgo ignore "<command>"               # hide a command from future autosuggestions
+wazgo ignore --list | --remove "<cmd>" # manage ignored suggestions
+wazgo import --shell <shell>           # import existing shell history
+wazgo stats                            # show history count, spec count, and LLM status
+```
 
-A completion spec is structured data describing a CLI's subcommands, options, positional arguments, static values, file/folder arguments, and dynamic value generators.
+Custom specs can be placed as `*.json` files in `~/.config/wazgo/specs/` (`%APPDATA%\wazgo\specs\` on Windows, or override via `WAZGO_SPECS_DIR`) to add new commands or override built-ins without rebuilding.
 
-wazgo embeds 1,170 command signatures: the handwritten and autogenerated PowerShell specs from [warpdotdev/command-signatures](https://github.com/warpdotdev/command-signatures), plus manually written specs for `pi` and high-value Windows-native CLIs (`pwsh`, `powershell`, `wsl`, `winget`, `pipx`, `choco`, `scoop`, `nuget`, and `msbuild`). Static subcommand/option/argument completion works offline for all of them. In PowerShell, `winget` completion is delegated to Microsoft's official `winget complete` protocol when winget is installed, so package names and versions come from winget itself.
+## Architecture & Spec Provenance
 
-Dynamic generators are implemented in Go on a best-effort basis (currently 174 referenced generator names). Implemented generators cover common local/system state such as git refs, Docker objects, kubectl resources, package-manager inventory, ffmpeg codecs/devices, Terraform workspaces, Node/Turbo task metadata, WSL distributions, Claude/Codex MCP server names, and bounded npm registry package search. Specs referencing an unimplemented generator still provide their static completions, but not that dynamic value list.
+Dynamic generators are written in Go (`internal/complete/generators_*.go`) rather than embedding a JavaScript runtime, keeping the binary small (~14 MB), fast to start, and dependency-free. Generators cover git refs, Docker/Podman objects, kubectl/Helm resources, package managers, Terraform/Tofu workspaces, Node/Turbo/Make/Cargo/Go targets, WSL distros, tmux sessions, Claude/Codex MCP servers, and more, complemented by bounded Cobra `__complete` delegation and in-memory LRU+TTL caching (plus optional disk cache under the OS cache dir, configurable via `WAZGO_CACHE_DIR` and `WAZGO_COMPLETION_CACHE=0`).
 
 Upstream provenance and license attribution are in `internal/complete/specs/UPSTREAM.txt` and `internal/complete/specs/LICENSE-warp-command-signatures`.
-
-## Generator architecture
-
-Dynamic generators are deliberately implemented in Go rather than Lua or another embedded scripting language. Warp/Fig generator logic is JavaScript/TypeScript, so Lua cannot reuse it upstream; it would still require manual ports while adding runtime, sandboxing, deployment, debugging, and startup-cost complexity. JavaScript runtimes such as goja are more compatible in theory, but the imported command signatures mostly contain generator *names*, not self-contained generator implementations, so they would still not provide full upstream behavior. Go implementations keep completion fast, type-checked, testable, and free of an additional runtime dependency.
-
-Generator implementations are grouped by domain in `internal/complete/generators_<domain>.go`, with shared process/file parsing helpers in `generator_util.go`. Each domain file registers its own names with `registerGenerator` or `registerRequestGenerator`, so adding coverage normally means editing one domain file plus tests. `generator_registration_test.go` catches dropped/nil registrations and coverage regressions.
-
-Simple command-output generators use the table-driven `commandOutputSpec` adapter instead of handwritten boilerplate. Slow or stable inventory/network results are cached on disk with short TTLs because each completion is a new process; cache files live under the OS user cache directory (`WAZGO_CACHE_DIR` overrides the root, and `WAZGO_COMPLETION_CACHE=0` disables caching). Live state such as git refs, Docker containers, kubectl resources, and tmux sessions is intentionally not cached.
