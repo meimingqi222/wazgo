@@ -80,6 +80,8 @@ func main() {
 		err = cmdIgnore(args)
 	case "stats":
 		err = cmdStats()
+	case "llm":
+		err = cmdLLM(args)
 	case "help", "--help", "-h":
 		usage()
 	default:
@@ -108,7 +110,8 @@ Usage:
   wazgo aliases <list | sync [--shell S]> manage or import shell aliases
   wazgo ignore [--list | --remove] [<command>]
   wazgo import [--shell zsh|bash|fish|powershell] [--file path]
-  wazgo stats`)
+  wazgo stats
+  wazgo llm <set PROVIDER [--model M] [--base-url U] | show | test | off>`)
 }
 
 func cmdInit(args []string) error {
@@ -295,7 +298,7 @@ func cmdPredict(args []string) error {
 }
 
 func predictLLM(db *history.DB, session, cwd, prefix string) *predict.Prediction {
-	provider := llm.ConfigFromEnv()
+	provider := llm.Load()
 	if provider == nil {
 		return nil
 	}
@@ -734,10 +737,10 @@ func cmdStats() error {
 	defer db.Close()
 	fmt.Printf("commands: %d\n", db.Count())
 	fmt.Printf("specs:    %d\n", len(complete.GlobalRegistry().SpecNames()))
-	if llm.ConfigFromEnv() != nil {
-		fmt.Println("llm:      configured")
+	if p := llm.Load(); p != nil {
+		fmt.Printf("llm:      %s (%s)\n", p.Model, p.BaseURL)
 	} else {
-		fmt.Println("llm:      not configured (set OPENAI_API_KEY, ANTHROPIC_API_KEY, GEMINI_API_KEY, or WAZGO_OLLAMA=1)")
+		fmt.Println("llm:      off or not configured (see `wazgo llm show`)")
 	}
 	return nil
 }

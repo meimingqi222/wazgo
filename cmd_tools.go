@@ -173,11 +173,14 @@ func cmdDoctor() error {
 	fmt.Printf("[OK]   Aliases:        %s (%s)\n", aliasPath, aliasStatus)
 
 	// 5. LLM configuration
-	cfg := llm.ConfigFromEnv()
-	if cfg != nil {
-		fmt.Printf("[OK]   LLM fallback:   enabled (%s, model=%s)\n", cfg.BaseURL, cfg.Model)
+	if r, err := llm.Resolve(); err != nil {
+		fmt.Printf("[WARN] LLM fallback:   %v\n", err)
+	} else if r.Provider != nil {
+		fmt.Printf("[OK]   LLM fallback:   enabled (%s, model=%s, from %s)\n", r.Name, r.Provider.Model, r.Source)
+	} else if r.Disabled {
+		fmt.Printf("[INFO] LLM fallback:   off (wazgo llm set <provider> to enable)\n")
 	} else {
-		fmt.Printf("[INFO] LLM fallback:   disabled (set WAZGO_LLM_API_KEY / ANTHROPIC_API_KEY / OPENAI_API_KEY to enable)\n")
+		fmt.Printf("[INFO] LLM fallback:   not configured (wazgo llm set <provider>, e.g. deepseek)\n")
 	}
 
 	// 6. Shell profile integration checks

@@ -4,6 +4,8 @@ import (
 	"bytes"
 	"encoding/base64"
 	"io"
+	"net/http"
+	"net/http/httptest"
 	"os"
 	"path/filepath"
 	"strings"
@@ -318,5 +320,44 @@ func TestCmdCompleteKeepsMultiLineDescriptionsOnOneRecord(t *testing.T) {
 		if strings.Count(line, "\t") != 2 {
 			t.Fatalf("record %q does not have value, type, and description fields", line)
 		}
+	}
+}
+
+func TestCmdLLMSetThenTestAgainstServer(t *testing.T) {
+	t.Setenv("WAZGO_LLM_CONFIG", filepath.Join(t.TempDir(), "llm.json"))
+	t.Setenv("WAZGO_LLM_BASE_URL", "")
+	var gotAuth string
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		gotAuth = r.Header.Get("Authorization")
+		w.Write([]byte(`{"choices":[{"message":{"content":"git commit --amend"}}]}`))
+	}))
+	defer srv.Close()
+
+	// The key arrives on piped stdin, as from `echo $KEY | wazgo llm set ...`.
+	r, w, err := os.Pipe()
+	if err != nil {
+		t.Fatal(err)
+	}
+	w.WriteString("sk-piped\n")
+	w.Close()
+	origStdin := os.Stdin
+	os.Stdin = r
+	defer func() { os.Stdin = origStdin }()
+
+	captureStdout(t, func() error {
+		return cmdLLM([]string{"set", "openai-compatible", "--base-url", srv.URL, "--model", "m1"})
+	})
+	show := captureStdout(t, func() error { return cmdLLM([]string{"show"}) })
+	if !strings.Contains(show, "model:    m1") || strings.Contains(show, "sk-piped") {
+		t.Fatalf("show output wrong or leaks the key:\n%s", show)
+	}
+	out := captureStdout(t, func() error { return cmdLLM([]string{"test"}) })
+	if !strings.Contains(out, `OK in`) || !strings.Contains(out, "git commit --amend") || gotAuth != "Bearer sk-piped" {
+		t.Fatalf("test output %q, auth %q", out, gotAuth)
+	}
+
+	captureStdout(t, func() error { return cmdLLM([]string{"off"}) })
+	if err := cmdLLM([]string{"test"}); err == nil || !strings.Contains(err.Error(), "off") {
+		t.Fatalf("after off, test should fail with an off message, got %v", err)
 	}
 }

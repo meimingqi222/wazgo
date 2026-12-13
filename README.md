@@ -33,7 +33,7 @@ Installer options:
 
 ## Highlights
 
-- **Multi-tier local prediction (offline-first)**: `sequence` → `workflow` → `retry` (after non-zero exit) → `cwd_history` → `global_history` → `completer` fallback → optional LLM tier (`OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`, `DEEPSEEK_API_KEY`, `WAZGO_OLLAMA=1`, or `WAZGO_LLM_*`).
+- **Multi-tier local prediction (offline-first)**: `sequence` → `workflow` → `retry` (after non-zero exit) → `cwd_history` → `global_history` → `completer` fallback → optional LLM tier, configured with `wazgo llm set` or environment variables (`WAZGO_LLM_*`, then `OPENAI_API_KEY`, `DEEPSEEK_API_KEY`, `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`, `WAZGO_OLLAMA=1`).
 - **Stale suggestion filtering & privacy**: validates file/directory arguments locally before suggesting old commands, filters sensitive commands and redacts secret environment values during variable completion, and supports persistent ignore rules via `wazgo ignore`.
 - **Rich completion engine**:
   - **1,909 embedded specs** packed in compressed `specs.zip` with lazy loading (including modern CLIs such as `devin`, `agy`, `claude`, `codex`, `gemini`, `ollama`, `aider`, `cursor`, `windsurf`, `opencode`, `jj`, `k9s`, `lazygit`, `zellij`, `podman`, `tofu`, `nix`, `supabase`, `biome`, `vitest`, `zig`, `zed`, `starship`, `atuin`, `delta`, `hyperfine`, `kind`, `argocd`, `redis-cli`, `duckdb`, `k6`, `sops`, `wazgo`, plus PowerShell cmdlets and Windows CLIs).
@@ -68,7 +68,11 @@ wazgo ignore "<command>"               # hide a command from future autosuggesti
 wazgo ignore --list | --remove "<cmd>" # manage ignored suggestions
 wazgo import --shell <shell>           # import existing shell history
 wazgo stats                            # show history count, spec count, and LLM status
+wazgo llm set deepseek [--model M]     # pick an LLM provider; prompts for the key (hidden) and saves it to ~/.config/wazgo/llm.json (mode 600)
+wazgo llm show | test | off            # show the active provider (key masked), send one real request, or turn the LLM tier off
 ```
+
+LLM precedence: `wazgo llm off` → `WAZGO_LLM_BASE_URL`/`WAZGO_LLM_*` → `llm.json` → vendor keys. Providers: `openai`, `deepseek`, `anthropic`, `gemini`, `ollama`, and `openai-compatible` (needs `--base-url` and `--model`). Without a key in `llm.json`, the preset's vendor variable (e.g. `DEEPSEEK_API_KEY`) is used.
 
 Custom specs can be placed as `*.json` files in `~/.config/wazgo/specs/` (`%APPDATA%\wazgo\specs\` on Windows, or override via `WAZGO_SPECS_DIR`) to add new commands or override built-ins without rebuilding.
 

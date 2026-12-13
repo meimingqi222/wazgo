@@ -28,8 +28,9 @@ type Provider struct {
 	HTTPClient *http.Client
 }
 
-// ConfigFromEnv builds a provider from environment variables, or nil.
-// Priority: WAZGO_* explicit config, then well-known vendor keys.
+// ConfigFromEnv builds a provider from environment variables alone, or nil.
+// Priority: WAZGO_LLM_* explicit config, then well-known vendor keys. Most
+// callers want Load, which also honours llm.json and `wazgo llm off`.
 func ConfigFromEnv() *Provider {
 	if base := os.Getenv("WAZGO_LLM_BASE_URL"); base != "" {
 		return &Provider{
@@ -39,23 +40,8 @@ func ConfigFromEnv() *Provider {
 			APIKey:  os.Getenv("WAZGO_LLM_API_KEY"),
 		}
 	}
-	if key := os.Getenv("OPENAI_API_KEY"); key != "" {
-		base := envOr("OPENAI_BASE_URL", "https://api.openai.com/v1")
-		return &Provider{Kind: "openai", BaseURL: base, Model: envOr("OPENAI_MODEL", "gpt-4o-mini"), APIKey: key}
-	}
-	if key := os.Getenv("DEEPSEEK_API_KEY"); key != "" {
-		return &Provider{Kind: "openai", BaseURL: "https://api.deepseek.com/v1", Model: envOr("DEEPSEEK_MODEL", "deepseek-chat"), APIKey: key}
-	}
-	if key := os.Getenv("ANTHROPIC_API_KEY"); key != "" {
-		return &Provider{Kind: "anthropic", BaseURL: "https://api.anthropic.com", Model: "claude-sonnet-4-5", APIKey: key}
-	}
-	if key := os.Getenv("GEMINI_API_KEY"); key != "" {
-		return &Provider{Kind: "gemini", BaseURL: "https://generativelanguage.googleapis.com/v1beta", Model: "gemini-2.5-flash-lite", APIKey: key}
-	}
-	if os.Getenv("WAZGO_OLLAMA") == "1" || os.Getenv("OLLAMA_HOST") != "" {
-		return &Provider{Kind: "ollama", BaseURL: envOr("OLLAMA_HOST", "http://127.0.0.1:11434"), Model: envOr("WAZGO_OLLAMA_MODEL", "llama3.2")}
-	}
-	return nil
+	p, _, _ := vendorFromEnv()
+	return p
 }
 
 func envOr(key, fallback string) string {
