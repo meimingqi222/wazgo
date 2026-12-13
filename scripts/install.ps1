@@ -129,7 +129,7 @@ try {
             $escapedInitScript = $initScript.Replace("'", "''")
             $blockLines = @(
                 '# >>> wazgo >>>',
-                '$wazgoInitScript = ' + "'" + $escapedInitScript + "'",
+                ('$wazgoInitScript = ' + "'" + $escapedInitScript + "'"),
                 'if (Test-Path -LiteralPath $wazgoInitScript -PathType Leaf) {',
                 '    . $wazgoInitScript',
                 '} elseif (Get-Command wazgo -ErrorAction SilentlyContinue) {',
