@@ -305,3 +305,18 @@ func TestInitIncludesUserAliases(t *testing.T) {
 		}
 	}
 }
+
+func TestCmdCompleteKeepsMultiLineDescriptionsOnOneRecord(t *testing.T) {
+	// Several `go run` option descriptions in the embedded spec span lines.
+	out := captureStdout(t, func() error {
+		return cmdComplete([]string{"--cwd", t.TempDir(), "--shell", "bash", "--", "go run -"})
+	})
+	if !strings.Contains(out, "-msan\t") {
+		t.Fatalf("expected go run options, got:\n%s", out)
+	}
+	for _, line := range strings.Split(strings.TrimRight(out, "\n"), "\n") {
+		if strings.Count(line, "\t") != 2 {
+			t.Fatalf("record %q does not have value, type, and description fields", line)
+		}
+	}
+}

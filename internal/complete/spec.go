@@ -117,6 +117,7 @@ type rawArg struct {
 	IsOptional   bool            `json:"isOptional"`
 	IsVariadic   bool            `json:"isVariadic"`
 	IsCommand    bool            `json:"isCommand"`
+	IsScript     bool            `json:"isScript"`
 	Template     json.RawMessage `json:"template"`
 	Generator    json.RawMessage `json:"generators"`
 	GeneratorRef json.RawMessage `json:"generatorName"`
@@ -229,7 +230,7 @@ func parseArgs(raw json.RawMessage) []Arg {
 		if name == "" {
 			name = ra.DisplayName
 		}
-		out = append(out, Arg{
+		arg := Arg{
 			Name:        name,
 			Description: ra.Description,
 			IsOptional:  ra.IsOptional,
@@ -238,7 +239,13 @@ func parseArgs(raw json.RawMessage) []Arg {
 			Templates:   parseStringList(ra.Template),
 			Generators:  append(parseGeneratorNames(ra.Generator), parseStringList(ra.GeneratorRef)...),
 			Suggestions: parseSuggestions(ra.Suggestions),
-		})
+		}
+		// Fig's isScript marks a script or source path (`go run ./main.go`,
+		// `deno run`); with no other source of values, complete paths.
+		if ra.IsScript && len(arg.Templates) == 0 && len(arg.Generators) == 0 && len(arg.Suggestions) == 0 {
+			arg.Templates = []string{"filepaths"}
+		}
+		out = append(out, arg)
 	}
 	return out
 }

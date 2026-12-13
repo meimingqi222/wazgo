@@ -611,7 +611,9 @@ func cmdComplete(args []string) error {
 		if *format == "simple" {
 			fmt.Println(r.Value)
 		} else {
-			fmt.Printf("%s\t%s\t%s\n", r.Value, r.Type, strings.ReplaceAll(r.Description, "\t", " "))
+			// One record per line: a newline in a multi-line spec description
+			// would otherwise become a bogus candidate in bash/fish/nushell.
+			fmt.Printf("%s\t%s\t%s\n", sanitizeTSVField(r.Value), r.Type, sanitizeTSVField(r.Description))
 		}
 	}
 	return nil
