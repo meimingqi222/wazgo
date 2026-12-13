@@ -189,7 +189,7 @@ _wazgo_suggest() {
         if [[ -z "${buf// /}" ]]; then
             POSTDISPLAY="$prediction"
         elif [[ "$prediction" == "$buf"* ]]; then
-            POSTDISPLAY="${prediction#$buf}"
+            POSTDISPLAY="${prediction#"$buf"}"
         else
             POSTDISPLAY="  ← $prediction"
         fi
@@ -213,25 +213,13 @@ _wazgo_pre_redraw() {
     _WAZGO_LAST_BUFFER="$BUFFER"
 }
 
-if (( ${+functions[zle-line-init]} )); then
-    functions[_wazgo_original_line_init]=$functions[zle-line-init]
-    _wazgo_line_init() {
-        _wazgo_original_line_init "$@"
-        _wazgo_register_pred_fd
-        if [[ -n "$_WAZGO_SHOW_PROACTIVE" ]]; then
-            _WAZGO_SHOW_PROACTIVE=""
-            _wazgo_suggest
-        fi
-    }
-else
-    _wazgo_line_init() {
-        _wazgo_register_pred_fd
-        if [[ -n "$_WAZGO_SHOW_PROACTIVE" ]]; then
-            _WAZGO_SHOW_PROACTIVE=""
-            _wazgo_suggest
-        fi
-    }
-fi
+_wazgo_line_init() {
+    _wazgo_register_pred_fd
+    if [[ -n "$_WAZGO_SHOW_PROACTIVE" ]]; then
+        _WAZGO_SHOW_PROACTIVE=""
+        _wazgo_suggest
+    fi
+}
 
 if (( ${+widgets[self-insert]} )) && [[ "${widgets[self-insert]}" != "user:_wazgo_self_insert" && "${widgets[self-insert]}" != "builtin" ]]; then
     zle -A self-insert _wazgo_orig_self_insert
@@ -283,8 +271,9 @@ _wazgo_accept_or_eol() {
 
 # Accept one word (alt+f)
 _wazgo_accept_word() {
-    if [[ -n "$_WAZGO_SUGGESTION" && "$_WAZGO_SUGGESTION" != "$BUFFER" ]]; then
-        local remaining="${_WAZGO_SUGGESTION#$BUFFER}"
+    # Quoted so glob characters typed in BUFFER (*, [, ?) match literally.
+    if [[ "$_WAZGO_SUGGESTION" == "$BUFFER"?* ]]; then
+        local remaining="${_WAZGO_SUGGESTION#"$BUFFER"}"
         local next_word="${remaining%% *}"
         if [[ "$remaining" == "$next_word" ]]; then
             BUFFER="$_WAZGO_SUGGESTION"
@@ -315,8 +304,12 @@ zle -N _wazgo_accept_or_eol
 zle -N _wazgo_accept_word
 zle -N accept-line _wazgo_accept_line
 zle -N send-break _wazgo_send_break
-zle -N zle-line-init _wazgo_line_init
-zle -N zle-line-pre-redraw _wazgo_pre_redraw
+# add-zle-hook-widget chains with other plugins (zsh-syntax-highlighting
+# registers zle-line-pre-redraw the same way) and keeps a pre-existing
+# zle-line-init widget; `zle -N zle-line-...` would replace them.
+autoload -Uz add-zle-hook-widget
+add-zle-hook-widget zle-line-init _wazgo_line_init
+add-zle-hook-widget zle-line-pre-redraw _wazgo_pre_redraw
 
 bindkey '^[[C' _wazgo_accept
 bindkey '^[OC' _wazgo_accept
@@ -352,7 +345,8 @@ if [[ "${WAZGO_ZSH_MENU:-1}" != "0" ]]; then
     bindkey -M menuselect '^C' send-break 2>/dev/null
     typeset -a _wazgo_existing_menu
     zstyle -g _wazgo_existing_menu ':completion:*' menu 2>/dev/null
-    if (( ${#_wazgo_existing_menu[@]} == 0 )); then
+    # fzf-tab replaces the menu and asks for `menu no`; don't override it.
+    if (( ${#_wazgo_existing_menu[@]} == 0 && ! ${+functions[fzf-tab-complete]} )); then
         zstyle ':completion:*' menu yes select=2
     fi
 fi
