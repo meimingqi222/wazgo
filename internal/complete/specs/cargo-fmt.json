@@ -1,0 +1,64 @@
+{
+    "name": "cargo-fmt",
+    "description": "format all bin and lib files of the current crate",
+    "options": [
+        {
+            "name": "--all",
+            "description": "Format all packages (only usable in workspaces)"
+        },
+        {
+            "name": "--check",
+            "description": "Run rustfmt in check mode"
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Prints help information"
+        },
+        {
+            "name": "--manifest-path",
+            "description": "Specify path to Cargo.toml",
+            "args": {
+                "name": "manifest-path",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--message-format",
+            "description": "Specify message-format: short|json|human",
+            "args": {
+                "name": "message-format"
+            }
+        },
+        {
+            "name": [
+                "-p",
+                "--package"
+            ],
+            "description": "Specify package to format (only usable in workspaces)",
+            "args": {
+                "name": "package"
+            }
+        },
+        {
+            "name": [
+                "-q",
+                "--quiet"
+            ],
+            "description": "No output printed to stdout"
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "Use verbose output"
+        },
+        {
+            "name": "--version",
+            "description": "Print rustfmt version and exit"
+        }
+    ]
+}

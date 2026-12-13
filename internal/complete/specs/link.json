@@ -1,0 +1,14 @@
+{
+    "name": "link",
+    "description": "call the link function to create a link to a file",
+    "options": [
+        {
+            "name": "--help",
+            "description": "display this help and exit"
+        },
+        {
+            "name": "--version",
+            "description": "output version information and exit"
+        }
+    ]
+}

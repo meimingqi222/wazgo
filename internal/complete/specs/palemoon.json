@@ -1,0 +1,152 @@
+{
+    "name": "palemoon",
+    "description": "Pale Moon browser",
+    "options": [
+        {
+            "name": "-P",
+            "description": "Start with <profile>.",
+            "args": {
+                "name": "P"
+            }
+        },
+        {
+            "name": "--ProfileManager",
+            "description": "Start with ProfileManager."
+        },
+        {
+            "name": "--UILocale",
+            "description": "Start with <locale> resources as UI Locale.",
+            "args": {
+                "name": "UILocale"
+            }
+        },
+        {
+            "name": "--browser",
+            "description": "Open a browser window."
+        },
+        {
+            "name": "--browserconsole",
+            "description": "Open the Browser Console."
+        },
+        {
+            "name": "--devtools",
+            "description": "Open DevTools on initial load."
+        },
+        {
+            "name": "--display",
+            "description": "X display to use.",
+            "args": {
+                "name": "display",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--g-fatal-warnings",
+            "description": "Make all warnings fatal."
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Print this message."
+        },
+        {
+            "name": "--jsconsole",
+            "description": "Open the Error console."
+        },
+        {
+            "name": "--jsdebugger",
+            "description": "Open the Browser Toolbox."
+        },
+        {
+            "name": "--new-instance",
+            "description": "Open new instance"
+        },
+        {
+            "name": "--new-tab",
+            "description": "Open <url> in a new tab.",
+            "args": {
+                "name": "new-tab"
+            }
+        },
+        {
+            "name": "--new-window",
+            "description": "Open <url> in a new window.",
+            "args": {
+                "name": "new-window"
+            }
+        },
+        {
+            "name": "--no-remote",
+            "description": "Do not accept or send remote commands;"
+        },
+        {
+            "name": "--preferences",
+            "description": "Open Preferences dialog."
+        },
+        {
+            "name": "--private-window",
+            "description": "Open <url> in a new private window.",
+            "args": {
+                "name": "private-window"
+            }
+        },
+        {
+            "name": "--profile",
+            "description": "Start with profile at <path>.",
+            "args": {
+                "name": "profile",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--recording",
+            "description": "Record drawing for a given URL.",
+            "args": {
+                "name": "recording"
+            }
+        },
+        {
+            "name": "--recording-output",
+            "description": "Specify destination file for a drawing recording.",
+            "args": {
+                "name": "recording-output",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--safe-mode",
+            "description": "Disables extensions and themes for this session."
+        },
+        {
+            "name": "--search",
+            "description": "Search <term> with your default search engine.",
+            "args": {
+                "name": "search"
+            }
+        },
+        {
+            "name": "--setDefaultBrowser",
+            "description": "Set this app as the default browser."
+        },
+        {
+            "name": "--start-debugger-server",
+            "description": "Start the debugger server on a TCP port or socket.",
+            "args": {
+                "name": "start-debugger-server"
+            }
+        },
+        {
+            "name": "--sync",
+            "description": "Make X calls synchronous."
+        },
+        {
+            "name": [
+                "-v",
+                "--version"
+            ],
+            "description": "Print Pale Moon version."
+        }
+    ]
+}

@@ -1,0 +1,92 @@
+{
+    "name": "ncal",
+    "description": "displays a calendar and the date of Easter",
+    "options": [
+        {
+            "name": "-3",
+            "description": "Display previous, current and next month"
+        },
+        {
+            "name": "-A",
+            "description": "Number of months after the current month",
+            "args": {
+                "name": "A"
+            }
+        },
+        {
+            "name": "-B",
+            "description": "Number of months before the current month",
+            "args": {
+                "name": "B"
+            }
+        },
+        {
+            "name": "-C",
+            "description": "Switch to cal mode"
+        },
+        {
+            "name": "-H",
+            "description": "Use yyyy-mm-dd for highlighting",
+            "args": {
+                "name": "H"
+            }
+        },
+        {
+            "name": "-J",
+            "description": "Display Julian Calendar"
+        },
+        {
+            "name": "-N",
+            "description": "Switch to ncal mode"
+        },
+        {
+            "name": "-d",
+            "description": "Use yyyy-mm as the current date",
+            "args": {
+                "name": "d"
+            }
+        },
+        {
+            "name": "-e",
+            "description": "Display date of Easter"
+        },
+        {
+            "name": "-h",
+            "description": "Turns off highlighting of today"
+        },
+        {
+            "name": "-j",
+            "description": "Display Julian days"
+        },
+        {
+            "name": "-m",
+            "description": "Display the specified month",
+            "args": {
+                "name": "m"
+            }
+        },
+        {
+            "name": "-o",
+            "description": "Display date of Orthodox Easter"
+        },
+        {
+            "name": "-p",
+            "description": "Print country codes"
+        },
+        {
+            "name": "-s",
+            "description": "Assume switch date for country_code",
+            "args": {
+                "name": "s"
+            }
+        },
+        {
+            "name": "-w",
+            "description": "Print the number of the week"
+        },
+        {
+            "name": "-y",
+            "description": "Display a calendar for the specified year"
+        }
+    ]
+}

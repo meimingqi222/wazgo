@@ -1,0 +1,39 @@
+{
+    "name": "pdfseparate",
+    "description": "Portable Document Format (PDF) page extractor",
+    "options": [
+        {
+            "name": "-?",
+            "description": "print usage information"
+        },
+        {
+            "name": "-f",
+            "description": "first page to extract",
+            "args": {
+                "name": "f"
+            }
+        },
+        {
+            "name": "-h",
+            "description": "print usage information"
+        },
+        {
+            "name": [
+                "-help",
+                "--help"
+            ],
+            "description": "print usage information"
+        },
+        {
+            "name": "-l",
+            "description": "last page to extract",
+            "args": {
+                "name": "l"
+            }
+        },
+        {
+            "name": "-v",
+            "description": "print copyright and version info"
+        }
+    ]
+}

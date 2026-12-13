@@ -1,0 +1,22 @@
+{
+    "name": "renice",
+    "description": "alter priority of running processes",
+    "options": [
+        {
+            "name": "-g",
+            "description": "Interpret target parameters as process group ID's"
+        },
+        {
+            "name": "-n",
+            "description": "Interpret the following argument as an increment"
+        },
+        {
+            "name": "-p",
+            "description": "Interpret target parameters as process ID's"
+        },
+        {
+            "name": "-u",
+            "description": "Interpret target parameters as user names or user ID's"
+        }
+    ]
+}

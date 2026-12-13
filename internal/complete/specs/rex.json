@@ -1,0 +1,2856 @@
+{
+    "name": "rex",
+    "description": "The multiplexer for all work",
+    "subcommands": [
+        {
+            "name": "actions",
+            "description": "List the actions a client or the server offers",
+            "options": [
+                {
+                    "name": "--json",
+                    "description": "output actions as JSON"
+                }
+            ]
+        },
+        {
+            "name": "api",
+            "description": "Inspect and call methods exposed by the server's control API",
+            "subcommands": [
+                {
+                    "name": "call",
+                    "description": "Call a server API method",
+                    "options": [
+                        {
+                            "name": [
+                                "-s",
+                                "--session"
+                            ],
+                            "description": "scope to session SESSION",
+                            "args": {
+                                "name": "session"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "describe",
+                    "description": "Describe a server API method",
+                    "options": [
+                        {
+                            "name": "--json",
+                            "description": "output the method description as JSON"
+                        }
+                    ]
+                },
+                {
+                    "name": [
+                        "list",
+                        "ls"
+                    ],
+                    "description": "List server API methods",
+                    "options": [
+                        {
+                            "name": "--json",
+                            "description": "output the API help document as JSON"
+                        },
+                        {
+                            "name": [
+                                "-q",
+                                "--quiet"
+                            ],
+                            "description": "print method names only"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "attach",
+            "description": "Attach to a session and show its oldest visible terminal block"
+        },
+        {
+            "name": "block",
+            "description": "Manage blocks",
+            "subcommands": [
+                {
+                    "name": "attach",
+                    "description": "Attach to a block"
+                },
+                {
+                    "name": "call",
+                    "description": "Call a block method",
+                    "options": [
+                        {
+                            "name": [
+                                "-b",
+                                "--block"
+                            ],
+                            "description": "target a `block`",
+                            "args": {
+                                "name": "block"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-s",
+                                "--session"
+                            ],
+                            "description": "scope to session SESSION",
+                            "args": {
+                                "name": "session"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-w",
+                                "--window"
+                            ],
+                            "description": "scope to window WINDOW",
+                            "args": {
+                                "name": "window"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "capture",
+                    "description": "Print a terminal's screen",
+                    "options": [
+                        {
+                            "name": [
+                                "-b",
+                                "--block"
+                            ],
+                            "description": "target a `block`",
+                            "args": {
+                                "name": "block"
+                            }
+                        },
+                        {
+                            "name": "--format",
+                            "description": "output FORMAT: text, html, or vt",
+                            "args": {
+                                "name": "format"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-s",
+                                "--session"
+                            ],
+                            "description": "scope to session SESSION",
+                            "args": {
+                                "name": "session"
+                            }
+                        },
+                        {
+                            "name": "--trim",
+                            "description": "remove trailing blank lines"
+                        },
+                        {
+                            "name": "--unwrap",
+                            "description": "join soft-wrapped lines"
+                        },
+                        {
+                            "name": [
+                                "-w",
+                                "--window"
+                            ],
+                            "description": "scope to window WINDOW",
+                            "args": {
+                                "name": "window"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "close",
+                    "description": "Close blocks",
+                    "options": [
+                        {
+                            "name": [
+                                "-s",
+                                "--session"
+                            ],
+                            "description": "scope to session SESSION",
+                            "args": {
+                                "name": "session"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-w",
+                                "--window"
+                            ],
+                            "description": "scope to window WINDOW",
+                            "args": {
+                                "name": "window"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "focus",
+                    "description": "Focus a block",
+                    "options": [
+                        {
+                            "name": [
+                                "-s",
+                                "--session"
+                            ],
+                            "description": "scope to session SESSION",
+                            "args": {
+                                "name": "session"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-w",
+                                "--window"
+                            ],
+                            "description": "scope to window WINDOW",
+                            "args": {
+                                "name": "window"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "inspect",
+                    "description": "Inspect a block",
+                    "options": [
+                        {
+                            "name": "--json",
+                            "description": "output block information as JSON"
+                        },
+                        {
+                            "name": [
+                                "-s",
+                                "--session"
+                            ],
+                            "description": "scope to session SESSION",
+                            "args": {
+                                "name": "session"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-w",
+                                "--window"
+                            ],
+                            "description": "scope to window WINDOW",
+                            "args": {
+                                "name": "window"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": [
+                        "ls",
+                        "list"
+                    ],
+                    "description": "List blocks",
+                    "options": [
+                        {
+                            "name": [
+                                "-A",
+                                "--all"
+                            ],
+                            "description": "list blocks in every session"
+                        },
+                        {
+                            "name": "--json",
+                            "description": "output blocks as JSON"
+                        },
+                        {
+                            "name": [
+                                "-q",
+                                "--quiet"
+                            ],
+                            "description": "print IDs only, one per line"
+                        },
+                        {
+                            "name": [
+                                "-s",
+                                "--session"
+                            ],
+                            "description": "scope to session SESSION",
+                            "args": {
+                                "name": "session"
+                            }
+                        },
+                        {
+                            "name": "--short",
+                            "description": "show short IDs (--short=false shows full IDs)"
+                        },
+                        {
+                            "name": [
+                                "-w",
+                                "--window"
+                            ],
+                            "description": "scope to window WINDOW",
+                            "args": {
+                                "name": "window"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "move",
+                    "description": "Move a block next to an anchor block",
+                    "options": [
+                        {
+                            "name": "--ratio",
+                            "description": "give the moved block PCT percent of the split",
+                            "args": {
+                                "name": "ratio"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-s",
+                                "--session"
+                            ],
+                            "description": "scope to session SESSION",
+                            "args": {
+                                "name": "session"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-w",
+                                "--window"
+                            ],
+                            "description": "scope to window WINDOW",
+                            "args": {
+                                "name": "window"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "new",
+                    "description": "Create a block"
+                },
+                {
+                    "name": "rename",
+                    "description": "Rename a block",
+                    "options": [
+                        {
+                            "name": [
+                                "-s",
+                                "--session"
+                            ],
+                            "description": "scope to session SESSION",
+                            "args": {
+                                "name": "session"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-w",
+                                "--window"
+                            ],
+                            "description": "scope to window WINDOW",
+                            "args": {
+                                "name": "window"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "send",
+                    "description": "Send input to a terminal",
+                    "options": [
+                        {
+                            "name": [
+                                "-b",
+                                "--block"
+                            ],
+                            "description": "target a `block`",
+                            "args": {
+                                "name": "block"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-s",
+                                "--session"
+                            ],
+                            "description": "scope to session SESSION",
+                            "args": {
+                                "name": "session"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-w",
+                                "--window"
+                            ],
+                            "description": "scope to window WINDOW",
+                            "args": {
+                                "name": "window"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "send-key",
+                    "description": "Send key presses to a terminal",
+                    "options": [
+                        {
+                            "name": "--action",
+                            "description": "send one ACTION for each key: press, release, or repeat",
+                            "args": {
+                                "name": "action"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-b",
+                                "--block"
+                            ],
+                            "description": "target a `block`",
+                            "args": {
+                                "name": "block"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-s",
+                                "--session"
+                            ],
+                            "description": "scope to session SESSION",
+                            "args": {
+                                "name": "session"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-w",
+                                "--window"
+                            ],
+                            "description": "scope to window WINDOW",
+                            "args": {
+                                "name": "window"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "stream",
+                    "description": "Stream block data"
+                },
+                {
+                    "name": "swap",
+                    "description": "Swap the layout positions of two visible blocks",
+                    "options": [
+                        {
+                            "name": [
+                                "-s",
+                                "--session"
+                            ],
+                            "description": "scope to session SESSION",
+                            "args": {
+                                "name": "session"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-w",
+                                "--window"
+                            ],
+                            "description": "scope to window WINDOW",
+                            "args": {
+                                "name": "window"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "types",
+                    "description": "List block types",
+                    "options": [
+                        {
+                            "name": "--json",
+                            "description": "output block types as JSON"
+                        }
+                    ]
+                },
+                {
+                    "name": "zoom",
+                    "description": "Zoom a block to fill its window",
+                    "options": [
+                        {
+                            "name": [
+                                "-b",
+                                "--block"
+                            ],
+                            "description": "target a `block`",
+                            "args": {
+                                "name": "block"
+                            }
+                        },
+                        {
+                            "name": "--off",
+                            "description": "disable zoom"
+                        },
+                        {
+                            "name": "--on",
+                            "description": "enable zoom"
+                        },
+                        {
+                            "name": [
+                                "-s",
+                                "--session"
+                            ],
+                            "description": "scope to session SESSION",
+                            "args": {
+                                "name": "session"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-w",
+                                "--window"
+                            ],
+                            "description": "scope to window WINDOW",
+                            "args": {
+                                "name": "window"
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "capture",
+            "description": "Print a terminal's screen",
+            "options": [
+                {
+                    "name": [
+                        "-b",
+                        "--block"
+                    ],
+                    "description": "target a `block`",
+                    "args": {
+                        "name": "block"
+                    }
+                },
+                {
+                    "name": "--format",
+                    "description": "output FORMAT: text, html, or vt",
+                    "args": {
+                        "name": "format"
+                    }
+                },
+                {
+                    "name": [
+                        "-s",
+                        "--session"
+                    ],
+                    "description": "scope to session SESSION",
+                    "args": {
+                        "name": "session"
+                    }
+                },
+                {
+                    "name": "--trim",
+                    "description": "remove trailing blank lines"
+                },
+                {
+                    "name": "--unwrap",
+                    "description": "join soft-wrapped lines"
+                },
+                {
+                    "name": [
+                        "-w",
+                        "--window"
+                    ],
+                    "description": "scope to window WINDOW",
+                    "args": {
+                        "name": "window"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "client",
+            "description": "Inspect the clients connected to the server",
+            "subcommands": [
+                {
+                    "name": "inspect",
+                    "description": "Inspect a client",
+                    "options": [
+                        {
+                            "name": "--json",
+                            "description": "output the client and its actions as JSON"
+                        }
+                    ]
+                },
+                {
+                    "name": [
+                        "ls",
+                        "list"
+                    ],
+                    "description": "List clients",
+                    "options": [
+                        {
+                            "name": "--all",
+                            "description": "include command line clients"
+                        },
+                        {
+                            "name": "--json",
+                            "description": "output clients as JSON"
+                        },
+                        {
+                            "name": [
+                                "-q",
+                                "--quiet"
+                            ],
+                            "description": "print IDs only, one per line"
+                        },
+                        {
+                            "name": [
+                                "-s",
+                                "--session"
+                            ],
+                            "description": "scope to session SESSION",
+                            "args": {
+                                "name": "session"
+                            }
+                        },
+                        {
+                            "name": "--short",
+                            "description": "show short IDs (--short=false shows full IDs)"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "completion",
+            "description": "Generate shell completion scripts for Rex",
+            "subcommands": [
+                {
+                    "name": "bash",
+                    "description": "Generate Bash completion"
+                },
+                {
+                    "name": "fish",
+                    "description": "Generate Fish completion"
+                },
+                {
+                    "name": "nu",
+                    "description": "Generate Nushell completion"
+                },
+                {
+                    "name": "powershell",
+                    "description": "Generate PowerShell completion"
+                },
+                {
+                    "name": "zsh",
+                    "description": "Generate Zsh completion"
+                }
+            ]
+        },
+        {
+            "name": "config",
+            "description": "Work with Rex's config file",
+            "subcommands": [
+                {
+                    "name": "check",
+                    "description": "Load the config file and report what it found",
+                    "options": [
+                        {
+                            "name": "--json",
+                            "description": "output the result as JSON"
+                        }
+                    ]
+                },
+                {
+                    "name": "reload",
+                    "description": "Make the server read the config file again"
+                }
+            ]
+        },
+        {
+            "name": "do",
+            "description": "Perform an action by name, or run a Lua script",
+            "options": [
+                {
+                    "name": [
+                        "-a",
+                        "--action"
+                    ],
+                    "description": "run the action NAME that the script defines",
+                    "args": {
+                        "name": "action"
+                    }
+                },
+                {
+                    "name": "--all",
+                    "description": "listen for events from every session"
+                },
+                {
+                    "name": "--args",
+                    "description": "pass the arguments as a JSON object (@FILE, or - for stdin)",
+                    "args": {
+                        "name": "args",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-b",
+                        "--block"
+                    ],
+                    "description": "apply the action to BLOCK",
+                    "args": {
+                        "name": "block"
+                    }
+                },
+                {
+                    "name": [
+                        "-e",
+                        "--eval"
+                    ],
+                    "description": "run CODE as a Lua script",
+                    "args": {
+                        "name": "eval"
+                    }
+                },
+                {
+                    "name": "--fail-fast",
+                    "description": "exit at the first rex.on handler that fails"
+                },
+                {
+                    "name": "--for",
+                    "description": "stop listening for events after DURATION",
+                    "args": {
+                        "name": "for"
+                    }
+                },
+                {
+                    "name": "--json",
+                    "description": "print the result as JSON"
+                },
+                {
+                    "name": "--origin",
+                    "description": "report the origin as ORIGIN: key, palette, api, or cli",
+                    "args": {
+                        "name": "origin"
+                    }
+                },
+                {
+                    "name": [
+                        "-s",
+                        "--session"
+                    ],
+                    "description": "scope to session SESSION",
+                    "args": {
+                        "name": "session"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "events",
+            "description": "Stream server events as they occur",
+            "options": [
+                {
+                    "name": "--all",
+                    "description": "follow every server event, including clients joining, leaving, and changing"
+                },
+                {
+                    "name": "--json",
+                    "description": "output events as newline-delimited JSON"
+                },
+                {
+                    "name": [
+                        "-s",
+                        "--session"
+                    ],
+                    "description": "scope to session SESSION",
+                    "args": {
+                        "name": "session"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "focus",
+            "description": "Focus a block or window",
+            "options": [
+                {
+                    "name": [
+                        "-s",
+                        "--session"
+                    ],
+                    "description": "scope to session SESSION",
+                    "args": {
+                        "name": "session"
+                    }
+                },
+                {
+                    "name": [
+                        "-w",
+                        "--window"
+                    ],
+                    "description": "scope to window WINDOW",
+                    "args": {
+                        "name": "window"
+                    }
+                },
+                {
+                    "name": "--wrap",
+                    "description": "continue from the other side at the edge"
+                }
+            ]
+        },
+        {
+            "name": "forward",
+            "description": "Forward TCP ports",
+            "subcommands": [
+                {
+                    "name": "close",
+                    "description": "Close forwards",
+                    "options": [
+                        {
+                            "name": "--all",
+                            "description": "close every forward in the session"
+                        },
+                        {
+                            "name": "--orphaned",
+                            "description": "close every orphaned forward in the session"
+                        },
+                        {
+                            "name": [
+                                "-s",
+                                "--session"
+                            ],
+                            "description": "scope to session SESSION",
+                            "args": {
+                                "name": "session"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": [
+                        "ls",
+                        "list"
+                    ],
+                    "description": "List forwards",
+                    "options": [
+                        {
+                            "name": [
+                                "-A",
+                                "--all"
+                            ],
+                            "description": "list forwards in every session"
+                        },
+                        {
+                            "name": "--json",
+                            "description": "output forwards as JSON"
+                        },
+                        {
+                            "name": [
+                                "-q",
+                                "--quiet"
+                            ],
+                            "description": "print IDs only, one per line"
+                        },
+                        {
+                            "name": [
+                                "-s",
+                                "--session"
+                            ],
+                            "description": "scope to session SESSION",
+                            "args": {
+                                "name": "session"
+                            }
+                        },
+                        {
+                            "name": "--short",
+                            "description": "show short IDs (--short=false shows full IDs)"
+                        }
+                    ]
+                },
+                {
+                    "name": "new",
+                    "description": "Forward ports until interrupted",
+                    "options": [
+                        {
+                            "name": [
+                                "-L",
+                                "--local"
+                            ],
+                            "description": "listen here on port and connect to host:hostport from the server",
+                            "args": {
+                                "name": "local"
+                            },
+                            "isRepeatable": true
+                        },
+                        {
+                            "name": [
+                                "-R",
+                                "--remote"
+                            ],
+                            "description": "listen on the server on port and connect to host:hostport from here",
+                            "args": {
+                                "name": "remote"
+                            },
+                            "isRepeatable": true
+                        },
+                        {
+                            "name": [
+                                "-s",
+                                "--session"
+                            ],
+                            "description": "keep the forwards' blocks in session SESSION",
+                            "args": {
+                                "name": "session"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "open",
+                    "description": "Forward a local port to a server-side target and open it",
+                    "options": [
+                        {
+                            "name": [
+                                "-b",
+                                "--bind"
+                            ],
+                            "description": "listen on ADDRESS; * means every interface",
+                            "args": {
+                                "name": "bind"
+                            }
+                        },
+                        {
+                            "name": "--no-open",
+                            "description": "print the URL without opening it"
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--port"
+                            ],
+                            "description": "listen on PORT; 0 picks a free port",
+                            "args": {
+                                "name": "port"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-s",
+                                "--session"
+                            ],
+                            "description": "keep the forward's block in session SESSION",
+                            "args": {
+                                "name": "session"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "share",
+                    "description": "Forward a server port to a target on this machine's side",
+                    "options": [
+                        {
+                            "name": [
+                                "-b",
+                                "--bind"
+                            ],
+                            "description": "listen on ADDRESS; * means every interface",
+                            "args": {
+                                "name": "bind"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--port"
+                            ],
+                            "description": "listen on PORT; 0 picks a free port",
+                            "args": {
+                                "name": "port"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-s",
+                                "--session"
+                            ],
+                            "description": "keep the forward's block in session SESSION",
+                            "args": {
+                                "name": "session"
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "home",
+            "description": "Show or choose your home server",
+            "subcommands": [
+                {
+                    "name": "set",
+                    "description": "Follow ENDPOINT for hosts and shortcuts",
+                    "options": [
+                        {
+                            "name": "--label",
+                            "description": "call the home NAME in output",
+                            "args": {
+                                "name": "label"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "unset",
+                    "description": "Follow this machine again"
+                }
+            ],
+            "options": [
+                {
+                    "name": "--json",
+                    "description": "output the home and your identity as JSON"
+                }
+            ]
+        },
+        {
+            "name": "hosts",
+            "description": "List and change your hosts",
+            "subcommands": [
+                {
+                    "name": "add",
+                    "description": "Add a host to your home",
+                    "options": [
+                        {
+                            "name": "--icon",
+                            "description": "show the icon NAME next to the host",
+                            "args": {
+                                "name": "icon"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "check",
+                    "description": "Check which hosts can be reached from here",
+                    "options": [
+                        {
+                            "name": "--json",
+                            "description": "output the results as JSON"
+                        }
+                    ]
+                },
+                {
+                    "name": "edit",
+                    "description": "Change a host",
+                    "options": [
+                        {
+                            "name": "--endpoint",
+                            "description": "reach the host at ENDPOINT (repeatable, replaces all endpoints)",
+                            "args": {
+                                "name": "endpoint"
+                            },
+                            "isRepeatable": true
+                        },
+                        {
+                            "name": "--icon",
+                            "description": "show the icon NAME next to the host",
+                            "args": {
+                                "name": "icon"
+                            }
+                        },
+                        {
+                            "name": "--label",
+                            "description": "rename the host to NEW",
+                            "args": {
+                                "name": "label"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "list",
+                    "description": "List your hosts",
+                    "options": [
+                        {
+                            "name": "--json",
+                            "description": "output the hosts as JSON"
+                        }
+                    ]
+                },
+                {
+                    "name": "remove",
+                    "description": "Remove a host"
+                }
+            ],
+            "options": [
+                {
+                    "name": "--json",
+                    "description": "output the hosts as JSON"
+                }
+            ]
+        },
+        {
+            "name": "keymap",
+            "description": "Show what each key does",
+            "options": [
+                {
+                    "name": "--json",
+                    "description": "output the response as JSON"
+                },
+                {
+                    "name": "--request",
+                    "description": "send the client.keymap request in FILE",
+                    "args": {
+                        "name": "request",
+                        "template": "filepaths"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "kill",
+            "description": "Kill sessions"
+        },
+        {
+            "name": "login-server",
+            "description": "Run the multi-account login server",
+            "options": [
+                {
+                    "name": "--accounts",
+                    "description": "map callers to accounts with the HuJSON FILE",
+                    "args": {
+                        "name": "accounts",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--allow-anonymous",
+                    "description": "admit anonymous callers on plain TCP listeners"
+                },
+                {
+                    "name": "--extra-listen",
+                    "description": "also listen on ENDPOINT (repeatable)",
+                    "args": {
+                        "name": "extra-listen"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--listen",
+                    "description": "listen on the root-only Unix ENDPOINT",
+                    "args": {
+                        "name": "listen"
+                    }
+                },
+                {
+                    "name": "--log-format",
+                    "description": "write server logs as FORMAT: text or json",
+                    "args": {
+                        "name": "log-format"
+                    }
+                },
+                {
+                    "name": "--pam",
+                    "description": "open PAM sessions and run PAM account checks"
+                },
+                {
+                    "name": "--pam-service",
+                    "description": "use the PAM policy for service NAME",
+                    "args": {
+                        "name": "pam-service"
+                    }
+                },
+                {
+                    "name": "--runtime-root",
+                    "description": "keep the socket and accounts/ below DIR",
+                    "args": {
+                        "name": "runtime-root",
+                        "template": "folders"
+                    }
+                },
+                {
+                    "name": "--tailscaled-socket",
+                    "description": "use the tailscaled LocalAPI socket at PATH",
+                    "args": {
+                        "name": "tailscaled-socket",
+                        "template": "filepaths"
+                    }
+                }
+            ]
+        },
+        {
+            "name": [
+                "ls",
+                "list"
+            ],
+            "description": "List sessions",
+            "options": [
+                {
+                    "name": "--json",
+                    "description": "output sessions as JSON"
+                },
+                {
+                    "name": [
+                        "-q",
+                        "--quiet"
+                    ],
+                    "description": "print IDs only, one per line"
+                },
+                {
+                    "name": "--short",
+                    "description": "show short IDs (--short=false shows full IDs)"
+                }
+            ]
+        },
+        {
+            "name": "move",
+            "description": "Move a block next to an anchor block",
+            "options": [
+                {
+                    "name": "--ratio",
+                    "description": "give the moved block PCT percent of the split",
+                    "args": {
+                        "name": "ratio"
+                    }
+                },
+                {
+                    "name": [
+                        "-s",
+                        "--session"
+                    ],
+                    "description": "scope to session SESSION",
+                    "args": {
+                        "name": "session"
+                    }
+                },
+                {
+                    "name": [
+                        "-w",
+                        "--window"
+                    ],
+                    "description": "scope to window WINDOW",
+                    "args": {
+                        "name": "window"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "new",
+            "description": "Create a session",
+            "options": [
+                {
+                    "name": [
+                        "-c",
+                        "--cwd"
+                    ],
+                    "description": "working directory for the terminal",
+                    "args": {
+                        "name": "cwd",
+                        "template": "folders"
+                    }
+                },
+                {
+                    "name": "--interactive",
+                    "description": "also read the shell's interactive startup files"
+                },
+                {
+                    "name": "--json",
+                    "description": "output the created session as JSON"
+                },
+                {
+                    "name": "--keep-open",
+                    "description": "keep the terminal open after its command exits"
+                },
+                {
+                    "name": "--shell",
+                    "description": "run COMMAND through SHELL's login environment",
+                    "args": {
+                        "name": "shell"
+                    }
+                },
+                {
+                    "name": "--window",
+                    "description": "label for the first window",
+                    "args": {
+                        "name": "window"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "resize",
+            "description": "Resize a block",
+            "options": [
+                {
+                    "name": [
+                        "-s",
+                        "--session"
+                    ],
+                    "description": "scope to session SESSION",
+                    "args": {
+                        "name": "session"
+                    }
+                },
+                {
+                    "name": [
+                        "-w",
+                        "--window"
+                    ],
+                    "description": "scope to window WINDOW",
+                    "args": {
+                        "name": "window"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "run",
+            "description": "Run a command in a new terminal block",
+            "options": [
+                {
+                    "name": [
+                        "-b",
+                        "--block"
+                    ],
+                    "description": "use BLOCK as the split anchor",
+                    "args": {
+                        "name": "block"
+                    }
+                },
+                {
+                    "name": [
+                        "-c",
+                        "--cwd"
+                    ],
+                    "description": "working directory for the terminal",
+                    "args": {
+                        "name": "cwd",
+                        "template": "folders"
+                    }
+                },
+                {
+                    "name": "--focus",
+                    "description": "focus the new block"
+                },
+                {
+                    "name": "--interactive",
+                    "description": "also read the shell's interactive startup files"
+                },
+                {
+                    "name": "--json",
+                    "description": "output the creation result as JSON"
+                },
+                {
+                    "name": "--keep-open",
+                    "description": "keep the terminal open after its command exits"
+                },
+                {
+                    "name": "--label",
+                    "description": "set the new block label to TEXT",
+                    "args": {
+                        "name": "label"
+                    }
+                },
+                {
+                    "name": "--ratio",
+                    "description": "give the new block PCT percent of the split",
+                    "args": {
+                        "name": "ratio"
+                    }
+                },
+                {
+                    "name": [
+                        "-s",
+                        "--session"
+                    ],
+                    "description": "scope to session SESSION",
+                    "args": {
+                        "name": "session"
+                    }
+                },
+                {
+                    "name": "--shell",
+                    "description": "run COMMAND through SHELL's login environment",
+                    "args": {
+                        "name": "shell"
+                    }
+                },
+                {
+                    "name": "--split",
+                    "description": "place the new block in DIRECTION relative to the anchor",
+                    "args": {
+                        "name": "split"
+                    }
+                },
+                {
+                    "name": "--wait",
+                    "description": "wait and return the terminal child's exit status"
+                },
+                {
+                    "name": [
+                        "-w",
+                        "--window"
+                    ],
+                    "description": "scope to window WINDOW",
+                    "args": {
+                        "name": "window"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "send",
+            "description": "Send input to a terminal",
+            "options": [
+                {
+                    "name": [
+                        "-b",
+                        "--block"
+                    ],
+                    "description": "target a `block`",
+                    "args": {
+                        "name": "block"
+                    }
+                },
+                {
+                    "name": [
+                        "-s",
+                        "--session"
+                    ],
+                    "description": "scope to session SESSION",
+                    "args": {
+                        "name": "session"
+                    }
+                },
+                {
+                    "name": [
+                        "-w",
+                        "--window"
+                    ],
+                    "description": "scope to window WINDOW",
+                    "args": {
+                        "name": "window"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "send-key",
+            "description": "Send key presses to a terminal",
+            "options": [
+                {
+                    "name": "--action",
+                    "description": "send one ACTION for each key: press, release, or repeat",
+                    "args": {
+                        "name": "action"
+                    }
+                },
+                {
+                    "name": [
+                        "-b",
+                        "--block"
+                    ],
+                    "description": "target a `block`",
+                    "args": {
+                        "name": "block"
+                    }
+                },
+                {
+                    "name": [
+                        "-s",
+                        "--session"
+                    ],
+                    "description": "scope to session SESSION",
+                    "args": {
+                        "name": "session"
+                    }
+                },
+                {
+                    "name": [
+                        "-w",
+                        "--window"
+                    ],
+                    "description": "scope to window WINDOW",
+                    "args": {
+                        "name": "window"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "server",
+            "description": "Manage the Rex server",
+            "subcommands": [
+                {
+                    "name": "install",
+                    "description": "Start your server at boot and keep it running",
+                    "options": [
+                        {
+                            "name": "--channel",
+                            "description": "install from the release channel NAME",
+                            "args": {
+                                "name": "channel"
+                            }
+                        },
+                        {
+                            "name": "--json",
+                            "description": "output what the command did as JSON"
+                        },
+                        {
+                            "name": "--label",
+                            "description": "add the machine to your hosts as LABEL",
+                            "args": {
+                                "name": "label"
+                            }
+                        },
+                        {
+                            "name": "--package",
+                            "description": "install the Rex package for the whole machine through sudo"
+                        },
+                        {
+                            "name": "--user",
+                            "description": "start the server when you sign in and stop it when you sign out"
+                        },
+                        {
+                            "name": "--yes",
+                            "description": "answer yes to every question"
+                        }
+                    ]
+                },
+                {
+                    "name": "logs",
+                    "description": "Show detached server logs",
+                    "options": [
+                        {
+                            "name": "--all",
+                            "description": "show the entire available detached log"
+                        },
+                        {
+                            "name": "--follow",
+                            "description": "follow appended log output until the server stops"
+                        },
+                        {
+                            "name": [
+                                "-n",
+                                "--lines"
+                            ],
+                            "description": "show the newest N log lines",
+                            "args": {
+                                "name": "lines"
+                            }
+                        },
+                        {
+                            "name": "--state-dir",
+                            "description": "read server logs below DIR",
+                            "args": {
+                                "name": "state-dir",
+                                "template": "folders"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "run",
+                    "description": "Run a foreground server",
+                    "options": [
+                        {
+                            "name": "--allow-anonymous",
+                            "description": "admit anonymous callers on plain TCP listeners"
+                        },
+                        {
+                            "name": "--block-dir",
+                            "description": "discover executable block plugins in DIR (repeatable)",
+                            "args": {
+                                "name": "block-dir",
+                                "template": "folders"
+                            },
+                            "isRepeatable": true
+                        },
+                        {
+                            "name": "--block-plugin-reload",
+                            "description": "reload block plugins after source changes"
+                        },
+                        {
+                            "name": "--config",
+                            "description": "read the config file at PATH",
+                            "args": {
+                                "name": "config",
+                                "template": "filepaths"
+                            }
+                        },
+                        {
+                            "name": "--exit-empty",
+                            "description": "stop when no sessions or control connections remain"
+                        },
+                        {
+                            "name": "--extra-listen",
+                            "description": "also listen on ENDPOINT (repeatable)",
+                            "args": {
+                                "name": "extra-listen"
+                            },
+                            "isRepeatable": true
+                        },
+                        {
+                            "name": "--listen",
+                            "description": "listen on ENDPOINT",
+                            "args": {
+                                "name": "listen"
+                            }
+                        },
+                        {
+                            "name": "--log-format",
+                            "description": "write server logs as FORMAT: text or json",
+                            "args": {
+                                "name": "log-format"
+                            }
+                        },
+                        {
+                            "name": "--log-level",
+                            "description": "log at LEVEL and above: debug, info, warn, or error",
+                            "args": {
+                                "name": "log-level"
+                            }
+                        },
+                        {
+                            "name": "--max-blocks",
+                            "description": "refuse new blocks once the server holds N across all sessions",
+                            "args": {
+                                "name": "max-blocks"
+                            }
+                        },
+                        {
+                            "name": "--max-panes",
+                            "description": "refuse new panes once a window holds N",
+                            "args": {
+                                "name": "max-panes"
+                            }
+                        },
+                        {
+                            "name": "--max-sessions",
+                            "description": "refuse new sessions once the server holds N",
+                            "args": {
+                                "name": "max-sessions"
+                            }
+                        },
+                        {
+                            "name": "--max-windows",
+                            "description": "refuse new windows once a session holds N",
+                            "args": {
+                                "name": "max-windows"
+                            }
+                        },
+                        {
+                            "name": "--restore",
+                            "description": "restore the saved sessions"
+                        },
+                        {
+                            "name": "--socket-mode",
+                            "description": "set Unix socket permissions to MODE",
+                            "args": {
+                                "name": "socket-mode"
+                            }
+                        },
+                        {
+                            "name": "--state-dir",
+                            "description": "store persistent server state below DIR",
+                            "args": {
+                                "name": "state-dir",
+                                "template": "folders"
+                            }
+                        },
+                        {
+                            "name": "--tailnet-allow-identified",
+                            "description": "admit every identified caller through the host's tailscaled"
+                        },
+                        {
+                            "name": "--tailscale",
+                            "description": "also serve the API over the tailnet as an embedded tsnet node"
+                        },
+                        {
+                            "name": "--tailscale-advertise-tag",
+                            "description": "advertise ACL TAG when --tailscale enrolls the node (repeatable)",
+                            "args": {
+                                "name": "tailscale-advertise-tag"
+                            },
+                            "isRepeatable": true
+                        },
+                        {
+                            "name": "--tailscale-allow-tailnet-members",
+                            "description": "allow any tailnet member permitted by ACLs to reach Rex"
+                        },
+                        {
+                            "name": "--tailscale-auth-key-file",
+                            "description": "enroll --tailscale with the one-time auth key read from FILE",
+                            "args": {
+                                "name": "tailscale-auth-key-file",
+                                "template": "filepaths"
+                            }
+                        },
+                        {
+                            "name": "--tailscale-control-url",
+                            "description": "register the tailnet node with the control server at URL",
+                            "args": {
+                                "name": "tailscale-control-url"
+                            }
+                        },
+                        {
+                            "name": "--tailscale-hostname",
+                            "description": "tailnet device NAME for --tailscale",
+                            "args": {
+                                "name": "tailscale-hostname"
+                            }
+                        },
+                        {
+                            "name": "--tailscaled-socket",
+                            "description": "use the tailscaled LocalAPI socket at PATH",
+                            "args": {
+                                "name": "tailscaled-socket",
+                                "template": "filepaths"
+                            }
+                        },
+                        {
+                            "name": "--websocket-origin-pattern",
+                            "description": "allow browser WebSockets from cross-origin PATTERN (repeatable)",
+                            "args": {
+                                "name": "websocket-origin-pattern"
+                            },
+                            "isRepeatable": true
+                        }
+                    ]
+                },
+                {
+                    "name": "start",
+                    "description": "Start a persistent server",
+                    "options": [
+                        {
+                            "name": "--allow-anonymous",
+                            "description": "admit anonymous callers on plain TCP listeners"
+                        },
+                        {
+                            "name": "--block-dir",
+                            "description": "discover executable block plugins in DIR (repeatable)",
+                            "args": {
+                                "name": "block-dir",
+                                "template": "folders"
+                            },
+                            "isRepeatable": true
+                        },
+                        {
+                            "name": "--block-plugin-reload",
+                            "description": "reload block plugins after source changes"
+                        },
+                        {
+                            "name": "--config",
+                            "description": "read the config file at PATH",
+                            "args": {
+                                "name": "config",
+                                "template": "filepaths"
+                            }
+                        },
+                        {
+                            "name": "--env",
+                            "description": "pass environment variable NAME or NAME=VALUE to a new server (repeatable)",
+                            "args": {
+                                "name": "env"
+                            },
+                            "isRepeatable": true
+                        },
+                        {
+                            "name": "--exit-empty",
+                            "description": "stop when no sessions or control connections remain"
+                        },
+                        {
+                            "name": "--extra-listen",
+                            "description": "also listen on ENDPOINT (repeatable)",
+                            "args": {
+                                "name": "extra-listen"
+                            },
+                            "isRepeatable": true
+                        },
+                        {
+                            "name": "--json",
+                            "description": "output server information as JSON"
+                        },
+                        {
+                            "name": "--listen",
+                            "description": "listen on ENDPOINT",
+                            "args": {
+                                "name": "listen"
+                            }
+                        },
+                        {
+                            "name": "--log-format",
+                            "description": "write server logs as FORMAT: text or json",
+                            "args": {
+                                "name": "log-format"
+                            }
+                        },
+                        {
+                            "name": "--log-level",
+                            "description": "log at LEVEL and above: debug, info, warn, or error",
+                            "args": {
+                                "name": "log-level"
+                            }
+                        },
+                        {
+                            "name": "--log-max-size",
+                            "description": "limit the active detached log to SIZE by clearing old contents",
+                            "args": {
+                                "name": "log-max-size"
+                            }
+                        },
+                        {
+                            "name": "--max-blocks",
+                            "description": "refuse new blocks once the server holds N across all sessions",
+                            "args": {
+                                "name": "max-blocks"
+                            }
+                        },
+                        {
+                            "name": "--max-panes",
+                            "description": "refuse new panes once a window holds N",
+                            "args": {
+                                "name": "max-panes"
+                            }
+                        },
+                        {
+                            "name": "--max-sessions",
+                            "description": "refuse new sessions once the server holds N",
+                            "args": {
+                                "name": "max-sessions"
+                            }
+                        },
+                        {
+                            "name": "--max-windows",
+                            "description": "refuse new windows once a session holds N",
+                            "args": {
+                                "name": "max-windows"
+                            }
+                        },
+                        {
+                            "name": "--restore",
+                            "description": "restore the saved sessions"
+                        },
+                        {
+                            "name": "--socket-mode",
+                            "description": "set Unix socket permissions to MODE",
+                            "args": {
+                                "name": "socket-mode"
+                            }
+                        },
+                        {
+                            "name": "--state-dir",
+                            "description": "store persistent server state below DIR",
+                            "args": {
+                                "name": "state-dir",
+                                "template": "folders"
+                            }
+                        },
+                        {
+                            "name": "--tailnet-allow-identified",
+                            "description": "admit every identified caller through the host's tailscaled"
+                        },
+                        {
+                            "name": "--tailscale",
+                            "description": "also serve the API over the tailnet as an embedded tsnet node"
+                        },
+                        {
+                            "name": "--tailscale-advertise-tag",
+                            "description": "advertise ACL TAG when --tailscale enrolls the node (repeatable)",
+                            "args": {
+                                "name": "tailscale-advertise-tag"
+                            },
+                            "isRepeatable": true
+                        },
+                        {
+                            "name": "--tailscale-allow-tailnet-members",
+                            "description": "allow any tailnet member permitted by ACLs to reach Rex"
+                        },
+                        {
+                            "name": "--tailscale-auth-key-file",
+                            "description": "enroll --tailscale with the one-time auth key read from FILE",
+                            "args": {
+                                "name": "tailscale-auth-key-file",
+                                "template": "filepaths"
+                            }
+                        },
+                        {
+                            "name": "--tailscale-control-url",
+                            "description": "register the tailnet node with the control server at URL",
+                            "args": {
+                                "name": "tailscale-control-url"
+                            }
+                        },
+                        {
+                            "name": "--tailscale-hostname",
+                            "description": "tailnet device NAME for --tailscale",
+                            "args": {
+                                "name": "tailscale-hostname"
+                            }
+                        },
+                        {
+                            "name": "--tailscaled-socket",
+                            "description": "use the tailscaled LocalAPI socket at PATH",
+                            "args": {
+                                "name": "tailscaled-socket",
+                                "template": "filepaths"
+                            }
+                        },
+                        {
+                            "name": "--websocket-origin-pattern",
+                            "description": "allow browser WebSockets from cross-origin PATTERN (repeatable)",
+                            "args": {
+                                "name": "websocket-origin-pattern"
+                            },
+                            "isRepeatable": true
+                        }
+                    ]
+                },
+                {
+                    "name": "status",
+                    "description": "Show server status",
+                    "options": [
+                        {
+                            "name": "--json",
+                            "description": "output server information as JSON"
+                        }
+                    ]
+                },
+                {
+                    "name": "stop",
+                    "description": "Stop the server",
+                    "options": [
+                        {
+                            "name": "--discard",
+                            "description": "delete the saved sessions once the server has stopped"
+                        },
+                        {
+                            "name": "--if-idle",
+                            "description": "stop only if the server has no sessions and no other connected clients"
+                        },
+                        {
+                            "name": "--state-dir",
+                            "description": "find the saved sessions for --discard below DIR",
+                            "args": {
+                                "name": "state-dir",
+                                "template": "folders"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "tailscale",
+                    "description": "Manage the server's Tailscale node",
+                    "subcommands": [
+                        {
+                            "name": "login",
+                            "description": "Request a Tailscale sign-in link",
+                            "options": [
+                                {
+                                    "name": "--json",
+                                    "description": "output the resulting state as JSON"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "logout",
+                            "description": "Sign out of Tailscale and stop tailnet serving",
+                            "options": [
+                                {
+                                    "name": "--json",
+                                    "description": "output the resulting state as JSON"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "off",
+                            "description": "Stop serving the API over the tailnet",
+                            "options": [
+                                {
+                                    "name": "--json",
+                                    "description": "output the resulting state as JSON"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "on",
+                            "description": "Serve the API over the tailnet",
+                            "options": [
+                                {
+                                    "name": "--advertise-tag",
+                                    "description": "advertise ACL TAG when this call enrolls a new node (repeatable)",
+                                    "args": {
+                                        "name": "advertise-tag"
+                                    },
+                                    "isRepeatable": true
+                                },
+                                {
+                                    "name": "--allow-tailnet-members",
+                                    "description": "allow any caller admitted by the tailnet instead of only this node's owner"
+                                },
+                                {
+                                    "name": "--auth-key-file",
+                                    "description": "enroll a new node with the one-time tailscale auth key read from FILE",
+                                    "args": {
+                                        "name": "auth-key-file",
+                                        "template": "filepaths"
+                                    }
+                                },
+                                {
+                                    "name": "--control-url",
+                                    "description": "register a node this call starts with the control server at URL",
+                                    "args": {
+                                        "name": "control-url"
+                                    }
+                                },
+                                {
+                                    "name": "--hostname",
+                                    "description": "tailnet device NAME when this call starts the node",
+                                    "args": {
+                                        "name": "hostname"
+                                    }
+                                },
+                                {
+                                    "name": "--json",
+                                    "description": "output the resulting state as JSON"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "pair",
+                            "description": "Show a QR code to pair another device",
+                            "options": [
+                                {
+                                    "name": "--json",
+                                    "description": "output the address as JSON"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "rename",
+                            "description": "Rename the enabled Tailscale node",
+                            "options": [
+                                {
+                                    "name": "--json",
+                                    "description": "output the resulting state as JSON"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "name": "uninstall",
+                    "description": "Stop starting your server on its own",
+                    "options": [
+                        {
+                            "name": "--json",
+                            "description": "output what the command did as JSON"
+                        },
+                        {
+                            "name": "--user",
+                            "description": "undo a rex server install --user"
+                        },
+                        {
+                            "name": "--yes",
+                            "description": "answer yes to every question"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "session",
+            "description": "Manage sessions",
+            "subcommands": [
+                {
+                    "name": "attach",
+                    "description": "Attach to a session and show its oldest visible terminal block"
+                },
+                {
+                    "name": "inspect",
+                    "description": "Inspect a session",
+                    "options": [
+                        {
+                            "name": "--json",
+                            "description": "output session information as JSON"
+                        }
+                    ]
+                },
+                {
+                    "name": "kill",
+                    "description": "Kill sessions"
+                },
+                {
+                    "name": [
+                        "ls",
+                        "list"
+                    ],
+                    "description": "List sessions",
+                    "options": [
+                        {
+                            "name": "--json",
+                            "description": "output sessions as JSON"
+                        },
+                        {
+                            "name": [
+                                "-q",
+                                "--quiet"
+                            ],
+                            "description": "print IDs only, one per line"
+                        },
+                        {
+                            "name": "--short",
+                            "description": "show short IDs (--short=false shows full IDs)"
+                        }
+                    ]
+                },
+                {
+                    "name": "move",
+                    "description": "Move a session to a new place in the session order",
+                    "options": [
+                        {
+                            "name": "--after",
+                            "description": "move immediately after session S",
+                            "args": {
+                                "name": "after"
+                            }
+                        },
+                        {
+                            "name": "--before",
+                            "description": "move immediately before session S",
+                            "args": {
+                                "name": "before"
+                            }
+                        },
+                        {
+                            "name": "--index",
+                            "description": "move to one-based position N",
+                            "args": {
+                                "name": "index"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "new",
+                    "description": "Create a session",
+                    "options": [
+                        {
+                            "name": [
+                                "-c",
+                                "--cwd"
+                            ],
+                            "description": "working directory for the terminal",
+                            "args": {
+                                "name": "cwd",
+                                "template": "folders"
+                            }
+                        },
+                        {
+                            "name": "--interactive",
+                            "description": "also read the shell's interactive startup files"
+                        },
+                        {
+                            "name": "--json",
+                            "description": "output the created session as JSON"
+                        },
+                        {
+                            "name": "--keep-open",
+                            "description": "keep the terminal open after its command exits"
+                        },
+                        {
+                            "name": "--shell",
+                            "description": "run COMMAND through SHELL's login environment",
+                            "args": {
+                                "name": "shell"
+                            }
+                        },
+                        {
+                            "name": "--window",
+                            "description": "label for the first window",
+                            "args": {
+                                "name": "window"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "rename",
+                    "description": "Rename a session"
+                }
+            ]
+        },
+        {
+            "name": "skill",
+            "description": "Set up agents to use Rex",
+            "subcommands": [
+                {
+                    "name": "remove",
+                    "description": "Remove Rex's skill and hooks from agents",
+                    "options": [
+                        {
+                            "name": "--agent",
+                            "description": "use only AGENT, which is claude, codex, opencode or pi (repeatable)",
+                            "args": {
+                                "name": "agent"
+                            },
+                            "isRepeatable": true
+                        },
+                        {
+                            "name": "--dry-run",
+                            "description": "report what would change without changing anything"
+                        },
+                        {
+                            "name": "--json",
+                            "description": "print the result as JSON"
+                        },
+                        {
+                            "name": "--project",
+                            "description": "remove from the current repository instead of your account"
+                        }
+                    ]
+                },
+                {
+                    "name": "setup",
+                    "description": "Install Rex's skill and hooks into agents",
+                    "options": [
+                        {
+                            "name": "--agent",
+                            "description": "use only AGENT, which is claude, codex, opencode or pi (repeatable)",
+                            "args": {
+                                "name": "agent"
+                            },
+                            "isRepeatable": true
+                        },
+                        {
+                            "name": "--dry-run",
+                            "description": "report what would change without changing anything"
+                        },
+                        {
+                            "name": "--force",
+                            "description": "replace a skill named rex that Rex did not install"
+                        },
+                        {
+                            "name": "--json",
+                            "description": "print the result as JSON"
+                        },
+                        {
+                            "name": "--project",
+                            "description": "set up the current repository instead of your account"
+                        },
+                        {
+                            "name": "--session-naming",
+                            "description": "tell agents to name the session after their task"
+                        }
+                    ]
+                },
+                {
+                    "name": "show",
+                    "description": "Print the guide that Rex's skill gives agents"
+                },
+                {
+                    "name": "status",
+                    "description": "Report whether Rex's skill and hooks are installed",
+                    "options": [
+                        {
+                            "name": "--json",
+                            "description": "print the report as JSON"
+                        },
+                        {
+                            "name": "--project",
+                            "description": "report on the current repository instead of your account"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "split",
+            "description": "Create a terminal block for a shell or command",
+            "options": [
+                {
+                    "name": [
+                        "-b",
+                        "--block"
+                    ],
+                    "description": "use BLOCK as the split anchor",
+                    "args": {
+                        "name": "block"
+                    }
+                },
+                {
+                    "name": [
+                        "-c",
+                        "--cwd"
+                    ],
+                    "description": "working directory for the terminal",
+                    "args": {
+                        "name": "cwd",
+                        "template": "folders"
+                    }
+                },
+                {
+                    "name": "--focus",
+                    "description": "focus the new block"
+                },
+                {
+                    "name": "--interactive",
+                    "description": "also read the shell's interactive startup files"
+                },
+                {
+                    "name": "--json",
+                    "description": "output the creation result as JSON"
+                },
+                {
+                    "name": "--keep-open",
+                    "description": "keep the terminal open after its command exits"
+                },
+                {
+                    "name": "--label",
+                    "description": "set the new block label to TEXT",
+                    "args": {
+                        "name": "label"
+                    }
+                },
+                {
+                    "name": "--ratio",
+                    "description": "give the new block PCT percent of the split",
+                    "args": {
+                        "name": "ratio"
+                    }
+                },
+                {
+                    "name": [
+                        "-s",
+                        "--session"
+                    ],
+                    "description": "scope to session SESSION",
+                    "args": {
+                        "name": "session"
+                    }
+                },
+                {
+                    "name": "--shell",
+                    "description": "run COMMAND through SHELL's login environment",
+                    "args": {
+                        "name": "shell"
+                    }
+                },
+                {
+                    "name": "--split",
+                    "description": "place the new block in DIRECTION relative to the anchor",
+                    "args": {
+                        "name": "split"
+                    }
+                },
+                {
+                    "name": "--wait",
+                    "description": "wait and return the terminal child's exit status"
+                },
+                {
+                    "name": [
+                        "-w",
+                        "--window"
+                    ],
+                    "description": "scope to window WINDOW",
+                    "args": {
+                        "name": "window"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "swap",
+            "description": "Swap the layout positions of two visible blocks",
+            "options": [
+                {
+                    "name": [
+                        "-s",
+                        "--session"
+                    ],
+                    "description": "scope to session SESSION",
+                    "args": {
+                        "name": "session"
+                    }
+                },
+                {
+                    "name": [
+                        "-w",
+                        "--window"
+                    ],
+                    "description": "scope to window WINDOW",
+                    "args": {
+                        "name": "window"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "terminfo",
+            "description": "Set up and report Rex's terminal type",
+            "subcommands": [
+                {
+                    "name": "host",
+                    "description": "Install Rex's terminfo entry on other machines",
+                    "subcommands": [
+                        {
+                            "name": "forget",
+                            "description": "Forget that a host has Rex's terminfo entry"
+                        },
+                        {
+                            "name": "install",
+                            "description": "Install Rex's terminfo entry on a remote host"
+                        },
+                        {
+                            "name": [
+                                "ls",
+                                "list"
+                            ],
+                            "description": "List the hosts recorded as having Rex's terminfo entry",
+                            "options": [
+                                {
+                                    "name": "--json",
+                                    "description": "output the list as JSON"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "name": "remove",
+                    "description": "Remove the ssh guard, leaving the terminfo entry installed",
+                    "options": [
+                        {
+                            "name": "--dry-run",
+                            "description": "report what would change without writing anything"
+                        },
+                        {
+                            "name": "--json",
+                            "description": "output what the run did as JSON"
+                        },
+                        {
+                            "name": "--system",
+                            "description": "remove the guard that every account on this machine shares"
+                        }
+                    ]
+                },
+                {
+                    "name": "setup",
+                    "description": "Install Rex's terminfo entry and ssh guard",
+                    "options": [
+                        {
+                            "name": "--dry-run",
+                            "description": "report what would change without writing anything"
+                        },
+                        {
+                            "name": "--entry-only",
+                            "description": "install the entry alone"
+                        },
+                        {
+                            "name": "--json",
+                            "description": "output what the run did as JSON"
+                        },
+                        {
+                            "name": "--system",
+                            "description": "install the entry and the guard for every account on this machine"
+                        }
+                    ]
+                },
+                {
+                    "name": "show",
+                    "description": "Print the terminfo source"
+                },
+                {
+                    "name": "status",
+                    "description": "Report the TERM a new terminal would be given, and why",
+                    "options": [
+                        {
+                            "name": "--json",
+                            "description": "output the report as JSON"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "version",
+            "description": "Print version information",
+            "options": [
+                {
+                    "name": "--json",
+                    "description": "output version information as JSON"
+                }
+            ]
+        },
+        {
+            "name": "wait",
+            "description": "Wait for a block, window, or session to end",
+            "options": [
+                {
+                    "name": "--for",
+                    "description": "give up after DURATION",
+                    "args": {
+                        "name": "for"
+                    }
+                },
+                {
+                    "name": "--json",
+                    "description": "output the terminating payload as JSON"
+                },
+                {
+                    "name": [
+                        "-s",
+                        "--session"
+                    ],
+                    "description": "scope to session SESSION",
+                    "args": {
+                        "name": "session"
+                    }
+                },
+                {
+                    "name": [
+                        "-w",
+                        "--window"
+                    ],
+                    "description": "scope to window WINDOW",
+                    "args": {
+                        "name": "window"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "whoami",
+            "description": "Show your identity, server, and Rex location",
+            "options": [
+                {
+                    "name": "--json",
+                    "description": "output identity, server, and location as JSON"
+                }
+            ]
+        },
+        {
+            "name": "window",
+            "description": "Manage windows",
+            "subcommands": [
+                {
+                    "name": "close",
+                    "description": "Close windows",
+                    "options": [
+                        {
+                            "name": [
+                                "-s",
+                                "--session"
+                            ],
+                            "description": "scope to session SESSION",
+                            "args": {
+                                "name": "session"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "focus",
+                    "description": "Focus a window",
+                    "options": [
+                        {
+                            "name": [
+                                "-s",
+                                "--session"
+                            ],
+                            "description": "scope to session SESSION",
+                            "args": {
+                                "name": "session"
+                            }
+                        },
+                        {
+                            "name": "--wrap",
+                            "description": "wrap next and prev at the ends"
+                        }
+                    ]
+                },
+                {
+                    "name": "inspect",
+                    "description": "Inspect a window",
+                    "options": [
+                        {
+                            "name": "--json",
+                            "description": "output window information as JSON"
+                        },
+                        {
+                            "name": [
+                                "-s",
+                                "--session"
+                            ],
+                            "description": "scope to session SESSION",
+                            "args": {
+                                "name": "session"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": [
+                        "ls",
+                        "list"
+                    ],
+                    "description": "List windows",
+                    "options": [
+                        {
+                            "name": [
+                                "-A",
+                                "--all"
+                            ],
+                            "description": "list windows in every session"
+                        },
+                        {
+                            "name": "--json",
+                            "description": "output windows as JSON"
+                        },
+                        {
+                            "name": [
+                                "-q",
+                                "--quiet"
+                            ],
+                            "description": "print IDs only, one per line"
+                        },
+                        {
+                            "name": [
+                                "-s",
+                                "--session"
+                            ],
+                            "description": "scope to session SESSION",
+                            "args": {
+                                "name": "session"
+                            }
+                        },
+                        {
+                            "name": "--short",
+                            "description": "show short IDs (--short=false shows full IDs)"
+                        }
+                    ]
+                },
+                {
+                    "name": "move",
+                    "description": "Move a window within its session's tab order",
+                    "options": [
+                        {
+                            "name": "--after",
+                            "description": "move immediately after window W",
+                            "args": {
+                                "name": "after"
+                            }
+                        },
+                        {
+                            "name": "--before",
+                            "description": "move immediately before window W",
+                            "args": {
+                                "name": "before"
+                            }
+                        },
+                        {
+                            "name": "--index",
+                            "description": "move to one-based position N",
+                            "args": {
+                                "name": "index"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-s",
+                                "--session"
+                            ],
+                            "description": "scope to session SESSION",
+                            "args": {
+                                "name": "session"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "new",
+                    "description": "Create a window",
+                    "options": [
+                        {
+                            "name": [
+                                "-c",
+                                "--cwd"
+                            ],
+                            "description": "working directory for the terminal",
+                            "args": {
+                                "name": "cwd",
+                                "template": "folders"
+                            }
+                        },
+                        {
+                            "name": "--focus",
+                            "description": "make the new window active"
+                        },
+                        {
+                            "name": "--interactive",
+                            "description": "also read the shell's interactive startup files"
+                        },
+                        {
+                            "name": "--json",
+                            "description": "output the created window as JSON"
+                        },
+                        {
+                            "name": "--keep-open",
+                            "description": "keep the terminal open after its command exits"
+                        },
+                        {
+                            "name": [
+                                "-s",
+                                "--session"
+                            ],
+                            "description": "scope to session SESSION",
+                            "args": {
+                                "name": "session"
+                            }
+                        },
+                        {
+                            "name": "--shell",
+                            "description": "run COMMAND through SHELL's login environment",
+                            "args": {
+                                "name": "shell"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "rename",
+                    "description": "Rename a window",
+                    "options": [
+                        {
+                            "name": [
+                                "-s",
+                                "--session"
+                            ],
+                            "description": "scope to session SESSION",
+                            "args": {
+                                "name": "session"
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "zoom",
+            "description": "Zoom a block to fill its window",
+            "options": [
+                {
+                    "name": [
+                        "-b",
+                        "--block"
+                    ],
+                    "description": "target a `block`",
+                    "args": {
+                        "name": "block"
+                    }
+                },
+                {
+                    "name": "--off",
+                    "description": "disable zoom"
+                },
+                {
+                    "name": "--on",
+                    "description": "enable zoom"
+                },
+                {
+                    "name": [
+                        "-s",
+                        "--session"
+                    ],
+                    "description": "scope to session SESSION",
+                    "args": {
+                        "name": "session"
+                    }
+                },
+                {
+                    "name": [
+                        "-w",
+                        "--window"
+                    ],
+                    "description": "scope to window WINDOW",
+                    "args": {
+                        "name": "window"
+                    }
+                }
+            ]
+        }
+    ],
+    "options": [
+        {
+            "name": "--autostart",
+            "description": "start a missing local server",
+            "isPersistent": true
+        },
+        {
+            "name": [
+                "-C",
+                "--client"
+            ],
+            "description": "act on client `CLIENT`, given as a label or ID",
+            "args": {
+                "name": "client"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "--color",
+            "description": "set color WHEN to auto, always, or never",
+            "args": {
+                "name": "color"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": [
+                "-S",
+                "--server"
+            ],
+            "description": "connect to `SERVER`, a host's label or a server address",
+            "args": {
+                "name": "server"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "--timeout",
+            "description": "limit each connection and nonstreaming request to `duration`",
+            "args": {
+                "name": "timeout"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "increase diagnostic verbosity (repeatable)",
+            "isPersistent": true,
+            "isRepeatable": true
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "help for rex"
+        }
+    ]
+}

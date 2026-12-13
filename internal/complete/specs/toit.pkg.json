@@ -1,0 +1,217 @@
+{
+    "name": "toit.pkg",
+    "description": "The Toit package manager",
+    "subcommands": [
+        {
+            "name": "clean",
+            "description": "Removes unnecessary packages"
+        },
+        {
+            "name": "completion",
+            "description": "Generate the autocompletion script for the specified shell",
+            "subcommands": [
+                {
+                    "name": "bash",
+                    "description": "Generate the autocompletion script for bash",
+                    "options": [
+                        {
+                            "name": "--no-descriptions",
+                            "description": "disable completion descriptions"
+                        }
+                    ]
+                },
+                {
+                    "name": "fish",
+                    "description": "Generate the autocompletion script for fish",
+                    "options": [
+                        {
+                            "name": "--no-descriptions",
+                            "description": "disable completion descriptions"
+                        }
+                    ]
+                },
+                {
+                    "name": "powershell",
+                    "description": "Generate the autocompletion script for powershell",
+                    "options": [
+                        {
+                            "name": "--no-descriptions",
+                            "description": "disable completion descriptions"
+                        }
+                    ]
+                },
+                {
+                    "name": "zsh",
+                    "description": "Generate the autocompletion script for zsh",
+                    "options": [
+                        {
+                            "name": "--no-descriptions",
+                            "description": "disable completion descriptions"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "describe",
+            "description": "Generates a description of the given package",
+            "options": [
+                {
+                    "name": "--allow-local-deps",
+                    "description": "Allow local dependencies and don't report them"
+                },
+                {
+                    "name": "--disallow-local-deps",
+                    "description": "Always disallow local dependencies and report them as error"
+                },
+                {
+                    "name": "--out-dir",
+                    "description": "Output directory of description files",
+                    "args": {
+                        "name": "out-dir",
+                        "template": "folders"
+                    }
+                },
+                {
+                    "name": [
+                        "-v",
+                        "--verbose"
+                    ],
+                    "description": "Show more information"
+                }
+            ]
+        },
+        {
+            "name": "help",
+            "description": "Help about any command"
+        },
+        {
+            "name": "init",
+            "description": "Creates a new package and lock file in the current directory"
+        },
+        {
+            "name": [
+                "install",
+                "download",
+                "fetch"
+            ],
+            "description": "Installs a package in the current project, or downloads all dependencies",
+            "options": [
+                {
+                    "name": "--local",
+                    "description": "Treat package argument as local path"
+                },
+                {
+                    "name": "--name",
+                    "description": "The name used for the 'import' clause",
+                    "args": {
+                        "name": "name"
+                    }
+                },
+                {
+                    "name": "--recompute",
+                    "description": "Recompute dependencies"
+                }
+            ]
+        },
+        {
+            "name": "list",
+            "description": "Lists all available packages",
+            "options": [
+                {
+                    "name": [
+                        "-o",
+                        "--output"
+                    ],
+                    "description": "Defines the output format (valid: 'list', 'json')",
+                    "args": {
+                        "name": "output"
+                    }
+                },
+                {
+                    "name": [
+                        "-v",
+                        "--verbose"
+                    ],
+                    "description": "Show more information"
+                }
+            ]
+        },
+        {
+            "name": "registry",
+            "description": "Manages registries",
+            "subcommands": [
+                {
+                    "name": "add",
+                    "description": "Adds a registry",
+                    "options": [
+                        {
+                            "name": "--local",
+                            "description": "Registry is local"
+                        }
+                    ]
+                },
+                {
+                    "name": "list",
+                    "description": "List registries"
+                },
+                {
+                    "name": "remove",
+                    "description": "Removes a registry"
+                },
+                {
+                    "name": "sync",
+                    "description": "Synchronizes all registries"
+                }
+            ]
+        },
+        {
+            "name": "search",
+            "description": "Searches for the given name in all packages",
+            "options": [
+                {
+                    "name": [
+                        "-v",
+                        "--verbose"
+                    ],
+                    "description": "Show more information"
+                }
+            ]
+        },
+        {
+            "name": "sync",
+            "description": "Synchronizes all registries"
+        },
+        {
+            "name": "uninstall",
+            "description": "Uninstalls the package with the given name"
+        },
+        {
+            "name": "update",
+            "description": "Updates all packages to their newest versions"
+        },
+        {
+            "name": "version",
+            "description": "Prints the version of the package manager",
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "help for version"
+                }
+            ]
+        }
+    ],
+    "options": [
+        {
+            "name": "--project-root",
+            "description": "Specify the project root",
+            "args": {
+                "name": "project-root"
+            },
+            "isPersistent": true
+        }
+    ]
+}

@@ -1,0 +1,10 @@
+{
+    "name": "git-alias",
+    "description": "Define, search and show aliases",
+    "options": [
+        {
+            "name": "--help",
+            "description": "show help"
+        }
+    ]
+}

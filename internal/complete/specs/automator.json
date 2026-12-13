@@ -1,0 +1,24 @@
+{
+    "name": "automator",
+    "description": "run Automator workflow",
+    "options": [
+        {
+            "name": "-D",
+            "description": "Set variable name=value",
+            "args": {
+                "name": "D"
+            }
+        },
+        {
+            "name": "-i",
+            "description": "Set input as the input to workflow",
+            "args": {
+                "name": "i"
+            }
+        },
+        {
+            "name": "-v",
+            "description": "Verbose mode"
+        }
+    ]
+}

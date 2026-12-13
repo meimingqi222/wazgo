@@ -1,0 +1,101 @@
+{
+    "name": "go-tool-asm",
+    "description": "go assembler",
+    "options": [
+        {
+            "name": "-D",
+            "description": "predefined symbol with optional simple value -D=identifier=value",
+            "args": {
+                "name": "D"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "-I",
+            "description": "include directory",
+            "args": {
+                "name": "I",
+                "template": "folders"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "-S",
+            "description": "print assembly and machine code"
+        },
+        {
+            "name": "-V",
+            "description": "print version and exit"
+        },
+        {
+            "name": "-d",
+            "description": "enable debugging settings; try -d help",
+            "args": {
+                "name": "d"
+            }
+        },
+        {
+            "name": "-debug",
+            "description": "dump instructions as they are parsed"
+        },
+        {
+            "name": "-dynlink",
+            "description": "support references to Go symbols defined in other shared libraries"
+        },
+        {
+            "name": "-e",
+            "description": "no limit on number of errors reported"
+        },
+        {
+            "name": "-gensymabis",
+            "description": "write symbol ABI information to output file, don't assemble"
+        },
+        {
+            "name": "-linkshared",
+            "description": "generate code that will be linked against Go shared libraries"
+        },
+        {
+            "name": "-o",
+            "description": "output file",
+            "args": {
+                "name": "o",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-p",
+            "description": "set expected package import to path",
+            "args": {
+                "name": "p",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-shared",
+            "description": "generate code that can be linked into a shared library"
+        },
+        {
+            "name": "-spectre",
+            "description": "enable spectre mitigations in list",
+            "args": {
+                "name": "spectre"
+            }
+        },
+        {
+            "name": "-std",
+            "description": "building standard library"
+        },
+        {
+            "name": "-trimpath",
+            "description": "remove prefix from recorded source file paths",
+            "args": {
+                "name": "trimpath",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-v",
+            "description": "print debug output"
+        }
+    ]
+}

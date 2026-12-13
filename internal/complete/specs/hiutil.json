@@ -1,0 +1,120 @@
+{
+    "name": "hiutil",
+    "description": "help indexer utility",
+    "options": [
+        {
+            "name": "-1",
+            "description": "Index one file at a time"
+        },
+        {
+            "name": "-A",
+            "description": "List anchors"
+        },
+        {
+            "name": "-C",
+            "description": "Create"
+        },
+        {
+            "name": "-D",
+            "description": "List anchor dictionary"
+        },
+        {
+            "name": "-E",
+            "description": "List index versions"
+        },
+        {
+            "name": "-F",
+            "description": "List files"
+        },
+        {
+            "name": "-H",
+            "description": "Help"
+        },
+        {
+            "name": "-I",
+            "description": "Index format"
+        },
+        {
+            "name": "-M",
+            "description": "List min term length"
+        },
+        {
+            "name": "-P",
+            "description": "Purge caches"
+        },
+        {
+            "name": "-S",
+            "description": "List stopwords"
+        },
+        {
+            "name": "-T",
+            "description": "List terms"
+        },
+        {
+            "name": "-V",
+            "description": "Version"
+        },
+        {
+            "name": "-a",
+            "description": "Anchors"
+        },
+        {
+            "name": "-e",
+            "description": "Exclude pattern",
+            "args": {
+                "name": "e"
+            }
+        },
+        {
+            "name": "-f",
+            "description": "File",
+            "args": {
+                "name": "f",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-g",
+            "description": "Generate summaries"
+        },
+        {
+            "name": "-i",
+            "description": "Include pattern",
+            "args": {
+                "name": "i"
+            }
+        },
+        {
+            "name": "-l",
+            "description": "Locale",
+            "args": {
+                "name": "l"
+            }
+        },
+        {
+            "name": "-m",
+            "description": "Min term length",
+            "args": {
+                "name": "m"
+            }
+        },
+        {
+            "name": "-r",
+            "description": "Remote URL",
+            "args": {
+                "name": "r"
+            }
+        },
+        {
+            "name": "-s",
+            "description": "Stopwords",
+            "args": {
+                "name": "s"
+            }
+        },
+        {
+            "name": "-v",
+            "description": "Verbose"
+        }
+    ]
+}

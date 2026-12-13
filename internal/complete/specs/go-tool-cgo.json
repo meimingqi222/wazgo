@@ -1,0 +1,125 @@
+{
+    "name": "go-tool-cgo",
+    "description": "Cgo enables the creation of Go packages that call C code",
+    "options": [
+        {
+            "name": "-V",
+            "description": "print version and exit"
+        },
+        {
+            "name": "-debug-define",
+            "description": "print relevant #defines"
+        },
+        {
+            "name": "-debug-gcc",
+            "description": "print gcc invocations"
+        },
+        {
+            "name": "-dynimport",
+            "description": "if non-empty, print dynamic import data for that file",
+            "args": {
+                "name": "dynimport",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-dynlinker",
+            "description": "record dynamic linker information in -dynimport mode"
+        },
+        {
+            "name": "-dynout",
+            "description": "write -dynimport output to this file",
+            "args": {
+                "name": "dynout",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-dynpackage",
+            "description": "set Go package for -dynimport output (default \"main\")",
+            "args": {
+                "name": "dynpackage"
+            }
+        },
+        {
+            "name": "-exportheader",
+            "description": "where to write export header if any exported functions",
+            "args": {
+                "name": "exportheader"
+            }
+        },
+        {
+            "name": "-gccgo",
+            "description": "generate files for use with gccgo"
+        },
+        {
+            "name": "-gccgo_define_cgoincomplete",
+            "description": "define cgo.Incomplete for older gccgo/GoLLVM"
+        },
+        {
+            "name": "-gccgopkgpath",
+            "description": "-fgo-pkgpath option used with gccgo",
+            "args": {
+                "name": "gccgopkgpath"
+            }
+        },
+        {
+            "name": "-gccgoprefix",
+            "description": "-fgo-prefix option used with gccgo",
+            "args": {
+                "name": "gccgoprefix"
+            }
+        },
+        {
+            "name": "-godefs",
+            "description": "for bootstrap: write Go definitions for C file to standard output"
+        },
+        {
+            "name": "-import_runtime_cgo",
+            "description": "import runtime/cgo in generated code (default true)"
+        },
+        {
+            "name": "-import_syscall",
+            "description": "import syscall in generated code (default true)"
+        },
+        {
+            "name": "-importpath",
+            "description": "import path of package being built (for comments in generated files)",
+            "args": {
+                "name": "importpath",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-ldflags",
+            "description": "flags to pass to C linker",
+            "args": {
+                "name": "ldflags"
+            }
+        },
+        {
+            "name": "-objdir",
+            "description": "object directory",
+            "args": {
+                "name": "objdir",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "-srcdir",
+            "description": "source directory",
+            "args": {
+                "name": "srcdir",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "-trimpath",
+            "description": "applies supplied rewrites or trims prefixes to recorded source file paths",
+            "args": {
+                "name": "trimpath",
+                "template": "filepaths"
+            }
+        }
+    ]
+}

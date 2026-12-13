@@ -1,0 +1,213 @@
+{
+    "name": "grype",
+    "description": "A vulnerability scanner for container images, filesystems, and SBOMs",
+    "subcommands": [
+        {
+            "name": "completion",
+            "description": "Generate a shell completion for Grype (listing local docker images)"
+        },
+        {
+            "name": "db",
+            "description": "vulnerability database operations",
+            "subcommands": [
+                {
+                    "name": "check",
+                    "description": "check to see if there is a database update available"
+                },
+                {
+                    "name": "delete",
+                    "description": "delete the vulnerability database"
+                },
+                {
+                    "name": "diff",
+                    "description": "diff two DBs and display the result",
+                    "options": [
+                        {
+                            "name": [
+                                "-d",
+                                "--delete"
+                            ],
+                            "description": "delete downloaded databases after diff occurs"
+                        },
+                        {
+                            "name": [
+                                "-o",
+                                "--output"
+                            ],
+                            "description": "format to display results",
+                            "args": {
+                                "name": "output"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "import",
+                    "description": "import a vulnerability database archive"
+                },
+                {
+                    "name": "list",
+                    "description": "list all DBs available according to the listing URL",
+                    "options": [
+                        {
+                            "name": [
+                                "-o",
+                                "--output"
+                            ],
+                            "description": "format to display results",
+                            "args": {
+                                "name": "output"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "status",
+                    "description": "display database status"
+                },
+                {
+                    "name": "update",
+                    "description": "download the latest vulnerability database"
+                }
+            ]
+        },
+        {
+            "name": "version",
+            "description": "show the version",
+            "options": [
+                {
+                    "name": [
+                        "-o",
+                        "--output"
+                    ],
+                    "description": "format to display results",
+                    "args": {
+                        "name": "output"
+                    }
+                }
+            ]
+        }
+    ],
+    "options": [
+        {
+            "name": [
+                "-c",
+                "--config"
+            ],
+            "description": "application config file",
+            "args": {
+                "name": "config",
+                "template": "filepaths"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": [
+                "-q",
+                "--quiet"
+            ],
+            "description": "suppress all logging output",
+            "isPersistent": true
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "increase verbosity",
+            "isPersistent": true,
+            "isRepeatable": true
+        },
+        {
+            "name": "--add-cpes-if-none",
+            "description": "generate CPEs for packages with no CPE data"
+        },
+        {
+            "name": "--by-cve",
+            "description": "orient results by CVE instead of the original vulnerability ID when possible"
+        },
+        {
+            "name": "--distro",
+            "description": "distro to match against in the format: <distro>:<version>",
+            "args": {
+                "name": "distro"
+            }
+        },
+        {
+            "name": "--exclude",
+            "description": "exclude paths from being scanned using a glob expression",
+            "args": {
+                "name": "exclude"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": [
+                "-f",
+                "--fail-on"
+            ],
+            "description": "set the return code to 1 if a vulnerability is found with a severity >= the given severity",
+            "args": {
+                "name": "fail-on"
+            }
+        },
+        {
+            "name": "--file",
+            "description": "file to write the report output to (default is STDOUT)",
+            "args": {
+                "name": "file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--only-fixed",
+            "description": "ignore matches for vulnerabilities that are not fixed"
+        },
+        {
+            "name": "--only-notfixed",
+            "description": "ignore matches for vulnerabilities that are fixed"
+        },
+        {
+            "name": [
+                "-o",
+                "--output"
+            ],
+            "description": "report output formatter",
+            "args": {
+                "name": "output"
+            }
+        },
+        {
+            "name": "--platform",
+            "description": "an optional platform specifier for container image sources (e.g. 'linux/arm64', 'linux/arm64/v8', 'arm64', 'linux')",
+            "args": {
+                "name": "platform"
+            }
+        },
+        {
+            "name": [
+                "-s",
+                "--scope"
+            ],
+            "description": "selection of layers to analyze",
+            "args": {
+                "name": "scope"
+            }
+        },
+        {
+            "name": "--show-suppressed",
+            "description": "show suppressed/ignored vulnerabilities in the output (only supported with table output format)"
+        },
+        {
+            "name": [
+                "-t",
+                "--template"
+            ],
+            "description": "specify the path to a Go template file (requires 'template' output to be selected)",
+            "args": {
+                "name": "template",
+                "template": "filepaths"
+            }
+        }
+    ]
+}

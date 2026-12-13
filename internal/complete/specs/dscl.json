@@ -1,0 +1,49 @@
+{
+    "name": "dscl",
+    "description": "directory service command line utility",
+    "options": [
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Display usage information"
+        },
+        {
+            "name": [
+                "-i",
+                "--interactive"
+            ],
+            "description": "Interactive mode"
+        },
+        {
+            "name": [
+                "-p",
+                "--plist"
+            ],
+            "description": "Output in plist format"
+        },
+        {
+            "name": [
+                "-q",
+                "--quiet"
+            ],
+            "description": "Quiet mode"
+        },
+        {
+            "name": "--raw",
+            "description": "Print raw data"
+        },
+        {
+            "name": "--url",
+            "description": "Print data as URL-encoded strings"
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "Verbose mode"
+        }
+    ]
+}

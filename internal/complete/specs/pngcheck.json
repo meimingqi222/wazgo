@@ -1,0 +1,43 @@
+{
+    "name": "pngcheck",
+    "description": "Test PNG, JNG or MNG image files for corruption",
+    "options": [
+        {
+            "name": "-7",
+            "description": "print contents of tEXt chunks, escape chars >=128 (for 7-bit terminals)"
+        },
+        {
+            "name": "-c",
+            "description": "colorize output (for ANSI terminals)"
+        },
+        {
+            "name": "-p",
+            "description": "print contents of PLTE, tRNS, hIST, sPLT and PPLT (can be used with -q)"
+        },
+        {
+            "name": "-q",
+            "description": "test quietly (output only errors)"
+        },
+        {
+            "name": "-s",
+            "description": "search for PNGs within another file"
+        },
+        {
+            "name": "-t",
+            "description": "print contents of tEXt chunks (can be used with -q)"
+        },
+        {
+            "name": "-v",
+            "description": "test verbosely (print most chunk data)",
+            "isRepeatable": true
+        },
+        {
+            "name": "-w",
+            "description": "suppress windowBits test (a more-stringent compression check)"
+        },
+        {
+            "name": "-x",
+            "description": "search for PNGs within another file and extract them when found"
+        }
+    ]
+}

@@ -1,0 +1,180 @@
+{
+    "name": "watchexec",
+    "description": "Execute commands when watched files change",
+    "options": [
+        {
+            "name": "--changes-only",
+            "description": "Only print path change information. Overridden by --verbose"
+        },
+        {
+            "name": [
+                "-c",
+                "--clear"
+            ],
+            "description": "Clear screen before executing command"
+        },
+        {
+            "name": [
+                "-d",
+                "--debounce"
+            ],
+            "description": "Set the timeout between detected change and command execution, defaults to 100ms",
+            "args": {
+                "name": "debounce"
+            }
+        },
+        {
+            "name": [
+                "-e",
+                "--exts"
+            ],
+            "description": "Comma-separated list of file extensions to watch",
+            "args": {
+                "name": "exts",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-f",
+                "--filter"
+            ],
+            "description": "Ignore all modifications except those matching the pattern",
+            "args": {
+                "name": "filter"
+            }
+        },
+        {
+            "name": "--force-poll",
+            "description": "Force polling mode (interval in milliseconds)",
+            "args": {
+                "name": "force-poll"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Prints help information"
+        },
+        {
+            "name": [
+                "-i",
+                "--ignore"
+            ],
+            "description": "Ignore modifications to paths matching the pattern",
+            "args": {
+                "name": "ignore"
+            }
+        },
+        {
+            "name": "--no-default-ignore",
+            "description": "Skip auto-ignoring of commonly ignored globs"
+        },
+        {
+            "name": "--no-environment",
+            "description": "Do not set WATCHEXEC_*_PATH environment variables for the command"
+        },
+        {
+            "name": "--no-ignore",
+            "description": "Skip auto-loading of ignore files (.gitignore, .ignore, etc.) for filtering"
+        },
+        {
+            "name": "--no-meta",
+            "description": "Ignore metadata changes"
+        },
+        {
+            "name": "--no-process-group",
+            "description": "Do not use a process group when running the command"
+        },
+        {
+            "name": [
+                "-n",
+                "--no-shell"
+            ],
+            "description": "Do not wrap command in a shell. Deprecated: use --shell=none instead."
+        },
+        {
+            "name": "--no-vcs-ignore",
+            "description": "Skip auto-loading of .gitignore files for filtering"
+        },
+        {
+            "name": [
+                "-N",
+                "--notify"
+            ],
+            "description": "Send a desktop notification when watchexec notices a change"
+        },
+        {
+            "name": "--on-busy-update",
+            "description": "Select the behaviour to use when receiving events while the command is running.",
+            "args": {
+                "name": "on-busy-update"
+            }
+        },
+        {
+            "name": [
+                "-p",
+                "--postpone"
+            ],
+            "description": "Wait until first change to execute command"
+        },
+        {
+            "name": [
+                "-r",
+                "--restart"
+            ],
+            "description": "Restart the process if it's still running."
+        },
+        {
+            "name": "--shell",
+            "description": "Use a different shell, or `none`. E.g. --shell=bash",
+            "args": {
+                "name": "shell"
+            }
+        },
+        {
+            "name": [
+                "-s",
+                "--signal"
+            ],
+            "description": "Send signal to process upon changes, e.g. SIGHUP",
+            "args": {
+                "name": "signal"
+            }
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "Print debugging messages to stderr"
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "Prints version information"
+        },
+        {
+            "name": [
+                "-w",
+                "--watch"
+            ],
+            "description": "Watch a specific file or directory",
+            "args": {
+                "name": "watch",
+                "template": "folders"
+            }
+        },
+        {
+            "name": [
+                "-W",
+                "--watch-when-idle"
+            ],
+            "description": "Deprecated alias for --on-busy-update=do-nothing, which will become the"
+        }
+    ]
+}

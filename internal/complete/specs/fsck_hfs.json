@@ -1,0 +1,54 @@
+{
+    "name": "fsck_hfs",
+    "description": "HFS+ filesystem consistency check",
+    "options": [
+        {
+            "name": "-E",
+            "description": "E flag"
+        },
+        {
+            "name": "-S",
+            "description": "Snapshot"
+        },
+        {
+            "name": "-d",
+            "description": "Debug output"
+        },
+        {
+            "name": "-f",
+            "description": "Force"
+        },
+        {
+            "name": "-g",
+            "description": "G flag"
+        },
+        {
+            "name": "-l",
+            "description": "Live filesystem"
+        },
+        {
+            "name": "-n",
+            "description": "Assume no to all questions"
+        },
+        {
+            "name": "-p",
+            "description": "Preen mode (automatic repair)"
+        },
+        {
+            "name": "-q",
+            "description": "Quiet mode"
+        },
+        {
+            "name": "-r",
+            "description": "Rebuild catalog B-tree"
+        },
+        {
+            "name": "-x",
+            "description": "Extended mode"
+        },
+        {
+            "name": "-y",
+            "description": "Assume yes to all questions"
+        }
+    ]
+}

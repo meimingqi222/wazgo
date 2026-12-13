@@ -1,0 +1,22 @@
+{
+    "name": "iperf3-darwin",
+    "description": "perform network throughput tests",
+    "options": [
+        {
+            "name": "-c",
+            "description": "Run in client mode"
+        },
+        {
+            "name": "-h",
+            "description": "Help"
+        },
+        {
+            "name": "-s",
+            "description": "Run in server mode"
+        },
+        {
+            "name": "-v",
+            "description": "Version"
+        }
+    ]
+}

@@ -1,0 +1,167 @@
+{
+    "name": "route",
+    "description": "Routing table management",
+    "subcommands": [
+        {
+            "name": "add",
+            "description": "Add a route",
+            "options": [
+                {
+                    "name": "--blackhole",
+                    "description": "Install a blackhole route"
+                },
+                {
+                    "name": "--cloning",
+                    "description": "Enable cloning of new routes"
+                },
+                {
+                    "name": "--host",
+                    "description": "Destination is a host"
+                },
+                {
+                    "name": "--ifscope",
+                    "description": "Bind to the specified interface",
+                    "args": {
+                        "name": "ifscope"
+                    }
+                },
+                {
+                    "name": "--interface",
+                    "description": "Destination is directly reachable via an interface"
+                },
+                {
+                    "name": "--net",
+                    "description": "Destination is a network"
+                },
+                {
+                    "name": "--netmask",
+                    "description": "Specify the network mask",
+                    "args": {
+                        "name": "netmask"
+                    }
+                },
+                {
+                    "name": "--prefixlen",
+                    "description": "Specify the prefix length (IPv6)",
+                    "args": {
+                        "name": "prefixlen"
+                    }
+                },
+                {
+                    "name": "--reject",
+                    "description": "Install a rejecting route"
+                }
+            ]
+        },
+        {
+            "name": "change",
+            "description": "Change aspects of a route",
+            "options": [
+                {
+                    "name": "--host",
+                    "description": "Destination is a host"
+                },
+                {
+                    "name": "--ifscope",
+                    "description": "Bind to the specified interface",
+                    "args": {
+                        "name": "ifscope"
+                    }
+                },
+                {
+                    "name": "--net",
+                    "description": "Destination is a network"
+                },
+                {
+                    "name": "--netmask",
+                    "description": "Specify the network mask",
+                    "args": {
+                        "name": "netmask"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "delete",
+            "description": "Delete a route",
+            "options": [
+                {
+                    "name": "--host",
+                    "description": "Destination is a host"
+                },
+                {
+                    "name": "--ifscope",
+                    "description": "Bind to the specified interface",
+                    "args": {
+                        "name": "ifscope"
+                    }
+                },
+                {
+                    "name": "--net",
+                    "description": "Destination is a network"
+                },
+                {
+                    "name": "--netmask",
+                    "description": "Specify the network mask",
+                    "args": {
+                        "name": "netmask"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "flush",
+            "description": "Remove all routes",
+            "options": [
+                {
+                    "name": "--inet",
+                    "description": "Flush IPv4 routes only"
+                },
+                {
+                    "name": "--inet6",
+                    "description": "Flush IPv6 routes only"
+                }
+            ]
+        },
+        {
+            "name": "get",
+            "description": "Look up and display the route for a destination",
+            "options": [
+                {
+                    "name": "--host",
+                    "description": "Destination is a host"
+                },
+                {
+                    "name": "--net",
+                    "description": "Destination is a network"
+                }
+            ]
+        },
+        {
+            "name": "monitor",
+            "description": "Continuously report changes to the routing information base"
+        }
+    ],
+    "options": [
+        {
+            "name": "-d",
+            "description": "Debug mode"
+        },
+        {
+            "name": "-n",
+            "description": "Do not resolve host names"
+        },
+        {
+            "name": "-q",
+            "description": "Quiet mode"
+        },
+        {
+            "name": "-t",
+            "description": "Test mode (do not modify routing table)"
+        },
+        {
+            "name": "-v",
+            "description": "Verbose mode"
+        }
+    ]
+}

@@ -1,0 +1,59 @@
+{
+    "name": "cargo-rm",
+    "description": "Remove a dependency from a Cargo.toml manifest file",
+    "options": [
+        {
+            "name": [
+                "-B",
+                "--build"
+            ],
+            "description": "Remove crate as build dependency"
+        },
+        {
+            "name": [
+                "-D",
+                "--dev"
+            ],
+            "description": "Remove crate as development dependency"
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Prints help information"
+        },
+        {
+            "name": "--manifest-path",
+            "description": "Path to the manifest to remove a dependency from",
+            "args": {
+                "name": "manifest-path",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-p",
+                "--package"
+            ],
+            "description": "Package id of the crate to remove this dependency from",
+            "args": {
+                "name": "package"
+            }
+        },
+        {
+            "name": [
+                "-q",
+                "--quiet"
+            ],
+            "description": "Do not print any output in case of success"
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "Prints version information"
+        }
+    ]
+}

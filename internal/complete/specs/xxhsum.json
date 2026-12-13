@@ -1,0 +1,87 @@
+{
+    "name": "xxhsum",
+    "description": "Create or verify checksums using fast non-cryptographic algorithm xxHash",
+    "options": [
+        {
+            "name": "-H",
+            "description": "select an xxhash algorithm",
+            "args": {
+                "name": "H"
+            }
+        },
+        {
+            "name": "-b",
+            "description": "bench only algorithm variant X",
+            "args": {
+                "name": "b"
+            }
+        },
+        {
+            "name": "--binary",
+            "description": "read in binary mode"
+        },
+        {
+            "name": [
+                "-c",
+                "--check"
+            ],
+            "description": "read xxHash checksum from [files] and check them"
+        },
+        {
+            "name": "--filelist",
+            "description": "generate hashes for files listed in [files]"
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "display a long help page about advanced options"
+        },
+        {
+            "name": "-i",
+            "description": "number of times to run the benchmark (default: 3)",
+            "args": {
+                "name": "i"
+            }
+        },
+        {
+            "name": "--ignore-missing",
+            "description": "don't fail or report status for missing files"
+        },
+        {
+            "name": "--little-endian",
+            "description": "checksum values use little endian convention (default: big endian)"
+        },
+        {
+            "name": [
+                "-q",
+                "--quiet"
+            ],
+            "description": "don't display version header in benchmark mode"
+        },
+        {
+            "name": "--status",
+            "description": "don't output anything, status code shows success"
+        },
+        {
+            "name": "--strict",
+            "description": "exit non-zero for improperly formatted lines in [files]"
+        },
+        {
+            "name": "--tag",
+            "description": "produce BSD-style checksum lines"
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "display version information"
+        },
+        {
+            "name": "--warn",
+            "description": "warn about improperly formatted lines in [files]"
+        }
+    ]
+}

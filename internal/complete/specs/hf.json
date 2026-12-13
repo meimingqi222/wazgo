@@ -1,0 +1,311 @@
+{
+    "name": "hf",
+    "description": "Hugging Face CLI",
+    "subcommands": [
+        {
+            "name": "cache",
+            "description": "Manage local cache directory",
+            "subcommands": [
+                {
+                    "name": [
+                        "list",
+                        "ls"
+                    ],
+                    "description": "List cached repositories or revisions",
+                    "options": [
+                        {
+                            "name": "--cache-dir",
+                            "description": "Cache directory to scan",
+                            "args": {
+                                "name": "cache-dir",
+                                "template": "folders"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-f",
+                                "--filter"
+                            ],
+                            "description": "Filter entries (e.g. size>1GB, type=model, accessed>7d)",
+                            "args": {
+                                "name": "filter"
+                            },
+                            "isRepeatable": true
+                        },
+                        {
+                            "name": "--format",
+                            "description": "Output format",
+                            "args": {
+                                "name": "format"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Show help"
+                        },
+                        {
+                            "name": "--json",
+                            "description": "JSON output"
+                        },
+                        {
+                            "name": "--limit",
+                            "description": "Limit the number of results",
+                            "args": {
+                                "name": "limit"
+                            }
+                        },
+                        {
+                            "name": "--no-revisions",
+                            "description": "Aggregate by repository (default)"
+                        },
+                        {
+                            "name": "--no-show-warnings",
+                            "description": "Hide cache warnings (default)"
+                        },
+                        {
+                            "name": "--no-truncate",
+                            "description": "Do not truncate values in human tables"
+                        },
+                        {
+                            "name": [
+                                "-q",
+                                "--quiet"
+                            ],
+                            "description": "Quiet output"
+                        },
+                        {
+                            "name": "--revisions",
+                            "description": "Include revisions instead of aggregated repositories"
+                        },
+                        {
+                            "name": "--show-warnings",
+                            "description": "Show warnings about cache inconsistencies"
+                        },
+                        {
+                            "name": "--sort",
+                            "description": "Sort entries by key",
+                            "args": {
+                                "name": "sort"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "prune",
+                    "description": "Remove detached revisions and incomplete downloads from the cache",
+                    "options": [
+                        {
+                            "name": "--cache-dir",
+                            "description": "Cache directory to scan",
+                            "args": {
+                                "name": "cache-dir",
+                                "template": "folders"
+                            }
+                        },
+                        {
+                            "name": "--dry-run",
+                            "description": "Preview deletions without removing anything"
+                        },
+                        {
+                            "name": "--format",
+                            "description": "Output format",
+                            "args": {
+                                "name": "format"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Show help"
+                        },
+                        {
+                            "name": "--json",
+                            "description": "JSON output"
+                        },
+                        {
+                            "name": "--no-dry-run",
+                            "description": "Delete for real (default)"
+                        },
+                        {
+                            "name": "--no-truncate",
+                            "description": "Do not truncate values in human tables"
+                        },
+                        {
+                            "name": [
+                                "-q",
+                                "--quiet"
+                            ],
+                            "description": "Quiet output"
+                        },
+                        {
+                            "name": [
+                                "-y",
+                                "--yes"
+                            ],
+                            "description": "Skip confirmation prompt"
+                        }
+                    ]
+                },
+                {
+                    "name": "rm",
+                    "description": "Remove cached repositories, revisions or files",
+                    "options": [
+                        {
+                            "name": "--cache-dir",
+                            "description": "Cache directory to scan",
+                            "args": {
+                                "name": "cache-dir",
+                                "template": "folders"
+                            }
+                        },
+                        {
+                            "name": "--dry-run",
+                            "description": "Preview deletions without removing anything"
+                        },
+                        {
+                            "name": "--format",
+                            "description": "Output format",
+                            "args": {
+                                "name": "format"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Show help"
+                        },
+                        {
+                            "name": "--json",
+                            "description": "JSON output"
+                        },
+                        {
+                            "name": "--no-dry-run",
+                            "description": "Delete for real (default)"
+                        },
+                        {
+                            "name": "--no-truncate",
+                            "description": "Do not truncate values in human tables"
+                        },
+                        {
+                            "name": [
+                                "-q",
+                                "--quiet"
+                            ],
+                            "description": "Quiet output"
+                        },
+                        {
+                            "name": [
+                                "-y",
+                                "--yes"
+                            ],
+                            "description": "Skip confirmation prompt"
+                        }
+                    ]
+                },
+                {
+                    "name": "verify",
+                    "description": "Verify checksums for a single repo revision from cache or a local directory",
+                    "options": [
+                        {
+                            "name": "--cache-dir",
+                            "description": "Cache directory to use when verifying files from cache",
+                            "args": {
+                                "name": "cache-dir",
+                                "template": "folders"
+                            }
+                        },
+                        {
+                            "name": "--fail-on-extra-files",
+                            "description": "Fail if some files exist locally but are not present on the remote revision"
+                        },
+                        {
+                            "name": "--fail-on-missing-files",
+                            "description": "Fail if some files exist on the remote but are missing locally"
+                        },
+                        {
+                            "name": "--format",
+                            "description": "Output format",
+                            "args": {
+                                "name": "format"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Show help"
+                        },
+                        {
+                            "name": "--json",
+                            "description": "JSON output"
+                        },
+                        {
+                            "name": "--local-dir",
+                            "description": "Verify files under this directory instead of the cache",
+                            "args": {
+                                "name": "local-dir",
+                                "template": "folders"
+                            }
+                        },
+                        {
+                            "name": "--no-truncate",
+                            "description": "Do not truncate values in human tables"
+                        },
+                        {
+                            "name": [
+                                "-q",
+                                "--quiet"
+                            ],
+                            "description": "Quiet output"
+                        },
+                        {
+                            "name": "--repo-type",
+                            "description": "The type of repository",
+                            "args": {
+                                "name": "repo-type"
+                            }
+                        },
+                        {
+                            "name": "--revision",
+                            "description": "Git revision id (branch, tag or commit hash)",
+                            "args": {
+                                "name": "revision"
+                            }
+                        },
+                        {
+                            "name": "--token",
+                            "description": "A User Access Token",
+                            "args": {
+                                "name": "token"
+                            }
+                        },
+                        {
+                            "name": "--type",
+                            "description": "The type of repository",
+                            "args": {
+                                "name": "type"
+                            }
+                        }
+                    ]
+                }
+            ],
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Show help"
+                }
+            ]
+        }
+    ]
+}

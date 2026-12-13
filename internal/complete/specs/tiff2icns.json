@@ -1,0 +1,10 @@
+{
+    "name": "tiff2icns",
+    "description": "converts TIFF to icns format",
+    "options": [
+        {
+            "name": "--noLarge",
+            "description": "Do not create a large 32x32 icon"
+        }
+    ]
+}

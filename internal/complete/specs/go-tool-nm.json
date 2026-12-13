@@ -1,0 +1,25 @@
+{
+    "name": "go-tool-nm",
+    "description": "Nm lists the symbols defined or used by an object file, archive, or executabl",
+    "options": [
+        {
+            "name": "-n",
+            "description": "an alias for -sort address (numeric)"
+        },
+        {
+            "name": "-size",
+            "description": "print symbol size in decimal between address and type"
+        },
+        {
+            "name": "-sort",
+            "description": "sort output in the given order (default name)",
+            "args": {
+                "name": "sort"
+            }
+        },
+        {
+            "name": "-type",
+            "description": "print symbol type after name"
+        }
+    ]
+}

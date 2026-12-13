@@ -1,0 +1,41 @@
+{
+    "name": "lldb",
+    "description": "LLVM debugger",
+    "options": [
+        {
+            "name": [
+                "-o",
+                "--command"
+            ],
+            "description": "Execute a debugger command",
+            "args": {
+                "name": "command"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Display usage information"
+        },
+        {
+            "name": [
+                "-s",
+                "--source"
+            ],
+            "description": "Execute commands from a file",
+            "args": {
+                "name": "source",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-v",
+                "--version"
+            ],
+            "description": "Print version"
+        }
+    ]
+}

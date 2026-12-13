@@ -1,0 +1,39 @@
+{
+    "name": "kswitch",
+    "description": "switch Kerberos principal cache",
+    "options": [
+        {
+            "name": "-c",
+            "description": "Cache name",
+            "args": {
+                "name": "c"
+            }
+        },
+        {
+            "name": "--help",
+            "description": "Help"
+        },
+        {
+            "name": "-i",
+            "description": "Interactive"
+        },
+        {
+            "name": "-p",
+            "description": "Principal",
+            "args": {
+                "name": "p"
+            }
+        },
+        {
+            "name": "-t",
+            "description": "Type",
+            "args": {
+                "name": "t"
+            }
+        },
+        {
+            "name": "--version",
+            "description": "Version"
+        }
+    ]
+}

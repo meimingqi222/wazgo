@@ -1,0 +1,89 @@
+{
+    "name": "elvish",
+    "description": "expressive programming language and a versatile interactive shell",
+    "options": [
+        {
+            "name": "-buildinfo",
+            "description": "Output information about the Elvish build and quit"
+        },
+        {
+            "name": "-c",
+            "description": "Treat the first argument as code to execute"
+        },
+        {
+            "name": "-compileonly",
+            "description": "Parse and compile Elvish code without executing it"
+        },
+        {
+            "name": "-daemon",
+            "description": "[internal flag] Run the storage daemon instead of an Elvish shell"
+        },
+        {
+            "name": "-db",
+            "description": "[internal flag] Path to the database file",
+            "args": {
+                "name": "db",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-deprecation-level",
+            "description": "Show warnings for all features deprecated as of version 0.X (default 21)",
+            "args": {
+                "name": "deprecation-level"
+            }
+        },
+        {
+            "name": "-help",
+            "description": "Show usage help and quit"
+        },
+        {
+            "name": "-i",
+            "description": "A no-op flag, introduced for compatibility"
+        },
+        {
+            "name": "-json",
+            "description": "Show the output from -buildinfo, -compileonly or -version in JSON"
+        },
+        {
+            "name": "-l",
+            "description": "A no-op flag, introduced for compatibility"
+        },
+        {
+            "name": "-log",
+            "description": "Path to a file to write debug logs",
+            "args": {
+                "name": "log",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-lsp",
+            "description": "Run the builtin language server"
+        },
+        {
+            "name": "-norc",
+            "description": "Don't read the RC file when running interactively"
+        },
+        {
+            "name": "-rc",
+            "description": "Path to the RC file when running interactively",
+            "args": {
+                "name": "rc",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-sock",
+            "description": "[internal flag] Path to the daemon's Unix socket",
+            "args": {
+                "name": "sock",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-version",
+            "description": "Output the Elvish version and quit"
+        }
+    ]
+}

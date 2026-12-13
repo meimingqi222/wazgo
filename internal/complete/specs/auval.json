@@ -1,0 +1,52 @@
+{
+    "name": "auval",
+    "description": "AudioUnit validation",
+    "options": [
+        {
+            "name": "--32",
+            "description": "Run in 32 bit mode"
+        },
+        {
+            "name": "-a",
+            "description": "Validate all installed AudioUnits"
+        },
+        {
+            "name": "-de",
+            "description": "Detect errors"
+        },
+        {
+            "name": "-dw",
+            "description": "Detect warnings"
+        },
+        {
+            "name": "-f",
+            "description": "File to output results to",
+            "args": {
+                "name": "f",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-h",
+            "description": "Print help text"
+        },
+        {
+            "name": "-s",
+            "description": "AudioUnit type",
+            "args": {
+                "name": "s"
+            }
+        },
+        {
+            "name": "-v",
+            "description": "Validate a specific AudioUnit",
+            "args": {
+                "name": "v"
+            }
+        },
+        {
+            "name": "-w",
+            "description": "Wait for debugger to attach"
+        }
+    ]
+}

@@ -1,0 +1,30 @@
+{
+    "name": "vsdbutil",
+    "description": "manipulates the volume status DB",
+    "options": [
+        {
+            "name": "-a",
+            "description": "Adopt on-disk ownership on the specified path"
+        },
+        {
+            "name": "-c",
+            "description": "Check the status of the ownership usage on the specified path"
+        },
+        {
+            "name": "-d",
+            "description": "Disown on-disk ownership on the specified path"
+        },
+        {
+            "name": "-h",
+            "description": "Print help"
+        },
+        {
+            "name": "-i",
+            "description": "Initialize the ownership database"
+        },
+        {
+            "name": "-x",
+            "description": "Clear the entry associated with the specified path"
+        }
+    ]
+}

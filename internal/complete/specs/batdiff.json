@@ -1,0 +1,49 @@
+{
+    "name": "batdiff",
+    "description": "Diff a file against the current git index, or display the diff between two files",
+    "options": [
+        {
+            "name": "--color",
+            "description": "Force color output."
+        },
+        {
+            "name": [
+                "-C",
+                "--context"
+            ],
+            "description": "The number of lines to show before and after the differing lines.",
+            "args": {
+                "name": "context"
+            }
+        },
+        {
+            "name": "--delta",
+            "description": "Display diffs using delta."
+        },
+        {
+            "name": "--no-color",
+            "description": "Force disable color output."
+        },
+        {
+            "name": "--pager",
+            "description": "Specify the pager to use.",
+            "args": {
+                "name": "pager"
+            }
+        },
+        {
+            "name": "--paging",
+            "description": "Enable/disable paging.",
+            "args": {
+                "name": "paging"
+            }
+        },
+        {
+            "name": "--terminal-width",
+            "description": "Generate output for the specified terminal width.",
+            "args": {
+                "name": "terminal-width"
+            }
+        }
+    ]
+}

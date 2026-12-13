@@ -1,0 +1,179 @@
+{
+    "name": "qutebrowser",
+    "description": "a keyboard-driven, vim-like browser based on PyQt5",
+    "options": [
+        {
+            "name": "--backend",
+            "description": "Which backend to use",
+            "args": {
+                "name": "backend"
+            }
+        },
+        {
+            "name": [
+                "-B",
+                "--basedir"
+            ],
+            "description": "Base directory for all storage",
+            "args": {
+                "name": "basedir",
+                "template": "folders"
+            }
+        },
+        {
+            "name": [
+                "-C",
+                "--config-py"
+            ],
+            "description": "Path to config.py",
+            "args": {
+                "name": "config-py",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-d",
+                "--debug"
+            ],
+            "description": "Turn on debugging options"
+        },
+        {
+            "name": [
+                "-D",
+                "--debug-flag"
+            ],
+            "description": "Pass name of debugging feature to be turned on",
+            "args": {
+                "name": "debug-flag"
+            }
+        },
+        {
+            "name": "--desktop-file-name",
+            "description": "Set the base name of the desktop entry for this application",
+            "args": {
+                "name": "desktop-file-name",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--enable-webengine-inspector",
+            "description": "Enable the web inspector"
+        },
+        {
+            "name": "--force-color",
+            "description": "Force colored logging"
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "show this help message and exit"
+        },
+        {
+            "name": "--json-logging",
+            "description": "Output log lines in JSON format (one object per line)"
+        },
+        {
+            "name": "--logfilter",
+            "description": "Comma-separated list of things to be logged",
+            "args": {
+                "name": "logfilter"
+            }
+        },
+        {
+            "name": [
+                "-l",
+                "--loglevel"
+            ],
+            "description": "Override the configured console loglevel",
+            "args": {
+                "name": "loglevel"
+            }
+        },
+        {
+            "name": "--loglines",
+            "description": "How many lines of the debug log to keep in RAM",
+            "args": {
+                "name": "loglines"
+            }
+        },
+        {
+            "name": "--no-err-windows",
+            "description": "Don't show any error windows"
+        },
+        {
+            "name": "--nocolor",
+            "description": "Turn off colored logging"
+        },
+        {
+            "name": "--nowindow",
+            "description": "Don't show the main window"
+        },
+        {
+            "name": [
+                "-R",
+                "--override-restore"
+            ],
+            "description": "Don't restore a session even if one would be restored"
+        },
+        {
+            "name": "--qt-arg",
+            "description": "Pass an argument with a value to Qt",
+            "args": {
+                "name": "qt-arg"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--qt-flag",
+            "description": "Pass an argument to Qt as flag",
+            "args": {
+                "name": "qt-flag"
+            }
+        },
+        {
+            "name": "--qt-wrapper",
+            "description": "Which Qt wrapper to use",
+            "args": {
+                "name": "qt-wrapper"
+            }
+        },
+        {
+            "name": [
+                "-r",
+                "--restore"
+            ],
+            "description": "Restore a named session",
+            "args": {
+                "name": "restore"
+            }
+        },
+        {
+            "name": "--target",
+            "description": "How URLs should be opened",
+            "args": {
+                "name": "target"
+            }
+        },
+        {
+            "name": [
+                "-T",
+                "--temp-basedir"
+            ],
+            "description": "Use a temporary basedir"
+        },
+        {
+            "name": "--untrusted-args",
+            "description": "Mark all following arguments as untrusted, which enforces that they are URLs/search terms (and not flags or commands)"
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "Show version and quit"
+        }
+    ]
+}

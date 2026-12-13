@@ -1,0 +1,2480 @@
+{
+    "name": "anchor",
+    "description": "Anchor CLI",
+    "subcommands": [
+        {
+            "name": "account",
+            "description": "Fetch and deserialize an account using the IDL provided",
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help"
+                },
+                {
+                    "name": "--idl",
+                    "description": "Path of IDL to use (defaults to workspace IDL)",
+                    "args": {
+                        "name": "idl",
+                        "template": "filepaths"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "address",
+            "description": "Get your public key",
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help"
+                }
+            ]
+        },
+        {
+            "name": "airdrop",
+            "description": "Request an airdrop of SOL",
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help"
+                }
+            ]
+        },
+        {
+            "name": "balance",
+            "description": "Get your balance",
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help"
+                },
+                {
+                    "name": "--lamports",
+                    "description": "Display balance in lamports instead of SOL"
+                }
+            ]
+        },
+        {
+            "name": [
+                "build",
+                "b"
+            ],
+            "description": "Builds the workspace",
+            "options": [
+                {
+                    "name": "--arch",
+                    "description": "SBPF architecture to pass to `cargo build-sbf`",
+                    "args": {
+                        "name": "arch"
+                    }
+                },
+                {
+                    "name": [
+                        "-b",
+                        "--bootstrap"
+                    ],
+                    "description": "Bootstrap docker image from scratch, installing all requirements for verifiable builds. Only works for debian-based images",
+                    "args": {
+                        "name": "bootstrap"
+                    }
+                },
+                {
+                    "name": [
+                        "-d",
+                        "--docker-image"
+                    ],
+                    "description": "Docker image to use. For --verifiable builds only",
+                    "args": {
+                        "name": "docker-image"
+                    }
+                },
+                {
+                    "name": [
+                        "-e",
+                        "--env"
+                    ],
+                    "description": "Environment variables to pass into the docker container",
+                    "args": {
+                        "name": "env"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help"
+                },
+                {
+                    "name": [
+                        "-i",
+                        "--idl"
+                    ],
+                    "description": "Output directory for the IDL",
+                    "args": {
+                        "name": "idl",
+                        "template": "folders"
+                    }
+                },
+                {
+                    "name": [
+                        "-t",
+                        "--idl-ts"
+                    ],
+                    "description": "Output directory for the TypeScript IDL",
+                    "args": {
+                        "name": "idl-ts",
+                        "template": "folders"
+                    }
+                },
+                {
+                    "name": "--ignore-keys",
+                    "description": "Skip checking for program ID mismatch between keypair and declare_id"
+                },
+                {
+                    "name": "--no-docs",
+                    "description": "Suppress doc strings in IDL output"
+                },
+                {
+                    "name": "--no-idl",
+                    "description": "Do not build the IDL"
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--program-name"
+                    ],
+                    "description": "Name of the program to build",
+                    "args": {
+                        "name": "program-name"
+                    }
+                },
+                {
+                    "name": "--skip-lint",
+                    "description": "True if the build should not fail even if there are no \"CHECK\" comments"
+                },
+                {
+                    "name": [
+                        "-s",
+                        "--solana-version"
+                    ],
+                    "description": "Version of the Solana toolchain to use. For --verifiable builds only",
+                    "args": {
+                        "name": "solana-version"
+                    }
+                },
+                {
+                    "name": "--tools-version",
+                    "description": "Platform tools version to pass to `cargo build-sbf`",
+                    "args": {
+                        "name": "tools-version"
+                    }
+                },
+                {
+                    "name": [
+                        "-v",
+                        "--verifiable"
+                    ],
+                    "description": "True if the build artifact needs to be deterministic and verifiable"
+                }
+            ]
+        },
+        {
+            "name": "clean",
+            "description": "Remove all artifacts from the generated directories except program keypairs",
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help"
+                }
+            ]
+        },
+        {
+            "name": "cluster",
+            "description": "Cluster commands",
+            "subcommands": [
+                {
+                    "name": "list",
+                    "description": "Prints common cluster urls",
+                    "options": [
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help"
+                        }
+                    ]
+                }
+            ],
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help"
+                }
+            ]
+        },
+        {
+            "name": "codama",
+            "description": "Codama IDL integration commands",
+            "subcommands": [
+                {
+                    "name": "convert",
+                    "description": "Convert an Anchor IDL JSON file (post-0.30 spec) into a Codama IDL rooted at a `rootNode`",
+                    "options": [
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help"
+                        },
+                        {
+                            "name": [
+                                "-o",
+                                "--out"
+                            ],
+                            "description": "Output file (stdout if not specified)",
+                            "args": {
+                                "name": "out",
+                                "template": "filepaths"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "generate",
+                    "description": "Convert an Anchor IDL and run Codama renderers to produce client libraries in one or more languages",
+                    "options": [
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help (see more with '--help')"
+                        },
+                        {
+                            "name": [
+                                "-l",
+                                "--language"
+                            ],
+                            "description": "Languages to generate clients for. Repeat the flag or comma- separate values: `-l js,go -l rust`",
+                            "args": {
+                                "name": "language"
+                            },
+                            "isRepeatable": true
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--path"
+                            ],
+                            "description": "Base output directory; per-language clients are written to `<path>/<language>`",
+                            "args": {
+                                "name": "path",
+                                "template": "folders"
+                            }
+                        }
+                    ]
+                }
+            ],
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help"
+                }
+            ]
+        },
+        {
+            "name": "completions",
+            "description": "Generates shell completions",
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help"
+                }
+            ]
+        },
+        {
+            "name": "config",
+            "description": "Configuration management commands",
+            "subcommands": [
+                {
+                    "name": "get",
+                    "description": "Get configuration settings from the local Anchor.toml",
+                    "options": [
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help"
+                        }
+                    ]
+                },
+                {
+                    "name": "set",
+                    "description": "Set configuration settings in the local Anchor.toml",
+                    "options": [
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help"
+                        },
+                        {
+                            "name": [
+                                "-k",
+                                "--keypair"
+                            ],
+                            "description": "Path to wallet keypair file to update the Anchor.toml file with",
+                            "args": {
+                                "name": "keypair",
+                                "template": "filepaths"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-u",
+                                "--url"
+                            ],
+                            "description": "Cluster to connect to (custom URL). Use -um, -ud, -ut, -ul for standard clusters",
+                            "args": {
+                                "name": "url"
+                            }
+                        }
+                    ]
+                }
+            ],
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help"
+                }
+            ]
+        },
+        {
+            "name": "coverage",
+            "description": "Generate source-level coverage from SBF register traces",
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help"
+                },
+                {
+                    "name": "--output",
+                    "description": "Output path for the LCOV file",
+                    "args": {
+                        "name": "output",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--skip-build",
+                    "description": "Skip `cargo build-sbf`"
+                },
+                {
+                    "name": "--skip-run",
+                    "description": "Skip the build+test phase and generate coverage from existing traces"
+                },
+                {
+                    "name": "--trace-dir",
+                    "description": "Directory containing register trace files",
+                    "args": {
+                        "name": "trace-dir",
+                        "template": "folders"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "debugger",
+            "description": "Run tests under an instruction-level debugger",
+            "options": [
+                {
+                    "name": "--gdb",
+                    "description": "Drive tests over sbpf's gdb-stub instead of reading dumped trace files"
+                },
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help"
+                },
+                {
+                    "name": "--skip-build",
+                    "description": "Skip `cargo build-sbf`"
+                },
+                {
+                    "name": "--skip-lint",
+                    "description": "Forwarded to the underlying `anchor test` invocation"
+                },
+                {
+                    "name": "--skip-run",
+                    "description": "Skip the build+test phase and open the TUI over existing traces"
+                }
+            ]
+        },
+        {
+            "name": "epoch",
+            "description": "Get current epoch",
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help"
+                }
+            ]
+        },
+        {
+            "name": "epoch-info",
+            "description": "Get information about the current epoch",
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help"
+                }
+            ]
+        },
+        {
+            "name": "expand",
+            "description": "Expands macros (wrapper around cargo expand)",
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help (see more with '--help')"
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--program-name"
+                    ],
+                    "description": "Expand only this program",
+                    "args": {
+                        "name": "program-name"
+                    }
+                },
+                {
+                    "name": "--stdout",
+                    "description": "Write to stdout"
+                }
+            ]
+        },
+        {
+            "name": "fuzz",
+            "description": "Coverage-guided fuzzing for Solana programs (powered by Crucible)",
+            "subcommands": [
+                {
+                    "name": "cmin",
+                    "description": "Minimize corpus to smallest set preserving coverage",
+                    "options": [
+                        {
+                            "name": "--corpus-in",
+                            "description": "Input corpus directory (flag alternative)",
+                            "args": {
+                                "name": "corpus-in",
+                                "template": "folders"
+                            }
+                        },
+                        {
+                            "name": "--corpus-out",
+                            "description": "Output directory (default: overwrite input)",
+                            "args": {
+                                "name": "corpus-out",
+                                "template": "folders"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help"
+                        },
+                        {
+                            "name": "--release",
+                            "description": "Build in release mode"
+                        }
+                    ]
+                },
+                {
+                    "name": "init",
+                    "description": "Create a new fuzz harness for a program",
+                    "options": [
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help"
+                        }
+                    ]
+                },
+                {
+                    "name": "list",
+                    "description": "List available fuzz tests",
+                    "options": [
+                        {
+                            "name": [
+                                "-C",
+                                "--harness-dir"
+                            ],
+                            "description": "Use this directory instead of ./fuzz/<program_name>/",
+                            "args": {
+                                "name": "harness-dir",
+                                "template": "folders"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help"
+                        }
+                    ]
+                },
+                {
+                    "name": "run",
+                    "description": "Run a fuzz test",
+                    "options": [
+                        {
+                            "name": "--binary-in",
+                            "description": "Run a prebuilt harness binary directly",
+                            "args": {
+                                "name": "binary-in"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-j",
+                                "--cores"
+                            ],
+                            "description": "Run N parallel fuzzer workers",
+                            "args": {
+                                "name": "cores"
+                            }
+                        },
+                        {
+                            "name": "--corpus-in",
+                            "description": "Load seed corpus from directory",
+                            "args": {
+                                "name": "corpus-in",
+                                "template": "folders"
+                            }
+                        },
+                        {
+                            "name": "--corpus-out",
+                            "description": "Write corpus to directory",
+                            "args": {
+                                "name": "corpus-out",
+                                "template": "folders"
+                            }
+                        },
+                        {
+                            "name": "--coverage",
+                            "description": "Enable coverage reporting (single-core only)"
+                        },
+                        {
+                            "name": "--crashes-meta-out",
+                            "description": "Custom directory for .meta.json files (default: same as crashes_out)",
+                            "args": {
+                                "name": "crashes-meta-out",
+                                "template": "folders"
+                            }
+                        },
+                        {
+                            "name": "--crashes-out",
+                            "description": "Custom crash output directory",
+                            "args": {
+                                "name": "crashes-out",
+                                "template": "folders"
+                            }
+                        },
+                        {
+                            "name": "--dry-run",
+                            "description": "Validate setup without fuzzing"
+                        },
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help"
+                        },
+                        {
+                            "name": "--lcov-out",
+                            "description": "LCOV coverage output path",
+                            "args": {
+                                "name": "lcov-out",
+                                "template": "filepaths"
+                            }
+                        },
+                        {
+                            "name": "--max-actions",
+                            "description": "Maximum number of actions per fuzzer iteration (default: 8 stateless, 100 stateful)",
+                            "args": {
+                                "name": "max-actions"
+                            }
+                        },
+                        {
+                            "name": "--max-depth",
+                            "description": "Maximum state depth (action chain length) in stateful mode (default: 15)",
+                            "args": {
+                                "name": "max-depth"
+                            }
+                        },
+                        {
+                            "name": "--mode",
+                            "description": "Remote fuzzing operational mode (dry_run, explore, coverage, reproduce, corpus_merge)",
+                            "args": {
+                                "name": "mode"
+                            }
+                        },
+                        {
+                            "name": "--no-tracing",
+                            "description": "Disable SVM register tracing for higher throughput (no coverage guidance)"
+                        },
+                        {
+                            "name": "--pool-size",
+                            "description": "State pool capacity in stateful mode (default: 256000)",
+                            "args": {
+                                "name": "pool-size"
+                            }
+                        },
+                        {
+                            "name": "--program-so",
+                            "description": "Path to alternative program .so binary",
+                            "args": {
+                                "name": "program-so",
+                                "template": "filepaths"
+                            }
+                        },
+                        {
+                            "name": "--release",
+                            "description": "Build in release mode"
+                        },
+                        {
+                            "name": "--replay",
+                            "description": "Replay a single crash/input file",
+                            "args": {
+                                "name": "replay",
+                                "template": "filepaths"
+                            }
+                        },
+                        {
+                            "name": "--seed",
+                            "description": "Random seed for reproducible fuzzing",
+                            "args": {
+                                "name": "seed"
+                            }
+                        },
+                        {
+                            "name": "--stateful",
+                            "description": "Stateful fuzzing: single action per iteration with state pool"
+                        },
+                        {
+                            "name": "--stats",
+                            "description": "Show detailed performance stats (profiling, memory, pick/exec breakdown)"
+                        },
+                        {
+                            "name": "--stop-on-crash",
+                            "description": "Stop fuzzing on first crash"
+                        },
+                        {
+                            "name": "--symbols",
+                            "description": "Path to debug binary with DWARF symbols (for source-level coverage with --coverage)",
+                            "args": {
+                                "name": "symbols",
+                                "template": "filepaths"
+                            }
+                        },
+                        {
+                            "name": "--timeout",
+                            "description": "Stop after N seconds",
+                            "args": {
+                                "name": "timeout"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "show",
+                    "description": "View/replay crashes",
+                    "options": [
+                        {
+                            "name": "--crash-meta-dir",
+                            "description": "Custom directory for .meta.json files (default: same as crashes_dir)",
+                            "args": {
+                                "name": "crash-meta-dir",
+                                "template": "folders"
+                            }
+                        },
+                        {
+                            "name": "--crashes-dir",
+                            "description": "Custom crashes directory to read from",
+                            "args": {
+                                "name": "crashes-dir",
+                                "template": "folders"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help"
+                        },
+                        {
+                            "name": "--regen",
+                            "description": "Batch-regenerate .meta.json for all crashes (requires --replay)"
+                        },
+                        {
+                            "name": "--replay",
+                            "description": "Actually replay the crash (requires compiled binary)"
+                        }
+                    ]
+                },
+                {
+                    "name": "tmin",
+                    "description": "Minimize a crash to smallest reproducing action sequence",
+                    "options": [
+                        {
+                            "name": "--all",
+                            "description": "Minimize all crashes for this test"
+                        },
+                        {
+                            "name": "--crash-meta-dir",
+                            "description": "Custom directory for .meta.json files (default: same as crashes directory)",
+                            "args": {
+                                "name": "crash-meta-dir",
+                                "template": "folders"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help"
+                        },
+                        {
+                            "name": "--release",
+                            "description": "Build in release mode"
+                        }
+                    ]
+                }
+            ],
+            "options": [
+                {
+                    "name": [
+                        "-C",
+                        "--harness-dir"
+                    ],
+                    "description": "Use this directory instead of ./fuzz/<program_name>/",
+                    "args": {
+                        "name": "harness-dir",
+                        "template": "folders"
+                    },
+                    "isPersistent": true
+                },
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help"
+                }
+            ]
+        },
+        {
+            "name": "help",
+            "description": "Print this message or the help of the given subcommand(s)"
+        },
+        {
+            "name": "idl",
+            "description": "Commands for interacting with interface definitions",
+            "subcommands": [
+                {
+                    "name": [
+                        "build",
+                        "b"
+                    ],
+                    "description": "Generates the IDL for the program using the compilation method",
+                    "options": [
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help"
+                        },
+                        {
+                            "name": "--no-docs",
+                            "description": "Suppress doc strings in output"
+                        },
+                        {
+                            "name": [
+                                "-o",
+                                "--out"
+                            ],
+                            "description": "Output file for the IDL (stdout if not specified)",
+                            "args": {
+                                "name": "out",
+                                "template": "filepaths"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-t",
+                                "--out-ts"
+                            ],
+                            "description": "Output file for the TypeScript IDL",
+                            "args": {
+                                "name": "out-ts",
+                                "template": "filepaths"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--program-name"
+                            ],
+                            "args": {
+                                "name": "program-name"
+                            }
+                        },
+                        {
+                            "name": "--skip-lint",
+                            "description": "Do not check for safety comments"
+                        }
+                    ]
+                },
+                {
+                    "name": "close",
+                    "description": "Close a metadata account and recover rent",
+                    "options": [
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help"
+                        },
+                        {
+                            "name": "--priority-fee",
+                            "description": "Priority fees in micro-lamports per compute unit",
+                            "args": {
+                                "name": "priority-fee"
+                            }
+                        },
+                        {
+                            "name": "--seed",
+                            "description": "The seed used for the metadata account (default: \"idl\")",
+                            "args": {
+                                "name": "seed"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "convert",
+                    "description": "Convert legacy IDLs (pre Anchor 0.30) to the new IDL spec",
+                    "options": [
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help"
+                        },
+                        {
+                            "name": [
+                                "-o",
+                                "--out"
+                            ],
+                            "description": "Output file for the IDL (stdout if not specified)",
+                            "args": {
+                                "name": "out",
+                                "template": "filepaths"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--program-id"
+                            ],
+                            "description": "Program id to initialize IDL for. If not provided, discovers program ID from IDL",
+                            "args": {
+                                "name": "program-id"
+                            }
+                        },
+                        {
+                            "name": "--to-legacy",
+                            "description": "Convert a current-spec IDL back to the legacy (pre Anchor v0.30) format. Without this flag the converter runs in the default direction (legacy -> current)"
+                        }
+                    ]
+                },
+                {
+                    "name": "create-buffer",
+                    "description": "Create a buffer account for metadata",
+                    "options": [
+                        {
+                            "name": [
+                                "-f",
+                                "--filepath"
+                            ],
+                            "description": "Path to the metadata file",
+                            "args": {
+                                "name": "filepath",
+                                "template": "filepaths"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help"
+                        },
+                        {
+                            "name": "--priority-fee",
+                            "description": "Priority fees in micro-lamports per compute unit",
+                            "args": {
+                                "name": "priority-fee"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "fetch",
+                    "description": "Fetches an IDL for the given program from a cluster",
+                    "options": [
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help"
+                        },
+                        {
+                            "name": "--non-canonical",
+                            "description": "Fetch non-canonical metadata account (third-party metadata)"
+                        },
+                        {
+                            "name": [
+                                "-o",
+                                "--out"
+                            ],
+                            "description": "Output file for the IDL (stdout if not specified)",
+                            "args": {
+                                "name": "out",
+                                "template": "filepaths"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "fetch-historical",
+                    "description": "Fetches historical IDL versions for the given program from a cluster",
+                    "options": [
+                        {
+                            "name": "--after",
+                            "description": "Fetch IDL after this date (YYYY-MM-DD)",
+                            "args": {
+                                "name": "after"
+                            }
+                        },
+                        {
+                            "name": "--authority",
+                            "description": "Fetch authority-scoped PMP metadata account history for this authority",
+                            "args": {
+                                "name": "authority"
+                            }
+                        },
+                        {
+                            "name": "--before",
+                            "description": "Fetch IDL before this date (YYYY-MM-DD)",
+                            "args": {
+                                "name": "before"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help (see more with '--help')"
+                        },
+                        {
+                            "name": "--max-signatures",
+                            "description": "Hard cap on signatures fetched per history source",
+                            "args": {
+                                "name": "max-signatures"
+                            }
+                        },
+                        {
+                            "name": "--no-parallel",
+                            "description": "Force sequential transaction fetches (equivalent to --rpc-workers 1)"
+                        },
+                        {
+                            "name": "--out-dir",
+                            "description": "Output directory for fetched versions (defaults to the current directory)",
+                            "args": {
+                                "name": "out-dir",
+                                "template": "folders"
+                            }
+                        },
+                        {
+                            "name": "--rpc-max-retries",
+                            "description": "Max retry attempts per transaction on 429/timeout errors",
+                            "args": {
+                                "name": "rpc-max-retries"
+                            }
+                        },
+                        {
+                            "name": "--rpc-retry-backoff-ms",
+                            "description": "Base backoff in milliseconds between retries (doubled each attempt)",
+                            "args": {
+                                "name": "rpc-retry-backoff-ms"
+                            }
+                        },
+                        {
+                            "name": "--rpc-workers",
+                            "description": "Max parallel RPC workers for transaction fetches",
+                            "args": {
+                                "name": "rpc-workers"
+                            }
+                        },
+                        {
+                            "name": "--slot",
+                            "description": "Fetch IDL at specific slot",
+                            "args": {
+                                "name": "slot"
+                            }
+                        },
+                        {
+                            "name": "--verbose",
+                            "description": "Print diagnostic progress messages"
+                        }
+                    ]
+                },
+                {
+                    "name": "init",
+                    "description": "Initializes a program's IDL account. Can only be run once",
+                    "options": [
+                        {
+                            "name": [
+                                "-f",
+                                "--filepath"
+                            ],
+                            "args": {
+                                "name": "filepath"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help"
+                        },
+                        {
+                            "name": "--non-canonical",
+                            "description": "Create non-canonical metadata account (third-party metadata)"
+                        },
+                        {
+                            "name": "--priority-fee",
+                            "args": {
+                                "name": "priority-fee"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "set-buffer-authority",
+                    "description": "Set a new authority on a buffer account",
+                    "options": [
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help"
+                        },
+                        {
+                            "name": [
+                                "-n",
+                                "--new-authority"
+                            ],
+                            "description": "The new authority",
+                            "args": {
+                                "name": "new-authority"
+                            }
+                        },
+                        {
+                            "name": "--priority-fee",
+                            "description": "Priority fees in micro-lamports per compute unit",
+                            "args": {
+                                "name": "priority-fee"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "type",
+                    "description": "Generate TypeScript type for the IDL",
+                    "options": [
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help"
+                        },
+                        {
+                            "name": [
+                                "-o",
+                                "--out"
+                            ],
+                            "description": "Output file for the IDL (stdout if not specified)",
+                            "args": {
+                                "name": "out",
+                                "template": "filepaths"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "upgrade",
+                    "description": "Upgrades the IDL to the new file. An alias for first writing and then then setting the idl buffer account",
+                    "options": [
+                        {
+                            "name": [
+                                "-f",
+                                "--filepath"
+                            ],
+                            "args": {
+                                "name": "filepath"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help"
+                        },
+                        {
+                            "name": "--priority-fee",
+                            "args": {
+                                "name": "priority-fee"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "write-buffer",
+                    "description": "Write metadata using a buffer account",
+                    "options": [
+                        {
+                            "name": [
+                                "-b",
+                                "--buffer"
+                            ],
+                            "description": "The buffer account address",
+                            "args": {
+                                "name": "buffer"
+                            }
+                        },
+                        {
+                            "name": "--close-buffer",
+                            "description": "Close the buffer after writing"
+                        },
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help"
+                        },
+                        {
+                            "name": "--priority-fee",
+                            "description": "Priority fees in micro-lamports per compute unit",
+                            "args": {
+                                "name": "priority-fee"
+                            }
+                        },
+                        {
+                            "name": "--seed",
+                            "description": "The seed to use for the metadata account (default: \"idl\")",
+                            "args": {
+                                "name": "seed"
+                            }
+                        }
+                    ]
+                }
+            ],
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help"
+                }
+            ]
+        },
+        {
+            "name": "init",
+            "description": "Initializes a workspace",
+            "options": [
+                {
+                    "name": "--anchor-version",
+                    "description": "Anchor template version to generate",
+                    "args": {
+                        "name": "anchor-version"
+                    }
+                },
+                {
+                    "name": "--force",
+                    "description": "Initialize even if there are files"
+                },
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help (see more with '--help')"
+                },
+                {
+                    "name": "--install-agent-skills",
+                    "description": "Install Solana agent skills"
+                },
+                {
+                    "name": [
+                        "-j",
+                        "--javascript"
+                    ],
+                    "description": "Use JavaScript instead of TypeScript"
+                },
+                {
+                    "name": "--no-git",
+                    "description": "Don't initialize git"
+                },
+                {
+                    "name": "--no-install",
+                    "description": "Don't install JavaScript dependencies"
+                },
+                {
+                    "name": "--package-manager",
+                    "description": "Package Manager to use. If omitted, detection cascades `pnpm` -> `yarn` -> `npm` and picks the first one on PATH. When set explicitly, the chosen binary must be installed",
+                    "args": {
+                        "name": "package-manager",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-t",
+                        "--template"
+                    ],
+                    "description": "Rust program template to use",
+                    "args": {
+                        "name": "template"
+                    }
+                },
+                {
+                    "name": "--test-template",
+                    "description": "Test template to use",
+                    "args": {
+                        "name": "test-template"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "keygen",
+            "description": "Keypair generation and management",
+            "subcommands": [
+                {
+                    "name": "new",
+                    "description": "Generate a new keypair",
+                    "options": [
+                        {
+                            "name": [
+                                "-f",
+                                "--force"
+                            ],
+                            "description": "Overwrite the output file if it exists"
+                        },
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help"
+                        },
+                        {
+                            "name": "--no-passphrase",
+                            "description": "Do not prompt for a passphrase"
+                        },
+                        {
+                            "name": [
+                                "-o",
+                                "--outfile"
+                            ],
+                            "description": "Path to generated keypair file",
+                            "args": {
+                                "name": "outfile",
+                                "template": "filepaths"
+                            }
+                        },
+                        {
+                            "name": "--silent",
+                            "description": "Do not display the generated pubkey"
+                        },
+                        {
+                            "name": [
+                                "-w",
+                                "--word-count"
+                            ],
+                            "description": "Number of words in the mnemonic phrase [possible values: 12, 15, 18, 21, 24]",
+                            "args": {
+                                "name": "word-count"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "pubkey",
+                    "description": "Display the pubkey for a given keypair",
+                    "options": [
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help"
+                        }
+                    ]
+                },
+                {
+                    "name": "recover",
+                    "description": "Recover a keypair from a seed phrase",
+                    "options": [
+                        {
+                            "name": [
+                                "-f",
+                                "--force"
+                            ],
+                            "description": "Overwrite the output file if it exists"
+                        },
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help"
+                        },
+                        {
+                            "name": "--no-passphrase",
+                            "description": "Do not prompt for a passphrase"
+                        },
+                        {
+                            "name": [
+                                "-o",
+                                "--outfile"
+                            ],
+                            "description": "Path to recovered keypair file",
+                            "args": {
+                                "name": "outfile",
+                                "template": "filepaths"
+                            }
+                        },
+                        {
+                            "name": "--skip-seed-phrase-validation",
+                            "description": "Skip seed phrase validation"
+                        }
+                    ]
+                },
+                {
+                    "name": "verify",
+                    "description": "Verify a keypair can sign and verify a message",
+                    "options": [
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help"
+                        }
+                    ]
+                }
+            ],
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help"
+                }
+            ]
+        },
+        {
+            "name": "keys",
+            "description": "Program keypair commands",
+            "subcommands": [
+                {
+                    "name": "list",
+                    "description": "List all of the program keys",
+                    "options": [
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help"
+                        }
+                    ]
+                },
+                {
+                    "name": "sync",
+                    "description": "Sync program `declare_id!` pubkeys with the program's actual pubkey",
+                    "options": [
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help"
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--program-name"
+                            ],
+                            "description": "Only sync the given program instead of all programs",
+                            "args": {
+                                "name": "program-name"
+                            }
+                        }
+                    ]
+                }
+            ],
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help"
+                }
+            ]
+        },
+        {
+            "name": "legacy-idl",
+            "description": "[DEPRECATED] Manage legacy on-chain IDL accounts. These commands interact with the old Anchor IDL instruction protocol and will be removed in a future release. Migrate to Program Metadata-based IDL management (`anchor idl`)",
+            "subcommands": [
+                {
+                    "name": "authority",
+                    "description": "[DEPRECATED] Output the authority for the legacy IDL account",
+                    "options": [
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help"
+                        }
+                    ]
+                },
+                {
+                    "name": "close",
+                    "description": "[DEPRECATED] Close the legacy IDL account and recover rent",
+                    "options": [
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help"
+                        },
+                        {
+                            "name": "--idl-address",
+                            "description": "The IDL account to close. If none is given, the IDL account derived from program_id is used",
+                            "args": {
+                                "name": "idl-address"
+                            }
+                        },
+                        {
+                            "name": "--print-only",
+                            "description": "Print the instruction in base64 without executing it. Useful for multisig execution when the local wallet keypair is not available"
+                        },
+                        {
+                            "name": "--priority-fee",
+                            "args": {
+                                "name": "priority-fee"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "erase-authority",
+                    "description": "[DEPRECATED] Remove the ability to modify the legacy IDL account",
+                    "options": [
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help"
+                        },
+                        {
+                            "name": "--priority-fee",
+                            "args": {
+                                "name": "priority-fee"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--program-id"
+                            ],
+                            "args": {
+                                "name": "program-id"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "fetch",
+                    "description": "[DEPRECATED] Fetch the IDL from a legacy on-chain IdlAccount",
+                    "options": [
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help"
+                        },
+                        {
+                            "name": [
+                                "-o",
+                                "--out"
+                            ],
+                            "description": "Path to write the fetched IDL. Prints to stdout if omitted",
+                            "args": {
+                                "name": "out",
+                                "template": "filepaths"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "init",
+                    "description": "[DEPRECATED] Initialize the legacy on-chain IDL account for the first time",
+                    "options": [
+                        {
+                            "name": [
+                                "-f",
+                                "--filepath"
+                            ],
+                            "args": {
+                                "name": "filepath"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help"
+                        },
+                        {
+                            "name": "--priority-fee",
+                            "args": {
+                                "name": "priority-fee"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "set-authority",
+                    "description": "[DEPRECATED] Set a new authority on the legacy IDL account",
+                    "options": [
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help"
+                        },
+                        {
+                            "name": [
+                                "-n",
+                                "--new-authority"
+                            ],
+                            "description": "New authority of the IDL account",
+                            "args": {
+                                "name": "new-authority"
+                            }
+                        },
+                        {
+                            "name": "--print-only",
+                            "description": "Print the instruction in base64 without executing it"
+                        },
+                        {
+                            "name": "--priority-fee",
+                            "args": {
+                                "name": "priority-fee"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--program-id"
+                            ],
+                            "description": "Program to change the IDL authority",
+                            "args": {
+                                "name": "program-id"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "set-buffer",
+                    "description": "[DEPRECATED] Set a new IDL buffer for the program",
+                    "options": [
+                        {
+                            "name": [
+                                "-b",
+                                "--buffer"
+                            ],
+                            "description": "Address of the buffer account to set as the IDL on the program",
+                            "args": {
+                                "name": "buffer"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help"
+                        },
+                        {
+                            "name": "--print-only",
+                            "description": "Print the instruction in base64 without executing it"
+                        },
+                        {
+                            "name": "--priority-fee",
+                            "args": {
+                                "name": "priority-fee"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "upgrade",
+                    "description": "[DEPRECATED] Upgrade the legacy IDL (write buffer → set buffer → close buffer)",
+                    "options": [
+                        {
+                            "name": [
+                                "-f",
+                                "--filepath"
+                            ],
+                            "args": {
+                                "name": "filepath"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help"
+                        },
+                        {
+                            "name": "--priority-fee",
+                            "args": {
+                                "name": "priority-fee"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "write-buffer",
+                    "description": "[DEPRECATED] Write an IDL into a legacy buffer account. Use with set-buffer to upgrade",
+                    "options": [
+                        {
+                            "name": [
+                                "-f",
+                                "--filepath"
+                            ],
+                            "args": {
+                                "name": "filepath"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help"
+                        },
+                        {
+                            "name": "--priority-fee",
+                            "args": {
+                                "name": "priority-fee"
+                            }
+                        }
+                    ]
+                }
+            ],
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help"
+                }
+            ]
+        },
+        {
+            "name": "localnet",
+            "description": "Localnet commands",
+            "options": [
+                {
+                    "name": [
+                        "-e",
+                        "--env"
+                    ],
+                    "description": "Environment variables to pass into the docker container",
+                    "args": {
+                        "name": "env"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help (see more with '--help')"
+                },
+                {
+                    "name": "--ignore-keys",
+                    "description": "Skip checking for program ID mismatch between keypair and declare_id"
+                },
+                {
+                    "name": "--skip-build",
+                    "description": "Flag to skip building the program in the workspace, use this to save time when running test and the program code is not altered"
+                },
+                {
+                    "name": "--skip-deploy",
+                    "description": "Use this flag if you want to run tests against previously deployed programs"
+                },
+                {
+                    "name": "--skip-lint",
+                    "description": "True if the build should not fail even if there are no \"CHECK\" comments where normally required"
+                },
+                {
+                    "name": "--validator",
+                    "description": "Validator type to use for local testing",
+                    "args": {
+                        "name": "validator"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "logs",
+            "description": "Stream transaction logs",
+            "options": [
+                {
+                    "name": "--address",
+                    "description": "Addresses to filter logs by",
+                    "args": {
+                        "name": "address"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help"
+                },
+                {
+                    "name": "--include-votes",
+                    "description": "Include vote transactions when monitoring all transactions"
+                }
+            ]
+        },
+        {
+            "name": "migrate",
+            "description": "Runs the deploy migration script",
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help"
+                }
+            ]
+        },
+        {
+            "name": "new",
+            "description": "Creates a new program",
+            "options": [
+                {
+                    "name": "--anchor-version",
+                    "description": "Anchor template version to generate",
+                    "args": {
+                        "name": "anchor-version"
+                    }
+                },
+                {
+                    "name": "--force",
+                    "description": "Create new program even if there is already one"
+                },
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help (see more with '--help')"
+                },
+                {
+                    "name": [
+                        "-t",
+                        "--template"
+                    ],
+                    "description": "Rust program template to use",
+                    "args": {
+                        "name": "template"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "program",
+            "description": "Program deployment and management commands",
+            "subcommands": [
+                {
+                    "name": "close",
+                    "description": "Close a program or buffer account and withdraw all lamports",
+                    "options": [
+                        {
+                            "name": "--authority",
+                            "description": "Authority keypair (defaults to configured wallet)",
+                            "args": {
+                                "name": "authority"
+                            }
+                        },
+                        {
+                            "name": "--bypass-warning",
+                            "description": "Bypass warning prompts"
+                        },
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help"
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--program-name"
+                            ],
+                            "description": "Program name to close (from workspace). Used when account is not provided",
+                            "args": {
+                                "name": "program-name"
+                            }
+                        },
+                        {
+                            "name": "--recipient",
+                            "description": "Recipient address for reclaimed lamports (defaults to authority)",
+                            "args": {
+                                "name": "recipient"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "deploy",
+                    "description": "Deploy an upgradeable program",
+                    "options": [
+                        {
+                            "name": "--buffer",
+                            "description": "Buffer account to use for deployment",
+                            "args": {
+                                "name": "buffer"
+                            }
+                        },
+                        {
+                            "name": "--final",
+                            "description": "Make the program immutable after deployment (cannot be upgraded)"
+                        },
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help"
+                        },
+                        {
+                            "name": "--max-len",
+                            "description": "Maximum transaction length (BPF loader upgradeable limit)",
+                            "args": {
+                                "name": "max-len"
+                            }
+                        },
+                        {
+                            "name": "--no-idl",
+                            "description": "Don't upload IDL during deployment (IDL is uploaded by default)"
+                        },
+                        {
+                            "name": "--program-id",
+                            "description": "Program id to deploy to (derived from program-keypair if not specified)",
+                            "args": {
+                                "name": "program-id"
+                            }
+                        },
+                        {
+                            "name": "--program-keypair",
+                            "description": "Program keypair filepath (defaults to target/deploy/{program_name}-keypair.json)",
+                            "args": {
+                                "name": "program-keypair"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--program-name"
+                            ],
+                            "description": "Program name to deploy (from workspace). Used when program_filepath is not provided",
+                            "args": {
+                                "name": "program-name"
+                            }
+                        },
+                        {
+                            "name": "--upgrade-authority",
+                            "description": "Upgrade authority keypair (defaults to configured wallet)",
+                            "args": {
+                                "name": "upgrade-authority"
+                            }
+                        },
+                        {
+                            "name": "--use-rpc",
+                            "description": "Send write transactions through RPC instead of TPU"
+                        }
+                    ]
+                },
+                {
+                    "name": "dump",
+                    "description": "Write the program data to a file",
+                    "options": [
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help"
+                        }
+                    ]
+                },
+                {
+                    "name": "extend",
+                    "description": "Extend the length of an upgradeable program",
+                    "options": [
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help"
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--program-name"
+                            ],
+                            "description": "Program name to extend (from workspace). Used when program_id is not provided",
+                            "args": {
+                                "name": "program-name"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "set-buffer-authority",
+                    "description": "Set a new buffer authority",
+                    "options": [
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help"
+                        }
+                    ]
+                },
+                {
+                    "name": "set-upgrade-authority",
+                    "description": "Set a new program authority",
+                    "options": [
+                        {
+                            "name": "--final",
+                            "description": "Make the program immutable (cannot be upgraded)"
+                        },
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help"
+                        },
+                        {
+                            "name": "--new-upgrade-authority",
+                            "description": "New upgrade authority pubkey",
+                            "args": {
+                                "name": "new-upgrade-authority"
+                            }
+                        },
+                        {
+                            "name": "--new-upgrade-authority-signer",
+                            "description": "New upgrade authority signer (keypair file). Required unless --skip-new-upgrade-authority-signer-check is used. When provided, both current and new authority will sign (checked mode, recommended)",
+                            "args": {
+                                "name": "new-upgrade-authority-signer",
+                                "template": "filepaths"
+                            }
+                        },
+                        {
+                            "name": "--skip-new-upgrade-authority-signer-check",
+                            "description": "Skip new upgrade authority signer check. Allows setting authority with only current authority signature. WARNING: Less safe - use only if you're confident the pubkey is correct"
+                        },
+                        {
+                            "name": "--upgrade-authority",
+                            "description": "Current upgrade authority keypair (defaults to configured wallet)",
+                            "args": {
+                                "name": "upgrade-authority"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "show",
+                    "description": "Display information about a buffer or program",
+                    "options": [
+                        {
+                            "name": "--all",
+                            "description": "Show all accounts"
+                        },
+                        {
+                            "name": "--get-buffers",
+                            "description": "Get account information from the Solana config file"
+                        },
+                        {
+                            "name": "--get-programs",
+                            "description": "Get account information from the Solana config file"
+                        },
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help"
+                        }
+                    ]
+                },
+                {
+                    "name": "upgrade",
+                    "description": "Upgrade an upgradeable program",
+                    "options": [
+                        {
+                            "name": "--buffer",
+                            "description": "Existing buffer account to upgrade from. If not provided, auto-discovers program from workspace",
+                            "args": {
+                                "name": "buffer"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help"
+                        },
+                        {
+                            "name": "--max-retries",
+                            "description": "Max times to retry on failure",
+                            "args": {
+                                "name": "max-retries"
+                            }
+                        },
+                        {
+                            "name": "--program-filepath",
+                            "description": "Program filepath (e.g., target/deploy/my_program.so). If not provided, discovers from workspace",
+                            "args": {
+                                "name": "program-filepath"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--program-name"
+                            ],
+                            "description": "Program name to upgrade (from workspace). Used when program_filepath is not provided",
+                            "args": {
+                                "name": "program-name"
+                            }
+                        },
+                        {
+                            "name": "--upgrade-authority",
+                            "description": "Upgrade authority (defaults to configured wallet)",
+                            "args": {
+                                "name": "upgrade-authority"
+                            }
+                        },
+                        {
+                            "name": "--use-rpc",
+                            "description": "Send write transactions through RPC instead of TPU"
+                        }
+                    ]
+                },
+                {
+                    "name": "write-buffer",
+                    "description": "Write a program into a buffer account",
+                    "options": [
+                        {
+                            "name": "--buffer",
+                            "description": "Buffer account keypair (defaults to new keypair)",
+                            "args": {
+                                "name": "buffer"
+                            }
+                        },
+                        {
+                            "name": "--buffer-authority",
+                            "description": "Buffer authority (defaults to configured wallet)",
+                            "args": {
+                                "name": "buffer-authority"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help"
+                        },
+                        {
+                            "name": "--max-len",
+                            "description": "Maximum transaction length",
+                            "args": {
+                                "name": "max-len"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--program-name"
+                            ],
+                            "description": "Program name to write (from workspace). Used when program_filepath is not provided",
+                            "args": {
+                                "name": "program-name"
+                            }
+                        }
+                    ]
+                }
+            ],
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help"
+                }
+            ]
+        },
+        {
+            "name": [
+                "run",
+                "r"
+            ],
+            "description": "Runs the script defined by the current workspace's Anchor.toml",
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help"
+                }
+            ]
+        },
+        {
+            "name": "shell",
+            "description": "Starts a node shell with an Anchor client setup according to the local config",
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help"
+                }
+            ]
+        },
+        {
+            "name": "show-account",
+            "description": "Show the contents of an account",
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help"
+                },
+                {
+                    "name": "--lamports",
+                    "description": "Display balance in lamports instead of SOL"
+                },
+                {
+                    "name": "--output",
+                    "description": "Return information in specified output format",
+                    "args": {
+                        "name": "output"
+                    }
+                },
+                {
+                    "name": [
+                        "-o",
+                        "--output-file"
+                    ],
+                    "description": "Write the account data to this file",
+                    "args": {
+                        "name": "output-file",
+                        "template": "filepaths"
+                    }
+                }
+            ]
+        },
+        {
+            "name": [
+                "test",
+                "t"
+            ],
+            "description": "Runs integration tests",
+            "options": [
+                {
+                    "name": "--detach",
+                    "description": "Flag to keep the local validator running after tests to be able to check the transactions"
+                },
+                {
+                    "name": [
+                        "-e",
+                        "--env"
+                    ],
+                    "description": "Environment variables to pass into the docker container",
+                    "args": {
+                        "name": "env"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help (see more with '--help')"
+                },
+                {
+                    "name": "--no-idl",
+                    "description": "Do not build the IDL"
+                },
+                {
+                    "name": "--profile",
+                    "description": "Profile each test: record per-test SBF register traces and render flamegraph SVGs under target/anchor-v2-profile"
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--program-name"
+                    ],
+                    "description": "Build and test only this program",
+                    "args": {
+                        "name": "program-name"
+                    }
+                },
+                {
+                    "name": "--run",
+                    "description": "Run the test suites under the specified path",
+                    "args": {
+                        "name": "run",
+                        "template": "filepaths"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--script",
+                    "description": "Name of the script to run from [scripts] section (defaults to \"test\")",
+                    "args": {
+                        "name": "script"
+                    }
+                },
+                {
+                    "name": "--skip-build",
+                    "description": "Flag to skip building the program in the workspace, use this to save time when running test and the program code is not altered"
+                },
+                {
+                    "name": "--skip-deploy",
+                    "description": "Use this flag if you want to run tests against previously deployed programs"
+                },
+                {
+                    "name": "--skip-lint",
+                    "description": "True if the build should not fail even if there are no \"CHECK\" comments where normally required"
+                },
+                {
+                    "name": "--skip-local-validator",
+                    "description": "Flag to skip starting a local validator, if the configured cluster url is a localnet"
+                },
+                {
+                    "name": "--validator",
+                    "description": "Validator type to use for local testing",
+                    "args": {
+                        "name": "validator"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "verify",
+            "description": "Verifies the on-chain bytecode matches the locally compiled artifact. Run this command inside a program subdirectory, i.e., in the dir containing the program's Cargo.toml",
+            "options": [
+                {
+                    "name": "--commit-hash",
+                    "description": "The commit hash to verify against. Requires `--repo-url`",
+                    "args": {
+                        "name": "commit-hash"
+                    }
+                },
+                {
+                    "name": "--current-dir",
+                    "description": "Verify against the source code in the current directory. Conflicts with `--repo-url`"
+                },
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help"
+                },
+                {
+                    "name": "--program-name",
+                    "description": "Name of the program to run the command on. Defaults to the package name",
+                    "args": {
+                        "name": "program-name"
+                    }
+                },
+                {
+                    "name": "--repo-url",
+                    "description": "The URL of the repository to verify against. Conflicts with `--current-dir`",
+                    "args": {
+                        "name": "repo-url",
+                        "template": "folders"
+                    }
+                }
+            ]
+        }
+    ],
+    "options": [
+        {
+            "name": "--commitment",
+            "description": "Commitment override (valid values: processed, confirmed, finalized)",
+            "args": {
+                "name": "commitment"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "--provider.cluster",
+            "description": "Cluster override",
+            "args": {
+                "name": "provider.cluster"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "--provider.wallet",
+            "description": "Wallet override",
+            "args": {
+                "name": "provider.wallet"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Print help"
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "Print version"
+        }
+    ]
+}

@@ -1,0 +1,25 @@
+{
+    "name": "automount",
+    "description": "Automount control",
+    "options": [
+        {
+            "name": "-c",
+            "description": "Cache"
+        },
+        {
+            "name": "-t",
+            "description": "Timeout",
+            "args": {
+                "name": "t"
+            }
+        },
+        {
+            "name": "-u",
+            "description": "Unmount"
+        },
+        {
+            "name": "-v",
+            "description": "Verbose"
+        }
+    ]
+}

@@ -1,0 +1,31 @@
+{
+    "name": "expand",
+    "description": "convert tabs to spaces",
+    "options": [
+        {
+            "name": "--help",
+            "description": "display this help and exit"
+        },
+        {
+            "name": [
+                "-i",
+                "--initial"
+            ],
+            "description": "do not convert tabs after non blanks"
+        },
+        {
+            "name": [
+                "-t",
+                "--tabs"
+            ],
+            "description": "have tabs N characters apart, not 8. use comma separated list of tab positions",
+            "args": {
+                "name": "tabs"
+            }
+        },
+        {
+            "name": "--version",
+            "description": "output version information and exit"
+        }
+    ]
+}

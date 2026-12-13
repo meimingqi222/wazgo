@@ -1,0 +1,209 @@
+{
+    "name": "saw",
+    "description": "A fast, multipurpose tool for AWS CloudWatch Logs",
+    "subcommands": [
+        {
+            "name": "completion",
+            "description": "Generate the autocompletion script for the specified shell",
+            "subcommands": [
+                {
+                    "name": "bash",
+                    "description": "Generate the autocompletion script for bash",
+                    "options": [
+                        {
+                            "name": "--no-descriptions",
+                            "description": "disable completion descriptions"
+                        }
+                    ]
+                },
+                {
+                    "name": "fish",
+                    "description": "Generate the autocompletion script for fish",
+                    "options": [
+                        {
+                            "name": "--no-descriptions",
+                            "description": "disable completion descriptions"
+                        }
+                    ]
+                },
+                {
+                    "name": "powershell",
+                    "description": "Generate the autocompletion script for powershell",
+                    "options": [
+                        {
+                            "name": "--no-descriptions",
+                            "description": "disable completion descriptions"
+                        }
+                    ]
+                },
+                {
+                    "name": "zsh",
+                    "description": "Generate the autocompletion script for zsh",
+                    "options": [
+                        {
+                            "name": "--no-descriptions",
+                            "description": "disable completion descriptions"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "get",
+            "description": "Get log events",
+            "options": [
+                {
+                    "name": "--expand",
+                    "description": "indent JSON log messages"
+                },
+                {
+                    "name": "--filter",
+                    "description": "event filter pattern",
+                    "args": {
+                        "name": "filter"
+                    }
+                },
+                {
+                    "name": "--invert",
+                    "description": "invert colors for light terminal themes"
+                },
+                {
+                    "name": "--prefix",
+                    "description": "log group prefix filter",
+                    "args": {
+                        "name": "prefix"
+                    }
+                },
+                {
+                    "name": "--pretty",
+                    "description": "print timestamp and stream name prefix"
+                },
+                {
+                    "name": "--rawString",
+                    "description": "print JSON strings without escaping"
+                },
+                {
+                    "name": "--start",
+                    "description": "start getting the logs from this point",
+                    "args": {
+                        "name": "start"
+                    }
+                },
+                {
+                    "name": "--stop",
+                    "description": "stop getting the logs at this point",
+                    "args": {
+                        "name": "stop"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "groups",
+            "description": "List log groups",
+            "options": [
+                {
+                    "name": "--prefix",
+                    "description": "log group prefix filter",
+                    "args": {
+                        "name": "prefix"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "help",
+            "description": "Help about any command"
+        },
+        {
+            "name": "streams",
+            "description": "List streams in log group",
+            "options": [
+                {
+                    "name": "--descending",
+                    "description": "order streams descending"
+                },
+                {
+                    "name": "--orderBy",
+                    "description": "order streams by LogStreamName or LastEventTime",
+                    "args": {
+                        "name": "orderBy"
+                    }
+                },
+                {
+                    "name": "--prefix",
+                    "description": "stream prefix filter",
+                    "args": {
+                        "name": "prefix"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "version",
+            "description": "Prints the version string"
+        },
+        {
+            "name": "watch",
+            "description": "Continuously stream log events",
+            "options": [
+                {
+                    "name": "--expand",
+                    "description": "indent JSON log messages"
+                },
+                {
+                    "name": "--filter",
+                    "description": "event filter pattern",
+                    "args": {
+                        "name": "filter"
+                    }
+                },
+                {
+                    "name": "--invert",
+                    "description": "invert colors for light terminal themes"
+                },
+                {
+                    "name": "--prefix",
+                    "description": "log stream prefix filter",
+                    "args": {
+                        "name": "prefix"
+                    }
+                },
+                {
+                    "name": "--raw",
+                    "description": "print raw log event without timestamp or stream prefix"
+                },
+                {
+                    "name": "--rawString",
+                    "description": "print JSON strings without escaping"
+                }
+            ]
+        }
+    ],
+    "options": [
+        {
+            "name": "--endpoint-url",
+            "description": "override default endpoint URL",
+            "args": {
+                "name": "endpoint-url"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "--profile",
+            "description": "override default AWS profile",
+            "args": {
+                "name": "profile"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "--region",
+            "description": "override profile AWS region",
+            "args": {
+                "name": "region"
+            },
+            "isPersistent": true
+        }
+    ]
+}

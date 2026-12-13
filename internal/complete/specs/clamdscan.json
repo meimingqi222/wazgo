@@ -1,0 +1,139 @@
+{
+    "name": "clamdscan",
+    "description": "scan files and directories for viruses using Clam AntiVirus Daemon",
+    "options": [
+        {
+            "name": [
+                "-z",
+                "--allmatch"
+            ],
+            "description": "Continue scanning within file after finding a match."
+        },
+        {
+            "name": "--config-file",
+            "description": "Read configuration from FILE.",
+            "args": {
+                "name": "config-file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--copy",
+            "description": "Copy infected files into DIRECTORY",
+            "args": {
+                "name": "copy",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "--fdpass",
+            "description": "Pass filedescriptor to clamd (useful if clamd is running as a different user)"
+        },
+        {
+            "name": [
+                "-f",
+                "--file-list"
+            ],
+            "description": "Scan files from FILE",
+            "args": {
+                "name": "file-list",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Show this help"
+        },
+        {
+            "name": [
+                "-i",
+                "--infected"
+            ],
+            "description": "Only print infected files"
+        },
+        {
+            "name": [
+                "-l",
+                "--log"
+            ],
+            "description": "Save scan report in FILE",
+            "args": {
+                "name": "log",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--move",
+            "description": "Move infected files into DIRECTORY",
+            "args": {
+                "name": "move",
+                "template": "folders"
+            }
+        },
+        {
+            "name": [
+                "-m",
+                "--multiscan"
+            ],
+            "description": "Force MULTISCAN mode"
+        },
+        {
+            "name": "--no-summary",
+            "description": "Disable summary at end of scanning"
+        },
+        {
+            "name": [
+                "-p",
+                "--ping"
+            ],
+            "description": "Ping clamd up to [A] times at optional interval [I] until it responds.",
+            "args": {
+                "name": "ping"
+            }
+        },
+        {
+            "name": "--quiet",
+            "description": "Be quiet, only output error messages"
+        },
+        {
+            "name": "--reload",
+            "description": "Request clamd to reload virus database"
+        },
+        {
+            "name": "--remove",
+            "description": "Remove infected files. Be careful!"
+        },
+        {
+            "name": "--stdout",
+            "description": "Write to stdout instead of stderr. Does not affect 'debug' messages."
+        },
+        {
+            "name": "--stream",
+            "description": "Force streaming files to clamd (for debugging and unit testing)"
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "Be verbose"
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "Print version number and exit"
+        },
+        {
+            "name": [
+                "-w",
+                "--wait"
+            ],
+            "description": "Wait up to 30 seconds for clamd to start. Optionally use alongside --ping to set attempts [A] and interval [I] to check clamd."
+        }
+    ]
+}

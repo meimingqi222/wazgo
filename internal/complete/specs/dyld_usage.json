@@ -1,0 +1,33 @@
+{
+    "name": "dyld_usage",
+    "description": "report dynamic linker activity in real-time",
+    "options": [
+        {
+            "name": "-R",
+            "description": "Specify a raw trace file to process",
+            "args": {
+                "name": "R",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-e",
+            "description": "Exclude specified list of pids and commands"
+        },
+        {
+            "name": "-h",
+            "description": "Display usage information"
+        },
+        {
+            "name": "-j",
+            "description": "Display output in JSON format"
+        },
+        {
+            "name": "-t",
+            "description": "Timeout in seconds",
+            "args": {
+                "name": "t"
+            }
+        }
+    ]
+}

@@ -1,0 +1,211 @@
+{
+    "name": "dict",
+    "description": "Query a dictd server for the definition of a word",
+    "options": [
+        {
+            "name": "-4",
+            "description": "forces dict to use IPv4 addresses only."
+        },
+        {
+            "name": "-6",
+            "description": "forces dict to use IPv6 addresses only."
+        },
+        {
+            "name": "--client",
+            "description": "additional text for client command",
+            "args": {
+                "name": "client"
+            }
+        },
+        {
+            "name": [
+                "-c",
+                "--config"
+            ],
+            "description": "specify configuration file",
+            "args": {
+                "name": "config",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-d",
+                "--database"
+            ],
+            "description": "select a database to search",
+            "args": {
+                "name": "database"
+            }
+        },
+        {
+            "name": [
+                "-D",
+                "--dbs"
+            ],
+            "description": "show available databases"
+        },
+        {
+            "name": "--debug",
+            "description": "set debugging flag",
+            "args": {
+                "name": "debug"
+            }
+        },
+        {
+            "name": [
+                "-f",
+                "--formatted"
+            ],
+            "description": "use strict tabbed format of output"
+        },
+        {
+            "name": "--help",
+            "description": "display this help"
+        },
+        {
+            "name": [
+                "-h",
+                "--host"
+            ],
+            "description": "specify server",
+            "args": {
+                "name": "host"
+            }
+        },
+        {
+            "name": [
+                "-i",
+                "--info"
+            ],
+            "description": "show information about a database",
+            "args": {
+                "name": "info"
+            }
+        },
+        {
+            "name": [
+                "-k",
+                "--key"
+            ],
+            "description": "shared secret for authentication",
+            "args": {
+                "name": "key"
+            }
+        },
+        {
+            "name": [
+                "-L",
+                "--license"
+            ],
+            "description": "display copyright and license information"
+        },
+        {
+            "name": [
+                "-m",
+                "--match"
+            ],
+            "description": "match instead of define"
+        },
+        {
+            "name": [
+                "-M",
+                "--mime"
+            ],
+            "description": "send OPTION MIME command if server supports it"
+        },
+        {
+            "name": [
+                "-a",
+                "--noauth"
+            ],
+            "description": "disable authentication"
+        },
+        {
+            "name": [
+                "-C",
+                "--nocorrect"
+            ],
+            "description": "disable attempted spelling correction"
+        },
+        {
+            "name": "--pipesize",
+            "description": "specify buffer size for pipelining (256)",
+            "args": {
+                "name": "pipesize"
+            }
+        },
+        {
+            "name": [
+                "-p",
+                "--port"
+            ],
+            "description": "specify port",
+            "args": {
+                "name": "port"
+            }
+        },
+        {
+            "name": [
+                "-r",
+                "--raw"
+            ],
+            "description": "trace raw transaction"
+        },
+        {
+            "name": [
+                "-H",
+                "--serverhelp"
+            ],
+            "description": "show server help"
+        },
+        {
+            "name": [
+                "-I",
+                "--serverinfo"
+            ],
+            "description": "show information about the server"
+        },
+        {
+            "name": [
+                "-s",
+                "--strategy"
+            ],
+            "description": "strategy for matching or defining",
+            "args": {
+                "name": "strategy"
+            }
+        },
+        {
+            "name": [
+                "-S",
+                "--strats"
+            ],
+            "description": "show available search strategies"
+        },
+        {
+            "name": [
+                "-u",
+                "--user"
+            ],
+            "description": "username for authentication",
+            "args": {
+                "name": "user"
+            }
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "be verbose"
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "display version information"
+        }
+    ]
+}

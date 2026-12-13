@@ -1,0 +1,159 @@
+{
+    "name": "transmission-cli",
+    "description": "A fast and easy BitTorrent client",
+    "options": [
+        {
+            "name": [
+                "-b",
+                "--blocklist"
+            ],
+            "description": "Enable peer blocklists"
+        },
+        {
+            "name": [
+                "-g",
+                "--config-dir"
+            ],
+            "description": "Directory to look for configuratinon files in",
+            "args": {
+                "name": "config-dir",
+                "template": "folders"
+            }
+        },
+        {
+            "name": [
+                "-d",
+                "--downlimit"
+            ],
+            "description": "Set the maximum download speed in KB/s",
+            "args": {
+                "name": "downlimit"
+            }
+        },
+        {
+            "name": [
+                "-w",
+                "--download-dir"
+            ],
+            "description": "Where to save downloaded data",
+            "args": {
+                "name": "download-dir",
+                "template": "folders"
+            }
+        },
+        {
+            "name": [
+                "-ep",
+                "--encryption-preferred"
+            ],
+            "description": "Prefer encrypted peer connections"
+        },
+        {
+            "name": [
+                "-er",
+                "--encryption-required"
+            ],
+            "description": "Encrypt all peer connections"
+        },
+        {
+            "name": [
+                "-et",
+                "--encryption-tolerated"
+            ],
+            "description": "Prefer unencrypted peer connections"
+        },
+        {
+            "name": [
+                "-f",
+                "--finish"
+            ],
+            "description": "Set a script to run when the torrent finishes",
+            "args": {
+                "name": "finish"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Prints a short usage summary"
+        },
+        {
+            "name": [
+                "-B",
+                "--no-blocklist"
+            ],
+            "description": "Disable peer blocklists"
+        },
+        {
+            "name": [
+                "-D",
+                "--no-downlimit"
+            ],
+            "description": "Don't limit the download speed"
+        },
+        {
+            "name": [
+                "-M",
+                "--no-portmap"
+            ],
+            "description": "Disable portmapping"
+        },
+        {
+            "name": [
+                "-U",
+                "--no-uplimit"
+            ],
+            "description": "Don't limit the upload speed"
+        },
+        {
+            "name": [
+                "-p",
+                "--port"
+            ],
+            "description": "Set the port to listen for incoming peers",
+            "args": {
+                "name": "port"
+            }
+        },
+        {
+            "name": [
+                "-m",
+                "--portmap"
+            ],
+            "description": "Enable port mapping via NAT-PMP or UPnP"
+        },
+        {
+            "name": "--tos",
+            "description": "Use a ToS or DSCP name or value from 0-255 to set the peer socket service type",
+            "args": {
+                "name": "tos"
+            }
+        },
+        {
+            "name": [
+                "-u",
+                "--uplimit"
+            ],
+            "description": "Set the maximum upload speed in KB/s",
+            "args": {
+                "name": "uplimit"
+            }
+        },
+        {
+            "name": [
+                "-v",
+                "--verify"
+            ],
+            "description": "Verify the torrent's downloaded data"
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "Show version number and exit"
+        }
+    ]
+}

@@ -1,0 +1,334 @@
+{
+    "name": "hl",
+    "description": "JSON and logfmt log converter to human readable representation",
+    "options": [
+        {
+            "name": "-P",
+            "description": "Handful alias for --paging=never, overrides --paging option"
+        },
+        {
+            "name": "--allow-prefix",
+            "description": "Allow non-JSON prefixes before JSON log entries"
+        },
+        {
+            "name": "--ascii",
+            "description": "Whether to restrict punctuation to ASCII characters only",
+            "args": {
+                "name": "ascii"
+            }
+        },
+        {
+            "name": "--buffer-size",
+            "description": "Buffer size",
+            "args": {
+                "name": "buffer-size"
+            }
+        },
+        {
+            "name": "-c",
+            "description": "Handful alias for --color=always, overrides --color option"
+        },
+        {
+            "name": "--color",
+            "description": "Whether to use ANSI colors and styles",
+            "args": {
+                "name": "color"
+            }
+        },
+        {
+            "name": [
+                "-C",
+                "--concurrency"
+            ],
+            "description": "Number of processing threads",
+            "args": {
+                "name": "concurrency"
+            }
+        },
+        {
+            "name": "--config",
+            "description": "Configuration file path",
+            "args": {
+                "name": "config",
+                "template": "filepaths"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--delimiter",
+            "description": "Log entry delimiter",
+            "args": {
+                "name": "delimiter"
+            }
+        },
+        {
+            "name": "--dump-index",
+            "description": "Print debug index metadata (in --sort mode) and exit"
+        },
+        {
+            "name": [
+                "-x",
+                "--expansion"
+            ],
+            "description": "Whether to expand fields and messages",
+            "args": {
+                "name": "expansion"
+            }
+        },
+        {
+            "name": [
+                "-f",
+                "--filter"
+            ],
+            "description": "Filter entries by matching field values [k=v, k~=v, k~~=v, 'k!=v', 'k?!=v', etc]",
+            "args": {
+                "name": "filter"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--flatten",
+            "description": "Whether to flatten objects",
+            "args": {
+                "name": "flatten"
+            }
+        },
+        {
+            "name": [
+                "-F",
+                "--follow"
+            ],
+            "description": "Follow input streams and sort entries chronologically within time frame set by --sync-interval-ms option"
+        },
+        {
+            "name": "--help",
+            "description": "Print help",
+            "args": {
+                "name": "help",
+                "isOptional": true
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--hide"
+            ],
+            "description": "Hide or reveal fields with the specified keys, prefix with ! to reveal, provide '!*' to reveal all",
+            "args": {
+                "name": "hide"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": [
+                "-e",
+                "--hide-empty-fields"
+            ],
+            "description": "Hide empty fields, applies for null, string, object and array fields only"
+        },
+        {
+            "name": "--input-format",
+            "description": "Input format",
+            "args": {
+                "name": "input-format"
+            }
+        },
+        {
+            "name": "--input-info",
+            "description": "Input number and filename layouts",
+            "args": {
+                "name": "input-info",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--interrupt-ignore-count",
+            "description": "Number of interrupts to ignore, i.e. Ctrl-C (SIGINT)",
+            "args": {
+                "name": "interrupt-ignore-count"
+            }
+        },
+        {
+            "name": [
+                "-l",
+                "--level"
+            ],
+            "description": "Display entries with level >= <LEVEL>",
+            "args": {
+                "name": "level"
+            }
+        },
+        {
+            "name": "--list-themes",
+            "description": "Print available themes optionally filtered by tags",
+            "args": {
+                "name": "list-themes",
+                "isOptional": true
+            }
+        },
+        {
+            "name": [
+                "-L",
+                "--local"
+            ],
+            "description": "Use local time zone, overrides --time-zone option"
+        },
+        {
+            "name": "--man-page",
+            "description": "Print man page and exit"
+        },
+        {
+            "name": "--max-message-size",
+            "description": "Maximum log entry size",
+            "args": {
+                "name": "max-message-size"
+            }
+        },
+        {
+            "name": "--no-local",
+            "description": "Disable local time zone, overrides --local option"
+        },
+        {
+            "name": "--no-raw",
+            "description": "Disable raw source entries output, overrides --raw option"
+        },
+        {
+            "name": [
+                "-o",
+                "--output"
+            ],
+            "description": "Output file",
+            "args": {
+                "name": "output",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--output-delimiter",
+            "description": "Output entry delimiter",
+            "args": {
+                "name": "output-delimiter"
+            }
+        },
+        {
+            "name": "--paging",
+            "description": "Control pager usage (HL_PAGER or PAGER)",
+            "args": {
+                "name": "paging"
+            }
+        },
+        {
+            "name": [
+                "-q",
+                "--query"
+            ],
+            "description": "Filter entries using a query expression ['status>=400 or duration>=15', etc]",
+            "args": {
+                "name": "query"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": [
+                "-r",
+                "--raw"
+            ],
+            "description": "Output raw source entries instead of formatted entries"
+        },
+        {
+            "name": "--raw-fields",
+            "description": "Output field values as is, without unescaping or prettifying"
+        },
+        {
+            "name": "--shell-completions",
+            "description": "Print shell auto-completion script and exit",
+            "args": {
+                "name": "shell-completions"
+            }
+        },
+        {
+            "name": [
+                "-E",
+                "--show-empty-fields"
+            ],
+            "description": "Show empty fields, overrides --hide-empty-fields option"
+        },
+        {
+            "name": "--since",
+            "description": "Display entries with timestamp >= <TIME>",
+            "args": {
+                "name": "since"
+            }
+        },
+        {
+            "name": [
+                "-s",
+                "--sort"
+            ],
+            "description": "Sort entries chronologically"
+        },
+        {
+            "name": "--sync-interval-ms",
+            "description": "Synchronization interval for live streaming mode enabled by --follow option",
+            "args": {
+                "name": "sync-interval-ms"
+            }
+        },
+        {
+            "name": "--tail",
+            "description": "Number of last entries to preload from each file in --follow mode",
+            "args": {
+                "name": "tail",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--theme",
+            "description": "Color theme",
+            "args": {
+                "name": "theme"
+            }
+        },
+        {
+            "name": [
+                "-t",
+                "--time-format"
+            ],
+            "description": "Time format, see https://man7.org/linux/man-pages/man1/date.1.html",
+            "args": {
+                "name": "time-format"
+            }
+        },
+        {
+            "name": [
+                "-Z",
+                "--time-zone"
+            ],
+            "description": "Time zone name, see column \"TZ identifier\" at https://en.wikipedia.org/wiki/List_of_tz_database_time_zones",
+            "args": {
+                "name": "time-zone"
+            }
+        },
+        {
+            "name": "--unix-timestamp-unit",
+            "description": "Unix timestamp unit",
+            "args": {
+                "name": "unix-timestamp-unit"
+            }
+        },
+        {
+            "name": "--until",
+            "description": "Display entries with timestamp <= <TIME>",
+            "args": {
+                "name": "until"
+            }
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "Print version"
+        }
+    ]
+}

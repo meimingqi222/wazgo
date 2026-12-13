@@ -1,0 +1,109 @@
+{
+    "name": "csview",
+    "description": "A high performance csv viewer with cjk/emoji support",
+    "options": [
+        {
+            "name": "--body-align",
+            "description": "Specify the alignment of the table body",
+            "args": {
+                "name": "body-align"
+            }
+        },
+        {
+            "name": [
+                "-d",
+                "--delimiter"
+            ],
+            "description": "Specify the field delimiter",
+            "args": {
+                "name": "delimiter"
+            }
+        },
+        {
+            "name": [
+                "-P",
+                "--disable-pager"
+            ],
+            "description": "Disable pager"
+        },
+        {
+            "name": "--header-align",
+            "description": "Specify the alignment of the table header",
+            "args": {
+                "name": "header-align"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Print help information"
+        },
+        {
+            "name": [
+                "-i",
+                "--indent"
+            ],
+            "description": "Specify global indent for table",
+            "args": {
+                "name": "indent"
+            }
+        },
+        {
+            "name": [
+                "-H",
+                "--no-headers"
+            ],
+            "description": "Specify that the input has no header row"
+        },
+        {
+            "name": [
+                "-n",
+                "--number"
+            ],
+            "description": "Prepend a column of line numbers to the table"
+        },
+        {
+            "name": [
+                "-p",
+                "--padding"
+            ],
+            "description": "Specify padding for table cell",
+            "args": {
+                "name": "padding"
+            }
+        },
+        {
+            "name": "--sniff",
+            "description": "Limit column widths sniffing to the specified number of rows",
+            "args": {
+                "name": "sniff"
+            }
+        },
+        {
+            "name": [
+                "-s",
+                "--style"
+            ],
+            "description": "Specify the border style",
+            "args": {
+                "name": "style"
+            }
+        },
+        {
+            "name": [
+                "-t",
+                "--tsv"
+            ],
+            "description": "Use '\\t' as delimiter for tsv"
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "Print version information"
+        }
+    ]
+}

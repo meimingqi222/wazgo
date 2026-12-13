@@ -1,0 +1,14 @@
+{
+    "name": "git-utimes",
+    "description": "only touch files that are newer than their last commit date",
+    "options": [
+        {
+            "name": "--help",
+            "description": "show help"
+        },
+        {
+            "name": "--newer",
+            "description": "only touch files that are newer than their last commit date"
+        }
+    ]
+}

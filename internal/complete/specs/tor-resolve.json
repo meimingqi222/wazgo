@@ -1,0 +1,29 @@
+{
+    "name": "tor-resolve",
+    "description": "resolve a hostname to an IP address via tor",
+    "options": [
+        {
+            "name": "-4",
+            "description": "Use the SOCKS4a protocol rather than the default SOCKS5 protocol"
+        },
+        {
+            "name": "-5",
+            "description": "Use the SOCKS5 protocol"
+        },
+        {
+            "name": "-p",
+            "description": "Override the default SOCKS port without setting the hostname",
+            "args": {
+                "name": "p"
+            }
+        },
+        {
+            "name": "-v",
+            "description": "Display verbose output"
+        },
+        {
+            "name": "-x",
+            "description": "Perform a reverse lookup"
+        }
+    ]
+}

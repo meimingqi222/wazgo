@@ -1,0 +1,58 @@
+{
+    "name": "mktemp",
+    "description": "create a temporary file or directory",
+    "options": [
+        {
+            "name": [
+                "-d",
+                "--directory"
+            ],
+            "description": "create a directory, not a file"
+        },
+        {
+            "name": [
+                "-u",
+                "--dry-run"
+            ],
+            "description": "do not create anything; merely print a name (unsafe)"
+        },
+        {
+            "name": "--help",
+            "description": "display this help and exit"
+        },
+        {
+            "name": [
+                "-q",
+                "--quiet"
+            ],
+            "description": "suppress diagnostics about file/dir-creation failure"
+        },
+        {
+            "name": "--suffix",
+            "description": "append SUFF to TEMPLATE",
+            "args": {
+                "name": "suffix"
+            }
+        },
+        {
+            "name": "-t",
+            "description": "interpret TEMPLATE as a single file name component"
+        },
+        {
+            "name": [
+                "-p",
+                "--tmpdir"
+            ],
+            "description": "interpret TEMPLATE relative to DIR",
+            "args": {
+                "name": "tmpdir",
+                "isOptional": true,
+                "template": "folders"
+            }
+        },
+        {
+            "name": "--version",
+            "description": "output version information and exit"
+        }
+    ]
+}

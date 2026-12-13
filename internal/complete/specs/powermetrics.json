@@ -1,0 +1,42 @@
+{
+    "name": "powermetrics",
+    "description": "Power/performance metrics",
+    "options": [
+        {
+            "name": "-i",
+            "description": "Sample interval in milliseconds",
+            "args": {
+                "name": "i"
+            }
+        },
+        {
+            "name": "-n",
+            "description": "Number of samples",
+            "args": {
+                "name": "n"
+            }
+        },
+        {
+            "name": "-o",
+            "description": "Output file",
+            "args": {
+                "name": "o",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-r",
+            "description": "Order",
+            "args": {
+                "name": "r"
+            }
+        },
+        {
+            "name": "-t",
+            "description": "Wakeup cost",
+            "args": {
+                "name": "t"
+            }
+        }
+    ]
+}

@@ -1,0 +1,52 @@
+{
+    "name": "rifle",
+    "description": "ranger's file opener",
+    "options": [
+        {
+            "name": "-c",
+            "description": "read config from specified file instead of default",
+            "args": {
+                "name": "c",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-f",
+            "description": "use additional flags",
+            "args": {
+                "name": "f"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "show this help message and exit"
+        },
+        {
+            "name": "-l",
+            "description": "list possible ways to open the files"
+        },
+        {
+            "name": "-p",
+            "description": "pick a method to open the files",
+            "args": {
+                "name": "p",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--version",
+            "description": "show program's version number and exit"
+        },
+        {
+            "name": "-w",
+            "description": "open the files with PROGRAM",
+            "args": {
+                "name": "w",
+                "template": "filepaths"
+            }
+        }
+    ]
+}

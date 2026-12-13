@@ -1,0 +1,70 @@
+{
+    "name": "git-ignore-io",
+    "description": "Generate sample .gitignore from gitignore.io",
+    "options": [
+        {
+            "name": [
+                "-a",
+                "--append"
+            ],
+            "description": "Append types to .gitignore",
+            "args": {
+                "name": "append"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--help",
+            "description": "show help"
+        },
+        {
+            "name": [
+                "-L",
+                "--list-alphabetically"
+            ],
+            "description": "List available types alphabetically"
+        },
+        {
+            "name": [
+                "-l",
+                "--list-in-table"
+            ],
+            "description": "List available types in table format"
+        },
+        {
+            "name": [
+                "-r",
+                "--replace"
+            ],
+            "description": "Replace .gitignore with types",
+            "args": {
+                "name": "replace"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": [
+                "-s",
+                "--search"
+            ],
+            "description": "Search for a word",
+            "args": {
+                "name": "search"
+            }
+        },
+        {
+            "name": [
+                "-t",
+                "--show-update-time"
+            ],
+            "description": "Show update time"
+        },
+        {
+            "name": [
+                "-u",
+                "--update-list"
+            ],
+            "description": "Update the list of types"
+        }
+    ]
+}

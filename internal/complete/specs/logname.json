@@ -1,0 +1,14 @@
+{
+    "name": "logname",
+    "description": "print user's login name",
+    "options": [
+        {
+            "name": "--help",
+            "description": "display this help and exit"
+        },
+        {
+            "name": "--version",
+            "description": "output version information and exit"
+        }
+    ]
+}

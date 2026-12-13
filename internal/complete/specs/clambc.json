@@ -1,0 +1,90 @@
+{
+    "name": "clambc",
+    "description": "Bytecode Analysis and Testing Tool",
+    "options": [
+        {
+            "name": "--debug",
+            "description": "Show debug"
+        },
+        {
+            "name": [
+                "-f",
+                "--force-interpreter"
+            ],
+            "description": "Force using the interpreter instead of the JIT"
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Show this help"
+        },
+        {
+            "name": [
+                "-i",
+                "--info"
+            ],
+            "description": "Print information about bytecode"
+        },
+        {
+            "name": [
+                "-r",
+                "--input"
+            ],
+            "description": "Input file to run the bytecode on"
+        },
+        {
+            "name": [
+                "-s",
+                "--no-trace-showsource"
+            ],
+            "description": "Don't show source line during tracing"
+        },
+        {
+            "name": [
+                "-c",
+                "--printbcir"
+            ],
+            "description": "Print IR of bytecode signature"
+        },
+        {
+            "name": [
+                "-p",
+                "--printsrc"
+            ],
+            "description": "Print bytecode source"
+        },
+        {
+            "name": "--statistics",
+            "description": "Collect and print bytecode execution statistics",
+            "args": {
+                "name": "statistics"
+            }
+        },
+        {
+            "name": [
+                "-T",
+                "--trace"
+            ],
+            "description": "Set bytecode trace level 0..7 (default 7)",
+            "args": {
+                "name": "trace"
+            }
+        },
+        {
+            "name": [
+                "-t",
+                "--trust-bytecode"
+            ],
+            "description": "Trust loaded bytecode (default yes)"
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "Show version"
+        }
+    ]
+}

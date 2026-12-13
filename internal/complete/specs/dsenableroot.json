@@ -1,0 +1,31 @@
+{
+    "name": "dsenableroot",
+    "description": "enables or disables the root account",
+    "options": [
+        {
+            "name": "-d",
+            "description": "Disable the root account"
+        },
+        {
+            "name": "-p",
+            "description": "Password",
+            "args": {
+                "name": "p"
+            }
+        },
+        {
+            "name": "-r",
+            "description": "Root password",
+            "args": {
+                "name": "r"
+            }
+        },
+        {
+            "name": "-u",
+            "description": "Username",
+            "args": {
+                "name": "u"
+            }
+        }
+    ]
+}

@@ -1,0 +1,159 @@
+{
+    "name": "neomutt",
+    "description": "The NeoMutt Mail User Agent",
+    "options": [
+        {
+            "name": "-A",
+            "description": "Print an expanded version of the given alias to stdout and exit",
+            "args": {
+                "name": "A"
+            }
+        },
+        {
+            "name": "-B",
+            "description": "Run in batch mode (do not start the ncurses UI)"
+        },
+        {
+            "name": "-D",
+            "description": "Dump all config variables as 'name=value' pairs to stdout"
+        },
+        {
+            "name": "-E",
+            "description": "Edit draft (-H) or include (-i) file during message composition"
+        },
+        {
+            "name": "-F",
+            "description": "Specify an alternative initialization file to read",
+            "args": {
+                "name": "F",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-G",
+            "description": "Start NeoMutt with a listing of subscribed newsgroups"
+        },
+        {
+            "name": "-H",
+            "description": "Specify a draft file with header and body for message composing",
+            "args": {
+                "name": "H",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-R",
+            "description": "Open mailbox in read-only mode"
+        },
+        {
+            "name": "-Z",
+            "description": "Open the first mailbox with new message or exit immediately"
+        },
+        {
+            "name": "-a",
+            "description": "Attach one or more files to a message (must be the last option)",
+            "args": {
+                "name": "a",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-b",
+            "description": "Specify a blind carbon copy (Bcc) recipient",
+            "args": {
+                "name": "b"
+            }
+        },
+        {
+            "name": "-c",
+            "description": "Specify a carbon copy (Cc) recipient",
+            "args": {
+                "name": "c"
+            }
+        },
+        {
+            "name": "-d",
+            "description": "Log debugging output to a file (default is \"~/.neomuttdebug0\")",
+            "args": {
+                "name": "d",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-e",
+            "description": "Specify a command to be run after reading the config files",
+            "args": {
+                "name": "e",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-f",
+            "description": "Specify a mailbox (as defined with 'mailboxes' command) to load",
+            "args": {
+                "name": "f"
+            }
+        },
+        {
+            "name": "-g",
+            "description": "Like -G, but start at specified news server",
+            "args": {
+                "name": "g"
+            }
+        },
+        {
+            "name": "-h",
+            "description": "Print this help message and exit"
+        },
+        {
+            "name": "-i",
+            "description": "Specify an include file to be embedded in the body of a message",
+            "args": {
+                "name": "i",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-l",
+            "description": "Specify a file for debugging output (default \"~/.neomuttdebug0\")",
+            "args": {
+                "name": "l",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-m",
+            "description": "Specify a default mailbox format type for newly created folders",
+            "args": {
+                "name": "m"
+            }
+        },
+        {
+            "name": "-n",
+            "description": "Do not read the system-wide configuration file"
+        },
+        {
+            "name": "-p",
+            "description": "Resume a prior postponed message, if any"
+        },
+        {
+            "name": "-s",
+            "description": "Specify a subject (must be enclosed in quotes if it has spaces)",
+            "args": {
+                "name": "s"
+            }
+        },
+        {
+            "name": "-v",
+            "description": "Print the NeoMutt version and compile-time definitions and exit"
+        },
+        {
+            "name": "-y",
+            "description": "Start NeoMutt with a listing of all defined mailboxes"
+        },
+        {
+            "name": "-z",
+            "description": "Open the first or specified (-f) mailbox if it holds any message"
+        }
+    ]
+}

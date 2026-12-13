@@ -1,0 +1,188 @@
+{
+    "name": "winetricks",
+    "description": "manage virtual Windows environments using Wine",
+    "subcommands": [
+        {
+            "name": "annihilate",
+            "description": "Delete ALL DATA AND APPLICATIONS INSIDE THIS WINEPREFIX"
+        },
+        {
+            "name": "apps",
+            "subcommands": [
+                {
+                    "name": "list",
+                    "description": "list verbs"
+                }
+            ]
+        },
+        {
+            "name": "benchmarks",
+            "subcommands": [
+                {
+                    "name": "list",
+                    "description": "list verbs"
+                }
+            ]
+        },
+        {
+            "name": "dlls",
+            "subcommands": [
+                {
+                    "name": "list",
+                    "description": "list verbs"
+                }
+            ]
+        },
+        {
+            "name": "fonts",
+            "subcommands": [
+                {
+                    "name": "list",
+                    "description": "list verbs"
+                }
+            ]
+        },
+        {
+            "name": "games",
+            "subcommands": [
+                {
+                    "name": "list",
+                    "description": "list verbs"
+                }
+            ]
+        },
+        {
+            "name": "list",
+            "description": "list categories"
+        },
+        {
+            "name": "list-all",
+            "description": "list all categories and their verbs"
+        },
+        {
+            "name": "list-cached",
+            "description": "list cached-and-ready-to-install verbs"
+        },
+        {
+            "name": "list-download",
+            "description": "list verbs which download automatically"
+        },
+        {
+            "name": "list-installed",
+            "description": "list already-installed verbs"
+        },
+        {
+            "name": "list-manual-download",
+            "description": "list verbs which download with some help from the user"
+        },
+        {
+            "name": "settings",
+            "subcommands": [
+                {
+                    "name": "list",
+                    "description": "list verbs"
+                }
+            ]
+        }
+    ],
+    "options": [
+        {
+            "name": "--country",
+            "description": "Set country code to CC and don't detect your IP address",
+            "args": {
+                "name": "country"
+            }
+        },
+        {
+            "name": [
+                "-r",
+                "--ddrescue"
+            ],
+            "description": "Retry hard when caching scratched discs"
+        },
+        {
+            "name": [
+                "-f",
+                "--force"
+            ],
+            "description": "Don't check whether packages were already installed"
+        },
+        {
+            "name": "--gui",
+            "description": "Show gui diagnostics even when driven by commandline (or set to kdialog or zenity)",
+            "args": {
+                "name": "gui"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Display this message and exit"
+        },
+        {
+            "name": "--isolate",
+            "description": "Install each app or game in its own bottle (WINEPREFIX)"
+        },
+        {
+            "name": [
+                "-k",
+                "--keep_isos"
+            ],
+            "description": "Cache isos (allows later installation without disc)"
+        },
+        {
+            "name": "--no-clean",
+            "description": "Don't delete temp directories (useful during debugging)"
+        },
+        {
+            "name": "--optin",
+            "description": "Opt in to reporting which verbs you use to the Winetricks maintainers"
+        },
+        {
+            "name": "--optout",
+            "description": "Opt out of reporting which verbs you use to the Winetricks maintainers"
+        },
+        {
+            "name": "--self-update",
+            "description": "Update this application to the last version"
+        },
+        {
+            "name": [
+                "-t",
+                "--torify"
+            ],
+            "description": "Run downloads under torify, if available"
+        },
+        {
+            "name": [
+                "-q",
+                "--unattended"
+            ],
+            "description": "Don't ask any questions, just install automatically"
+        },
+        {
+            "name": "--update-rollback",
+            "description": "Rollback the last self update"
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "Echo all commands as they are executed"
+        },
+        {
+            "name": "--verify",
+            "description": "Run (automated) GUI tests for verbs, if available"
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "Display version and exit"
+        }
+    ]
+}

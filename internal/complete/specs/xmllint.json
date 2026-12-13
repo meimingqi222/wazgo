@@ -1,0 +1,236 @@
+{
+    "name": "xmllint",
+    "description": "command line XML tool",
+    "options": [
+        {
+            "name": "--auto",
+            "description": "Generate a small document for testing purposes"
+        },
+        {
+            "name": "--c14n",
+            "description": "Use W3C XML Canonicalisation"
+        },
+        {
+            "name": "--catalogs",
+            "description": "Use the SGML catalog(s) from SGML_CATALOG_FILES"
+        },
+        {
+            "name": "--chkregister",
+            "description": "Turn on node registration"
+        },
+        {
+            "name": "--compress",
+            "description": "Turn on gzip compression of output"
+        },
+        {
+            "name": "--copy",
+            "description": "Test the internal copy implementation"
+        },
+        {
+            "name": "--debug",
+            "description": "Parse a file and output an annotated tree"
+        },
+        {
+            "name": "--debugent",
+            "description": "Debug the entities defined in the document"
+        },
+        {
+            "name": "--dropdtd",
+            "description": "Remove DTD from output"
+        },
+        {
+            "name": "--dtdattr",
+            "description": "Fetch external DTD and populate the tree with inherited attributes"
+        },
+        {
+            "name": "--dtdvalid",
+            "description": "Use the DTD specified by a URL for validation",
+            "args": {
+                "name": "dtdvalid"
+            }
+        },
+        {
+            "name": "--dtdvalidfpi",
+            "description": "Use the DTD specified by a Formal Public Identifier",
+            "args": {
+                "name": "dtdvalidfpi"
+            }
+        },
+        {
+            "name": "--encode",
+            "description": "Output in the given encoding",
+            "args": {
+                "name": "encode"
+            }
+        },
+        {
+            "name": "--format",
+            "description": "Reformat and reindent the output"
+        },
+        {
+            "name": "--help",
+            "description": "Print usage summary"
+        },
+        {
+            "name": "--html",
+            "description": "Use the HTML parser"
+        },
+        {
+            "name": "--htmlout",
+            "description": "Output results as an HTML file"
+        },
+        {
+            "name": "--insert",
+            "description": "Test for valid insertions"
+        },
+        {
+            "name": "--load-trace",
+            "description": "Display all the documents loaded during processing"
+        },
+        {
+            "name": "--loaddtd",
+            "description": "Fetch an external DTD"
+        },
+        {
+            "name": "--maxmem",
+            "description": "Test the parser memory support",
+            "args": {
+                "name": "maxmem"
+            }
+        },
+        {
+            "name": "--memory",
+            "description": "Parse from memory"
+        },
+        {
+            "name": "--noblanks",
+            "description": "Drop ignorable blank spaces"
+        },
+        {
+            "name": "--nocatalogs",
+            "description": "Do not use any catalogs"
+        },
+        {
+            "name": "--nocdata",
+            "description": "Substitute CDATA section by equivalent text nodes"
+        },
+        {
+            "name": "--noent",
+            "description": "Substitute entity values for entity references"
+        },
+        {
+            "name": "--nonet",
+            "description": "Do not use the Internet to fetch DTDs or entities"
+        },
+        {
+            "name": "--noout",
+            "description": "Suppress output"
+        },
+        {
+            "name": "--nowarning",
+            "description": "Do not emit warnings"
+        },
+        {
+            "name": "--nowrap",
+            "description": "Do not output HTML doc wrapper"
+        },
+        {
+            "name": "--noxincludenode",
+            "description": "Do XInclude but do not generate XInclude start/end nodes"
+        },
+        {
+            "name": "--nsclean",
+            "description": "Remove redundant namespace declarations"
+        },
+        {
+            "name": "--output",
+            "description": "Define a file path to save the result",
+            "args": {
+                "name": "output",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--path",
+            "description": "Use the list of filesystem paths to load DTDs or entities",
+            "args": {
+                "name": "path",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--pattern",
+            "description": "Pattern recognition engine",
+            "args": {
+                "name": "pattern"
+            }
+        },
+        {
+            "name": "--postvalid",
+            "description": "Validate after parsing"
+        },
+        {
+            "name": "--push",
+            "description": "Use the push mode of the parser"
+        },
+        {
+            "name": "--recover",
+            "description": "Output any parsable portions of an invalid document"
+        },
+        {
+            "name": "--relaxng",
+            "description": "Use RelaxNG file for validation",
+            "args": {
+                "name": "relaxng",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--repeat",
+            "description": "Repeat 100 times for timing"
+        },
+        {
+            "name": "--schema",
+            "description": "Use a W3C XML Schema file for validation",
+            "args": {
+                "name": "schema",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--shell",
+            "description": "Run a navigating shell"
+        },
+        {
+            "name": "--stream",
+            "description": "Use streaming API"
+        },
+        {
+            "name": "--testIO",
+            "description": "Test user input/output support"
+        },
+        {
+            "name": "--timing",
+            "description": "Output timing information"
+        },
+        {
+            "name": "--version",
+            "description": "Version"
+        },
+        {
+            "name": "--xinclude",
+            "description": "Do XInclude processing"
+        },
+        {
+            "name": "--xmlout",
+            "description": "Output results as XML"
+        },
+        {
+            "name": "--xpath",
+            "description": "Run an XPath expression",
+            "args": {
+                "name": "xpath"
+            }
+        }
+    ]
+}

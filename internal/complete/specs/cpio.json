@@ -1,0 +1,110 @@
+{
+    "name": "cpio",
+    "description": "copy files to and from archives",
+    "options": [
+        {
+            "name": "-0",
+            "description": "Read filenames separated by NUL"
+        },
+        {
+            "name": "-6",
+            "description": "PWB format"
+        },
+        {
+            "name": "-A",
+            "description": "Append to existing archive"
+        },
+        {
+            "name": "-B",
+            "description": "Block at 5120 bytes per record"
+        },
+        {
+            "name": "-H",
+            "description": "Format"
+        },
+        {
+            "name": "-I",
+            "description": "Input file"
+        },
+        {
+            "name": "-J",
+            "description": "xz compression"
+        },
+        {
+            "name": "-L",
+            "description": "Follow symbolic links"
+        },
+        {
+            "name": "-O",
+            "description": "Output file"
+        },
+        {
+            "name": "-V",
+            "description": "Verbose"
+        },
+        {
+            "name": "-a",
+            "description": "Reset access times"
+        },
+        {
+            "name": "-b",
+            "description": "Swap bytes and halfwords"
+        },
+        {
+            "name": "-d",
+            "description": "Create directories as needed"
+        },
+        {
+            "name": "-f",
+            "description": "Pattern matching"
+        },
+        {
+            "name": "-i",
+            "description": "Input mode"
+        },
+        {
+            "name": "-l",
+            "description": "Link files"
+        },
+        {
+            "name": "-m",
+            "description": "Preserve modification time"
+        },
+        {
+            "name": "-n",
+            "description": "Numeric UID and GID"
+        },
+        {
+            "name": "-o",
+            "description": "Output mode"
+        },
+        {
+            "name": "-p",
+            "description": "Pass-through mode"
+        },
+        {
+            "name": "-q",
+            "description": "Quiet"
+        },
+        {
+            "name": "-r",
+            "description": "Rename files"
+        },
+        {
+            "name": "-t",
+            "description": "List contents"
+        },
+        {
+            "name": "-u",
+            "description": "Unconditional"
+        },
+        {
+            "name": "-v",
+            "description": "Verbose"
+        },
+        {
+            "name": "-z",
+            "description": "gzip compression"
+        }
+    ]
+}

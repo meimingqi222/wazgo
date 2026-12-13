@@ -1,0 +1,202 @@
+{
+    "name": "fping",
+    "description": "send ICMP ECHO_REQUEST packets to network hosts",
+    "options": [
+        {
+            "name": "-4",
+            "description": "Use IPv4"
+        },
+        {
+            "name": "-6",
+            "description": "Use IPv6"
+        },
+        {
+            "name": "-A",
+            "description": "Display by address"
+        },
+        {
+            "name": "-B",
+            "description": "Backoff factor",
+            "args": {
+                "name": "B"
+            }
+        },
+        {
+            "name": "-C",
+            "description": "Vcount",
+            "args": {
+                "name": "C"
+            }
+        },
+        {
+            "name": "-D",
+            "description": "Timestamp"
+        },
+        {
+            "name": "-H",
+            "description": "TTL",
+            "args": {
+                "name": "H"
+            }
+        },
+        {
+            "name": "-I",
+            "description": "Interface",
+            "args": {
+                "name": "I"
+            }
+        },
+        {
+            "name": "-M",
+            "description": "Don't fragment"
+        },
+        {
+            "name": "-N",
+            "description": "Netdata"
+        },
+        {
+            "name": "-O",
+            "description": "TOS",
+            "args": {
+                "name": "O"
+            }
+        },
+        {
+            "name": "-Q",
+            "description": "Squiet (seconds)",
+            "args": {
+                "name": "Q"
+            }
+        },
+        {
+            "name": "-R",
+            "description": "Random"
+        },
+        {
+            "name": "-S",
+            "description": "Source address",
+            "args": {
+                "name": "S"
+            }
+        },
+        {
+            "name": "-X",
+            "description": "Fast reachable",
+            "args": {
+                "name": "X"
+            }
+        },
+        {
+            "name": "-a",
+            "description": "Show alive systems"
+        },
+        {
+            "name": "-b",
+            "description": "Size of ping data",
+            "args": {
+                "name": "b"
+            }
+        },
+        {
+            "name": "-c",
+            "description": "Count",
+            "args": {
+                "name": "c"
+            }
+        },
+        {
+            "name": "-d",
+            "description": "Use rDNS"
+        },
+        {
+            "name": "-e",
+            "description": "Elapsed time"
+        },
+        {
+            "name": "-f",
+            "description": "File",
+            "args": {
+                "name": "f",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-g",
+            "description": "Generate addr/mask",
+            "args": {
+                "name": "g"
+            }
+        },
+        {
+            "name": "-h",
+            "description": "Help"
+        },
+        {
+            "name": "-i",
+            "description": "Interval (ms)",
+            "args": {
+                "name": "i"
+            }
+        },
+        {
+            "name": "-l",
+            "description": "Loop"
+        },
+        {
+            "name": "-m",
+            "description": "All targets"
+        },
+        {
+            "name": "-n",
+            "description": "Show name"
+        },
+        {
+            "name": "-o",
+            "description": "Outage"
+        },
+        {
+            "name": "-p",
+            "description": "Period (ms)",
+            "args": {
+                "name": "p"
+            }
+        },
+        {
+            "name": "-q",
+            "description": "Quiet"
+        },
+        {
+            "name": "-r",
+            "description": "Retry",
+            "args": {
+                "name": "r"
+            }
+        },
+        {
+            "name": "-s",
+            "description": "Stats"
+        },
+        {
+            "name": "-t",
+            "description": "Timeout (ms)",
+            "args": {
+                "name": "t"
+            }
+        },
+        {
+            "name": "-u",
+            "description": "Unreachable"
+        },
+        {
+            "name": "-v",
+            "description": "Version"
+        },
+        {
+            "name": "-x",
+            "description": "Reachable",
+            "args": {
+                "name": "x"
+            }
+        }
+    ]
+}

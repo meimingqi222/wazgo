@@ -1,0 +1,82 @@
+{
+    "name": "kak-lsp",
+    "description": "Kakoune Language Server Protocol Client",
+    "options": [
+        {
+            "name": [
+                "-c",
+                "--config"
+            ],
+            "description": "Read config from FILE",
+            "args": {
+                "name": "config",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-d",
+                "--daemonize"
+            ],
+            "description": "Daemonize kak-lsp process (server only)"
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Prints help information"
+        },
+        {
+            "name": "--initial-request",
+            "description": "Read initial request from stdin"
+        },
+        {
+            "name": "--kakoune",
+            "description": "Generate commands for Kakoune to plug in kak-lsp"
+        },
+        {
+            "name": "--log",
+            "description": "File to write the log into instead of stderr",
+            "args": {
+                "name": "log",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--request",
+            "description": "Forward stdin to kak-lsp server"
+        },
+        {
+            "name": [
+                "-s",
+                "--session"
+            ],
+            "description": "Session id to communicate via unix socket",
+            "args": {
+                "name": "session"
+            }
+        },
+        {
+            "name": [
+                "-t",
+                "--timeout"
+            ],
+            "description": "Session timeout in seconds (default 1800)",
+            "args": {
+                "name": "timeout"
+            }
+        },
+        {
+            "name": "-v",
+            "description": "Sets the level of verbosity (use up to 4 times)"
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "Prints version information"
+        }
+    ]
+}

@@ -1,0 +1,76 @@
+{
+    "name": "lf",
+    "description": "terminal file manager",
+    "options": [
+        {
+            "name": "--command",
+            "description": "command to execute on client initialization",
+            "args": {
+                "name": "command"
+            }
+        },
+        {
+            "name": "--config",
+            "description": "path to the config file",
+            "args": {
+                "name": "config",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--cpuprofile",
+            "description": "path to the file to write the CPU profile",
+            "args": {
+                "name": "cpuprofile",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--doc",
+            "description": "show documentation"
+        },
+        {
+            "name": "--last-dir-path",
+            "description": "path to the file to write the last dir on exit (to use for cd)",
+            "args": {
+                "name": "last-dir-path",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "--memprofile",
+            "description": "path to the file to write the memory profile",
+            "args": {
+                "name": "memprofile",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--remote",
+            "description": "send remote command to server",
+            "args": {
+                "name": "remote"
+            }
+        },
+        {
+            "name": "--selection-path",
+            "description": "path to the file to write selected files on open",
+            "args": {
+                "name": "selection-path",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--server",
+            "description": "start server (automatic)"
+        },
+        {
+            "name": "--single",
+            "description": "start a client without server"
+        },
+        {
+            "name": "--version",
+            "description": "show version"
+        }
+    ]
+}

@@ -1,0 +1,33 @@
+{
+    "name": "arp",
+    "description": "Address resolution protocol",
+    "options": [
+        {
+            "name": "-a",
+            "description": "Display all ARP entries"
+        },
+        {
+            "name": "-d",
+            "description": "Delete an ARP entry"
+        },
+        {
+            "name": "-i",
+            "description": "Specify interface",
+            "args": {
+                "name": "i"
+            }
+        },
+        {
+            "name": "-l",
+            "description": "Show link-layer address"
+        },
+        {
+            "name": "-n",
+            "description": "Do not resolve host names"
+        },
+        {
+            "name": "-s",
+            "description": "Set an ARP entry"
+        }
+    ]
+}

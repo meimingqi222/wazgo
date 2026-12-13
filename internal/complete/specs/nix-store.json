@@ -1,0 +1,416 @@
+{
+    "name": "nix-store",
+    "description": "manipulate or query the Nix store",
+    "options": [
+        {
+            "name": [
+                "-A",
+                "--add"
+            ],
+            "description": "Add paths to the Nix store"
+        },
+        {
+            "name": "--add-fixed",
+            "description": "Add paths with fixed hashes"
+        },
+        {
+            "name": "--add-root",
+            "description": "Create a symlink to the resulting store path",
+            "args": {
+                "name": "add-root",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-b",
+                "--binding"
+            ],
+            "description": "Print the value of a store derivation binding",
+            "args": {
+                "name": "binding"
+            }
+        },
+        {
+            "name": "--check",
+            "description": "Check whether a derivation is deterministic"
+        },
+        {
+            "name": "--check-contents",
+            "description": "Check contents of every valid store path"
+        },
+        {
+            "name": "--check-validity",
+            "description": "Check whether paths are valid"
+        },
+        {
+            "name": "--cores",
+            "description": "Maximum number of CPU cores to use inside a build",
+            "args": {
+                "name": "cores"
+            }
+        },
+        {
+            "name": "--debug",
+            "description": "Set the logging verbosity level to 'debug'"
+        },
+        {
+            "name": "--delete",
+            "description": "Delete store paths"
+        },
+        {
+            "name": [
+                "-d",
+                "--deriver"
+            ],
+            "description": "Print the deriver used to build the paths"
+        },
+        {
+            "name": "--dry-run",
+            "description": "Show what store paths would be built or downloaded"
+        },
+        {
+            "name": "--dump",
+            "description": "Dump a path to stdout"
+        },
+        {
+            "name": "--dump-db",
+            "description": "Dump the Nix database"
+        },
+        {
+            "name": "--export",
+            "description": "Export store paths to stdout"
+        },
+        {
+            "name": "--fallback",
+            "description": "Build from source if substitution fails"
+        },
+        {
+            "name": [
+                "-f",
+                "--force-realise"
+            ],
+            "description": "Realise each argument first before querying"
+        },
+        {
+            "name": "--force-realize",
+            "description": "Realise each argument first before querying"
+        },
+        {
+            "name": "--gc",
+            "description": "Perform garbage collection on the Nix store"
+        },
+        {
+            "name": "--generate-binary-cache-key",
+            "description": "Generate a key for a binary cache"
+        },
+        {
+            "name": "--graph",
+            "description": "Print references graph in Graphviz dot format"
+        },
+        {
+            "name": "--graphml",
+            "description": "Print references graph in GraphML format"
+        },
+        {
+            "name": "--hash",
+            "description": "Print SHA-256 hash of path contents"
+        },
+        {
+            "name": "--hash-given",
+            "description": "Expect NAR hash and size in the input"
+        },
+        {
+            "name": "--help",
+            "description": "Show usage information"
+        },
+        {
+            "name": "--ignore-liveness",
+            "description": "Delete paths even if they have remaining referrers"
+        },
+        {
+            "name": "--ignore-unknown",
+            "description": "Silently ignore non-derivation paths without substitutes"
+        },
+        {
+            "name": "--import",
+            "description": "Import store paths from stdin"
+        },
+        {
+            "name": "--include-outputs",
+            "description": "Include outputs in the closure computation"
+        },
+        {
+            "name": "--indirect",
+            "description": "Create the symlink indirectly (obsolete)"
+        },
+        {
+            "name": "--init",
+            "description": "Initialise the Nix databases"
+        },
+        {
+            "name": [
+                "-K",
+                "--keep-failed"
+            ],
+            "description": "Keep temporary directories of failed builds"
+        },
+        {
+            "name": [
+                "-k",
+                "--keep-going"
+            ],
+            "description": "Keep going after a build fails"
+        },
+        {
+            "name": "--load-db",
+            "description": "Load the Nix database"
+        },
+        {
+            "name": "--log-format",
+            "description": "Set the format of log output",
+            "args": {
+                "name": "log-format"
+            }
+        },
+        {
+            "name": "--max-freed",
+            "description": "Keep deleting until at least bytes have been freed",
+            "args": {
+                "name": "max-freed"
+            }
+        },
+        {
+            "name": [
+                "-j",
+                "--max-jobs"
+            ],
+            "description": "Maximum number of parallel builds",
+            "args": {
+                "name": "max-jobs"
+            }
+        },
+        {
+            "name": "--max-silent-time",
+            "description": "Number of seconds of silence before a build is killed",
+            "args": {
+                "name": "max-silent-time"
+            }
+        },
+        {
+            "name": [
+                "-Q",
+                "--no-build-output"
+            ],
+            "description": "Do not show build output"
+        },
+        {
+            "name": "--no-gc-warning",
+            "description": "Disable warnings about not using --add-root"
+        },
+        {
+            "name": "--no-output",
+            "description": "Suppress printing of output paths"
+        },
+        {
+            "name": "--optimise",
+            "description": "Optimise the Nix store"
+        },
+        {
+            "name": "--optimize",
+            "description": "Optimise the Nix store"
+        },
+        {
+            "name": "--option",
+            "description": "Set the Nix configuration setting name to value",
+            "args": {
+                "name": "option"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--outputs",
+            "description": "Print output paths of store derivations"
+        },
+        {
+            "name": "--print-dead",
+            "description": "Print the set of dead store paths"
+        },
+        {
+            "name": "--print-env",
+            "description": "Print the build environment of a derivation"
+        },
+        {
+            "name": "--print-fixed-path",
+            "description": "Print the fixed-output store path"
+        },
+        {
+            "name": "--print-invalid",
+            "description": "Print invalid paths instead of throwing an error"
+        },
+        {
+            "name": "--print-live",
+            "description": "Print the set of live store paths"
+        },
+        {
+            "name": "--print-roots",
+            "description": "Print the set of GC roots"
+        },
+        {
+            "name": [
+                "-q",
+                "--query"
+            ],
+            "description": "Display information about store paths"
+        },
+        {
+            "name": "--quiet",
+            "description": "Decrease the logging verbosity level"
+        },
+        {
+            "name": [
+                "-l",
+                "--read-log"
+            ],
+            "description": "Print the build log of a store path"
+        },
+        {
+            "name": "--readonly-mode",
+            "description": "Do not write to the Nix store"
+        },
+        {
+            "name": [
+                "-r",
+                "--realise"
+            ],
+            "description": "Build or fetch store paths"
+        },
+        {
+            "name": "--realize",
+            "description": "Build or fetch store paths"
+        },
+        {
+            "name": "--recursive",
+            "description": "Use recursive hashing mode for directories"
+        },
+        {
+            "name": "--references",
+            "description": "Print immediate dependencies"
+        },
+        {
+            "name": "--referers",
+            "description": "Print store paths that refer to the given paths"
+        },
+        {
+            "name": "--referers-closure",
+            "description": "Print closure under the referrers relation"
+        },
+        {
+            "name": "--referrers",
+            "description": "Print store paths that refer to the given paths"
+        },
+        {
+            "name": "--referrers-closure",
+            "description": "Print closure under the referrers relation"
+        },
+        {
+            "name": "--register-validity",
+            "description": "Register validity of paths"
+        },
+        {
+            "name": "--repair",
+            "description": "Repair corrupted or missing store paths"
+        },
+        {
+            "name": "--repair-path",
+            "description": "Repair a store path"
+        },
+        {
+            "name": [
+                "-R",
+                "--requisites"
+            ],
+            "description": "Print closure of store paths"
+        },
+        {
+            "name": "--reregister",
+            "description": "Register even if already marked as valid"
+        },
+        {
+            "name": "--resolve",
+            "description": "Resolve symlinks to store paths"
+        },
+        {
+            "name": "--restore",
+            "description": "Restore a path from a NAR archive"
+        },
+        {
+            "name": "--roots",
+            "description": "Print GC roots pointing to the given paths"
+        },
+        {
+            "name": "--serve",
+            "description": "Serve the Nix store over a Unix domain socket"
+        },
+        {
+            "name": "--size",
+            "description": "Print size in bytes of path contents"
+        },
+        {
+            "name": "--stdin",
+            "description": "Read store paths from stdin"
+        },
+        {
+            "name": "--store",
+            "description": "The URL of the Nix store to use",
+            "args": {
+                "name": "store"
+            }
+        },
+        {
+            "name": "--timeout",
+            "description": "Number of seconds before a build is killed",
+            "args": {
+                "name": "timeout"
+            }
+        },
+        {
+            "name": "--tree",
+            "description": "Print references graph as ASCII tree"
+        },
+        {
+            "name": [
+                "-u",
+                "--use-output"
+            ],
+            "description": "Apply the query to the output path of the derivation"
+        },
+        {
+            "name": "--valid-derivers",
+            "description": "Print derivation files that produce said paths"
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "Increase the logging verbosity level"
+        },
+        {
+            "name": "--verify",
+            "description": "Verify the Nix store"
+        },
+        {
+            "name": "--verify-path",
+            "description": "Verify specific store paths"
+        },
+        {
+            "name": "--version",
+            "description": "Show version information"
+        },
+        {
+            "name": "--write",
+            "description": "Allow write operations via the serve protocol"
+        }
+    ]
+}

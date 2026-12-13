@@ -1,0 +1,10 @@
+{
+    "name": "git-get",
+    "description": "Clone a repository into a configured subdirectory path",
+    "options": [
+        {
+            "name": "--help",
+            "description": "show help"
+        }
+    ]
+}

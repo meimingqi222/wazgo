@@ -1,0 +1,54 @@
+{
+    "name": "install_name_tool",
+    "description": "Change dynamic shared library install names",
+    "options": [
+        {
+            "name": [
+                "-add_rpath",
+                "--add_rpath"
+            ],
+            "description": "Add an rpath",
+            "args": {
+                "name": "add_rpath"
+            }
+        },
+        {
+            "name": "--change",
+            "description": "Change an install name",
+            "args": {
+                "name": "change"
+            }
+        },
+        {
+            "name": [
+                "-delete_rpath",
+                "--delete_rpath"
+            ],
+            "description": "Delete an rpath",
+            "args": {
+                "name": "delete_rpath"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Display usage information"
+        },
+        {
+            "name": "--id",
+            "description": "Set the install name",
+            "args": {
+                "name": "id"
+            }
+        },
+        {
+            "name": "--rpath",
+            "description": "Change an rpath",
+            "args": {
+                "name": "rpath"
+            }
+        }
+    ]
+}

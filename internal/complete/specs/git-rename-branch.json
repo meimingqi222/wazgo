@@ -1,0 +1,10 @@
+{
+    "name": "git-rename-branch",
+    "description": "Rename a branch locally and sync to remote",
+    "options": [
+        {
+            "name": "--help",
+            "description": "show help"
+        }
+    ]
+}

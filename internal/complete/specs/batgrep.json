@@ -1,0 +1,109 @@
+{
+    "name": "batgrep",
+    "description": "Quickly search through and highlight files using ripgrep",
+    "options": [
+        {
+            "name": [
+                "-A",
+                "--after-context"
+            ],
+            "description": "Display the next n lines after a matched line.",
+            "args": {
+                "name": "after-context"
+            }
+        },
+        {
+            "name": [
+                "-B",
+                "--before-context"
+            ],
+            "description": "Display the previous n lines before a matched line.",
+            "args": {
+                "name": "before-context"
+            }
+        },
+        {
+            "name": [
+                "-s",
+                "--case-sensitive"
+            ],
+            "description": "Use case sensitive searching."
+        },
+        {
+            "name": "--color",
+            "description": "Force color output."
+        },
+        {
+            "name": [
+                "-C",
+                "--context"
+            ],
+            "description": "A combination of --after-context and --before-context.",
+            "args": {
+                "name": "context"
+            }
+        },
+        {
+            "name": [
+                "-i",
+                "--ignore-case"
+            ],
+            "description": "Use case insensitive searching."
+        },
+        {
+            "name": "--no-color",
+            "description": "Force disable color output."
+        },
+        {
+            "name": "--no-follow",
+            "description": "Do not follow symlinks."
+        },
+        {
+            "name": "--no-highlight",
+            "description": "Do not highlight matching lines."
+        },
+        {
+            "name": "--no-separator",
+            "description": "Disable printing separator between files"
+        },
+        {
+            "name": "--no-snip",
+            "description": "Do not show the snip decoration."
+        },
+        {
+            "name": "--pager",
+            "description": "Specify the pager to use.",
+            "args": {
+                "name": "pager"
+            }
+        },
+        {
+            "name": "--paging",
+            "description": "Enable/disable paging.",
+            "args": {
+                "name": "paging"
+            }
+        },
+        {
+            "name": [
+                "-p",
+                "--search-pattern"
+            ],
+            "description": "Tell pager to search for PATTERN. Currently supported pagers: less."
+        },
+        {
+            "name": [
+                "-S",
+                "--smart-case"
+            ],
+            "description": "Use smart case searching."
+        },
+        {
+            "name": "--terminal-width",
+            "description": "Generate output for the specified terminal width.",
+            "args": {
+                "name": "terminal-width"
+            }
+        }
+    ]
+}

@@ -1,0 +1,20 @@
+{
+    "name": "git-clear",
+    "description": "Rigorously clean up a repository",
+    "options": [
+        {
+            "name": [
+                "-f",
+                "--force"
+            ],
+            "description": "Force the clean, with no warning to the user"
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "show help"
+        }
+    ]
+}

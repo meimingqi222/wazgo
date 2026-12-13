@@ -1,0 +1,69 @@
+{
+    "name": "chpasswd",
+    "description": "update passwords in batch mode",
+    "options": [
+        {
+            "name": [
+                "-c",
+                "--crypt-method"
+            ],
+            "description": "the crypt method",
+            "args": {
+                "name": "crypt-method"
+            }
+        },
+        {
+            "name": [
+                "-e",
+                "--encrypted"
+            ],
+            "description": "supplied passwords are encrypted"
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "display this help message and exit"
+        },
+        {
+            "name": [
+                "-m",
+                "--md5"
+            ],
+            "description": "encrypt the clear text password using the MD5 algorithm"
+        },
+        {
+            "name": [
+                "-P",
+                "--prefix"
+            ],
+            "description": "directory prefix",
+            "args": {
+                "name": "prefix",
+                "template": "folders"
+            }
+        },
+        {
+            "name": [
+                "-R",
+                "--root"
+            ],
+            "description": "directory to chroot into",
+            "args": {
+                "name": "root",
+                "template": "folders"
+            }
+        },
+        {
+            "name": [
+                "-s",
+                "--sha-rounds"
+            ],
+            "description": "number of rounds for the SHA or BCRYPT crypt algorithms",
+            "args": {
+                "name": "sha-rounds"
+            }
+        }
+    ]
+}

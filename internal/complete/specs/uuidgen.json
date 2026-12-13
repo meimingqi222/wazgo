@@ -1,0 +1,10 @@
+{
+    "name": "uuidgen",
+    "description": "generates new UUID strings",
+    "options": [
+        {
+            "name": "-hdr",
+            "description": "Emit CoreFoundation CFUUID-based source code for using the uuid in a header"
+        }
+    ]
+}

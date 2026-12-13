@@ -1,0 +1,41 @@
+{
+    "name": "klist",
+    "description": "list cached Kerberos tickets",
+    "options": [
+        {
+            "name": "-5",
+            "description": "Show v5 tickets"
+        },
+        {
+            "name": "-T",
+            "description": "Tokens"
+        },
+        {
+            "name": "-c",
+            "description": "Cache name",
+            "args": {
+                "name": "c"
+            }
+        },
+        {
+            "name": "-f",
+            "description": "Include ticket flags"
+        },
+        {
+            "name": "-l",
+            "description": "List caches"
+        },
+        {
+            "name": "-s",
+            "description": "Test"
+        },
+        {
+            "name": "-t",
+            "description": "Test"
+        },
+        {
+            "name": "-v",
+            "description": "Verbose"
+        }
+    ]
+}

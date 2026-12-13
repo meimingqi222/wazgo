@@ -1,0 +1,526 @@
+{
+    "name": "hurl",
+    "description": "Hurl, run and test HTTP requests with plain text",
+    "options": [
+        {
+            "name": "--aws-sigv4",
+            "description": "Use AWS V4 signature authentication in the transfer",
+            "args": {
+                "name": "aws-sigv4"
+            }
+        },
+        {
+            "name": "--cacert",
+            "description": "CA certificate to verify peer against (PEM format)",
+            "args": {
+                "name": "cacert"
+            }
+        },
+        {
+            "name": [
+                "-E",
+                "--cert"
+            ],
+            "description": "Client certificate file and password",
+            "args": {
+                "name": "cert",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--color",
+            "description": "Colorize output"
+        },
+        {
+            "name": "--compressed",
+            "description": "Request compressed response (using deflate or gzip)"
+        },
+        {
+            "name": "--connect-timeout",
+            "description": "Maximum time allowed for connection [default: 300]",
+            "args": {
+                "name": "connect-timeout"
+            }
+        },
+        {
+            "name": "--connect-to",
+            "description": "For a request to the given HOST1:PORT1 pair, connect to HOST2:PORT2 instead",
+            "args": {
+                "name": "connect-to"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--continue-on-error",
+            "description": "Continue executing requests even if an error occurs"
+        },
+        {
+            "name": [
+                "-b",
+                "--cookie"
+            ],
+            "description": "Read cookies from FILE",
+            "args": {
+                "name": "cookie",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-c",
+                "--cookie-jar"
+            ],
+            "description": "Write cookies to FILE after running the session",
+            "args": {
+                "name": "cookie-jar",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--curl",
+            "description": "Export each request to a list of curl commands",
+            "args": {
+                "name": "curl"
+            }
+        },
+        {
+            "name": "--delay",
+            "description": "Sets delay before each request (aka sleep) [default: 0]",
+            "args": {
+                "name": "delay"
+            }
+        },
+        {
+            "name": "--digest",
+            "description": "Tell Hurl to use HTTP Digest authentication"
+        },
+        {
+            "name": "--error-format",
+            "description": "Control the format of error messages [default: short]",
+            "args": {
+                "name": "error-format"
+            }
+        },
+        {
+            "name": "--file-root",
+            "description": "Set root directory to import files [default: input file directory]",
+            "args": {
+                "name": "file-root",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "--from-entry",
+            "description": "Execute Hurl file from ENTRY_NUMBER (starting at 1)",
+            "args": {
+                "name": "from-entry",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--glob",
+            "description": "Specify input files that match the given GLOB. Multiple glob flags may be used",
+            "args": {
+                "name": "glob",
+                "template": "filepaths"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": [
+                "-H",
+                "--header"
+            ],
+            "description": "Pass custom header(s) to server",
+            "args": {
+                "name": "header"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Print help"
+        },
+        {
+            "name": [
+                "-0",
+                "--http1.0"
+            ],
+            "description": "Tell Hurl to use HTTP version 1.0"
+        },
+        {
+            "name": "--http1.1",
+            "description": "Tell Hurl to use HTTP version 1.1"
+        },
+        {
+            "name": "--http2",
+            "description": "Tell Hurl to use HTTP version 2"
+        },
+        {
+            "name": "--http3",
+            "description": "Tell Hurl to use HTTP version 3"
+        },
+        {
+            "name": [
+                "-i",
+                "--include"
+            ],
+            "description": "Include the HTTP headers in the output"
+        },
+        {
+            "name": [
+                "-k",
+                "--insecure"
+            ],
+            "description": "Allow insecure SSL connections"
+        },
+        {
+            "name": [
+                "-4",
+                "--ipv4"
+            ],
+            "description": "Tell Hurl to use IPv4 addresses only when resolving host names, and not for example try IPv6"
+        },
+        {
+            "name": [
+                "-6",
+                "--ipv6"
+            ],
+            "description": "Tell Hurl to use IPv6 addresses only when resolving host names, and not for example try IPv4"
+        },
+        {
+            "name": "--jobs",
+            "description": "Maximum number of parallel jobs, 1 to disable parallel execution",
+            "args": {
+                "name": "jobs"
+            }
+        },
+        {
+            "name": "--json",
+            "description": "Output each Hurl file result to JSON"
+        },
+        {
+            "name": "--key",
+            "description": "Private key file name",
+            "args": {
+                "name": "key",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--limit-rate",
+            "description": "Specify the maximum transfer rate in bytes/second, for both downloads and uploads",
+            "args": {
+                "name": "limit-rate"
+            }
+        },
+        {
+            "name": [
+                "-L",
+                "--location"
+            ],
+            "description": "Follow redirects"
+        },
+        {
+            "name": "--location-trusted",
+            "description": "Follow redirects but allows sending the name + password to all hosts that the site may redirect to"
+        },
+        {
+            "name": "--max-filesize",
+            "description": "Specify the maximum size in bytes of a file to download",
+            "args": {
+                "name": "max-filesize",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--max-redirs",
+            "description": "Maximum number of redirects allowed, -1 for unlimited redirects [default: 50]",
+            "args": {
+                "name": "max-redirs"
+            }
+        },
+        {
+            "name": [
+                "-m",
+                "--max-time"
+            ],
+            "description": "Maximum time allowed for the transfer [default: 300]",
+            "args": {
+                "name": "max-time"
+            }
+        },
+        {
+            "name": "--negotiate",
+            "description": "Tell Hurl to use Negotiate (SPNEGO) authentication"
+        },
+        {
+            "name": [
+                "-n",
+                "--netrc"
+            ],
+            "description": "Must read .netrc for username and password"
+        },
+        {
+            "name": "--netrc-file",
+            "description": "Specify FILE for .netrc",
+            "args": {
+                "name": "netrc-file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--netrc-optional",
+            "description": "Use either .netrc or the URL"
+        },
+        {
+            "name": "--no-assert",
+            "description": "Ignore asserts defined in the Hurl file"
+        },
+        {
+            "name": "--no-color",
+            "description": "Do not colorize output"
+        },
+        {
+            "name": "--no-cookie-store",
+            "description": "Do not use cookie store between requests"
+        },
+        {
+            "name": "--no-output",
+            "description": "Suppress output. By default, Hurl outputs the body of the last response"
+        },
+        {
+            "name": "--no-pretty",
+            "description": "Do not prettify response output"
+        },
+        {
+            "name": "--no-proxy",
+            "description": "List of hosts which do not use proxy",
+            "args": {
+                "name": "no-proxy"
+            }
+        },
+        {
+            "name": "--noproxy",
+            "description": "List of hosts which do not use proxy",
+            "args": {
+                "name": "noproxy"
+            }
+        },
+        {
+            "name": "--ntlm",
+            "description": "Tell Hurl to use NTLM authentication"
+        },
+        {
+            "name": [
+                "-o",
+                "--output"
+            ],
+            "description": "Write to FILE instead of stdout",
+            "args": {
+                "name": "output",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--parallel",
+            "description": "Run files in parallel (default in test mode)"
+        },
+        {
+            "name": "--path-as-is",
+            "description": "Tell Hurl to not handle sequences of /../ or /./ in the given URL path"
+        },
+        {
+            "name": "--pinnedpubkey",
+            "description": "Public key to verify peer against",
+            "args": {
+                "name": "pinnedpubkey"
+            }
+        },
+        {
+            "name": "--pretty",
+            "description": "Prettify JSON response output"
+        },
+        {
+            "name": "--progress-bar",
+            "description": "Display a progress bar in test mode"
+        },
+        {
+            "name": [
+                "-x",
+                "--proxy"
+            ],
+            "description": "Use proxy on given PROTOCOL/HOST/PORT",
+            "args": {
+                "name": "proxy"
+            }
+        },
+        {
+            "name": "--repeat",
+            "description": "Repeat the input files sequence NUM times, -1 for infinite loop",
+            "args": {
+                "name": "repeat",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--report-html",
+            "description": "Generate HTML report to DIR",
+            "args": {
+                "name": "report-html",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "--report-json",
+            "description": "Generate JSON report to DIR",
+            "args": {
+                "name": "report-json",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "--report-junit",
+            "description": "Write a JUnit XML report to FILE",
+            "args": {
+                "name": "report-junit",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--report-tap",
+            "description": "Write a TAP report to FILE",
+            "args": {
+                "name": "report-tap",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--resolve",
+            "description": "Provide a custom address for a specific HOST and PORT pair",
+            "args": {
+                "name": "resolve"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--retry",
+            "description": "Maximum number of retries, 0 for no retries, -1 for unlimited retries",
+            "args": {
+                "name": "retry"
+            }
+        },
+        {
+            "name": "--retry-interval",
+            "description": "Interval in milliseconds before a retry [default: 1000]",
+            "args": {
+                "name": "retry-interval"
+            }
+        },
+        {
+            "name": "--secret",
+            "description": "Define a variable which value is secret",
+            "args": {
+                "name": "secret"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--secrets-file",
+            "description": "Define a secrets file in which you define your secrets",
+            "args": {
+                "name": "secrets-file",
+                "template": "filepaths"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--ssl-no-revoke",
+            "description": "(Windows) Tell Hurl to disable certificate revocation checks"
+        },
+        {
+            "name": "--test",
+            "description": "Activate test mode (use parallel execution)"
+        },
+        {
+            "name": "--to-entry",
+            "description": "Execute Hurl file to ENTRY_NUMBER (starting at 1)",
+            "args": {
+                "name": "to-entry",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--unix-socket",
+            "description": "(HTTP) Connect through this Unix domain socket, instead of using the network",
+            "args": {
+                "name": "unix-socket"
+            }
+        },
+        {
+            "name": [
+                "-u",
+                "--user"
+            ],
+            "description": "Add basic Authentication header to each request",
+            "args": {
+                "name": "user"
+            }
+        },
+        {
+            "name": [
+                "-A",
+                "--user-agent"
+            ],
+            "description": "Specify the User-Agent string to send to the HTTP server",
+            "args": {
+                "name": "user-agent"
+            }
+        },
+        {
+            "name": "--variable",
+            "description": "Define a variable",
+            "args": {
+                "name": "variable"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--variables-file",
+            "description": "Define a properties file in which you define your variables",
+            "args": {
+                "name": "variables-file",
+                "template": "filepaths"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "Turn on verbose (alias to --verbosity verbose)"
+        },
+        {
+            "name": "--verbosity",
+            "description": "Set verbosity level for debug log",
+            "args": {
+                "name": "verbosity"
+            }
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "Print version"
+        },
+        {
+            "name": "--very-verbose",
+            "description": "Turn on very verbose output, including HTTP response and libcurl logs (alias to --verbosity debug)"
+        }
+    ]
+}

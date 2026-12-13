@@ -1,0 +1,250 @@
+{
+    "name": "ssh-keygen",
+    "description": "OpenSSH authentication key utility",
+    "options": [
+        {
+            "name": "-A",
+            "description": "Generate missing host keys for each of the key types"
+        },
+        {
+            "name": "-B",
+            "description": "Show the bubblebabble digest of specified private or public key file"
+        },
+        {
+            "name": "-C",
+            "description": "Provides a new comment",
+            "args": {
+                "name": "C"
+            }
+        },
+        {
+            "name": "-D",
+            "description": "Download the public keys provided by the PKCS#11 shared library pkcs11",
+            "args": {
+                "name": "D"
+            }
+        },
+        {
+            "name": "-E",
+            "description": "Specifies the hash algorithm used when displaying key fingerprints",
+            "args": {
+                "name": "E"
+            }
+        },
+        {
+            "name": "-F",
+            "description": "Search for the specified hostname in a known_hosts file",
+            "args": {
+                "name": "F",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-H",
+            "description": "Hash a known_hosts file"
+        },
+        {
+            "name": "-I",
+            "description": "Specify the key identity when signing a public key",
+            "args": {
+                "name": "I"
+            }
+        },
+        {
+            "name": "-K",
+            "description": "Download resident keys from a FIDO authenticator"
+        },
+        {
+            "name": "-L",
+            "description": "Prints the contents of one or more certificates"
+        },
+        {
+            "name": "-M",
+            "description": "Moduli",
+            "args": {
+                "name": "M"
+            }
+        },
+        {
+            "name": "-N",
+            "description": "Provides the new passphrase",
+            "args": {
+                "name": "N"
+            }
+        },
+        {
+            "name": "-O",
+            "description": "Specify a key/value option",
+            "args": {
+                "name": "O"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "-P",
+            "description": "Provides the (old) passphrase",
+            "args": {
+                "name": "P"
+            }
+        },
+        {
+            "name": "-Q",
+            "description": "Test whether keys have been revoked in a KRL"
+        },
+        {
+            "name": "-R",
+            "description": "Removes all keys belonging to the specified hostname from a known_hosts file",
+            "args": {
+                "name": "R",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-U",
+            "description": "Indicates that a CA key resides in a ssh-agent"
+        },
+        {
+            "name": "-V",
+            "description": "Specify a validity interval when signing a certificate",
+            "args": {
+                "name": "V"
+            }
+        },
+        {
+            "name": "-Y",
+            "description": "Operation",
+            "args": {
+                "name": "Y"
+            }
+        },
+        {
+            "name": "-Z",
+            "description": "Specifies the cipher to use for encryption when writing an OpenSSH-format private key file",
+            "args": {
+                "name": "Z",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-a",
+            "description": "Number of KDF rounds used when saving a private key",
+            "args": {
+                "name": "a"
+            }
+        },
+        {
+            "name": "-b",
+            "description": "Specifies the number of bits in the key to create",
+            "args": {
+                "name": "b"
+            }
+        },
+        {
+            "name": "-c",
+            "description": "Requests changing the comment in the private and public key files"
+        },
+        {
+            "name": "-e",
+            "description": "This option will read a private or public OpenSSH key file and print to stdout"
+        },
+        {
+            "name": "-f",
+            "description": "Specifies the filename of the key file",
+            "args": {
+                "name": "f",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-g",
+            "description": "Use generic DNS format when printing fingerprint resource records"
+        },
+        {
+            "name": "-h",
+            "description": "When signing a key, create a host certificate instead of a user certificate"
+        },
+        {
+            "name": "-i",
+            "description": "Read an unencrypted key file and print an OpenSSH compatible key to stdout"
+        },
+        {
+            "name": "-k",
+            "description": "Generate a KRL file"
+        },
+        {
+            "name": "-l",
+            "description": "Show fingerprint of specified public key file"
+        },
+        {
+            "name": "-m",
+            "description": "Specify a key format for key generation",
+            "args": {
+                "name": "m"
+            }
+        },
+        {
+            "name": "-n",
+            "description": "Specify one or more principals to be included in a certificate",
+            "args": {
+                "name": "n"
+            }
+        },
+        {
+            "name": "-p",
+            "description": "Requests changing the passphrase of a private key file"
+        },
+        {
+            "name": "-q",
+            "description": "Silence ssh-keygen"
+        },
+        {
+            "name": "-r",
+            "description": "Print the SSHFP fingerprint resource record named hostname for the specified public key file",
+            "args": {
+                "name": "r",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-s",
+            "description": "Certify (sign) a public key using the specified CA key",
+            "args": {
+                "name": "s"
+            }
+        },
+        {
+            "name": "-t",
+            "description": "Specifies the type of key to create",
+            "args": {
+                "name": "t"
+            }
+        },
+        {
+            "name": "-u",
+            "description": "Update a KRL"
+        },
+        {
+            "name": "-v",
+            "description": "Verbose mode"
+        },
+        {
+            "name": "-w",
+            "description": "Specifies a path to a library that will be used when creating FIDO authenticator-hosted keys",
+            "args": {
+                "name": "w",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-y",
+            "description": "This option will read a private OpenSSH format file and print an OpenSSH public key to stdout"
+        },
+        {
+            "name": "-z",
+            "description": "Specifies a serial number to be embedded in the certificate",
+            "args": {
+                "name": "z"
+            }
+        }
+    ]
+}

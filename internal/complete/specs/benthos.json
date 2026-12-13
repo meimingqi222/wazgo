@@ -1,0 +1,387 @@
+{
+    "name": "benthos",
+    "description": "A stream processor for mundane tasks",
+    "subcommands": [
+        {
+            "name": "blobl",
+            "description": "Execute a Bloblang mapping on documents consumed via stdin",
+            "subcommands": [
+                {
+                    "name": "server",
+                    "description": "EXPERIMENTAL: Run a web server that hosts a Bloblang app",
+                    "options": [
+                        {
+                            "name": "--host",
+                            "description": "the host to bind to.",
+                            "args": {
+                                "name": "host"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-i",
+                                "--input-file"
+                            ],
+                            "description": "an optional path to an input file to load as the initial input to the mapping within the app.",
+                            "args": {
+                                "name": "input-file",
+                                "template": "filepaths"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-m",
+                                "--mapping-file"
+                            ],
+                            "description": "an optional path to a mapping file to load as the initial mapping within the app.",
+                            "args": {
+                                "name": "mapping-file",
+                                "template": "filepaths"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-n",
+                                "--no-open"
+                            ],
+                            "description": "do not open the app in the browser automatically."
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--port"
+                            ],
+                            "description": "the port to bind to.",
+                            "args": {
+                                "name": "port"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-w",
+                                "--write"
+                            ],
+                            "description": "when editing a mapping and/or input file write changes made back to the respective source file, if the file does not exist it will be created."
+                        }
+                    ]
+                }
+            ],
+            "options": [
+                {
+                    "name": [
+                        "-f",
+                        "--file"
+                    ],
+                    "description": "execute a mapping from a file.",
+                    "args": {
+                        "name": "file",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--max-token-length",
+                    "description": "Set the buffer size for document lines.",
+                    "args": {
+                        "name": "max-token-length"
+                    }
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--pretty"
+                    ],
+                    "description": "pretty-print output."
+                },
+                {
+                    "name": [
+                        "-r",
+                        "--raw"
+                    ],
+                    "description": "consume raw strings."
+                },
+                {
+                    "name": [
+                        "-t",
+                        "--threads"
+                    ],
+                    "description": "the number of processing threads to use, when >1 ordering is no longer guaranteed.",
+                    "args": {
+                        "name": "threads"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "create",
+            "description": "Create a new Benthos config",
+            "options": [
+                {
+                    "name": [
+                        "-s",
+                        "--small"
+                    ],
+                    "description": "Print only the main components of a Benthos config (input, pipeline, output) and omit all fields marked as advanced."
+                }
+            ]
+        },
+        {
+            "name": "echo",
+            "description": "Parse a config file and echo back a normalised version"
+        },
+        {
+            "name": [
+                "help",
+                "h"
+            ],
+            "description": "Shows a list of commands or help for one command"
+        },
+        {
+            "name": "lint",
+            "description": "Parse Benthos configs and report any linting errors",
+            "options": [
+                {
+                    "name": "--deprecated",
+                    "description": "Print linting errors for the presence of deprecated fields."
+                },
+                {
+                    "name": "--labels",
+                    "description": "Print linting errors when components do not have labels."
+                },
+                {
+                    "name": "--skip-env-var-check",
+                    "description": "Do not produce lint errors when environment interpolations exist without defaults within configs but aren't defined."
+                }
+            ]
+        },
+        {
+            "name": "list",
+            "description": "List all Benthos component types",
+            "options": [
+                {
+                    "name": "--format",
+                    "description": "Print the component list in a specific format. Options are text, json or cue.",
+                    "args": {
+                        "name": "format"
+                    }
+                },
+                {
+                    "name": "--status",
+                    "description": "Filter the component list to only those matching the given status. Options are stable, beta or experimental.",
+                    "args": {
+                        "name": "status"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "streams",
+            "description": "Run Benthos in streams mode",
+            "options": [
+                {
+                    "name": "--no-api",
+                    "description": "Disable the HTTP API for streams mode"
+                },
+                {
+                    "name": "--prefix-stream-endpoints",
+                    "description": "Whether HTTP endpoints registered by stream configs should be prefixed with the stream ID"
+                }
+            ]
+        },
+        {
+            "name": "studio",
+            "description": "Interact with Benthos studio (https://studio.benthos.dev)",
+            "subcommands": [
+                {
+                    "name": "pull",
+                    "description": "Run deployments configured within a Benthos Studio session",
+                    "options": [
+                        {
+                            "name": "--name",
+                            "description": "An explicit name to adopt in this instance, used to identify its connection to the session. Each running node must have a unique name, if left unset a name is generated each time the command is run.",
+                            "args": {
+                                "name": "name"
+                            }
+                        },
+                        {
+                            "name": "--send-traces",
+                            "description": "Whether to send trace data back to Studio during execution. This is opt-in and is used as a way to add trace events to the graph editor for testing and debugging configs. This is a very useful feature but should be used with caution as it exports information about messages passing through the stream."
+                        },
+                        {
+                            "name": [
+                                "-s",
+                                "--session"
+                            ],
+                            "description": "The session ID to synchronise with.",
+                            "args": {
+                                "name": "session"
+                            }
+                        },
+                        {
+                            "name": "--token",
+                            "description": "A token for the session, used to authenticate requests. If left blank the environment variable BSTDIO_NODE_TOKEN will be used instead.",
+                            "args": {
+                                "name": "token"
+                            }
+                        },
+                        {
+                            "name": "--token-secret",
+                            "description": "A token secret the session, used to authenticate requests. If left blank the environment variable BSTDIO_NODE_SECRET will be used instead.",
+                            "args": {
+                                "name": "token-secret"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "sync-schema",
+                    "description": "Synchronizes the schema of this Benthos instance with a studio session",
+                    "options": [
+                        {
+                            "name": [
+                                "-s",
+                                "--session"
+                            ],
+                            "description": "The session ID to synchronize with.",
+                            "args": {
+                                "name": "session"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-t",
+                                "--token"
+                            ],
+                            "description": "The single use token used to authenticate the request.",
+                            "args": {
+                                "name": "token"
+                            }
+                        }
+                    ]
+                }
+            ],
+            "options": [
+                {
+                    "name": [
+                        "-e",
+                        "--endpoint"
+                    ],
+                    "description": "Specify the URL of the Benthos studio server to connect to.",
+                    "args": {
+                        "name": "endpoint"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "template",
+            "description": "Interact and generate Benthos templates",
+            "subcommands": [
+                {
+                    "name": "lint",
+                    "description": "Parse Benthos templates and report any linting errors"
+                }
+            ]
+        },
+        {
+            "name": "test",
+            "description": "Execute Benthos unit tests",
+            "options": [
+                {
+                    "name": "--log",
+                    "description": "allow components to write logs at a provided level to stdout.",
+                    "args": {
+                        "name": "log"
+                    }
+                }
+            ]
+        }
+    ],
+    "options": [
+        {
+            "name": "--chilled",
+            "description": "continue to execute a config containing linter errors"
+        },
+        {
+            "name": [
+                "-c",
+                "--config"
+            ],
+            "description": "a path to a configuration file",
+            "args": {
+                "name": "config",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-e",
+                "--env-file"
+            ],
+            "description": "import environment variables from a dotenv file",
+            "args": {
+                "name": "env-file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "show help"
+        },
+        {
+            "name": "--log.level",
+            "description": "override the configured log level, options are: off, error, warn, info, debug, trace",
+            "args": {
+                "name": "log.level"
+            }
+        },
+        {
+            "name": [
+                "-r",
+                "--resources"
+            ],
+            "description": "pull in extra resources from a file, which can be referenced the same as resources defined in the main config, supports glob patterns (requires quotes)",
+            "args": {
+                "name": "resources",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-s",
+                "--set"
+            ],
+            "description": "set a field (identified by a dot path) in the main configuration file, e.g. `\"metrics.type=prometheus\"`",
+            "args": {
+                "name": "set",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-t",
+                "--templates"
+            ],
+            "description": "EXPERIMENTAL: import Benthos templates, supports glob patterns (requires quotes)",
+            "args": {
+                "name": "templates"
+            }
+        },
+        {
+            "name": [
+                "-v",
+                "--version"
+            ],
+            "description": "display version info, then exit"
+        },
+        {
+            "name": [
+                "-w",
+                "--watcher"
+            ],
+            "description": "EXPERIMENTAL: watch config files for changes and automatically apply them"
+        }
+    ]
+}

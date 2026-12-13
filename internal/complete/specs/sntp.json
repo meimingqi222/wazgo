@@ -1,0 +1,51 @@
+{
+    "name": "sntp",
+    "description": "simple Network Time Protocol client program",
+    "options": [
+        {
+            "name": "-S",
+            "description": "Set the system clock"
+        },
+        {
+            "name": "-d",
+            "description": "Enable debug logging"
+        },
+        {
+            "name": "-g",
+            "description": "Gap between requests in milliseconds",
+            "args": {
+                "name": "g"
+            }
+        },
+        {
+            "name": "-n",
+            "description": "Number of DNS records to use",
+            "args": {
+                "name": "n"
+            }
+        },
+        {
+            "name": "-r",
+            "description": "Bind the NTP reserved port"
+        },
+        {
+            "name": "-s",
+            "description": "Slew the system clock"
+        },
+        {
+            "name": "-t",
+            "description": "Maximum wait time in seconds",
+            "args": {
+                "name": "t"
+            }
+        },
+        {
+            "name": "-z",
+            "description": "Path to dump header state",
+            "args": {
+                "name": "z",
+                "template": "filepaths"
+            }
+        }
+    ]
+}

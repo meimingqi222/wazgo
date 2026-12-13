@@ -1,0 +1,17 @@
+{
+    "name": "termux-apt-repo",
+    "description": "Create a repository with deb files",
+    "options": [
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "show this help message and exit"
+        },
+        {
+            "name": "--use-hard-links",
+            "description": "use hard links instead of copying deb files. Will not work"
+        }
+    ]
+}

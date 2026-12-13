@@ -1,0 +1,90 @@
+{
+    "name": "fileicon",
+    "description": "macOS CLI for managing custom icons for files and folders",
+    "subcommands": [
+        {
+            "name": "get",
+            "description": "get a file or folder's custom icon",
+            "options": [
+                {
+                    "name": [
+                        "-f",
+                        "--force"
+                    ],
+                    "description": "force replacement of existing output file"
+                },
+                {
+                    "name": [
+                        "-q",
+                        "--quiet"
+                    ],
+                    "description": "silence status output"
+                }
+            ]
+        },
+        {
+            "name": "rm",
+            "description": "remove a custom icon from a file or folder",
+            "options": [
+                {
+                    "name": [
+                        "-q",
+                        "--quiet"
+                    ],
+                    "description": "silence status output"
+                }
+            ]
+        },
+        {
+            "name": "set",
+            "description": "set a custom icon for a file or folder",
+            "options": [
+                {
+                    "name": [
+                        "-q",
+                        "--quiet"
+                    ],
+                    "description": "silence status output"
+                }
+            ]
+        },
+        {
+            "name": "test",
+            "description": "test if a file or folder has a custom icon",
+            "options": [
+                {
+                    "name": [
+                        "-q",
+                        "--quiet"
+                    ],
+                    "description": "silence status output"
+                }
+            ]
+        }
+    ],
+    "options": [
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "print usage information"
+        },
+        {
+            "name": "--home",
+            "description": "open fileicon's home page"
+        },
+        {
+            "name": "--man",
+            "description": "display the manual page"
+        },
+        {
+            "name": "--man-source",
+            "description": "print raw, embedded Markdown-formatted man-page source"
+        },
+        {
+            "name": "--version",
+            "description": "output version number"
+        }
+    ]
+}

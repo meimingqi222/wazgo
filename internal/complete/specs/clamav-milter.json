@@ -1,0 +1,31 @@
+{
+    "name": "clamav-milter",
+    "description": "milter compatible scanner",
+    "options": [
+        {
+            "name": [
+                "-c",
+                "--config-file"
+            ],
+            "description": "Read configuration from file",
+            "args": {
+                "name": "config-file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Show this help"
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "Show version"
+        }
+    ]
+}

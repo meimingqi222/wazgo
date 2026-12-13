@@ -1,0 +1,21 @@
+{
+    "name": "printenv",
+    "description": "print all or part of environment",
+    "options": [
+        {
+            "name": "--help",
+            "description": "display this help and exit"
+        },
+        {
+            "name": [
+                "-0",
+                "--null"
+            ],
+            "description": "end each output line with NUL, not newline"
+        },
+        {
+            "name": "--version",
+            "description": "output version information and exit"
+        }
+    ]
+}

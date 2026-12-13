@@ -1,0 +1,108 @@
+{
+    "name": "ndp",
+    "description": "control/diagnose IPv6 neighbor discovery protocol",
+    "options": [
+        {
+            "name": "-A",
+            "description": "Wait for resolution",
+            "args": {
+                "name": "A"
+            }
+        },
+        {
+            "name": "-H",
+            "description": "Print ND protocol header"
+        },
+        {
+            "name": "-I",
+            "description": "Default interface",
+            "args": {
+                "name": "I"
+            }
+        },
+        {
+            "name": "-P",
+            "description": "Print prefix list"
+        },
+        {
+            "name": "-R",
+            "description": "Print router list"
+        },
+        {
+            "name": "-W",
+            "description": "Config file",
+            "args": {
+                "name": "W",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-a",
+            "description": "Dump NDP entries"
+        },
+        {
+            "name": "-c",
+            "description": "Clear NDP statistics"
+        },
+        {
+            "name": "-d",
+            "description": "Delete NDP entry",
+            "args": {
+                "name": "d"
+            }
+        },
+        {
+            "name": "-f",
+            "description": "Flush NDP entries",
+            "args": {
+                "name": "f"
+            }
+        },
+        {
+            "name": "-i",
+            "description": "Interface",
+            "args": {
+                "name": "i"
+            }
+        },
+        {
+            "name": "-l",
+            "description": "Long output"
+        },
+        {
+            "name": "-n",
+            "description": "Numeric output"
+        },
+        {
+            "name": "-p",
+            "description": "Print default router list"
+        },
+        {
+            "name": "-r",
+            "description": "Print routing table"
+        },
+        {
+            "name": "-s",
+            "description": "Set NDP entry",
+            "args": {
+                "name": "s"
+            }
+        },
+        {
+            "name": "-t",
+            "description": "Timeout"
+        },
+        {
+            "name": "-w",
+            "description": "Wait"
+        },
+        {
+            "name": "-x",
+            "description": "Extended output"
+        },
+        {
+            "name": "-z",
+            "description": "Zero NDP statistics"
+        }
+    ]
+}

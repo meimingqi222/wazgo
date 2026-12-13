@@ -1,0 +1,139 @@
+{
+    "name": "nix-channel",
+    "description": "manage Nix channels",
+    "options": [
+        {
+            "name": "--add",
+            "description": "Adds a channel named name with URL url to the list of subscribed channels"
+        },
+        {
+            "name": "--cores",
+            "description": "Maximum number of CPU cores to use inside a build",
+            "args": {
+                "name": "cores"
+            }
+        },
+        {
+            "name": "--debug",
+            "description": "Set the logging verbosity level to 'debug'"
+        },
+        {
+            "name": "--fallback",
+            "description": "Build from source if substitution fails"
+        },
+        {
+            "name": "--help",
+            "description": "Show usage information"
+        },
+        {
+            "name": [
+                "-K",
+                "--keep-failed"
+            ],
+            "description": "Keep temporary directories of failed builds"
+        },
+        {
+            "name": [
+                "-k",
+                "--keep-going"
+            ],
+            "description": "Keep going after a build fails"
+        },
+        {
+            "name": "--list",
+            "description": "Prints the names and URLs of all subscribed channels on standard output"
+        },
+        {
+            "name": "--list-generations",
+            "description": "List the generations of the channels profile"
+        },
+        {
+            "name": "--log-format",
+            "description": "Set the format of log output",
+            "args": {
+                "name": "log-format"
+            }
+        },
+        {
+            "name": [
+                "-j",
+                "--max-jobs"
+            ],
+            "description": "Maximum number of parallel builds",
+            "args": {
+                "name": "max-jobs"
+            }
+        },
+        {
+            "name": "--max-silent-time",
+            "description": "Number of seconds of silence before a build is killed",
+            "args": {
+                "name": "max-silent-time"
+            }
+        },
+        {
+            "name": [
+                "-Q",
+                "--no-build-output"
+            ],
+            "description": "Do not show build output"
+        },
+        {
+            "name": "--no-gc-warning",
+            "description": "Disable warnings about not using --add-root"
+        },
+        {
+            "name": "--option",
+            "description": "Set the Nix configuration setting name to value",
+            "args": {
+                "name": "option"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--quiet",
+            "description": "Decrease the logging verbosity level"
+        },
+        {
+            "name": "--readonly-mode",
+            "description": "Do not write to the Nix store"
+        },
+        {
+            "name": "--remove",
+            "description": "Removes the channel named name from the list of subscribed channels"
+        },
+        {
+            "name": "--rollback",
+            "description": "Reverts the previous call to nix-channel --update"
+        },
+        {
+            "name": "--store",
+            "description": "The URL of the Nix store to use",
+            "args": {
+                "name": "store"
+            }
+        },
+        {
+            "name": "--timeout",
+            "description": "Number of seconds before a build is killed",
+            "args": {
+                "name": "timeout"
+            }
+        },
+        {
+            "name": "--update",
+            "description": "Downloads the Nix expressions of all subscribed channels"
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "Increase the logging verbosity level"
+        },
+        {
+            "name": "--version",
+            "description": "Show version information"
+        }
+    ]
+}

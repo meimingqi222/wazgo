@@ -1,0 +1,1310 @@
+{
+    "name": "aria2c",
+    "description": "The ultra fast download utility",
+    "options": [
+        {
+            "name": "--all-proxy",
+            "description": "Use a proxy server for all protocols",
+            "args": {
+                "name": "all-proxy"
+            }
+        },
+        {
+            "name": "--all-proxy-passwd",
+            "description": "Set password for --all-proxy",
+            "args": {
+                "name": "all-proxy-passwd"
+            }
+        },
+        {
+            "name": "--all-proxy-user",
+            "description": "Set user for --all-proxy",
+            "args": {
+                "name": "all-proxy-user"
+            }
+        },
+        {
+            "name": "--allow-overwrite",
+            "description": "Restart download from scratch if the corresponding control file doesn't exist"
+        },
+        {
+            "name": "--allow-piece-length-change",
+            "description": "If false is given, aria2 aborts download when a piece length is different from one in a control file"
+        },
+        {
+            "name": "--always-resume",
+            "description": "Always resume download"
+        },
+        {
+            "name": "--async-dns",
+            "description": "Enable asynchronous DNS"
+        },
+        {
+            "name": "--async-dns-server",
+            "description": "Comma separated list of DNS server address used in asynchronous DNS resolver",
+            "args": {
+                "name": "async-dns-server"
+            }
+        },
+        {
+            "name": "--auto-file-renaming",
+            "description": "Rename file name if the same file already exists"
+        },
+        {
+            "name": "--auto-save-interval",
+            "description": "Save a control file(*.aria2) every SEC seconds",
+            "args": {
+                "name": "auto-save-interval",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--bt-detach-seed-only",
+            "description": "Exclude seed only downloads when counting concurrent active downloads"
+        },
+        {
+            "name": "--bt-enable-hook-after-hash-check",
+            "description": "Allow hook command invocation after hash check (see -V option) in BitTorrent download"
+        },
+        {
+            "name": "--bt-enable-lpd",
+            "description": "Enable Local Peer Discovery"
+        },
+        {
+            "name": "--bt-exclude-tracker",
+            "description": "Comma separated list of BitTorrent tracker's announce URI to remove",
+            "args": {
+                "name": "bt-exclude-tracker"
+            }
+        },
+        {
+            "name": "--bt-external-ip",
+            "description": "Specify the external IP address to use in BitTorrent download and DHT",
+            "args": {
+                "name": "bt-external-ip"
+            }
+        },
+        {
+            "name": "--bt-force-encryption",
+            "description": "Requires BitTorrent message payload encryption with arc4"
+        },
+        {
+            "name": "--bt-hash-check-seed",
+            "description": "If true is given, after hash check using --check-integrity option and file is complete, continue to seed file"
+        },
+        {
+            "name": "--bt-load-saved-metadata",
+            "description": "Before getting torrent metadata from DHT when downloading with magnet link, first try to read file saved by --bt-save-metadata option"
+        },
+        {
+            "name": "--bt-lpd-interface",
+            "description": "Use given interface for Local Peer Discovery",
+            "args": {
+                "name": "bt-lpd-interface"
+            }
+        },
+        {
+            "name": "--bt-max-open-files",
+            "description": "Specify maximum number of files to open in multi-file BitTorrent/Metalink downloads globally",
+            "args": {
+                "name": "bt-max-open-files",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--bt-max-peers",
+            "description": "Specify the maximum number of peers per torrent",
+            "args": {
+                "name": "bt-max-peers"
+            }
+        },
+        {
+            "name": "--bt-metadata-only",
+            "description": "Download metadata only"
+        },
+        {
+            "name": "--bt-min-crypto-level",
+            "description": "Set minimum level of encryption method",
+            "args": {
+                "name": "bt-min-crypto-level"
+            }
+        },
+        {
+            "name": "--bt-prioritize-piece",
+            "description": "Try to download first and last pieces of each file first",
+            "args": {
+                "name": "bt-prioritize-piece",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--bt-remove-unselected-file",
+            "description": "Removes the unselected files when download is completed in BitTorrent"
+        },
+        {
+            "name": "--bt-request-peer-speed-limit",
+            "description": "If the whole download speed of every torrent is lower than SPEED, aria2 temporarily increases the number of peers to try for more download speed",
+            "args": {
+                "name": "bt-request-peer-speed-limit"
+            }
+        },
+        {
+            "name": "--bt-require-crypto",
+            "description": "If true is given, aria2 doesn't accept and establish connection with legacy BitTorrent handshake"
+        },
+        {
+            "name": "--bt-save-metadata",
+            "description": "Save metadata as .torrent file"
+        },
+        {
+            "name": "--bt-seed-unverified",
+            "description": "Seed previously downloaded files without verifying piece hashes"
+        },
+        {
+            "name": "--bt-stop-timeout",
+            "description": "Stop BitTorrent download if download speed is 0 in consecutive SEC seconds",
+            "args": {
+                "name": "bt-stop-timeout"
+            }
+        },
+        {
+            "name": "--bt-tracker",
+            "description": "Comma separated list of additional BitTorrent tracker's announce URI",
+            "args": {
+                "name": "bt-tracker"
+            }
+        },
+        {
+            "name": "--bt-tracker-connect-timeout",
+            "description": "Set the connect timeout in seconds to establish connection to tracker",
+            "args": {
+                "name": "bt-tracker-connect-timeout"
+            }
+        },
+        {
+            "name": "--bt-tracker-interval",
+            "description": "Set the interval in seconds between tracker requests",
+            "args": {
+                "name": "bt-tracker-interval"
+            }
+        },
+        {
+            "name": "--bt-tracker-timeout",
+            "description": "Set timeout in seconds",
+            "args": {
+                "name": "bt-tracker-timeout"
+            }
+        },
+        {
+            "name": "--ca-certificate",
+            "description": "Use the certificate authorities in FILE to verify the peers",
+            "args": {
+                "name": "ca-certificate",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--certificate",
+            "description": "Use the client certificate in FILE",
+            "args": {
+                "name": "certificate",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--check-certificate",
+            "description": "Verify the peer using certificates specified in --ca-certificate option"
+        },
+        {
+            "name": [
+                "-V",
+                "--check-integrity"
+            ],
+            "description": "Check file integrity by validating piece hashes or a hash of entire file"
+        },
+        {
+            "name": "--checksum",
+            "description": "Set checksum",
+            "args": {
+                "name": "checksum"
+            }
+        },
+        {
+            "name": "--conditional-get",
+            "description": "Download file only when the local file is older than remote file"
+        },
+        {
+            "name": "--conf-path",
+            "description": "Change the configuration file path to PATH",
+            "args": {
+                "name": "conf-path",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--connect-timeout",
+            "description": "Set the connect timeout in seconds to establish connection to HTTP/FTP/proxy server",
+            "args": {
+                "name": "connect-timeout"
+            }
+        },
+        {
+            "name": "--console-log-level",
+            "description": "Set log level to output to console",
+            "args": {
+                "name": "console-log-level"
+            }
+        },
+        {
+            "name": "--content-disposition-default-utf8",
+            "description": "Handle quoted string in Content-Disposition header as UTF-8 instead of ISO-8859-1, for example, the filename parameter, but not the extended version filename*"
+        },
+        {
+            "name": [
+                "-c",
+                "--continue"
+            ],
+            "description": "Continue downloading a partially downloaded file"
+        },
+        {
+            "name": [
+                "-D",
+                "--daemon"
+            ],
+            "description": "Run as daemon"
+        },
+        {
+            "name": "--deferred-input",
+            "description": "If true is given, aria2 does not read all URIs and options from file specified by -i option at startup, but it reads one by one when it needs later"
+        },
+        {
+            "name": "--dht-entry-point",
+            "description": "Set host and port as an entry point to IPv4 DHT network",
+            "args": {
+                "name": "dht-entry-point"
+            }
+        },
+        {
+            "name": "--dht-entry-point6",
+            "description": "Set host and port as an entry point to IPv6 DHT network",
+            "args": {
+                "name": "dht-entry-point6"
+            }
+        },
+        {
+            "name": "--dht-file-path",
+            "description": "Change the IPv4 DHT routing table file to PATH",
+            "args": {
+                "name": "dht-file-path",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--dht-file-path6",
+            "description": "Change the IPv6 DHT routing table file to PATH",
+            "args": {
+                "name": "dht-file-path6",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--dht-listen-addr6",
+            "description": "Specify address to bind socket for IPv6 DHT",
+            "args": {
+                "name": "dht-listen-addr6"
+            }
+        },
+        {
+            "name": "--dht-listen-port",
+            "description": "Set UDP listening port used by DHT(IPv4, IPv6) and UDP tracker",
+            "args": {
+                "name": "dht-listen-port"
+            }
+        },
+        {
+            "name": "--dht-message-timeout",
+            "description": "Set timeout in seconds",
+            "args": {
+                "name": "dht-message-timeout"
+            }
+        },
+        {
+            "name": [
+                "-d",
+                "--dir"
+            ],
+            "description": "The directory to store the downloaded file",
+            "args": {
+                "name": "dir",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "--disable-ipv6",
+            "description": "Disable IPv6"
+        },
+        {
+            "name": "--disk-cache",
+            "description": "Enable disk cache",
+            "args": {
+                "name": "disk-cache"
+            }
+        },
+        {
+            "name": "--download-result",
+            "description": "This option changes the way \"Download Results\" is formatted",
+            "args": {
+                "name": "download-result"
+            }
+        },
+        {
+            "name": "--dry-run",
+            "description": "If true is given, aria2 just checks whether the remote file is available and doesn't download data"
+        },
+        {
+            "name": "--dscp",
+            "description": "Set DSCP value in outgoing IP packets of BitTorrent traffic for QoS",
+            "args": {
+                "name": "dscp"
+            }
+        },
+        {
+            "name": "--enable-async-dns6",
+            "description": "Enable IPv6 name resolution in asynchronous DNS resolver"
+        },
+        {
+            "name": "--enable-color",
+            "description": "Enable color output for a terminal"
+        },
+        {
+            "name": "--enable-dht",
+            "description": "Enable IPv4 DHT functionality"
+        },
+        {
+            "name": "--enable-dht6",
+            "description": "Enable IPv6 DHT functionality"
+        },
+        {
+            "name": "--enable-http-keep-alive",
+            "description": "Enable HTTP/1.1 persistent connection"
+        },
+        {
+            "name": "--enable-http-pipelining",
+            "description": "Enable HTTP/1.1 pipelining"
+        },
+        {
+            "name": "--enable-mmap",
+            "description": "Map files into memory"
+        },
+        {
+            "name": "--enable-peer-exchange",
+            "description": "Enable Peer Exchange extension"
+        },
+        {
+            "name": "--enable-rpc",
+            "description": "Enable JSON-RPC/XML-RPC server"
+        },
+        {
+            "name": "--event-poll",
+            "description": "Specify the method for polling events",
+            "args": {
+                "name": "event-poll"
+            }
+        },
+        {
+            "name": "--file-allocation",
+            "description": "Specify file allocation method",
+            "args": {
+                "name": "file-allocation",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--follow-metalink",
+            "description": "Controls how Metalink files are handled after download",
+            "args": {
+                "name": "follow-metalink",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--follow-torrent",
+            "description": "Controls how Torrent files are handled after download",
+            "args": {
+                "name": "follow-torrent",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--force-save",
+            "description": "Save download with --save-session option even if the download is completed or removed"
+        },
+        {
+            "name": [
+                "-Z",
+                "--force-sequential"
+            ],
+            "description": "Fetch URIs in the command-line sequentially and download each URI in a separate session"
+        },
+        {
+            "name": "--ftp-passwd",
+            "description": "Set FTP password",
+            "args": {
+                "name": "ftp-passwd"
+            }
+        },
+        {
+            "name": [
+                "-p",
+                "--ftp-pasv"
+            ],
+            "description": "Use the passive mode in FTP"
+        },
+        {
+            "name": "--ftp-proxy",
+            "description": "Use a proxy server for FTP",
+            "args": {
+                "name": "ftp-proxy"
+            }
+        },
+        {
+            "name": "--ftp-proxy-passwd",
+            "description": "Set password for --ftp-proxy",
+            "args": {
+                "name": "ftp-proxy-passwd"
+            }
+        },
+        {
+            "name": "--ftp-proxy-user",
+            "description": "Set user for --ftp-proxy",
+            "args": {
+                "name": "ftp-proxy-user"
+            }
+        },
+        {
+            "name": "--ftp-reuse-connection",
+            "description": "Reuse connection in FTP"
+        },
+        {
+            "name": "--ftp-type",
+            "description": "Set FTP transfer type",
+            "args": {
+                "name": "ftp-type"
+            }
+        },
+        {
+            "name": "--ftp-user",
+            "description": "Set FTP user",
+            "args": {
+                "name": "ftp-user"
+            }
+        },
+        {
+            "name": "--gid",
+            "description": "Set GID manually",
+            "args": {
+                "name": "gid"
+            }
+        },
+        {
+            "name": "--hash-check-only",
+            "description": "If true is given, after hash check using --check-integrity option, abort download whether or not download is complete"
+        },
+        {
+            "name": "--header",
+            "description": "Append HEADER to HTTP request header",
+            "args": {
+                "name": "header"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Print usage and exit",
+            "args": {
+                "name": "help"
+            }
+        },
+        {
+            "name": "--http-accept-gzip",
+            "description": "Send 'Accept-Encoding: deflate, gzip' request header and inflate response if remote server responds with 'Content-Encoding: gzip' or 'Content-Encoding: deflate'"
+        },
+        {
+            "name": "--http-auth-challenge",
+            "description": "Send HTTP authorization header only when it is requested by the server"
+        },
+        {
+            "name": "--http-no-cache",
+            "description": "Send Cache-Control: no-cache and Pragma: no-cache header to avoid cached content"
+        },
+        {
+            "name": "--http-passwd",
+            "description": "Set HTTP password",
+            "args": {
+                "name": "http-passwd"
+            }
+        },
+        {
+            "name": "--http-proxy",
+            "description": "Use a proxy server for HTTP",
+            "args": {
+                "name": "http-proxy"
+            }
+        },
+        {
+            "name": "--http-proxy-passwd",
+            "description": "Set password for --http-proxy",
+            "args": {
+                "name": "http-proxy-passwd"
+            }
+        },
+        {
+            "name": "--http-proxy-user",
+            "description": "Set user for --http-proxy",
+            "args": {
+                "name": "http-proxy-user"
+            }
+        },
+        {
+            "name": "--http-user",
+            "description": "Set HTTP user",
+            "args": {
+                "name": "http-user"
+            }
+        },
+        {
+            "name": "--https-proxy",
+            "description": "Use a proxy server for HTTPS",
+            "args": {
+                "name": "https-proxy"
+            }
+        },
+        {
+            "name": "--https-proxy-passwd",
+            "description": "Set password for --https-proxy",
+            "args": {
+                "name": "https-proxy-passwd"
+            }
+        },
+        {
+            "name": "--https-proxy-user",
+            "description": "Set user for --https-proxy",
+            "args": {
+                "name": "https-proxy-user"
+            }
+        },
+        {
+            "name": "--human-readable",
+            "description": "Print sizes and speed in human readable format (e.g., 1.2Ki, 3.4Mi) in the console readout"
+        },
+        {
+            "name": [
+                "-O",
+                "--index-out"
+            ],
+            "description": "Set file path for file with index=INDEX",
+            "args": {
+                "name": "index-out",
+                "template": "filepaths"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": [
+                "-i",
+                "--input-file"
+            ],
+            "description": "Downloads URIs found in FILE",
+            "args": {
+                "name": "input-file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--interface",
+            "description": "Bind sockets to given interface",
+            "args": {
+                "name": "interface"
+            }
+        },
+        {
+            "name": "--keep-unfinished-download-result",
+            "description": "Keep unfinished download results even if doing so exceeds --max-download-result"
+        },
+        {
+            "name": "--listen-port",
+            "description": "Set TCP port number for BitTorrent downloads",
+            "args": {
+                "name": "listen-port"
+            }
+        },
+        {
+            "name": "--load-cookies",
+            "description": "Load Cookies from FILE using the Firefox3 format and Mozilla/Firefox(1.x/2.x)/Netscape format",
+            "args": {
+                "name": "load-cookies",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-l",
+                "--log"
+            ],
+            "description": "The file name of the log file",
+            "args": {
+                "name": "log",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--log-level",
+            "description": "Set log level to output to file specified using --log option",
+            "args": {
+                "name": "log-level",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--lowest-speed-limit",
+            "description": "Close connection if download speed is lower than or equal to this value(bytes per sec)",
+            "args": {
+                "name": "lowest-speed-limit"
+            }
+        },
+        {
+            "name": [
+                "-j",
+                "--max-concurrent-downloads"
+            ],
+            "description": "Set maximum number of parallel downloads for every static (HTTP/FTP) URL, torrent and metalink",
+            "args": {
+                "name": "max-concurrent-downloads"
+            }
+        },
+        {
+            "name": [
+                "-x",
+                "--max-connection-per-server"
+            ],
+            "description": "The maximum number of connections to one server for each download",
+            "args": {
+                "name": "max-connection-per-server"
+            }
+        },
+        {
+            "name": "--max-download-limit",
+            "description": "Set max download speed per each download in bytes/sec",
+            "args": {
+                "name": "max-download-limit"
+            }
+        },
+        {
+            "name": "--max-download-result",
+            "description": "Set maximum number of download result kept in memory",
+            "args": {
+                "name": "max-download-result"
+            }
+        },
+        {
+            "name": "--max-file-not-found",
+            "description": "If aria2 receives `file not found' status from the remote HTTP/FTP servers NUM times without getting a single byte, then force the download to fail",
+            "args": {
+                "name": "max-file-not-found",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--max-mmap-limit",
+            "description": "Set the maximum file size to enable mmap",
+            "args": {
+                "name": "max-mmap-limit",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--max-overall-download-limit",
+            "description": "Set max overall download speed in bytes/sec",
+            "args": {
+                "name": "max-overall-download-limit"
+            }
+        },
+        {
+            "name": "--max-overall-upload-limit",
+            "description": "Set max overall upload speed in bytes/sec",
+            "args": {
+                "name": "max-overall-upload-limit"
+            }
+        },
+        {
+            "name": "--max-resume-failure-tries",
+            "description": "When used with --always-resume=false, aria2 downloads file from scratch when aria2 detects N number of URIs that does not support resume",
+            "args": {
+                "name": "max-resume-failure-tries",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-m",
+                "--max-tries"
+            ],
+            "description": "Set number of tries",
+            "args": {
+                "name": "max-tries"
+            }
+        },
+        {
+            "name": [
+                "-u",
+                "--max-upload-limit"
+            ],
+            "description": "Set max upload speed per each torrent in bytes/sec",
+            "args": {
+                "name": "max-upload-limit"
+            }
+        },
+        {
+            "name": "--metalink-base-uri",
+            "description": "Specify base URI to resolve relative URI in metalink:url and metalink:metaurl element in a metalink file stored in local disk",
+            "args": {
+                "name": "metalink-base-uri",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--metalink-enable-unique-protocol",
+            "description": "If true is given and several protocols are available for a mirror in a metalink file, aria2 uses one of them"
+        },
+        {
+            "name": [
+                "-M",
+                "--metalink-file"
+            ],
+            "description": "The file path to the .meta4 and .metalink file",
+            "args": {
+                "name": "metalink-file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--metalink-language",
+            "description": "The language of the file to download",
+            "args": {
+                "name": "metalink-language",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--metalink-location",
+            "description": "The location of the preferred server",
+            "args": {
+                "name": "metalink-location"
+            }
+        },
+        {
+            "name": "--metalink-os",
+            "description": "The operating system of the file to download",
+            "args": {
+                "name": "metalink-os",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--metalink-preferred-protocol",
+            "description": "Specify preferred protocol",
+            "args": {
+                "name": "metalink-preferred-protocol"
+            }
+        },
+        {
+            "name": "--metalink-version",
+            "description": "The version of the file to download",
+            "args": {
+                "name": "metalink-version",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-k",
+                "--min-split-size"
+            ],
+            "description": "aria2 does not split less than 2*SIZE byte range",
+            "args": {
+                "name": "min-split-size"
+            }
+        },
+        {
+            "name": "--min-tls-version",
+            "description": "Specify minimum SSL/TLS version to enable",
+            "args": {
+                "name": "min-tls-version"
+            }
+        },
+        {
+            "name": "--multiple-interface",
+            "description": "Comma separated list of interfaces to bind sockets to",
+            "args": {
+                "name": "multiple-interface"
+            }
+        },
+        {
+            "name": "--netrc-path",
+            "description": "Specify the path to the netrc file",
+            "args": {
+                "name": "netrc-path",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--no-conf",
+            "description": "Disable loading aria2.conf file"
+        },
+        {
+            "name": "--no-file-allocation-limit",
+            "description": "No file allocation is made for files whose size is smaller than SIZE",
+            "args": {
+                "name": "no-file-allocation-limit",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-n",
+                "--no-netrc"
+            ],
+            "description": "Disables netrc support"
+        },
+        {
+            "name": "--no-proxy",
+            "description": "Specify comma separated hostnames, domains or network address with or without CIDR block where proxy should not be used",
+            "args": {
+                "name": "no-proxy"
+            }
+        },
+        {
+            "name": "--no-want-digest-header",
+            "description": "Whether to disable Want-Digest header when doing requests"
+        },
+        {
+            "name": "--on-bt-download-complete",
+            "description": "For BitTorrent, a command specified in --on-download-complete is called after download completed and seeding is over",
+            "args": {
+                "name": "on-bt-download-complete"
+            }
+        },
+        {
+            "name": "--on-download-complete",
+            "description": "Set the command to be executed after download completed",
+            "args": {
+                "name": "on-download-complete"
+            }
+        },
+        {
+            "name": "--on-download-error",
+            "description": "Set the command to be executed after download aborted due to error",
+            "args": {
+                "name": "on-download-error"
+            }
+        },
+        {
+            "name": "--on-download-pause",
+            "description": "Set the command to be executed after download was paused",
+            "args": {
+                "name": "on-download-pause"
+            }
+        },
+        {
+            "name": "--on-download-start",
+            "description": "Set the command to be executed after download got started",
+            "args": {
+                "name": "on-download-start"
+            }
+        },
+        {
+            "name": "--on-download-stop",
+            "description": "Set the command to be executed after download stopped",
+            "args": {
+                "name": "on-download-stop"
+            }
+        },
+        {
+            "name": "--optimize-concurrent-downloads",
+            "description": "Optimizes the number of concurrent downloads according to the bandwidth available"
+        },
+        {
+            "name": [
+                "-o",
+                "--out"
+            ],
+            "description": "The file name of the downloaded file",
+            "args": {
+                "name": "out",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-P",
+                "--parameterized-uri"
+            ],
+            "description": "Enable parameterized URI support"
+        },
+        {
+            "name": "--pause",
+            "description": "Pause download after added"
+        },
+        {
+            "name": "--pause-metadata",
+            "description": "Pause downloads created as a result of metadata download"
+        },
+        {
+            "name": "--peer-agent",
+            "description": "Set client reported during Extended torrent handshakes",
+            "args": {
+                "name": "peer-agent"
+            }
+        },
+        {
+            "name": "--peer-id-prefix",
+            "description": "Specify the prefix of peer ID",
+            "args": {
+                "name": "peer-id-prefix"
+            }
+        },
+        {
+            "name": "--piece-length",
+            "description": "Set a piece length for HTTP/FTP downloads",
+            "args": {
+                "name": "piece-length"
+            }
+        },
+        {
+            "name": "--private-key",
+            "description": "Use the private key in FILE",
+            "args": {
+                "name": "private-key",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--proxy-method",
+            "description": "Set the method to use in proxy request",
+            "args": {
+                "name": "proxy-method"
+            }
+        },
+        {
+            "name": [
+                "-q",
+                "--quiet"
+            ],
+            "description": "Make aria2 quiet(no console output)"
+        },
+        {
+            "name": "--realtime-chunk-checksum",
+            "description": "Validate chunk of data by calculating checksum while downloading a file if chunk checksums are provided"
+        },
+        {
+            "name": "--referer",
+            "description": "Set an http referrrer (Referer)",
+            "args": {
+                "name": "referer"
+            }
+        },
+        {
+            "name": [
+                "-R",
+                "--remote-time"
+            ],
+            "description": "Retrieve timestamp of the remote file from the remote HTTP/FTP server and if it is available, apply it to the local file"
+        },
+        {
+            "name": "--remove-control-file",
+            "description": "Remove control file before download"
+        },
+        {
+            "name": "--retry-wait",
+            "description": "Set the seconds to wait between retries",
+            "args": {
+                "name": "retry-wait"
+            }
+        },
+        {
+            "name": "--reuse-uri",
+            "description": "Reuse already used URIs if no unused URIs are left"
+        },
+        {
+            "name": "--rlimit-nofile",
+            "description": "Set the soft limit of open file descriptors",
+            "args": {
+                "name": "rlimit-nofile",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--rpc-allow-origin-all",
+            "description": "Add Access-Control-Allow-Origin header field with value '*' to the RPC response"
+        },
+        {
+            "name": "--rpc-certificate",
+            "description": "Use the certificate in FILE for RPC server",
+            "args": {
+                "name": "rpc-certificate",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--rpc-listen-all",
+            "description": "Listen incoming JSON-RPC/XML-RPC requests on all network interfaces"
+        },
+        {
+            "name": "--rpc-listen-port",
+            "description": "Specify a port number for JSON-RPC/XML-RPC server to listen to",
+            "args": {
+                "name": "rpc-listen-port"
+            }
+        },
+        {
+            "name": "--rpc-max-request-size",
+            "description": "Set max size of JSON-RPC/XML-RPC request",
+            "args": {
+                "name": "rpc-max-request-size"
+            }
+        },
+        {
+            "name": "--rpc-passwd",
+            "description": "Set JSON-RPC/XML-RPC password",
+            "args": {
+                "name": "rpc-passwd"
+            }
+        },
+        {
+            "name": "--rpc-private-key",
+            "description": "Use the private key in FILE for RPC server",
+            "args": {
+                "name": "rpc-private-key",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--rpc-save-upload-metadata",
+            "description": "Save the uploaded torrent or metalink metadata in the directory specified by --dir option"
+        },
+        {
+            "name": "--rpc-secret",
+            "description": "Set RPC secret authorization token",
+            "args": {
+                "name": "rpc-secret"
+            }
+        },
+        {
+            "name": "--rpc-secure",
+            "description": "RPC transport will be encrypted by SSL/TLS"
+        },
+        {
+            "name": "--rpc-user",
+            "description": "Set JSON-RPC/XML-RPC user",
+            "args": {
+                "name": "rpc-user"
+            }
+        },
+        {
+            "name": "--save-cookies",
+            "description": "Save Cookies to FILE in Mozilla/Firefox(1.x/2.x)/ Netscape format",
+            "args": {
+                "name": "save-cookies",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--save-not-found",
+            "description": "Save download with --save-session option even if the file was not found on the server"
+        },
+        {
+            "name": "--save-session",
+            "description": "Save error/unfinished downloads to FILE on exit",
+            "args": {
+                "name": "save-session",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--save-session-interval",
+            "description": "Save error/unfinished downloads to a file specified by --save-session option every SEC seconds",
+            "args": {
+                "name": "save-session-interval",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--seed-ratio",
+            "description": "Specify share ratio",
+            "args": {
+                "name": "seed-ratio"
+            }
+        },
+        {
+            "name": "--seed-time",
+            "description": "Specify seeding time in (fractional) minutes",
+            "args": {
+                "name": "seed-time"
+            }
+        },
+        {
+            "name": "--select-file",
+            "description": "Set file to download by specifying its index",
+            "args": {
+                "name": "select-file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--server-stat-if",
+            "description": "Specify the filename to load performance profile of the servers",
+            "args": {
+                "name": "server-stat-if",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--server-stat-of",
+            "description": "Specify the filename to which performance profile of the servers is saved",
+            "args": {
+                "name": "server-stat-of",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--server-stat-timeout",
+            "description": "Specifies timeout in seconds to invalidate performance profile of the servers since the last contact to them",
+            "args": {
+                "name": "server-stat-timeout"
+            }
+        },
+        {
+            "name": "--show-console-readout",
+            "description": "Show console readout"
+        },
+        {
+            "name": [
+                "-S",
+                "--show-files"
+            ],
+            "description": "Print file listing of .torrent, .meta4 and .metalink file and exit"
+        },
+        {
+            "name": "--socket-recv-buffer-size",
+            "description": "Set the maximum socket receive buffer in bytes",
+            "args": {
+                "name": "socket-recv-buffer-size"
+            }
+        },
+        {
+            "name": [
+                "-s",
+                "--split"
+            ],
+            "description": "Download a file using N connections",
+            "args": {
+                "name": "split",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--ssh-host-key-md",
+            "description": "Set checksum for SSH host public key",
+            "args": {
+                "name": "ssh-host-key-md"
+            }
+        },
+        {
+            "name": "--stderr",
+            "description": "Redirect all console output that would be otherwise printed in stdout to stderr"
+        },
+        {
+            "name": "--stop",
+            "description": "Stop application after SEC seconds has passed",
+            "args": {
+                "name": "stop"
+            }
+        },
+        {
+            "name": "--stop-with-process",
+            "description": "Stop application when process PID is not running",
+            "args": {
+                "name": "stop-with-process"
+            }
+        },
+        {
+            "name": "--stream-piece-selector",
+            "description": "Specify piece selection algorithm used in HTTP/FTP download",
+            "args": {
+                "name": "stream-piece-selector"
+            }
+        },
+        {
+            "name": "--summary-interval",
+            "description": "Set interval to output download progress summary",
+            "args": {
+                "name": "summary-interval"
+            }
+        },
+        {
+            "name": [
+                "-t",
+                "--timeout"
+            ],
+            "description": "Set timeout in seconds",
+            "args": {
+                "name": "timeout"
+            }
+        },
+        {
+            "name": [
+                "-T",
+                "--torrent-file"
+            ],
+            "description": "The path to the .torrent file",
+            "args": {
+                "name": "torrent-file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--truncate-console-readout",
+            "description": "Truncate console readout to fit in a single line"
+        },
+        {
+            "name": "--uri-selector",
+            "description": "Specify URI selection algorithm",
+            "args": {
+                "name": "uri-selector"
+            }
+        },
+        {
+            "name": "--use-head",
+            "description": "Use HEAD method for the first request to the HTTP server"
+        },
+        {
+            "name": [
+                "-U",
+                "--user-agent"
+            ],
+            "description": "Set user agent for http(s) downloads",
+            "args": {
+                "name": "user-agent"
+            }
+        },
+        {
+            "name": [
+                "-v",
+                "--version"
+            ],
+            "description": "Print the version number and exit"
+        }
+    ]
+}

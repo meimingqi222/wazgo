@@ -1,0 +1,4 @@
+{
+    "name": "lastwords",
+    "description": "print syscalls before exit"
+}

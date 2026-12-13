@@ -1,0 +1,55 @@
+{
+    "name": "calibre",
+    "description": "Comprehensive e-book software",
+    "options": [
+        {
+            "name": "--detach",
+            "description": "Detach from the controlling terminal, if any (Linux only)"
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "show this help message and exit"
+        },
+        {
+            "name": "--ignore-plugins",
+            "description": "Ignore custom plugins"
+        },
+        {
+            "name": "--no-update-check",
+            "description": "Do not check for updates"
+        },
+        {
+            "name": [
+                "-s",
+                "--shutdown-running-calibre"
+            ],
+            "description": "Cause a running calibre instance, if any, to be shutdown."
+        },
+        {
+            "name": "--start-in-tray",
+            "description": "Start minimized to system tray."
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "Ignored, do not use. Present only for legacy reasons"
+        },
+        {
+            "name": "--version",
+            "description": "show program's version number and exit"
+        },
+        {
+            "name": "--with-library",
+            "description": "Use the library located at the specified path.",
+            "args": {
+                "name": "with-library",
+                "template": "filepaths"
+            }
+        }
+    ]
+}

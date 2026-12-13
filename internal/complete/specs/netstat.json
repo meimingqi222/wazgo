@@ -1,0 +1,116 @@
+{
+    "name": "netstat",
+    "description": "Network statistics",
+    "options": [
+        {
+            "name": "-A",
+            "description": "Show addresses of control blocks associated with sockets"
+        },
+        {
+            "name": "-I",
+            "description": "Show interface statistics",
+            "args": {
+                "name": "I"
+            }
+        },
+        {
+            "name": "-L",
+            "description": "Show listen queue lengths"
+        },
+        {
+            "name": "-R",
+            "description": "Show route-references",
+            "args": {
+                "name": "R"
+            }
+        },
+        {
+            "name": "-S",
+            "description": "Show network interface send queue"
+        },
+        {
+            "name": "-W",
+            "description": "Wide output"
+        },
+        {
+            "name": "-a",
+            "description": "Show all sockets including server processes"
+        },
+        {
+            "name": "-b",
+            "description": "Show bytes in/out"
+        },
+        {
+            "name": "-c",
+            "description": "Show queue length",
+            "args": {
+                "name": "c"
+            }
+        },
+        {
+            "name": "-d",
+            "description": "Show dropped packets"
+        },
+        {
+            "name": "-f",
+            "description": "Address family",
+            "args": {
+                "name": "f"
+            }
+        },
+        {
+            "name": "-g",
+            "description": "Show multicast group memberships"
+        },
+        {
+            "name": "-i",
+            "description": "Show network interface statistics"
+        },
+        {
+            "name": "-l",
+            "description": "Show listening sockets"
+        },
+        {
+            "name": "-m",
+            "description": "Show memory statistics"
+        },
+        {
+            "name": "-n",
+            "description": "Show network addresses as numbers"
+        },
+        {
+            "name": "-p",
+            "description": "Protocol",
+            "args": {
+                "name": "p"
+            }
+        },
+        {
+            "name": "-q",
+            "description": "Show interface send queue"
+        },
+        {
+            "name": "-r",
+            "description": "Show routing tables"
+        },
+        {
+            "name": "-s",
+            "description": "Show network statistics for each protocol"
+        },
+        {
+            "name": "-t",
+            "description": "Show TCP connections"
+        },
+        {
+            "name": "-v",
+            "description": "Verbose mode"
+        },
+        {
+            "name": "-w",
+            "description": "Wait time between updates",
+            "args": {
+                "name": "w"
+            }
+        }
+    ]
+}

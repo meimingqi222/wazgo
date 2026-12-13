@@ -1,0 +1,10 @@
+{
+    "name": "tftp",
+    "description": "trivial file transfer program",
+    "options": [
+        {
+            "name": "-e",
+            "description": "Set blocksize to largest supported value"
+        }
+    ]
+}

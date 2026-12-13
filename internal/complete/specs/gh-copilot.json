@@ -1,0 +1,75 @@
+{
+    "name": "gh-copilot",
+    "description": "Your AI command line copilot",
+    "subcommands": [
+        {
+            "name": "config",
+            "description": "Change configuration options, such as sending of optional analytics data",
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "help for config"
+                }
+            ]
+        },
+        {
+            "name": "explain",
+            "description": "Explain a given input command in natural language",
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "help for explain"
+                }
+            ]
+        },
+        {
+            "name": "suggest",
+            "description": "Suggest a command based on a natural language description of the desired output effect",
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "help for suggest"
+                },
+                {
+                    "name": [
+                        "-t",
+                        "--target"
+                    ],
+                    "description": "Target for suggestion; must be shell, gh, git",
+                    "args": {
+                        "name": "target"
+                    }
+                }
+            ]
+        }
+    ],
+    "options": [
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "help for copilot"
+        },
+        {
+            "name": "--remove",
+            "description": "Remove the downloaded Copilot CLI"
+        },
+        {
+            "name": [
+                "-v",
+                "--version"
+            ],
+            "description": "version for copilot"
+        }
+    ]
+}

@@ -1,0 +1,125 @@
+{
+    "name": "telnet",
+    "description": "User interface to TELNET",
+    "options": [
+        {
+            "name": [
+                "-8",
+                "--binary"
+            ],
+            "description": "use an 8-bit data transmission"
+        },
+        {
+            "name": [
+                "-L",
+                "--binary-output"
+            ],
+            "description": "use an 8-bit data transmission for output only"
+        },
+        {
+            "name": [
+                "-d",
+                "--debug"
+            ],
+            "description": "turn on debugging"
+        },
+        {
+            "name": [
+                "-e",
+                "--escape"
+            ],
+            "description": "use CHAR as an escape character",
+            "args": {
+                "name": "escape"
+            }
+        },
+        {
+            "name": [
+                "-?",
+                "--help"
+            ],
+            "description": "give this help list"
+        },
+        {
+            "name": [
+                "-4",
+                "--ipv4"
+            ],
+            "description": "use only IPv4"
+        },
+        {
+            "name": [
+                "-6",
+                "--ipv6"
+            ],
+            "description": "use only IPv6"
+        },
+        {
+            "name": [
+                "-a",
+                "--login"
+            ],
+            "description": "attempt automatic login"
+        },
+        {
+            "name": [
+                "-E",
+                "--no-escape"
+            ],
+            "description": "use no escape character"
+        },
+        {
+            "name": [
+                "-K",
+                "--no-login"
+            ],
+            "description": "do not automatically login to the remote system"
+        },
+        {
+            "name": [
+                "-c",
+                "--no-rc"
+            ],
+            "description": "do not read the user's .telnetrc file"
+        },
+        {
+            "name": [
+                "-r",
+                "--rlogin"
+            ],
+            "description": "use a user-interface similar to rlogin"
+        },
+        {
+            "name": [
+                "-n",
+                "--trace"
+            ],
+            "description": "record trace information into FILE",
+            "args": {
+                "name": "trace",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--usage",
+            "description": "give a short usage message"
+        },
+        {
+            "name": [
+                "-l",
+                "--user"
+            ],
+            "description": "attempt automatic login as USER",
+            "args": {
+                "name": "user"
+            }
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "print program version"
+        }
+    ]
+}

@@ -1,0 +1,592 @@
+{
+    "name": "rustdoc",
+    "description": "generate documentation for Rust projects",
+    "options": [
+        {
+            "name": "-Z",
+            "description": "unstable / perma-unstable options (only on nightly build)",
+            "args": {
+                "name": "Z"
+            }
+        },
+        {
+            "name": [
+                "-A",
+                "--allow"
+            ],
+            "description": "Set lint allowed",
+            "args": {
+                "name": "allow"
+            }
+        },
+        {
+            "name": "--cap-lints",
+            "description": "Set the most restrictive lint level",
+            "args": {
+                "name": "cap-lints"
+            }
+        },
+        {
+            "name": "--cfg",
+            "description": "pass a --cfg to rustc"
+        },
+        {
+            "name": "--check",
+            "description": "Run rustdoc checks"
+        },
+        {
+            "name": "--check-cfg",
+            "description": "pass a --check-cfg to rustc"
+        },
+        {
+            "name": "--check-theme",
+            "description": "check if given theme is valid",
+            "args": {
+                "name": "check-theme"
+            }
+        },
+        {
+            "name": [
+                "-C",
+                "--codegen"
+            ],
+            "description": "pass a codegen option to rustc",
+            "args": {
+                "name": "codegen"
+            }
+        },
+        {
+            "name": "--color",
+            "description": "Configure coloring of output",
+            "args": {
+                "name": "color"
+            }
+        },
+        {
+            "name": "--crate-name",
+            "description": "specify the name of this crate",
+            "args": {
+                "name": "crate-name"
+            }
+        },
+        {
+            "name": "--crate-type",
+            "description": "Comma separated list of types of crates for the compiler to emit",
+            "args": {
+                "name": "crate-type"
+            }
+        },
+        {
+            "name": "--crate-version",
+            "description": "crate version to print into documentation",
+            "args": {
+                "name": "crate-version"
+            }
+        },
+        {
+            "name": "--default-setting",
+            "description": "Default value for a rustdoc setting",
+            "args": {
+                "name": "default-setting"
+            }
+        },
+        {
+            "name": "--default-theme",
+            "description": "Set the default theme",
+            "args": {
+                "name": "default-theme"
+            }
+        },
+        {
+            "name": [
+                "-D",
+                "--deny"
+            ],
+            "description": "Set lint denied",
+            "args": {
+                "name": "deny"
+            }
+        },
+        {
+            "name": "--diagnostic-width",
+            "description": "Provide width of the output for truncated error messages",
+            "args": {
+                "name": "diagnostic-width"
+            }
+        },
+        {
+            "name": "--disable-minification",
+            "description": "removed"
+        },
+        {
+            "name": "--disable-per-crate-search",
+            "description": "disables generating the crate selector on the search box"
+        },
+        {
+            "name": "--display-doctest-warnings",
+            "description": "show warnings that originate in doctests"
+        },
+        {
+            "name": "--doctest-build-arg",
+            "description": "One argument (of possibly many) to pass to the test builder",
+            "args": {
+                "name": "doctest-build-arg"
+            }
+        },
+        {
+            "name": "--document-hidden-items",
+            "description": "document items that have doc(hidden)"
+        },
+        {
+            "name": "--document-private-items",
+            "description": "document private items"
+        },
+        {
+            "name": "--edition",
+            "description": "edition to use when compiling rust code",
+            "args": {
+                "name": "edition"
+            }
+        },
+        {
+            "name": "--emit",
+            "description": "Comma separated list of types of output for rustdoc to emit",
+            "args": {
+                "name": "emit"
+            }
+        },
+        {
+            "name": "--enable-index-page",
+            "description": "To enable generation of the index page"
+        },
+        {
+            "name": "--enable-per-target-ignores",
+            "description": "parse ignore-foo for ignoring doctests on a per-target basis"
+        },
+        {
+            "name": "--error-format",
+            "description": "How errors and other messages are produced",
+            "args": {
+                "name": "error-format"
+            }
+        },
+        {
+            "name": [
+                "-e",
+                "--extend-css"
+            ],
+            "description": "To add some CSS rules with a given file to generate doc with your own theme",
+            "args": {
+                "name": "extend-css",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--extern",
+            "description": "pass an --extern to rustc",
+            "args": {
+                "name": "extern"
+            }
+        },
+        {
+            "name": "--extern-html-root-takes-precedence",
+            "description": "give precedence to `--extern-html-root-url`"
+        },
+        {
+            "name": "--extern-html-root-url",
+            "description": "base URL to use for dependencies",
+            "args": {
+                "name": "extern-html-root-url"
+            }
+        },
+        {
+            "name": [
+                "-F",
+                "--forbid"
+            ],
+            "description": "Set lint forbidden",
+            "args": {
+                "name": "forbid"
+            }
+        },
+        {
+            "name": "--force-warn",
+            "description": "Set lint force-warn",
+            "args": {
+                "name": "force-warn"
+            }
+        },
+        {
+            "name": "--generate-link-to-definition",
+            "description": "Make the identifiers in the HTML source code pages navigable"
+        },
+        {
+            "name": "--generate-macro-expansion",
+            "description": "generate expanded macros in the docs"
+        },
+        {
+            "name": "--generate-redirect-map",
+            "description": "Generate JSON file at the top level instead of generating HTML redirection files"
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "show this help message"
+        },
+        {
+            "name": "--html-after-content",
+            "description": "files to include inline between the content and </body> of a rendered Markdown file",
+            "args": {
+                "name": "html-after-content",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--html-before-content",
+            "description": "files to include inline between <body> and the content of a rendered Markdown file",
+            "args": {
+                "name": "html-before-content",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--html-in-header",
+            "description": "files to include inline in the <head> section of a rendered Markdown file",
+            "args": {
+                "name": "html-in-header",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--html-no-source",
+            "description": "don't generate HTML source code pages"
+        },
+        {
+            "name": "--include-parts-dir",
+            "description": "path to doc.parts directory to merge into the output",
+            "args": {
+                "name": "include-parts-dir",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "--index-page",
+            "description": "Markdown file to be used as index page",
+            "args": {
+                "name": "index-page",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--json",
+            "description": "Configure the structure of JSON diagnostics",
+            "args": {
+                "name": "json"
+            }
+        },
+        {
+            "name": [
+                "-L",
+                "--library-path"
+            ],
+            "description": "directory to add to crate search path",
+            "args": {
+                "name": "library-path",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "--markdown-after-content",
+            "description": "files to include inline between the content and </body> of a rendered Markdown file",
+            "args": {
+                "name": "markdown-after-content",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--markdown-before-content",
+            "description": "files to include inline between <body> and the content of a rendered Markdown file",
+            "args": {
+                "name": "markdown-before-content",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--markdown-css",
+            "description": "CSS files to include via <link> in a rendered Markdown file",
+            "args": {
+                "name": "markdown-css",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--markdown-no-toc",
+            "description": "don't include table of contents"
+        },
+        {
+            "name": "--markdown-playground-url",
+            "description": "URL to send code snippets to",
+            "args": {
+                "name": "markdown-playground-url"
+            }
+        },
+        {
+            "name": "--merge",
+            "description": "control how doc parts are merged into the output",
+            "args": {
+                "name": "merge"
+            }
+        },
+        {
+            "name": "--merge-doctests",
+            "description": "whether to merge doctests from dependencies",
+            "args": {
+                "name": "merge-doctests"
+            }
+        },
+        {
+            "name": "--no-capture",
+            "description": "Don't capture stdout and stderr of tests"
+        },
+        {
+            "name": "--no-defaults",
+            "description": "removed, see issue #44136"
+        },
+        {
+            "name": "--no-run",
+            "description": "Compile doctests without running them"
+        },
+        {
+            "name": "--nocapture",
+            "description": "Don't capture stdout and stderr of tests"
+        },
+        {
+            "name": [
+                "-o",
+                "--out-dir"
+            ],
+            "description": "which directory to place the output",
+            "args": {
+                "name": "out-dir",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "--output",
+            "description": "Which directory to place the output",
+            "args": {
+                "name": "output",
+                "template": "folders"
+            }
+        },
+        {
+            "name": [
+                "-w",
+                "--output-format"
+            ],
+            "description": "the output type to write",
+            "args": {
+                "name": "output-format"
+            }
+        },
+        {
+            "name": "--parts-out-dir",
+            "description": "path to output doc parts directory",
+            "args": {
+                "name": "parts-out-dir",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "--passes",
+            "description": "removed, see issue #44136",
+            "args": {
+                "name": "passes"
+            }
+        },
+        {
+            "name": "--persist-doctests",
+            "description": "Directory to persist doctest executables into",
+            "args": {
+                "name": "persist-doctests",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "--playground-url",
+            "description": "URL to send code snippets to",
+            "args": {
+                "name": "playground-url"
+            }
+        },
+        {
+            "name": "--plugin-path",
+            "description": "directory to load plugins from",
+            "args": {
+                "name": "plugin-path",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "--plugins",
+            "description": "list of plugins to enable",
+            "args": {
+                "name": "plugins"
+            }
+        },
+        {
+            "name": "--remap-path-prefix",
+            "description": "remap source path prefixes in output",
+            "args": {
+                "name": "remap-path-prefix",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--resource-suffix",
+            "description": "suffix to add to CSS and JavaScript files",
+            "args": {
+                "name": "resource-suffix",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--runtool",
+            "description": "The tool to run tests with when building for a different target than host"
+        },
+        {
+            "name": "--runtool-arg",
+            "description": "One (of possibly many) arguments to pass to the runtool"
+        },
+        {
+            "name": "--scrape-examples-output-path",
+            "description": "collect function call information and output at the given path"
+        },
+        {
+            "name": "--scrape-examples-target-crate",
+            "description": "collect function call information for functions from the target crate"
+        },
+        {
+            "name": "--scrape-tests",
+            "description": "Include test code when scraping examples"
+        },
+        {
+            "name": "--show-coverage",
+            "description": "calculate percentage of public items with documentation"
+        },
+        {
+            "name": "--show-type-layout",
+            "description": "Include the memory layout of types in the docs"
+        },
+        {
+            "name": "--sort-modules-by-appearance",
+            "description": "sort modules by where they appear in the program, rather than alphabetically"
+        },
+        {
+            "name": "--static-root-path",
+            "description": "Path string to force loading static files from in output pages",
+            "args": {
+                "name": "static-root-path",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--sysroot",
+            "description": "Override the system root",
+            "args": {
+                "name": "sysroot"
+            }
+        },
+        {
+            "name": "--target",
+            "description": "target triple to document",
+            "args": {
+                "name": "target"
+            }
+        },
+        {
+            "name": "--test",
+            "description": "run code examples as tests"
+        },
+        {
+            "name": "--test-args",
+            "description": "arguments to pass to the test runner",
+            "args": {
+                "name": "test-args"
+            }
+        },
+        {
+            "name": "--test-builder",
+            "description": "The rustc-like binary to use as the test builder",
+            "args": {
+                "name": "test-builder"
+            }
+        },
+        {
+            "name": "--test-builder-wrapper",
+            "description": "wrapper to use for the test builder",
+            "args": {
+                "name": "test-builder-wrapper"
+            }
+        },
+        {
+            "name": "--test-run-directory",
+            "description": "The working directory in which to run tests",
+            "args": {
+                "name": "test-run-directory",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "--test-runtool",
+            "description": "The tool to run tests with when building for a different target than host",
+            "args": {
+                "name": "test-runtool"
+            }
+        },
+        {
+            "name": "--test-runtool-arg",
+            "description": "One argument (of possibly many) to pass to the runtool",
+            "args": {
+                "name": "test-runtool-arg"
+            }
+        },
+        {
+            "name": "--theme",
+            "description": "additional themes which will be added to the generated docs",
+            "args": {
+                "name": "theme"
+            }
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "use verbose output"
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "print rustdoc's version"
+        },
+        {
+            "name": [
+                "-W",
+                "--warn"
+            ],
+            "description": "Set lint warnings",
+            "args": {
+                "name": "warn"
+            }
+        },
+        {
+            "name": "--with-examples",
+            "description": "path to function call information"
+        }
+    ]
+}

@@ -1,0 +1,30 @@
+{
+    "name": "yj",
+    "description": "Convert between YAML, TOML, JSON, and HCL",
+    "options": [
+        {
+            "name": "-e",
+            "description": "Escape HTML (JSON out only)"
+        },
+        {
+            "name": "-h",
+            "description": "Show this help message"
+        },
+        {
+            "name": "-i",
+            "description": "Indent output (JSON or TOML out only)"
+        },
+        {
+            "name": "-k",
+            "description": "Attempt to parse keys as objects or numbers types (YAML out only)"
+        },
+        {
+            "name": "-n",
+            "description": "Do not covert inf, -inf, and NaN to/from strings (YAML or TOML only)"
+        },
+        {
+            "name": "-v",
+            "description": "Show version"
+        }
+    ]
+}

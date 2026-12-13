@@ -1,0 +1,356 @@
+{
+    "name": "kubeseal",
+    "description": "A Kubernetes controller and tool for one-way encrypted Secrets",
+    "options": [
+        {
+            "name": "--add_dir_header",
+            "description": "If true, adds the file directory to the header of the log messages"
+        },
+        {
+            "name": "--allow-empty-data",
+            "description": "Allow empty data in the secret object"
+        },
+        {
+            "name": "--alsologtostderr",
+            "description": "log to standard error as well as files (no effect when -logtostderr=true)"
+        },
+        {
+            "name": "--as",
+            "description": "Username to impersonate for the operation",
+            "args": {
+                "name": "as"
+            }
+        },
+        {
+            "name": "--as-group",
+            "description": "Group to impersonate for the operation, this flag can be repeated to specify multiple groups.",
+            "args": {
+                "name": "as-group"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--as-uid",
+            "description": "UID to impersonate for the operation",
+            "args": {
+                "name": "as-uid"
+            }
+        },
+        {
+            "name": "--cert",
+            "description": "Certificate / public key file/URL to use for encryption. Overrides --controller-*",
+            "args": {
+                "name": "cert",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--certificate-authority",
+            "description": "Path to a cert file for the certificate authority",
+            "args": {
+                "name": "certificate-authority",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--client-certificate",
+            "description": "Path to a client certificate file for TLS",
+            "args": {
+                "name": "client-certificate",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--client-key",
+            "description": "Path to a client key file for TLS",
+            "args": {
+                "name": "client-key",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--cluster",
+            "description": "The name of the kubeconfig cluster to use",
+            "args": {
+                "name": "cluster"
+            }
+        },
+        {
+            "name": "--context",
+            "description": "The name of the kubeconfig context to use",
+            "args": {
+                "name": "context"
+            }
+        },
+        {
+            "name": "--controller-name",
+            "description": "Name of sealed-secrets controller.",
+            "args": {
+                "name": "controller-name"
+            }
+        },
+        {
+            "name": "--controller-namespace",
+            "description": "Namespace of sealed-secrets controller.",
+            "args": {
+                "name": "controller-namespace"
+            }
+        },
+        {
+            "name": "--disable-compression",
+            "description": "If true, opt-out of response compression for all requests to the server"
+        },
+        {
+            "name": "--fetch-cert",
+            "description": "Write certificate to stdout. Useful for later use with --cert"
+        },
+        {
+            "name": [
+                "-o",
+                "--format"
+            ],
+            "description": "Output format for sealed secret. Either json or yaml",
+            "args": {
+                "name": "format"
+            }
+        },
+        {
+            "name": "--from-file",
+            "description": "(only with --raw) Secret items can be sourced from files. Pro-tip: you can use /dev/stdin to read pipe input. This flag tries to follow the same syntax as in kubectl",
+            "args": {
+                "name": "from-file",
+                "template": "filepaths"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--help",
+            "description": "Print this help message"
+        },
+        {
+            "name": "--insecure-skip-tls-verify",
+            "description": "If true, the server's certificate will not be checked for validity. This will make your HTTPS connections insecure"
+        },
+        {
+            "name": "--kubeconfig",
+            "description": "Path to a kube config. Only required if out-of-cluster",
+            "args": {
+                "name": "kubeconfig",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--log_backtrace_at",
+            "description": "when logging hits line file:N, emit a stack trace",
+            "args": {
+                "name": "log_backtrace_at",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--log_dir",
+            "description": "If non-empty, write log files in this directory (no effect when -logtostderr=true)",
+            "args": {
+                "name": "log_dir",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "--log_file",
+            "description": "If non-empty, use this log file (no effect when -logtostderr=true)",
+            "args": {
+                "name": "log_file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--log_file_max_size",
+            "description": "Defines the maximum size a log file can grow to (no effect when -logtostderr=true). Unit is megabytes. If the value is 0, the maximum file size is unlimited.",
+            "args": {
+                "name": "log_file_max_size",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--logtostderr",
+            "description": "log to standard error instead of files"
+        },
+        {
+            "name": "--merge-into",
+            "description": "Merge items from secret into an existing sealed secret file, updating the file in-place instead of writing to stdout.",
+            "args": {
+                "name": "merge-into",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--name",
+            "description": "Name of the sealed secret (required with --raw and default (strict) scope)",
+            "args": {
+                "name": "name"
+            }
+        },
+        {
+            "name": [
+                "-n",
+                "--namespace"
+            ],
+            "description": "If present, the namespace scope for this CLI request",
+            "args": {
+                "name": "namespace"
+            }
+        },
+        {
+            "name": "--one_output",
+            "description": "If true, only write logs to their native severity level (vs also writing to each lower severity level; no effect when -logtostderr=true)"
+        },
+        {
+            "name": "--password",
+            "description": "Password for basic authentication to the API server",
+            "args": {
+                "name": "password"
+            }
+        },
+        {
+            "name": "--proxy-url",
+            "description": "If provided, this URL will be used to connect via proxy",
+            "args": {
+                "name": "proxy-url"
+            }
+        },
+        {
+            "name": "--raw",
+            "description": "Encrypt a raw value passed via the --from-* flags instead of the whole secret object"
+        },
+        {
+            "name": "--re-encrypt",
+            "description": "Re-encrypt the given sealed secret to use the latest cluster key."
+        },
+        {
+            "name": "--recovery-private-key",
+            "description": "Private key filename used by the --recovery-unseal command. Multiple files accepted either via comma separated list or by repetition of the flag. Either PEM encoded private keys or a backup of a json/yaml encoded k8s sealed-secret controller secret (and v1.List) are accepted.",
+            "args": {
+                "name": "recovery-private-key",
+                "template": "filepaths"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--recovery-unseal",
+            "description": "Decrypt a sealed secrets file obtained from stdin, using the private key passed with --recovery-private-key. Intended to be used in disaster recovery mode."
+        },
+        {
+            "name": "--request-timeout",
+            "description": "The length of time to wait before giving up on a single server request. Non-zero values should contain a corresponding time unit (e.g. 1s, 2m, 3h). A value of zero means don't timeout requests.",
+            "args": {
+                "name": "request-timeout"
+            }
+        },
+        {
+            "name": "--scope",
+            "description": "Set the scope of the sealed secret: strict, namespace-wide, cluster-wide (defaults to strict). Mandatory for --raw, otherwise the 'sealedsecrets.bitnami.com/cluster-wide' and 'sealedsecrets.bitnami.com/namespace-wide' annotations on the input secret can be used to select the scope.",
+            "args": {
+                "name": "scope"
+            }
+        },
+        {
+            "name": [
+                "-w",
+                "--sealed-secret-file"
+            ],
+            "description": "Sealed-secret (output) file",
+            "args": {
+                "name": "sealed-secret-file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-f",
+                "--secret-file"
+            ],
+            "description": "Secret (input) file",
+            "args": {
+                "name": "secret-file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--server",
+            "description": "The address and port of the Kubernetes API server",
+            "args": {
+                "name": "server"
+            }
+        },
+        {
+            "name": "--skip_headers",
+            "description": "If true, avoid header prefixes in the log messages"
+        },
+        {
+            "name": "--skip_log_headers",
+            "description": "If true, avoid headers when opening log files (no effect when -logtostderr=true)"
+        },
+        {
+            "name": "--stderrthreshold",
+            "description": "logs at or above this threshold go to stderr when writing to files and stderr (no effect when -logtostderr=true or -alsologtostderr=true)",
+            "args": {
+                "name": "stderrthreshold",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--tls-server-name",
+            "description": "If provided, this name will be used to validate server certificate. If this is not provided, hostname used to contact the server is used.",
+            "args": {
+                "name": "tls-server-name"
+            }
+        },
+        {
+            "name": "--token",
+            "description": "Bearer token for authentication to the API server",
+            "args": {
+                "name": "token"
+            }
+        },
+        {
+            "name": "--user",
+            "description": "The name of the kubeconfig user to use",
+            "args": {
+                "name": "user"
+            }
+        },
+        {
+            "name": "--username",
+            "description": "Username for basic authentication to the API server",
+            "args": {
+                "name": "username"
+            }
+        },
+        {
+            "name": [
+                "-v",
+                "--v"
+            ],
+            "description": "number for the log level verbosity",
+            "args": {
+                "name": "v"
+            }
+        },
+        {
+            "name": "--validate",
+            "description": "Validate that the sealed secret can be decrypted"
+        },
+        {
+            "name": "--version",
+            "description": "Print version information and exit"
+        },
+        {
+            "name": "--vmodule",
+            "description": "comma-separated list of pattern=N settings for file-filtered logging",
+            "args": {
+                "name": "vmodule",
+                "template": "filepaths"
+            }
+        }
+    ]
+}

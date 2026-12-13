@@ -1,0 +1,1421 @@
+{
+    "name": "vlc",
+    "description": "the VLC media player",
+    "options": [
+        {
+            "name": "--advanced",
+            "description": "Show advanced options"
+        },
+        {
+            "name": "--aspect-ratio",
+            "description": "Source aspect ratio",
+            "args": {
+                "name": "aspect-ratio"
+            }
+        },
+        {
+            "name": "--audio",
+            "description": "Enable audio"
+        },
+        {
+            "name": "--audio-filter",
+            "description": "Audio filters",
+            "args": {
+                "name": "audio-filter"
+            }
+        },
+        {
+            "name": "--audio-language",
+            "description": "Audio language",
+            "args": {
+                "name": "audio-language"
+            }
+        },
+        {
+            "name": "--audio-replay-gain-default",
+            "description": "Default replay gain",
+            "args": {
+                "name": "audio-replay-gain-default"
+            }
+        },
+        {
+            "name": "--audio-replay-gain-mode",
+            "description": "Replay gain mode",
+            "args": {
+                "name": "audio-replay-gain-mode"
+            }
+        },
+        {
+            "name": "--audio-replay-gain-preamp",
+            "description": "VAL   Replay preamp"
+        },
+        {
+            "name": "--audio-time-stretch",
+            "description": "Enable time stretching audio"
+        },
+        {
+            "name": "--audio-visual",
+            "description": "Audio visualizations"
+        },
+        {
+            "name": "--auto-preparse",
+            "description": "Automatically preparse items"
+        },
+        {
+            "name": "--autoscale",
+            "description": "Video Auto Scaling"
+        },
+        {
+            "name": "--bookmark1",
+            "description": "Playlist bookmark 1",
+            "args": {
+                "name": "bookmark1"
+            }
+        },
+        {
+            "name": "--bookmark10",
+            "description": "Playlist bookmark 10",
+            "args": {
+                "name": "bookmark10"
+            }
+        },
+        {
+            "name": "--bookmark2",
+            "description": "Playlist bookmark 2",
+            "args": {
+                "name": "bookmark2"
+            }
+        },
+        {
+            "name": "--bookmark3",
+            "description": "Playlist bookmark 3",
+            "args": {
+                "name": "bookmark3"
+            }
+        },
+        {
+            "name": "--bookmark4",
+            "description": "Playlist bookmark 4",
+            "args": {
+                "name": "bookmark4"
+            }
+        },
+        {
+            "name": "--bookmark5",
+            "description": "Playlist bookmark 5",
+            "args": {
+                "name": "bookmark5"
+            }
+        },
+        {
+            "name": "--bookmark6",
+            "description": "Playlist bookmark 6",
+            "args": {
+                "name": "bookmark6"
+            }
+        },
+        {
+            "name": "--bookmark7",
+            "description": "Playlist bookmark 7",
+            "args": {
+                "name": "bookmark7"
+            }
+        },
+        {
+            "name": "--bookmark8",
+            "description": "Playlist bookmark 8",
+            "args": {
+                "name": "bookmark8"
+            }
+        },
+        {
+            "name": "--bookmark9",
+            "description": "Playlist bookmark 9",
+            "args": {
+                "name": "bookmark9"
+            }
+        },
+        {
+            "name": "--config",
+            "description": "use alternate config file",
+            "args": {
+                "name": "config",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--control",
+            "description": "Control interfaces",
+            "args": {
+                "name": "control"
+            }
+        },
+        {
+            "name": "--crop",
+            "description": "Video cropping",
+            "args": {
+                "name": "crop"
+            }
+        },
+        {
+            "name": "--custom-aspect-ratios",
+            "description": "Custom aspect ratios list",
+            "args": {
+                "name": "custom-aspect-ratios"
+            }
+        },
+        {
+            "name": "--custom-crop-ratios",
+            "description": "Custom crop ratios list",
+            "args": {
+                "name": "custom-crop-ratios"
+            }
+        },
+        {
+            "name": "--deinterlace",
+            "description": "Deinterlace",
+            "args": {
+                "name": "deinterlace"
+            }
+        },
+        {
+            "name": "--deinterlace-mode",
+            "description": "Deinterlace mode",
+            "args": {
+                "name": "deinterlace-mode"
+            }
+        },
+        {
+            "name": "--dvd",
+            "description": "DVD device",
+            "args": {
+                "name": "dvd"
+            }
+        },
+        {
+            "name": "--extraintf",
+            "description": "Extra interface modules",
+            "args": {
+                "name": "extraintf"
+            }
+        },
+        {
+            "name": "--extrashort-jump-size",
+            "description": "Very short jump length",
+            "args": {
+                "name": "extrashort-jump-size"
+            }
+        },
+        {
+            "name": "--force-dolby-surround",
+            "description": "Force detection of Dolby Surround",
+            "args": {
+                "name": "force-dolby-surround"
+            }
+        },
+        {
+            "name": [
+                "-H",
+                "--full-help"
+            ],
+            "description": "Exhaustive help for VLC and its modules"
+        },
+        {
+            "name": [
+                "-f",
+                "--fullscreen"
+            ],
+            "description": "Fullscreen video output"
+        },
+        {
+            "name": "--global-key-aspect-ratio",
+            "description": "Cycle source aspect ratio",
+            "args": {
+                "name": "global-key-aspect-ratio"
+            }
+        },
+        {
+            "name": "--global-key-audio-track",
+            "description": "Cycle audio track",
+            "args": {
+                "name": "global-key-audio-track"
+            }
+        },
+        {
+            "name": "--global-key-audiodevice-cycle",
+            "description": "Cycle through audio devices",
+            "args": {
+                "name": "global-key-audiodevice-cycle"
+            }
+        },
+        {
+            "name": "--global-key-crop",
+            "description": "Cycle video crop",
+            "args": {
+                "name": "global-key-crop"
+            }
+        },
+        {
+            "name": "--global-key-decr-scalefactor",
+            "description": "Decrease scale factor",
+            "args": {
+                "name": "global-key-decr-scalefactor"
+            }
+        },
+        {
+            "name": "--global-key-deinterlace",
+            "description": "Toggle deinterlacing",
+            "args": {
+                "name": "global-key-deinterlace"
+            }
+        },
+        {
+            "name": "--global-key-deinterlace-mode",
+            "description": "Cycle deinterlace modes",
+            "args": {
+                "name": "global-key-deinterlace-mode"
+            }
+        },
+        {
+            "name": "--global-key-faster",
+            "description": "Faster",
+            "args": {
+                "name": "global-key-faster"
+            }
+        },
+        {
+            "name": "--global-key-frame-next",
+            "description": "Next frame",
+            "args": {
+                "name": "global-key-frame-next"
+            }
+        },
+        {
+            "name": "--global-key-incr-scalefactor",
+            "description": "Increase scale factor",
+            "args": {
+                "name": "global-key-incr-scalefactor"
+            }
+        },
+        {
+            "name": "--global-key-intf-show",
+            "description": "Show controller in fullscreen",
+            "args": {
+                "name": "global-key-intf-show"
+            }
+        },
+        {
+            "name": "--global-key-jump+extrashort",
+            "description": "Very short forward jump",
+            "args": {
+                "name": "global-key-jump+extrashort"
+            }
+        },
+        {
+            "name": "--global-key-jump+long",
+            "description": "Long forward jump",
+            "args": {
+                "name": "global-key-jump+long"
+            }
+        },
+        {
+            "name": "--global-key-jump+medium",
+            "description": "Medium forward jump",
+            "args": {
+                "name": "global-key-jump+medium"
+            }
+        },
+        {
+            "name": "--global-key-jump+short",
+            "description": "Short forward jump",
+            "args": {
+                "name": "global-key-jump+short"
+            }
+        },
+        {
+            "name": "--global-key-jump-extrashort",
+            "description": "Very short backwards jump",
+            "args": {
+                "name": "global-key-jump-extrashort"
+            }
+        },
+        {
+            "name": "--global-key-jump-long",
+            "description": "Long backwards jump",
+            "args": {
+                "name": "global-key-jump-long"
+            }
+        },
+        {
+            "name": "--global-key-jump-medium",
+            "description": "Medium backwards jump",
+            "args": {
+                "name": "global-key-jump-medium"
+            }
+        },
+        {
+            "name": "--global-key-jump-short",
+            "description": "Short backwards jump",
+            "args": {
+                "name": "global-key-jump-short"
+            }
+        },
+        {
+            "name": "--global-key-leave-fullscreen",
+            "description": "Exit fullscreen",
+            "args": {
+                "name": "global-key-leave-fullscreen"
+            }
+        },
+        {
+            "name": "--global-key-loop",
+            "description": "Normal/Loop/Repeat",
+            "args": {
+                "name": "global-key-loop"
+            }
+        },
+        {
+            "name": "--global-key-next",
+            "description": "Next",
+            "args": {
+                "name": "global-key-next"
+            }
+        },
+        {
+            "name": "--global-key-play-pause",
+            "description": "Play/Pause",
+            "args": {
+                "name": "global-key-play-pause"
+            }
+        },
+        {
+            "name": "--global-key-prev",
+            "description": "Previous",
+            "args": {
+                "name": "global-key-prev"
+            }
+        },
+        {
+            "name": "--global-key-program-sid-next",
+            "description": "Cycle next program Service ID",
+            "args": {
+                "name": "global-key-program-sid-next"
+            }
+        },
+        {
+            "name": "--global-key-program-sid-prev",
+            "description": "Cycle previous program Service ID",
+            "args": {
+                "name": "global-key-program-sid-prev"
+            }
+        },
+        {
+            "name": "--global-key-quit",
+            "description": "Quit",
+            "args": {
+                "name": "global-key-quit"
+            }
+        },
+        {
+            "name": "--global-key-random",
+            "description": "Random",
+            "args": {
+                "name": "global-key-random"
+            }
+        },
+        {
+            "name": "--global-key-rate-faster-fine",
+            "description": "Faster (fine)",
+            "args": {
+                "name": "global-key-rate-faster-fine"
+            }
+        },
+        {
+            "name": "--global-key-rate-normal",
+            "description": "Normal rate",
+            "args": {
+                "name": "global-key-rate-normal"
+            }
+        },
+        {
+            "name": "--global-key-rate-slower-fine",
+            "description": "Slower (fine)",
+            "args": {
+                "name": "global-key-rate-slower-fine"
+            }
+        },
+        {
+            "name": "--global-key-slower",
+            "description": "Slower",
+            "args": {
+                "name": "global-key-slower"
+            }
+        },
+        {
+            "name": "--global-key-stop",
+            "description": "Stop",
+            "args": {
+                "name": "global-key-stop"
+            }
+        },
+        {
+            "name": "--global-key-subtitle-revtrack",
+            "description": "Cycle subtitle track in reverse order",
+            "args": {
+                "name": "global-key-subtitle-revtrack"
+            }
+        },
+        {
+            "name": "--global-key-subtitle-toggle",
+            "description": "Toggle subtitles",
+            "args": {
+                "name": "global-key-subtitle-toggle"
+            }
+        },
+        {
+            "name": "--global-key-subtitle-track",
+            "description": "Cycle subtitle track",
+            "args": {
+                "name": "global-key-subtitle-track"
+            }
+        },
+        {
+            "name": "--global-key-toggle-autoscale",
+            "description": "Toggle autoscaling",
+            "args": {
+                "name": "global-key-toggle-autoscale"
+            }
+        },
+        {
+            "name": "--global-key-toggle-fullscreen",
+            "description": "Fullscreen",
+            "args": {
+                "name": "global-key-toggle-fullscreen"
+            }
+        },
+        {
+            "name": "--global-key-vol-down",
+            "description": "Volume down",
+            "args": {
+                "name": "global-key-vol-down"
+            }
+        },
+        {
+            "name": "--global-key-vol-mute",
+            "description": "Mute",
+            "args": {
+                "name": "global-key-vol-mute"
+            }
+        },
+        {
+            "name": "--global-key-vol-up",
+            "description": "Volume up",
+            "args": {
+                "name": "global-key-vol-up"
+            }
+        },
+        {
+            "name": "--global-key-wallpaper",
+            "description": "Toggle wallpaper mode in video output",
+            "args": {
+                "name": "global-key-wallpaper"
+            }
+        },
+        {
+            "name": "--global-key-zoom-double",
+            "description": "2:1 Double",
+            "args": {
+                "name": "global-key-zoom-double"
+            }
+        },
+        {
+            "name": "--global-key-zoom-half",
+            "description": "1:2 Half",
+            "args": {
+                "name": "global-key-zoom-half"
+            }
+        },
+        {
+            "name": "--global-key-zoom-original",
+            "description": "1:1 Original",
+            "args": {
+                "name": "global-key-zoom-original"
+            }
+        },
+        {
+            "name": "--global-key-zoom-quarter",
+            "description": "1:4 Quarter",
+            "args": {
+                "name": "global-key-zoom-quarter"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "print help for VLC"
+        },
+        {
+            "name": "--help-verbose",
+            "description": "ask for extra verbosity when displaying help"
+        },
+        {
+            "name": "--hotkeys-x-wheel-mode",
+            "description": "Mouse wheel horizontal axis control",
+            "args": {
+                "name": "hotkeys-x-wheel-mode"
+            }
+        },
+        {
+            "name": "--hotkeys-y-wheel-mode",
+            "description": "Mouse wheel vertical axis control",
+            "args": {
+                "name": "hotkeys-y-wheel-mode"
+            }
+        },
+        {
+            "name": "--ignore-config",
+            "description": "no configuration option will be loaded"
+        },
+        {
+            "name": "--ignore-filetypes",
+            "description": "Ignored extensions",
+            "args": {
+                "name": "ignore-filetypes"
+            }
+        },
+        {
+            "name": "--input-fast-seek",
+            "description": "Fast seek"
+        },
+        {
+            "name": "--input-repeat",
+            "description": "Input repetitions",
+            "args": {
+                "name": "input-repeat"
+            }
+        },
+        {
+            "name": "--input-title-format",
+            "description": "Change title according to current media",
+            "args": {
+                "name": "input-title-format"
+            }
+        },
+        {
+            "name": "--interact",
+            "description": "Interface interaction"
+        },
+        {
+            "name": [
+                "-I",
+                "--intf"
+            ],
+            "description": "Interface module",
+            "args": {
+                "name": "intf"
+            }
+        },
+        {
+            "name": "--key-aspect-ratio",
+            "description": "Cycle source aspect ratio",
+            "args": {
+                "name": "key-aspect-ratio"
+            }
+        },
+        {
+            "name": "--key-audio-track",
+            "description": "Cycle audio track",
+            "args": {
+                "name": "key-audio-track"
+            }
+        },
+        {
+            "name": "--key-audiodevice-cycle",
+            "description": "Cycle through audio devices",
+            "args": {
+                "name": "key-audiodevice-cycle"
+            }
+        },
+        {
+            "name": "--key-crop",
+            "description": "Cycle video crop",
+            "args": {
+                "name": "key-crop"
+            }
+        },
+        {
+            "name": "--key-decr-scalefactor",
+            "description": "Decrease scale factor",
+            "args": {
+                "name": "key-decr-scalefactor"
+            }
+        },
+        {
+            "name": "--key-deinterlace",
+            "description": "Toggle deinterlacing",
+            "args": {
+                "name": "key-deinterlace"
+            }
+        },
+        {
+            "name": "--key-deinterlace-mode",
+            "description": "Cycle deinterlace modes",
+            "args": {
+                "name": "key-deinterlace-mode"
+            }
+        },
+        {
+            "name": "--key-faster",
+            "description": "Faster",
+            "args": {
+                "name": "key-faster"
+            }
+        },
+        {
+            "name": "--key-frame-next",
+            "description": "Next frame",
+            "args": {
+                "name": "key-frame-next"
+            }
+        },
+        {
+            "name": "--key-incr-scalefactor",
+            "description": "Increase scale factor",
+            "args": {
+                "name": "key-incr-scalefactor"
+            }
+        },
+        {
+            "name": "--key-intf-show",
+            "description": "Show controller in fullscreen",
+            "args": {
+                "name": "key-intf-show"
+            }
+        },
+        {
+            "name": "--key-jump+extrashort",
+            "description": "Very short forward jump",
+            "args": {
+                "name": "key-jump+extrashort"
+            }
+        },
+        {
+            "name": "--key-jump+long",
+            "description": "Long forward jump",
+            "args": {
+                "name": "key-jump+long"
+            }
+        },
+        {
+            "name": "--key-jump+medium",
+            "description": "Medium forward jump",
+            "args": {
+                "name": "key-jump+medium"
+            }
+        },
+        {
+            "name": "--key-jump+short",
+            "description": "Short forward jump",
+            "args": {
+                "name": "key-jump+short"
+            }
+        },
+        {
+            "name": "--key-jump-extrashort",
+            "description": "Very short backwards jump",
+            "args": {
+                "name": "key-jump-extrashort"
+            }
+        },
+        {
+            "name": "--key-jump-long",
+            "description": "Long backwards jump",
+            "args": {
+                "name": "key-jump-long"
+            }
+        },
+        {
+            "name": "--key-jump-medium",
+            "description": "Medium backwards jump",
+            "args": {
+                "name": "key-jump-medium"
+            }
+        },
+        {
+            "name": "--key-jump-short",
+            "description": "Short backwards jump",
+            "args": {
+                "name": "key-jump-short"
+            }
+        },
+        {
+            "name": "--key-leave-fullscreen",
+            "description": "Exit fullscreen",
+            "args": {
+                "name": "key-leave-fullscreen"
+            }
+        },
+        {
+            "name": "--key-loop",
+            "description": "Normal/Loop/Repeat",
+            "args": {
+                "name": "key-loop"
+            }
+        },
+        {
+            "name": "--key-next",
+            "description": "Next",
+            "args": {
+                "name": "key-next"
+            }
+        },
+        {
+            "name": "--key-play-pause",
+            "description": "Play/Pause",
+            "args": {
+                "name": "key-play-pause"
+            }
+        },
+        {
+            "name": "--key-prev",
+            "description": "Previous",
+            "args": {
+                "name": "key-prev"
+            }
+        },
+        {
+            "name": "--key-program-sid-next",
+            "description": "Cycle next program Service ID",
+            "args": {
+                "name": "key-program-sid-next"
+            }
+        },
+        {
+            "name": "--key-program-sid-prev",
+            "description": "Cycle previous program Service ID",
+            "args": {
+                "name": "key-program-sid-prev"
+            }
+        },
+        {
+            "name": "--key-quit",
+            "description": "Quit",
+            "args": {
+                "name": "key-quit"
+            }
+        },
+        {
+            "name": "--key-random",
+            "description": "Random",
+            "args": {
+                "name": "key-random"
+            }
+        },
+        {
+            "name": "--key-rate-faster-fine",
+            "description": "Faster (fine)",
+            "args": {
+                "name": "key-rate-faster-fine"
+            }
+        },
+        {
+            "name": "--key-rate-normal",
+            "description": "Normal rate",
+            "args": {
+                "name": "key-rate-normal"
+            }
+        },
+        {
+            "name": "--key-rate-slower-fine",
+            "description": "Slower (fine)",
+            "args": {
+                "name": "key-rate-slower-fine"
+            }
+        },
+        {
+            "name": "--key-slower",
+            "description": "Slower",
+            "args": {
+                "name": "key-slower"
+            }
+        },
+        {
+            "name": "--key-stop",
+            "description": "Stop",
+            "args": {
+                "name": "key-stop"
+            }
+        },
+        {
+            "name": "--key-subtitle-revtrack",
+            "description": "Cycle subtitle track in reverse order",
+            "args": {
+                "name": "key-subtitle-revtrack"
+            }
+        },
+        {
+            "name": "--key-subtitle-toggle",
+            "description": "Toggle subtitles",
+            "args": {
+                "name": "key-subtitle-toggle"
+            }
+        },
+        {
+            "name": "--key-subtitle-track",
+            "description": "Cycle subtitle track",
+            "args": {
+                "name": "key-subtitle-track"
+            }
+        },
+        {
+            "name": "--key-toggle-autoscale",
+            "description": "Toggle autoscaling",
+            "args": {
+                "name": "key-toggle-autoscale"
+            }
+        },
+        {
+            "name": "--key-toggle-fullscreen",
+            "description": "Fullscreen",
+            "args": {
+                "name": "key-toggle-fullscreen"
+            }
+        },
+        {
+            "name": "--key-vol-down",
+            "description": "Volume down",
+            "args": {
+                "name": "key-vol-down"
+            }
+        },
+        {
+            "name": "--key-vol-mute",
+            "description": "Mute",
+            "args": {
+                "name": "key-vol-mute"
+            }
+        },
+        {
+            "name": "--key-vol-up",
+            "description": "Volume up",
+            "args": {
+                "name": "key-vol-up"
+            }
+        },
+        {
+            "name": "--key-wallpaper",
+            "description": "Toggle wallpaper mode in video output",
+            "args": {
+                "name": "key-wallpaper"
+            }
+        },
+        {
+            "name": "--key-zoom-double",
+            "description": "2:1 Double",
+            "args": {
+                "name": "key-zoom-double"
+            }
+        },
+        {
+            "name": "--key-zoom-half",
+            "description": "1:2 Half",
+            "args": {
+                "name": "key-zoom-half"
+            }
+        },
+        {
+            "name": "--key-zoom-original",
+            "description": "1:1 Original",
+            "args": {
+                "name": "key-zoom-original"
+            }
+        },
+        {
+            "name": "--key-zoom-quarter",
+            "description": "1:4 Quarter",
+            "args": {
+                "name": "key-zoom-quarter"
+            }
+        },
+        {
+            "name": [
+                "-l",
+                "--list"
+            ],
+            "description": "print a list of available modules"
+        },
+        {
+            "name": "--list-verbose",
+            "description": "print a list of available modules with extra"
+        },
+        {
+            "name": "--long-jump-size",
+            "description": "Long jump length",
+            "args": {
+                "name": "long-jump-size"
+            }
+        },
+        {
+            "name": "--longhelp",
+            "description": "print help for VLC and all its modules"
+        },
+        {
+            "name": [
+                "-L",
+                "--loop"
+            ],
+            "description": "Repeat all"
+        },
+        {
+            "name": "--media-library",
+            "description": "Use media library"
+        },
+        {
+            "name": "--medium-jump-size",
+            "description": "Medium jump length",
+            "args": {
+                "name": "medium-jump-size"
+            }
+        },
+        {
+            "name": "--menu-language",
+            "description": "Menu language",
+            "args": {
+                "name": "menu-language"
+            }
+        },
+        {
+            "name": "--metadata-network-access",
+            "description": "Allow metadata network access"
+        },
+        {
+            "name": [
+                "-p",
+                "--module"
+            ],
+            "description": "print help on a specific module",
+            "args": {
+                "name": "module"
+            }
+        },
+        {
+            "name": "--mouse-hide-timeout",
+            "description": "Hide cursor and fullscreen controller after x milliseconds",
+            "args": {
+                "name": "mouse-hide-timeout"
+            }
+        },
+        {
+            "name": "--no-advanced",
+            "description": "Dont show advanced options"
+        },
+        {
+            "name": "--no-audio",
+            "description": "Disable audio"
+        },
+        {
+            "name": "--no-audio-time-stretch",
+            "description": "Disable time stretching audio"
+        },
+        {
+            "name": "--no-auto-preparse",
+            "description": "Dont automatically preparse items"
+        },
+        {
+            "name": "--no-autoscale",
+            "description": "Video Auto Scaling"
+        },
+        {
+            "name": "--no-full-help",
+            "description": "Exhaustive help for VLC and its modules"
+        },
+        {
+            "name": "--no-fullscreen",
+            "description": "No Fullscreen video output"
+        },
+        {
+            "name": "--no-help",
+            "description": "print help for VLC"
+        },
+        {
+            "name": "--no-help-verbose",
+            "description": "ask for extra verbosity when displaying help"
+        },
+        {
+            "name": "--no-ignore-config",
+            "description": "no configuration option will be loaded"
+        },
+        {
+            "name": "--no-input-fast-seek",
+            "description": "Fast seek"
+        },
+        {
+            "name": "--no-interact",
+            "description": "No interface interaction"
+        },
+        {
+            "name": "--no-list",
+            "description": "print a list of available modules"
+        },
+        {
+            "name": "--no-list-verbose",
+            "description": "print a list of available modules with extra"
+        },
+        {
+            "name": "--no-longhelp",
+            "description": "print help for VLC and all its modules"
+        },
+        {
+            "name": "--no-loop",
+            "description": "Dont repeat all"
+        },
+        {
+            "name": "--no-media-library",
+            "description": "Use media library"
+        },
+        {
+            "name": "--no-metadata-network-access",
+            "description": "Dont allow metadata network access"
+        },
+        {
+            "name": "--no-osd",
+            "description": "No on Screen Display"
+        },
+        {
+            "name": "--no-play-and-exit",
+            "description": "Play and exit"
+        },
+        {
+            "name": "--no-play-and-stop",
+            "description": "Play and stop"
+        },
+        {
+            "name": "--no-playlist-autostart",
+            "description": "Auto start"
+        },
+        {
+            "name": "--no-playlist-cork",
+            "description": "Pause on audio communication"
+        },
+        {
+            "name": "--no-playlist-tree",
+            "description": "Display playlist tree"
+        },
+        {
+            "name": "--no-random",
+            "description": "Dont play files randomly forever"
+        },
+        {
+            "name": "--no-repeat",
+            "description": "Dont repeat current item"
+        },
+        {
+            "name": "--no-reset-config",
+            "description": "reset the current config to the default values"
+        },
+        {
+            "name": "--no-reset-plugins-cache",
+            "description": "resets the current plugins cache"
+        },
+        {
+            "name": "--no-show-hiddenfiles",
+            "description": "Dont show hidden files"
+        },
+        {
+            "name": "--no-snapshot-preview",
+            "description": "No Display video snapshot preview"
+        },
+        {
+            "name": "--no-snapshot-sequential",
+            "description": "Use sequential numbers instead of timestamps"
+        },
+        {
+            "name": "--no-spu",
+            "description": "Disable sub-pictures"
+        },
+        {
+            "name": "--no-start-paused",
+            "description": "Dont start paused"
+        },
+        {
+            "name": "--no-sub-autodetect-file",
+            "description": "Autodetect subtitle files"
+        },
+        {
+            "name": "--no-version",
+            "description": "print version information"
+        },
+        {
+            "name": "--no-video-on-top",
+            "description": "Not always on top"
+        },
+        {
+            "name": "--no-video-title-show",
+            "description": "Do not how media title on video"
+        },
+        {
+            "name": "--no-video-wallpaper",
+            "description": "Disable wallpaper mode"
+        },
+        {
+            "name": "--open",
+            "description": "Default stream",
+            "args": {
+                "name": "open"
+            }
+        },
+        {
+            "name": "--option",
+            "description": "A global option that is set for the duration of the program",
+            "args": {
+                "name": "option"
+            }
+        },
+        {
+            "name": "--options",
+            "description": "A global option that is set for the duration of the program",
+            "args": {
+                "name": "options"
+            }
+        },
+        {
+            "name": "--osd",
+            "description": "On Screen Display"
+        },
+        {
+            "name": "--pidfile",
+            "description": "Write process id to file",
+            "args": {
+                "name": "pidfile",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--play-and-exit",
+            "description": "Play and exit"
+        },
+        {
+            "name": "--play-and-stop",
+            "description": "Play and stop"
+        },
+        {
+            "name": "--playlist-autostart",
+            "description": "Auto start"
+        },
+        {
+            "name": "--playlist-cork",
+            "description": "Pause on audio communication"
+        },
+        {
+            "name": "--playlist-tree",
+            "description": "Display playlist tree"
+        },
+        {
+            "name": "--preferred-resolution",
+            "description": "Preferred video resolution",
+            "args": {
+                "name": "preferred-resolution"
+            }
+        },
+        {
+            "name": "--preparse-timeout",
+            "description": "Preparsing timeout",
+            "args": {
+                "name": "preparse-timeout"
+            }
+        },
+        {
+            "name": [
+                "-Z",
+                "--random"
+            ],
+            "description": "Play files randomly forever"
+        },
+        {
+            "name": "--rate",
+            "description": "Playback speed"
+        },
+        {
+            "name": "--recursive",
+            "description": "Subdirectory behavior",
+            "args": {
+                "name": "recursive"
+            }
+        },
+        {
+            "name": [
+                "-R",
+                "--repeat"
+            ],
+            "description": "Repeat current item"
+        },
+        {
+            "name": "--reset-config",
+            "description": "reset the current config to the default values"
+        },
+        {
+            "name": "--reset-plugins-cache",
+            "description": "resets the current plugins cache"
+        },
+        {
+            "name": "--short-jump-size",
+            "description": "Short jump length",
+            "args": {
+                "name": "short-jump-size"
+            }
+        },
+        {
+            "name": "--show-hiddenfiles",
+            "description": "Show hidden files"
+        },
+        {
+            "name": "--snapshot-format",
+            "description": "Video snapshot format",
+            "args": {
+                "name": "snapshot-format"
+            }
+        },
+        {
+            "name": "--snapshot-path",
+            "description": "Video snapshot directory (or filename)",
+            "args": {
+                "name": "snapshot-path",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "--snapshot-prefix",
+            "description": "Video snapshot file prefix",
+            "args": {
+                "name": "snapshot-prefix",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--snapshot-preview",
+            "description": "Display video snapshot preview"
+        },
+        {
+            "name": "--snapshot-sequential",
+            "description": "Use sequential numbers instead of timestamps"
+        },
+        {
+            "name": "--spu",
+            "description": "Enable sub-pictures"
+        },
+        {
+            "name": "--start-paused",
+            "description": "Start paused"
+        },
+        {
+            "name": "--stream-filter",
+            "description": "Stream filter module",
+            "args": {
+                "name": "stream-filter"
+            }
+        },
+        {
+            "name": "--sub-autodetect-file",
+            "description": "Autodetect subtitle files"
+        },
+        {
+            "name": "--sub-file",
+            "description": "Use subtitle file",
+            "args": {
+                "name": "sub-file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--sub-filter",
+            "description": "Subpictures filter module",
+            "args": {
+                "name": "sub-filter"
+            }
+        },
+        {
+            "name": "--sub-language",
+            "description": "Subtitle language",
+            "args": {
+                "name": "sub-language"
+            }
+        },
+        {
+            "name": "--sub-source",
+            "description": "Subpictures source module",
+            "args": {
+                "name": "sub-source"
+            }
+        },
+        {
+            "name": "--sub-text-scale",
+            "description": "Subtitles text scaling factor",
+            "args": {
+                "name": "sub-text-scale"
+            }
+        },
+        {
+            "name": "--vcd",
+            "description": "VCD device",
+            "args": {
+                "name": "vcd"
+            }
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "Verbosity",
+            "args": {
+                "name": "verbose"
+            }
+        },
+        {
+            "name": "--version",
+            "description": "print version information"
+        },
+        {
+            "name": "--video-filter",
+            "description": "Video filter module",
+            "args": {
+                "name": "video-filter"
+            }
+        },
+        {
+            "name": "--video-on-top",
+            "description": "Always on top"
+        },
+        {
+            "name": "--video-splitter",
+            "description": "Video splitter module",
+            "args": {
+                "name": "video-splitter"
+            }
+        },
+        {
+            "name": "--video-title-position",
+            "description": "Position of video title",
+            "args": {
+                "name": "video-title-position"
+            }
+        },
+        {
+            "name": "--video-title-show",
+            "description": "Show media title on video"
+        },
+        {
+            "name": "--video-title-timeout",
+            "description": "Show video title for x milliseconds",
+            "args": {
+                "name": "video-title-timeout"
+            }
+        },
+        {
+            "name": "--video-wallpaper",
+            "description": "Enable wallpaper mode"
+        }
+    ]
+}

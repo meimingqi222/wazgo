@@ -1,0 +1,16 @@
+{
+    "name": "vm_stat",
+    "description": "show Mach virtual memory statistics",
+    "options": [
+        {
+            "name": [
+                "-c",
+                "--count"
+            ],
+            "description": "Terminate after count intervals",
+            "args": {
+                "name": "count"
+            }
+        }
+    ]
+}

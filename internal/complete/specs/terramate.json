@@ -1,0 +1,566 @@
+{
+    "name": "terramate",
+    "description": "A tool for managing terraform stacks",
+    "subcommands": [
+        {
+            "name": "cloud",
+            "description": "Terramate Cloud commands",
+            "subcommands": [
+                {
+                    "name": "drift",
+                    "description": "manage cloud drifts",
+                    "subcommands": [
+                        {
+                            "name": "show",
+                            "description": "show drifts"
+                        }
+                    ]
+                },
+                {
+                    "name": "info",
+                    "description": "cloud information status"
+                },
+                {
+                    "name": "login",
+                    "description": "login for cloud.terramate.io"
+                }
+            ]
+        },
+        {
+            "name": "create",
+            "description": "Creates a stack on the project",
+            "options": [
+                {
+                    "name": "--after",
+                    "description": "Add a stack as after",
+                    "args": {
+                        "name": "after"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--all-terraform",
+                    "description": "initialize all Terraform directories containing terraform.backend blocks defined"
+                },
+                {
+                    "name": "--before",
+                    "description": "Add a stack as before",
+                    "args": {
+                        "name": "before"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--description",
+                    "description": "Description of the stack, defaults to the stack name",
+                    "args": {
+                        "name": "description"
+                    }
+                },
+                {
+                    "name": "--ensure-stack-ids",
+                    "description": "generate an UUID for the stack.id of all stacks which does not define it"
+                },
+                {
+                    "name": "--id",
+                    "description": "ID of the stack, defaults to UUID",
+                    "args": {
+                        "name": "id"
+                    }
+                },
+                {
+                    "name": "--ignore-existing",
+                    "description": "If the stack already exists do nothing and don't fail"
+                },
+                {
+                    "name": "--import",
+                    "description": "Add import block for the given path on the stack",
+                    "args": {
+                        "name": "import",
+                        "template": "filepaths"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--name",
+                    "description": "Name of the stack, defaults to stack dir base name",
+                    "args": {
+                        "name": "name",
+                        "template": "folders"
+                    }
+                },
+                {
+                    "name": "--no-generate",
+                    "description": "Disable code generation for the newly created stacks"
+                }
+            ]
+        },
+        {
+            "name": "debug",
+            "description": "Terramate debugging commands",
+            "subcommands": [
+                {
+                    "name": "show",
+                    "description": "Show information available in the project",
+                    "subcommands": [
+                        {
+                            "name": "generate-origins",
+                            "description": "Show generate debug information"
+                        },
+                        {
+                            "name": "globals",
+                            "description": "List globals for all stacks"
+                        },
+                        {
+                            "name": "metadata",
+                            "description": "Shows metadata available on the project"
+                        },
+                        {
+                            "name": "runtime-env",
+                            "description": "List run environment variables for all stacks"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "experimental",
+            "description": "Experimental features (may change or be removed in the future)",
+            "subcommands": [
+                {
+                    "name": "clone",
+                    "description": "Clones a stack",
+                    "options": [
+                        {
+                            "name": "--skip-child-stacks",
+                            "description": "Clone ignores child stacks"
+                        }
+                    ]
+                },
+                {
+                    "name": "eval",
+                    "description": "Eval expression",
+                    "options": [
+                        {
+                            "name": "--as-json",
+                            "description": "Outputs the result as a JSON value"
+                        },
+                        {
+                            "name": [
+                                "-g",
+                                "--global"
+                            ],
+                            "description": "set/override globals. eg.: --global name=<expr>",
+                            "args": {
+                                "name": "global"
+                            },
+                            "isRepeatable": true
+                        }
+                    ]
+                },
+                {
+                    "name": "get-config-value",
+                    "description": "Get configuration value",
+                    "options": [
+                        {
+                            "name": "--as-json",
+                            "description": "Outputs the result as a JSON value"
+                        },
+                        {
+                            "name": [
+                                "-g",
+                                "--global"
+                            ],
+                            "description": "set/override globals. eg.: --global name=<expr>",
+                            "args": {
+                                "name": "global"
+                            },
+                            "isRepeatable": true
+                        }
+                    ]
+                },
+                {
+                    "name": "partial-eval",
+                    "description": "Partial evaluate the expressions",
+                    "options": [
+                        {
+                            "name": [
+                                "-g",
+                                "--global"
+                            ],
+                            "description": "set/override globals. eg.: --global name=<expr>",
+                            "args": {
+                                "name": "global"
+                            },
+                            "isRepeatable": true
+                        }
+                    ]
+                },
+                {
+                    "name": "run-graph",
+                    "description": "Generate a graph of the execution order",
+                    "options": [
+                        {
+                            "name": [
+                                "-l",
+                                "--label"
+                            ],
+                            "description": "Label used in graph nodes (it could be either \"stack.name\" or \"stack.dir\"",
+                            "args": {
+                                "name": "label",
+                                "template": "folders"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-o",
+                                "--outfile"
+                            ],
+                            "description": "Output .dot file",
+                            "args": {
+                                "name": "outfile",
+                                "template": "filepaths"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "trigger",
+                    "description": "Triggers a stack",
+                    "options": [
+                        {
+                            "name": "--cloud-status",
+                            "description": "Filter by status",
+                            "args": {
+                                "name": "cloud-status"
+                            }
+                        },
+                        {
+                            "name": "--experimental-status",
+                            "description": "Filter by status (Deprecated)",
+                            "args": {
+                                "name": "experimental-status"
+                            }
+                        },
+                        {
+                            "name": "--reason",
+                            "description": "Reason for the stack being triggered",
+                            "args": {
+                                "name": "reason"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "vendor",
+                    "description": "Manages vendored Terraform modules",
+                    "subcommands": [
+                        {
+                            "name": "download",
+                            "description": "Downloads a Terraform module and stores it on the project vendor dir",
+                            "options": [
+                                {
+                                    "name": [
+                                        "-d",
+                                        "--dir"
+                                    ],
+                                    "description": "dir to vendor downloaded project",
+                                    "args": {
+                                        "name": "dir",
+                                        "template": "folders"
+                                    }
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "fmt",
+            "description": "Format all files inside dir recursively",
+            "options": [
+                {
+                    "name": "--check",
+                    "description": "Lists unformatted files, exit with 0 if all is formatted, 1 otherwise"
+                },
+                {
+                    "name": "--detailed-exit-code",
+                    "description": "Return an appropriate exit code (0 = ok, 1 = error, 2 = no error but changes were made)"
+                }
+            ]
+        },
+        {
+            "name": "generate",
+            "description": "Generate terraform code for stacks",
+            "options": [
+                {
+                    "name": "--detailed-exit-code",
+                    "description": "Return detailed exit code (0 = ok, 1 = errors, 2 = no errors but changes were made"
+                }
+            ]
+        },
+        {
+            "name": "install-completions",
+            "description": "Install shell completions",
+            "options": [
+                {
+                    "name": "--uninstall"
+                }
+            ]
+        },
+        {
+            "name": "list",
+            "description": "List stacks",
+            "options": [
+                {
+                    "name": "--cloud-status",
+                    "description": "Filter by status",
+                    "args": {
+                        "name": "cloud-status"
+                    }
+                },
+                {
+                    "name": "--experimental-status",
+                    "description": "Filter by status (Deprecated)",
+                    "args": {
+                        "name": "experimental-status"
+                    }
+                },
+                {
+                    "name": "--run-order",
+                    "description": "Sort stacks by order of execution"
+                },
+                {
+                    "name": "--why",
+                    "description": "Shows the reason why the stack has changed"
+                }
+            ]
+        },
+        {
+            "name": "run",
+            "description": "Run command in the stacks",
+            "options": [
+                {
+                    "name": "-X",
+                    "description": "Disable all safeguards"
+                },
+                {
+                    "name": "--cloud-sync-deployment",
+                    "description": "Enable synchronization of stack execution with the Terramate Cloud"
+                },
+                {
+                    "name": "--cloud-sync-drift-status",
+                    "description": "Enable drift detection and synchronization with the Terramate Cloud"
+                },
+                {
+                    "name": "--cloud-sync-terraform-plan-file",
+                    "description": "Enable sync of Terraform plan file",
+                    "args": {
+                        "name": "cloud-sync-terraform-plan-file",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--continue-on-error",
+                    "description": "Continue executing in other stacks in case of error"
+                },
+                {
+                    "name": "--disable-check-gen-code",
+                    "description": "Disable outdated generated code check"
+                },
+                {
+                    "name": "--disable-check-git-remote",
+                    "description": "Disable checking if local default branch is updated with remote"
+                },
+                {
+                    "name": "--disable-safeguards",
+                    "description": "Disable safeguards: {all,none,git,git-untracked,git-uncommitted,outdated-code,git-out-of-sync}",
+                    "args": {
+                        "name": "disable-safeguards"
+                    }
+                },
+                {
+                    "name": "--dry-run",
+                    "description": "Plan the execution but do not execute it"
+                },
+                {
+                    "name": "--eval",
+                    "description": "Evaluate command line arguments as HCL strings"
+                },
+                {
+                    "name": "--no-recursive",
+                    "description": "Do not recurse into child stacks"
+                },
+                {
+                    "name": "--reverse",
+                    "description": "Reverse the order of execution"
+                }
+            ]
+        },
+        {
+            "name": "script",
+            "description": "Terramate Script commands",
+            "subcommands": [
+                {
+                    "name": "info",
+                    "description": "Show detailed information about a script"
+                },
+                {
+                    "name": "list",
+                    "description": "Show a list of all scripts in the current directory"
+                },
+                {
+                    "name": "run",
+                    "description": "Run script in stacks",
+                    "options": [
+                        {
+                            "name": "-X",
+                            "description": "Disable all safeguards"
+                        },
+                        {
+                            "name": "--disable-check-gen-code",
+                            "description": "Disable outdated generated code check"
+                        },
+                        {
+                            "name": "--disable-check-git-remote",
+                            "description": "Disable checking if local default branch is updated with remote"
+                        },
+                        {
+                            "name": "--disable-safeguards",
+                            "description": "Disable safeguards: {all,none,git,git-untracked,git-uncommitted,outdated-code,git-out-of-sync}",
+                            "args": {
+                                "name": "disable-safeguards"
+                            }
+                        },
+                        {
+                            "name": "--dry-run",
+                            "description": "Plan the execution but do not execute it"
+                        },
+                        {
+                            "name": "--no-recursive",
+                            "description": "Do not recurse into child stacks"
+                        }
+                    ]
+                },
+                {
+                    "name": "tree",
+                    "description": "Show a tree of all scripts in the current directory"
+                }
+            ]
+        },
+        {
+            "name": "version",
+            "description": "Terramate version"
+        }
+    ],
+    "options": [
+        {
+            "name": [
+                "-c",
+                "--changed"
+            ],
+            "description": "Filter by changed infrastructure"
+        },
+        {
+            "name": [
+                "-C",
+                "--chdir"
+            ],
+            "description": "Sets working directory",
+            "args": {
+                "name": "chdir",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "--disable-check-git-uncommitted",
+            "description": "Disable git check for uncommitted files"
+        },
+        {
+            "name": "--disable-check-git-untracked",
+            "description": "Disable git check for untracked files"
+        },
+        {
+            "name": "--disable-checkpoint",
+            "description": "Disable checkpoint checks for updates"
+        },
+        {
+            "name": "--disable-checkpoint-signature",
+            "description": "Disable checkpoint signature"
+        },
+        {
+            "name": [
+                "-B",
+                "--git-change-base"
+            ],
+            "description": "Git base ref for computing changes",
+            "args": {
+                "name": "git-change-base"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Show context-sensitive help."
+        },
+        {
+            "name": "--log-destination",
+            "description": "Destination of log messages",
+            "args": {
+                "name": "log-destination"
+            }
+        },
+        {
+            "name": "--log-fmt",
+            "description": "Log format to use: 'console', 'text', or 'json'",
+            "args": {
+                "name": "log-fmt"
+            }
+        },
+        {
+            "name": "--log-level",
+            "description": "Log level to use: 'disabled', 'trace', 'debug', 'info', 'warn', 'error', or 'fatal'",
+            "args": {
+                "name": "log-level"
+            }
+        },
+        {
+            "name": "--no-tags",
+            "description": "Filter stacks that do not have the given tags",
+            "args": {
+                "name": "no-tags"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--quiet",
+            "description": "Disable output"
+        },
+        {
+            "name": "--tags",
+            "description": "Filter stacks by tags. Use \":\" for logical AND and \",\" for logical OR. Example: --tags app:prod filters stacks containing tag \"app\" AND \"prod\". If multiple --tags are provided, an OR expression is created. Example: \"--tags a --tags b\" is the same as \"--tags a,b\"",
+            "args": {
+                "name": "tags"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "Increase verboseness of output",
+            "args": {
+                "name": "verbose"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--version",
+            "description": "Terramate version"
+        }
+    ]
+}

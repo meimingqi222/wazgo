@@ -1,0 +1,100 @@
+{
+    "name": "bash",
+    "description": "GNU Bourne-Again SHell",
+    "options": [
+        {
+            "name": "-c",
+            "description": "commands are read from the first non-option argument command_string"
+        },
+        {
+            "name": "--debug"
+        },
+        {
+            "name": "--debugger",
+            "description": "Arrange for the debugger profile to be executed before the shell starts."
+        },
+        {
+            "name": "--dump-po-strings",
+            "description": "Equivalent to -D, but the output is in the GNU gettext po file format"
+        },
+        {
+            "name": [
+                "-D",
+                "--dump-strings"
+            ],
+            "description": "A list of all double-quoted strings preceded by $ is printed on the standard output."
+        },
+        {
+            "name": "-i",
+            "description": "If the -i option is present, the shell is interactive."
+        },
+        {
+            "name": "--init-file",
+            "args": {
+                "name": "init-file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-l",
+                "--login"
+            ],
+            "description": "act as if invoked as a login shell"
+        },
+        {
+            "name": "--noediting",
+            "description": "do not use the GNU readline library to read command lines"
+        },
+        {
+            "name": "--noprofile",
+            "description": "skip profile initialization files"
+        },
+        {
+            "name": "--norc",
+            "description": "skip ~/.bashrc"
+        },
+        {
+            "name": "--posix",
+            "description": "match posix behavior"
+        },
+        {
+            "name": "--pretty-print"
+        },
+        {
+            "name": "-r",
+            "description": "restricted shell"
+        },
+        {
+            "name": "--rcfile",
+            "description": "execute commands from file instead of the default",
+            "args": {
+                "name": "rcfile",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--restricted",
+            "description": "The shell becomes restricted."
+        },
+        {
+            "name": "-s",
+            "description": "then commands are read from the standard input"
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "verbose mode"
+        },
+        {
+            "name": "--version",
+            "description": "Show version information "
+        },
+        {
+            "name": "--x",
+            "description": "Print commands and their arguments as they are executed."
+        }
+    ]
+}

@@ -1,0 +1,1320 @@
+{
+    "name": "chdman",
+    "description": "MAME Compressed Hunks of Data (CHD) manager",
+    "subcommands": [
+        {
+            "name": "addmeta",
+            "description": "add metadata to the CHD",
+            "options": [
+                {
+                    "name": [
+                        "-ix",
+                        "--index"
+                    ],
+                    "description": "indexed instance of this metadata tag",
+                    "args": {
+                        "name": "index"
+                    }
+                },
+                {
+                    "name": [
+                        "-i",
+                        "--input"
+                    ],
+                    "description": "input file name",
+                    "args": {
+                        "name": "input",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-nocs",
+                        "--nochecksum"
+                    ],
+                    "description": "do not include this metadata information in the overall SHA-1"
+                },
+                {
+                    "name": [
+                        "-t",
+                        "--tag"
+                    ],
+                    "description": "4-character tag for metadata",
+                    "args": {
+                        "name": "tag"
+                    }
+                },
+                {
+                    "name": [
+                        "-vf",
+                        "--valuefile"
+                    ],
+                    "description": "file containing data to add",
+                    "args": {
+                        "name": "valuefile",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-vt",
+                        "--valuetext"
+                    ],
+                    "description": "text for the metadata",
+                    "args": {
+                        "name": "valuetext"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "copy",
+            "description": "copy data from one CHD to another of the same type",
+            "options": [
+                {
+                    "name": [
+                        "-c",
+                        "--compression"
+                    ],
+                    "description": "which compression codecs to use",
+                    "args": {
+                        "name": "compression"
+                    }
+                },
+                {
+                    "name": [
+                        "-f",
+                        "--force"
+                    ],
+                    "description": "force overwriting an existing file"
+                },
+                {
+                    "name": [
+                        "-hs",
+                        "--hunksize"
+                    ],
+                    "description": "size of each hunk, in bytes",
+                    "args": {
+                        "name": "hunksize"
+                    }
+                },
+                {
+                    "name": [
+                        "-i",
+                        "--input"
+                    ],
+                    "description": "input file name",
+                    "args": {
+                        "name": "input",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-ib",
+                        "--inputbytes"
+                    ],
+                    "description": "effective length of input in bytes",
+                    "args": {
+                        "name": "inputbytes"
+                    }
+                },
+                {
+                    "name": [
+                        "-ih",
+                        "--inputhunks"
+                    ],
+                    "description": "effective length of input in hunks",
+                    "args": {
+                        "name": "inputhunks"
+                    }
+                },
+                {
+                    "name": [
+                        "-ip",
+                        "--inputparent"
+                    ],
+                    "description": "parent file name for input CHD",
+                    "args": {
+                        "name": "inputparent",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-isb",
+                        "--inputstartbyte"
+                    ],
+                    "description": "starting byte offset within the input",
+                    "args": {
+                        "name": "inputstartbyte"
+                    }
+                },
+                {
+                    "name": [
+                        "-ish",
+                        "--inputstarthunk"
+                    ],
+                    "description": "starting hunk offset within the input",
+                    "args": {
+                        "name": "inputstarthunk"
+                    }
+                },
+                {
+                    "name": [
+                        "-np",
+                        "--numprocessors"
+                    ],
+                    "description": "limit the number of processors to use during compression",
+                    "args": {
+                        "name": "numprocessors"
+                    }
+                },
+                {
+                    "name": [
+                        "-o",
+                        "--output"
+                    ],
+                    "description": "output file name",
+                    "args": {
+                        "name": "output",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-op",
+                        "--outputparent"
+                    ],
+                    "description": "parent file name for output CHD",
+                    "args": {
+                        "name": "outputparent",
+                        "template": "filepaths"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "createcd",
+            "description": "create a new compressed CD image from a raw file",
+            "options": [
+                {
+                    "name": [
+                        "-c",
+                        "--compression"
+                    ],
+                    "description": "which compression codecs to use",
+                    "args": {
+                        "name": "compression"
+                    }
+                },
+                {
+                    "name": [
+                        "-hs",
+                        "--hunksize"
+                    ],
+                    "description": "size of each hunk, in bytes",
+                    "args": {
+                        "name": "hunksize"
+                    }
+                },
+                {
+                    "name": [
+                        "-i",
+                        "--input"
+                    ],
+                    "description": "input file name",
+                    "args": {
+                        "name": "input",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-np",
+                        "--numprocessors"
+                    ],
+                    "description": "limit the number of processors to use during compression",
+                    "args": {
+                        "name": "numprocessors"
+                    }
+                },
+                {
+                    "name": [
+                        "-o",
+                        "--output"
+                    ],
+                    "description": "output file name",
+                    "args": {
+                        "name": "output",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-op",
+                        "--outputparent"
+                    ],
+                    "description": "parent file name for output CHD",
+                    "args": {
+                        "name": "outputparent",
+                        "template": "filepaths"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "createdvd",
+            "description": "create a DVD CHD from the input file",
+            "options": [
+                {
+                    "name": [
+                        "-c",
+                        "--compression"
+                    ],
+                    "description": "which compression codecs to use",
+                    "args": {
+                        "name": "compression"
+                    }
+                },
+                {
+                    "name": [
+                        "-f",
+                        "--force"
+                    ],
+                    "description": "force overwriting an existing file"
+                },
+                {
+                    "name": [
+                        "-hs",
+                        "--hunksize"
+                    ],
+                    "description": "size of each hunk, in bytes",
+                    "args": {
+                        "name": "hunksize"
+                    }
+                },
+                {
+                    "name": [
+                        "-i",
+                        "--input"
+                    ],
+                    "description": "input file name",
+                    "args": {
+                        "name": "input",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-ib",
+                        "--inputbytes"
+                    ],
+                    "description": "effective length of input in bytes",
+                    "args": {
+                        "name": "inputbytes"
+                    }
+                },
+                {
+                    "name": [
+                        "-ih",
+                        "--inputhunks"
+                    ],
+                    "description": "effective length of input in hunks",
+                    "args": {
+                        "name": "inputhunks"
+                    }
+                },
+                {
+                    "name": [
+                        "-isb",
+                        "--inputstartbyte"
+                    ],
+                    "description": "starting byte offset within the input",
+                    "args": {
+                        "name": "inputstartbyte"
+                    }
+                },
+                {
+                    "name": [
+                        "-ish",
+                        "--inputstarthunk"
+                    ],
+                    "description": "starting hunk offset within the input",
+                    "args": {
+                        "name": "inputstarthunk"
+                    }
+                },
+                {
+                    "name": [
+                        "-np",
+                        "--numprocessors"
+                    ],
+                    "description": "limit the number of processors to use during compression",
+                    "args": {
+                        "name": "numprocessors"
+                    }
+                },
+                {
+                    "name": [
+                        "-o",
+                        "--output"
+                    ],
+                    "description": "output file name",
+                    "args": {
+                        "name": "output",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-op",
+                        "--outputparent"
+                    ],
+                    "description": "parent file name for output CHD",
+                    "args": {
+                        "name": "outputparent",
+                        "template": "filepaths"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "createhd",
+            "description": "create a hard disk CHD from the input file",
+            "options": [
+                {
+                    "name": [
+                        "-chs",
+                        "--chs"
+                    ],
+                    "description": "specifies CHS geometry directly",
+                    "args": {
+                        "name": "chs"
+                    }
+                },
+                {
+                    "name": [
+                        "-c",
+                        "--compression"
+                    ],
+                    "description": "which compression codecs to use",
+                    "args": {
+                        "name": "compression"
+                    }
+                },
+                {
+                    "name": [
+                        "-f",
+                        "--force"
+                    ],
+                    "description": "force overwriting an existing file"
+                },
+                {
+                    "name": [
+                        "-hs",
+                        "--hunksize"
+                    ],
+                    "description": "size of each hunk, in bytes",
+                    "args": {
+                        "name": "hunksize"
+                    }
+                },
+                {
+                    "name": [
+                        "-id",
+                        "--ident"
+                    ],
+                    "description": "name of ident file to provide CHS information",
+                    "args": {
+                        "name": "ident",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-i",
+                        "--input"
+                    ],
+                    "description": "input file name",
+                    "args": {
+                        "name": "input",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-ib",
+                        "--inputbytes"
+                    ],
+                    "description": "effective length of input in bytes",
+                    "args": {
+                        "name": "inputbytes"
+                    }
+                },
+                {
+                    "name": [
+                        "-ih",
+                        "--inputhunks"
+                    ],
+                    "description": "effective length of input in hunks",
+                    "args": {
+                        "name": "inputhunks"
+                    }
+                },
+                {
+                    "name": [
+                        "-isb",
+                        "--inputstartbyte"
+                    ],
+                    "description": "starting byte offset within the input",
+                    "args": {
+                        "name": "inputstartbyte"
+                    }
+                },
+                {
+                    "name": [
+                        "-ish",
+                        "--inputstarthunk"
+                    ],
+                    "description": "starting hunk offset within the input",
+                    "args": {
+                        "name": "inputstarthunk"
+                    }
+                },
+                {
+                    "name": [
+                        "-np",
+                        "--numprocessors"
+                    ],
+                    "description": "limit the number of processors to use during compression",
+                    "args": {
+                        "name": "numprocessors"
+                    }
+                },
+                {
+                    "name": [
+                        "-o",
+                        "--output"
+                    ],
+                    "description": "output file name",
+                    "args": {
+                        "name": "output",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-op",
+                        "--outputparent"
+                    ],
+                    "description": "parent file name for output CHD",
+                    "args": {
+                        "name": "outputparent",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-ss",
+                        "--sectorsize"
+                    ],
+                    "description": "size of each hard disk sector",
+                    "args": {
+                        "name": "sectorsize"
+                    }
+                },
+                {
+                    "name": [
+                        "-s",
+                        "--size"
+                    ],
+                    "description": "size of the output file",
+                    "args": {
+                        "name": "size",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-tp",
+                        "--template"
+                    ],
+                    "description": "use hard disk template",
+                    "args": {
+                        "name": "template"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "createld",
+            "description": "create a laserdisc CHD from the input file",
+            "options": [
+                {
+                    "name": [
+                        "-c",
+                        "--compression"
+                    ],
+                    "description": "which compression codecs to use",
+                    "args": {
+                        "name": "compression"
+                    }
+                },
+                {
+                    "name": [
+                        "-f",
+                        "--force"
+                    ],
+                    "description": "force overwriting an existing file"
+                },
+                {
+                    "name": [
+                        "-hs",
+                        "--hunksize"
+                    ],
+                    "description": "size of each hunk, in bytes",
+                    "args": {
+                        "name": "hunksize"
+                    }
+                },
+                {
+                    "name": [
+                        "-i",
+                        "--input"
+                    ],
+                    "description": "input file name",
+                    "args": {
+                        "name": "input",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-if",
+                        "--inputframes"
+                    ],
+                    "description": "effective length of input in frames",
+                    "args": {
+                        "name": "inputframes"
+                    }
+                },
+                {
+                    "name": [
+                        "-isf",
+                        "--inputstartframe"
+                    ],
+                    "description": "starting frame within the input",
+                    "args": {
+                        "name": "inputstartframe"
+                    }
+                },
+                {
+                    "name": [
+                        "-np",
+                        "--numprocessors"
+                    ],
+                    "description": "limit the number of processors to use during compression",
+                    "args": {
+                        "name": "numprocessors"
+                    }
+                },
+                {
+                    "name": [
+                        "-o",
+                        "--output"
+                    ],
+                    "description": "output file name",
+                    "args": {
+                        "name": "output",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-op",
+                        "--outputparent"
+                    ],
+                    "description": "parent file name for output CHD",
+                    "args": {
+                        "name": "outputparent",
+                        "template": "filepaths"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "createraw",
+            "description": "create a new compressed raw image from a raw file",
+            "options": [
+                {
+                    "name": [
+                        "-c",
+                        "--compression"
+                    ],
+                    "description": "which compression codecs to use",
+                    "args": {
+                        "name": "compression"
+                    }
+                },
+                {
+                    "name": [
+                        "-f",
+                        "--force"
+                    ],
+                    "description": "force overwriting an existing file"
+                },
+                {
+                    "name": [
+                        "-hs",
+                        "--hunksize"
+                    ],
+                    "description": "size of each hunk, in bytes",
+                    "args": {
+                        "name": "hunksize"
+                    }
+                },
+                {
+                    "name": [
+                        "-i",
+                        "--input"
+                    ],
+                    "description": "input file name",
+                    "args": {
+                        "name": "input",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-ib",
+                        "--inputbytes"
+                    ],
+                    "description": "effective length of input in bytes",
+                    "args": {
+                        "name": "inputbytes"
+                    }
+                },
+                {
+                    "name": [
+                        "-ih",
+                        "--inputhunks"
+                    ],
+                    "description": "effective length of input in hunks",
+                    "args": {
+                        "name": "inputhunks"
+                    }
+                },
+                {
+                    "name": [
+                        "-isb",
+                        "--inputstartbyte"
+                    ],
+                    "description": "starting byte offset within the input",
+                    "args": {
+                        "name": "inputstartbyte"
+                    }
+                },
+                {
+                    "name": [
+                        "-ish",
+                        "--inputstarthunk"
+                    ],
+                    "description": "starting hunk offset within the input",
+                    "args": {
+                        "name": "inputstarthunk"
+                    }
+                },
+                {
+                    "name": [
+                        "-np",
+                        "--numprocessors"
+                    ],
+                    "description": "limit the number of processors to use during compression",
+                    "args": {
+                        "name": "numprocessors"
+                    }
+                },
+                {
+                    "name": [
+                        "-o",
+                        "--output"
+                    ],
+                    "description": "output file name",
+                    "args": {
+                        "name": "output",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-op",
+                        "--outputparent"
+                    ],
+                    "description": "parent file name for output CHD",
+                    "args": {
+                        "name": "outputparent",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-us",
+                        "--unitsize"
+                    ],
+                    "description": "size of each unit, in bytes",
+                    "args": {
+                        "name": "unitsize"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "delmeta",
+            "description": "remove metadata from the CHD",
+            "options": [
+                {
+                    "name": [
+                        "-ix",
+                        "--index"
+                    ],
+                    "description": "indexed instance of this metadata tag",
+                    "args": {
+                        "name": "index"
+                    }
+                },
+                {
+                    "name": [
+                        "-i",
+                        "--input"
+                    ],
+                    "description": "input file name",
+                    "args": {
+                        "name": "input",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-t",
+                        "--tag"
+                    ],
+                    "description": "4-character tag for metadata",
+                    "args": {
+                        "name": "tag"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "dumpmeta",
+            "description": "dump metadata from the CHD to stdout or to a file",
+            "options": [
+                {
+                    "name": [
+                        "-f",
+                        "--force"
+                    ],
+                    "description": "force overwriting an existing file"
+                },
+                {
+                    "name": [
+                        "-ix",
+                        "--index"
+                    ],
+                    "description": "indexed instance of this metadata tag",
+                    "args": {
+                        "name": "index"
+                    }
+                },
+                {
+                    "name": [
+                        "-i",
+                        "--input"
+                    ],
+                    "description": "input file name",
+                    "args": {
+                        "name": "input",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-o",
+                        "--output"
+                    ],
+                    "description": "output file name",
+                    "args": {
+                        "name": "output",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-t",
+                        "--tag"
+                    ],
+                    "description": "4-character tag for metadata",
+                    "args": {
+                        "name": "tag"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "extractcd",
+            "description": "extract CD file from a CHD input file",
+            "options": [
+                {
+                    "name": [
+                        "-f",
+                        "--force"
+                    ],
+                    "description": "force overwriting an existing file"
+                },
+                {
+                    "name": [
+                        "-i",
+                        "--input"
+                    ],
+                    "description": "input file name",
+                    "args": {
+                        "name": "input",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-ip",
+                        "--inputparent"
+                    ],
+                    "description": "parent file name for input CHD",
+                    "args": {
+                        "name": "inputparent",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-o",
+                        "--output"
+                    ],
+                    "description": "output file name",
+                    "args": {
+                        "name": "output",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-ob",
+                        "--outputbin"
+                    ],
+                    "description": "output file name for binary data",
+                    "args": {
+                        "name": "outputbin",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-sb",
+                        "--splitbin"
+                    ],
+                    "description": "output one binary file per track"
+                }
+            ]
+        },
+        {
+            "name": "extractdvd",
+            "description": "extract DVD file from a CHD input file",
+            "options": [
+                {
+                    "name": [
+                        "-f",
+                        "--force"
+                    ],
+                    "description": "force overwriting an existing file"
+                },
+                {
+                    "name": [
+                        "-i",
+                        "--input"
+                    ],
+                    "description": "input file name",
+                    "args": {
+                        "name": "input",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-ib",
+                        "--inputbytes"
+                    ],
+                    "description": "effective length of input in bytes",
+                    "args": {
+                        "name": "inputbytes"
+                    }
+                },
+                {
+                    "name": [
+                        "-ih",
+                        "--inputhunks"
+                    ],
+                    "description": "effective length of input in hunks",
+                    "args": {
+                        "name": "inputhunks"
+                    }
+                },
+                {
+                    "name": [
+                        "-ip",
+                        "--inputparent"
+                    ],
+                    "description": "parent file name for input CHD",
+                    "args": {
+                        "name": "inputparent",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-isb",
+                        "--inputstartbyte"
+                    ],
+                    "description": "starting byte offset within the input",
+                    "args": {
+                        "name": "inputstartbyte"
+                    }
+                },
+                {
+                    "name": [
+                        "-ish",
+                        "--inputstarthunk"
+                    ],
+                    "description": "starting hunk offset within the input",
+                    "args": {
+                        "name": "inputstarthunk"
+                    }
+                },
+                {
+                    "name": [
+                        "-o",
+                        "--output"
+                    ],
+                    "description": "output file name",
+                    "args": {
+                        "name": "output",
+                        "template": "filepaths"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "extracthd",
+            "description": "extract raw hard disk file from a CHD input file",
+            "options": [
+                {
+                    "name": [
+                        "-f",
+                        "--force"
+                    ],
+                    "description": "force overwriting an existing file"
+                },
+                {
+                    "name": [
+                        "-i",
+                        "--input"
+                    ],
+                    "description": "input file name",
+                    "args": {
+                        "name": "input",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-ib",
+                        "--inputbytes"
+                    ],
+                    "description": "effective length of input in bytes",
+                    "args": {
+                        "name": "inputbytes"
+                    }
+                },
+                {
+                    "name": [
+                        "-ih",
+                        "--inputhunks"
+                    ],
+                    "description": "effective length of input in hunks",
+                    "args": {
+                        "name": "inputhunks"
+                    }
+                },
+                {
+                    "name": [
+                        "-ip",
+                        "--inputparent"
+                    ],
+                    "description": "parent file name for input CHD",
+                    "args": {
+                        "name": "inputparent",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-isb",
+                        "--inputstartbyte"
+                    ],
+                    "description": "starting byte offset within the input",
+                    "args": {
+                        "name": "inputstartbyte"
+                    }
+                },
+                {
+                    "name": [
+                        "-ish",
+                        "--inputstarthunk"
+                    ],
+                    "description": "starting hunk offset within the input",
+                    "args": {
+                        "name": "inputstarthunk"
+                    }
+                },
+                {
+                    "name": [
+                        "-o",
+                        "--output"
+                    ],
+                    "description": "output file name",
+                    "args": {
+                        "name": "output",
+                        "template": "filepaths"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "extractld",
+            "description": "extract laserdisc AVI from a CHD input file",
+            "options": [
+                {
+                    "name": [
+                        "-f",
+                        "--force"
+                    ],
+                    "description": "force overwriting an existing file"
+                },
+                {
+                    "name": [
+                        "-i",
+                        "--input"
+                    ],
+                    "description": "input file name",
+                    "args": {
+                        "name": "input",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-if",
+                        "--inputframes"
+                    ],
+                    "description": "effective length of input in frames",
+                    "args": {
+                        "name": "inputframes"
+                    }
+                },
+                {
+                    "name": [
+                        "-ip",
+                        "--inputparent"
+                    ],
+                    "description": "parent file name for input CHD",
+                    "args": {
+                        "name": "inputparent",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-isf",
+                        "--inputstartframe"
+                    ],
+                    "description": "starting frame within the input",
+                    "args": {
+                        "name": "inputstartframe"
+                    }
+                },
+                {
+                    "name": [
+                        "-o",
+                        "--output"
+                    ],
+                    "description": "output file name",
+                    "args": {
+                        "name": "output",
+                        "template": "filepaths"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "extractraw",
+            "description": "extract raw file from a CHD input file",
+            "options": [
+                {
+                    "name": [
+                        "-f",
+                        "--force"
+                    ],
+                    "description": "force overwriting an existing file"
+                },
+                {
+                    "name": [
+                        "-i",
+                        "--input"
+                    ],
+                    "description": "input file name",
+                    "args": {
+                        "name": "input",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-ib",
+                        "--inputbytes"
+                    ],
+                    "description": "effective length of input in bytes",
+                    "args": {
+                        "name": "inputbytes"
+                    }
+                },
+                {
+                    "name": [
+                        "-ih",
+                        "--inputhunks"
+                    ],
+                    "description": "effective length of input in hunks",
+                    "args": {
+                        "name": "inputhunks"
+                    }
+                },
+                {
+                    "name": [
+                        "-ip",
+                        "--inputparent"
+                    ],
+                    "description": "parent file name for input CHD",
+                    "args": {
+                        "name": "inputparent",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-isb",
+                        "--inputstartbyte"
+                    ],
+                    "description": "starting byte offset within the input",
+                    "args": {
+                        "name": "inputstartbyte"
+                    }
+                },
+                {
+                    "name": [
+                        "-ish",
+                        "--inputstarthunk"
+                    ],
+                    "description": "starting hunk offset within the input",
+                    "args": {
+                        "name": "inputstarthunk"
+                    }
+                },
+                {
+                    "name": [
+                        "-o",
+                        "--output"
+                    ],
+                    "description": "output file name",
+                    "args": {
+                        "name": "output",
+                        "template": "filepaths"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "help",
+            "description": "print a summary of the available options"
+        },
+        {
+            "name": "info",
+            "description": "displays information about a CHD",
+            "options": [
+                {
+                    "name": [
+                        "-i",
+                        "--input"
+                    ],
+                    "description": "input file name",
+                    "args": {
+                        "name": "input",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-v",
+                        "--verbose"
+                    ],
+                    "description": "output additional information"
+                }
+            ]
+        },
+        {
+            "name": "listtemplates",
+            "description": "list hard disk templates"
+        },
+        {
+            "name": "verify",
+            "description": "Validate the MD5/SHA1 on a drive image",
+            "options": [
+                {
+                    "name": [
+                        "-f",
+                        "--fix"
+                    ],
+                    "description": "fix the SHA-1 if it is incorrect"
+                },
+                {
+                    "name": [
+                        "-i",
+                        "--input"
+                    ],
+                    "description": "input file name",
+                    "args": {
+                        "name": "input",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-ip",
+                        "--inputparent"
+                    ],
+                    "description": "parent file name for input CHD",
+                    "args": {
+                        "name": "inputparent",
+                        "template": "filepaths"
+                    }
+                }
+            ]
+        }
+    ]
+}

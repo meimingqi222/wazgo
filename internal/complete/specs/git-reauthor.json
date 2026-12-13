@@ -1,0 +1,64 @@
+{
+    "name": "git-reauthor",
+    "description": "Rewrite history to change author's identity",
+    "options": [
+        {
+            "name": [
+                "-a",
+                "--all"
+            ],
+            "description": "Rewrite ALL identities"
+        },
+        {
+            "name": [
+                "-e",
+                "--correct-email"
+            ],
+            "description": "Correct email to set",
+            "args": {
+                "name": "correct-email"
+            }
+        },
+        {
+            "name": [
+                "-n",
+                "--correct-name"
+            ],
+            "description": "Correct name to set",
+            "args": {
+                "name": "correct-name"
+            }
+        },
+        {
+            "name": "-h",
+            "description": "show help"
+        },
+        {
+            "name": [
+                "-o",
+                "--old-email"
+            ],
+            "description": "Match identities with this old email",
+            "args": {
+                "name": "old-email"
+            }
+        },
+        {
+            "name": [
+                "-t",
+                "--type"
+            ],
+            "description": "Type of identity to rewrite",
+            "args": {
+                "name": "type"
+            }
+        },
+        {
+            "name": [
+                "-c",
+                "--use-config"
+            ],
+            "description": "Use values from Git config"
+        }
+    ]
+}

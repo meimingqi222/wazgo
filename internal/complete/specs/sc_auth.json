@@ -1,0 +1,133 @@
+{
+    "name": "sc_auth",
+    "description": "SmartCard authorization setup script",
+    "options": [
+        {
+            "name": "-C",
+            "description": "Country",
+            "args": {
+                "name": "C"
+            }
+        },
+        {
+            "name": "-E",
+            "description": "Email address",
+            "args": {
+                "name": "E"
+            }
+        },
+        {
+            "name": "-L",
+            "description": "Locality",
+            "args": {
+                "name": "L"
+            }
+        },
+        {
+            "name": "-N",
+            "description": "Common name",
+            "args": {
+                "name": "N"
+            }
+        },
+        {
+            "name": "-O",
+            "description": "Organization",
+            "args": {
+                "name": "O"
+            }
+        },
+        {
+            "name": "-S",
+            "description": "State",
+            "args": {
+                "name": "S"
+            }
+        },
+        {
+            "name": "-U",
+            "description": "Organizational unit",
+            "args": {
+                "name": "U"
+            }
+        },
+        {
+            "name": "-c",
+            "description": "Class ID",
+            "args": {
+                "name": "c"
+            }
+        },
+        {
+            "name": "-d",
+            "description": "Domain",
+            "args": {
+                "name": "d"
+            }
+        },
+        {
+            "name": "-f",
+            "description": "Force"
+        },
+        {
+            "name": "-h",
+            "description": "Hash",
+            "args": {
+                "name": "h"
+            }
+        },
+        {
+            "name": "-k",
+            "description": "Keyname",
+            "args": {
+                "name": "k"
+            }
+        },
+        {
+            "name": "-l",
+            "description": "Label",
+            "args": {
+                "name": "l"
+            }
+        },
+        {
+            "name": "-o",
+            "description": "Operation",
+            "args": {
+                "name": "o"
+            }
+        },
+        {
+            "name": "-p",
+            "description": "PIN",
+            "args": {
+                "name": "p"
+            }
+        },
+        {
+            "name": "-s",
+            "description": "Enable/disable/status",
+            "args": {
+                "name": "s"
+            }
+        },
+        {
+            "name": "-t",
+            "description": "Token ID",
+            "args": {
+                "name": "t"
+            }
+        },
+        {
+            "name": "-u",
+            "description": "User",
+            "args": {
+                "name": "u"
+            }
+        },
+        {
+            "name": "-v",
+            "description": "Verbose"
+        }
+    ]
+}

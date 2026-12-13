@@ -1,0 +1,169 @@
+{
+    "name": "dos2unix",
+    "description": "DOS/Mac to Unix and vice versa text file format converter",
+    "options": [
+        {
+            "name": "-7",
+            "description": "convert 8 bit characters to 7 bit space"
+        },
+        {
+            "name": [
+                "-m",
+                "--add-bom"
+            ],
+            "description": "add Byte Order Mark (default UTF-8)"
+        },
+        {
+            "name": "--allow-chown",
+            "description": "allow file ownership change"
+        },
+        {
+            "name": [
+                "-c",
+                "--convmode"
+            ],
+            "description": "conversion mode",
+            "args": {
+                "name": "convmode"
+            }
+        },
+        {
+            "name": [
+                "-D",
+                "--display-enc"
+            ],
+            "description": "Set encoding of displayed text.",
+            "args": {
+                "name": "display-enc"
+            }
+        },
+        {
+            "name": [
+                "-F",
+                "--follow-symlink"
+            ],
+            "description": "follow symbolic links and convert the targets"
+        },
+        {
+            "name": [
+                "-f",
+                "--force"
+            ],
+            "description": "force conversion of binary files"
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "display this help text"
+        },
+        {
+            "name": [
+                "-i",
+                "--info"
+            ],
+            "description": "display file information",
+            "args": {
+                "name": "info",
+                "isOptional": true,
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-b",
+                "--keep-bom"
+            ],
+            "description": "keep Byte Order Mark"
+        },
+        {
+            "name": [
+                "-u",
+                "--keep-utf16"
+            ],
+            "description": "keep UTF-16 encoding"
+        },
+        {
+            "name": [
+                "-k",
+                "--keepdate"
+            ],
+            "description": "keep output file date"
+        },
+        {
+            "name": [
+                "-L",
+                "--license"
+            ],
+            "description": "display software license"
+        },
+        {
+            "name": [
+                "-n",
+                "--newfile"
+            ],
+            "description": "write to new file"
+        },
+        {
+            "name": [
+                "-l",
+                "--newline"
+            ],
+            "description": "add additional newline"
+        },
+        {
+            "name": "--no-allow-chown",
+            "description": "don't allow file ownership change (default)"
+        },
+        {
+            "name": [
+                "-o",
+                "--oldfile"
+            ],
+            "description": "write to old file (default)"
+        },
+        {
+            "name": [
+                "-q",
+                "--quiet"
+            ],
+            "description": "quiet mode, suppress all warnings"
+        },
+        {
+            "name": [
+                "-r",
+                "--remove-bom"
+            ],
+            "description": "remove Byte Order Mark (default)"
+        },
+        {
+            "name": [
+                "-s",
+                "--safe"
+            ],
+            "description": "skip binary files (default)"
+        },
+        {
+            "name": [
+                "-S",
+                "--skip-symlink"
+            ],
+            "description": "keep symbolic links and targets unchanged (default)"
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "verbose operation"
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "display version number"
+        }
+    ]
+}

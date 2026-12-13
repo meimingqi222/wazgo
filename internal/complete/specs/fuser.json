@@ -1,0 +1,18 @@
+{
+    "name": "fuser",
+    "description": "list process IDs of all processes that have one or more files open",
+    "options": [
+        {
+            "name": "-c",
+            "description": "File is treated as a mount point"
+        },
+        {
+            "name": "-f",
+            "description": "Report only for the named files"
+        },
+        {
+            "name": "-u",
+            "description": "User login name"
+        }
+    ]
+}

@@ -1,0 +1,134 @@
+{
+    "name": "glow",
+    "description": "Render markdown on the CLI, with pizzazz!",
+    "subcommands": [
+        {
+            "name": "completion",
+            "description": "Generate the autocompletion script for the specified shell",
+            "subcommands": [
+                {
+                    "name": "bash",
+                    "description": "Generate the autocompletion script for bash",
+                    "options": [
+                        {
+                            "name": "--no-descriptions",
+                            "description": "disable completion descriptions"
+                        }
+                    ]
+                },
+                {
+                    "name": "fish",
+                    "description": "Generate the autocompletion script for fish",
+                    "options": [
+                        {
+                            "name": "--no-descriptions",
+                            "description": "disable completion descriptions"
+                        }
+                    ]
+                },
+                {
+                    "name": "powershell",
+                    "description": "Generate the autocompletion script for powershell",
+                    "options": [
+                        {
+                            "name": "--no-descriptions",
+                            "description": "disable completion descriptions"
+                        }
+                    ]
+                },
+                {
+                    "name": "zsh",
+                    "description": "Generate the autocompletion script for zsh",
+                    "options": [
+                        {
+                            "name": "--no-descriptions",
+                            "description": "disable completion descriptions"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "config",
+            "description": "Edit the glow config file"
+        },
+        {
+            "name": "help",
+            "description": "Help about any command"
+        }
+    ],
+    "options": [
+        {
+            "name": "--config",
+            "description": "config file",
+            "args": {
+                "name": "config",
+                "template": "filepaths"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": [
+                "-a",
+                "--all"
+            ],
+            "description": "show system files and directories (TUI-mode only)"
+        },
+        {
+            "name": [
+                "-l",
+                "--line-numbers"
+            ],
+            "description": "show line numbers (TUI-mode only)"
+        },
+        {
+            "name": [
+                "-m",
+                "--mouse"
+            ],
+            "description": "enable mouse wheel (TUI-mode only)"
+        },
+        {
+            "name": [
+                "-p",
+                "--pager"
+            ],
+            "description": "display with pager"
+        },
+        {
+            "name": [
+                "-n",
+                "--preserve-new-lines"
+            ],
+            "description": "preserve newlines in the output"
+        },
+        {
+            "name": [
+                "-s",
+                "--style"
+            ],
+            "description": "style name or JSON path",
+            "args": {
+                "name": "style",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-t",
+                "--tui"
+            ],
+            "description": "display with tui"
+        },
+        {
+            "name": [
+                "-w",
+                "--width"
+            ],
+            "description": "word-wrap at width (set to 0 to disable)",
+            "args": {
+                "name": "width"
+            }
+        }
+    ]
+}

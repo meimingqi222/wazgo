@@ -1,0 +1,46 @@
+{
+    "name": "finger",
+    "description": "user information lookup program",
+    "options": [
+        {
+            "name": "-4",
+            "description": "Use IPv4 addresses only"
+        },
+        {
+            "name": "-6",
+            "description": "Use IPv6 addresses only"
+        },
+        {
+            "name": "-g",
+            "description": "Restrict gecos output to real name"
+        },
+        {
+            "name": "-h",
+            "description": "Display remote host"
+        },
+        {
+            "name": "-k",
+            "description": "Disable user accounting database"
+        },
+        {
+            "name": "-l",
+            "description": "Multi-line format"
+        },
+        {
+            "name": "-m",
+            "description": "Prevent matching of user names"
+        },
+        {
+            "name": "-o",
+            "description": "Display office location"
+        },
+        {
+            "name": "-p",
+            "description": "Prevent display of plan files"
+        },
+        {
+            "name": "-s",
+            "description": "Short format"
+        }
+    ]
+}

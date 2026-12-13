@@ -1,0 +1,14 @@
+{
+    "name": "fddist",
+    "description": "file descriptor usage distributions",
+    "options": [
+        {
+            "name": "-r",
+            "description": "Reads only"
+        },
+        {
+            "name": "-w",
+            "description": "Writes only"
+        }
+    ]
+}

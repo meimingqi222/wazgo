@@ -1,0 +1,26 @@
+{
+    "name": "systemextensionsctl",
+    "description": "Manage system extensions",
+    "subcommands": [
+        {
+            "name": "developer",
+            "description": "Enable or disable developer mode"
+        },
+        {
+            "name": "gc",
+            "description": "Garbage collect orphaned system extensions"
+        },
+        {
+            "name": "list",
+            "description": "List system extensions and their state"
+        },
+        {
+            "name": "reset",
+            "description": "Forcibly reset all system extensions state"
+        },
+        {
+            "name": "uninstall",
+            "description": "Uninstall a system extension"
+        }
+    ]
+}

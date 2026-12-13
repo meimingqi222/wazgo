@@ -1,0 +1,121 @@
+{
+    "name": "gulp",
+    "description": "Command Line Interface for gulp",
+    "options": [
+        {
+            "name": "-L",
+            "description": "Set the loglevel.",
+            "isRepeatable": true
+        },
+        {
+            "name": "--color",
+            "description": "Will force gulp and gulp plugins to display colors."
+        },
+        {
+            "name": "--compact-tasks",
+            "description": "Reduce the output of task dependency tree."
+        },
+        {
+            "name": "--continue",
+            "description": "Continue execution of tasks upon failure."
+        },
+        {
+            "name": "--cwd",
+            "description": "Manually set the CWD.",
+            "args": {
+                "name": "cwd"
+            }
+        },
+        {
+            "name": "--depth",
+            "description": "Specify the depth of the task dependency tree.",
+            "args": {
+                "name": "depth"
+            }
+        },
+        {
+            "name": [
+                "-f",
+                "--gulpfile"
+            ],
+            "description": "Manually set path of gulpfile.",
+            "args": {
+                "name": "gulpfile",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Show this help."
+        },
+        {
+            "name": "--log-level",
+            "description": "Set the loglevel.",
+            "args": {
+                "name": "log-level"
+            }
+        },
+        {
+            "name": "--no-color",
+            "description": "Will force gulp and gulp plugins to not display colors."
+        },
+        {
+            "name": "--require",
+            "description": "Will require a module before running the gulpfile.",
+            "args": {
+                "name": "require"
+            }
+        },
+        {
+            "name": "--series",
+            "description": "Run tasks given on the CLI in series."
+        },
+        {
+            "name": [
+                "-S",
+                "--silent"
+            ],
+            "description": "Suppress all gulp logging."
+        },
+        {
+            "name": "--sort-tasks",
+            "description": "Will sort top tasks of task dependency tree. "
+        },
+        {
+            "name": [
+                "-T",
+                "--tasks"
+            ],
+            "description": "Print the task dependency tree for the loaded gulpfile."
+        },
+        {
+            "name": "--tasks-depth",
+            "description": "Specify the depth of the task dependency tree.",
+            "args": {
+                "name": "tasks-depth"
+            }
+        },
+        {
+            "name": "--tasks-json",
+            "description": "Print the task dependency tree, in JSON format."
+        },
+        {
+            "name": "--tasks-simple",
+            "description": "Print a plaintext list of tasks for the loaded gulpfile."
+        },
+        {
+            "name": "--verify",
+            "description": "Will verify plugins referenced in project's package.json."
+        },
+        {
+            "name": [
+                "-v",
+                "--version"
+            ],
+            "description": "Print the global and local gulp versions."
+        }
+    ]
+}

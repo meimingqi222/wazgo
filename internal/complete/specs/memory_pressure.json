@@ -1,0 +1,31 @@
+{
+    "name": "memory_pressure",
+    "description": "apply real or simulate memory pressure on the system",
+    "options": [
+        {
+            "name": "-S",
+            "description": "Simulate memory pressure"
+        },
+        {
+            "name": "-l",
+            "description": "Pressure level (warn or critical)",
+            "args": {
+                "name": "l"
+            }
+        },
+        {
+            "name": "-p",
+            "description": "Percent free",
+            "args": {
+                "name": "p"
+            }
+        },
+        {
+            "name": "-s",
+            "description": "Sleep seconds",
+            "args": {
+                "name": "s"
+            }
+        }
+    ]
+}

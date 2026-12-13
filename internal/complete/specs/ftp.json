@@ -1,0 +1,120 @@
+{
+    "name": "ftp",
+    "description": "File Transfer Protocol client",
+    "options": [
+        {
+            "name": [
+                "-A",
+                "--active"
+            ],
+            "description": "enable active mode transfer"
+        },
+        {
+            "name": [
+                "-d",
+                "--debug"
+            ],
+            "description": "enable debugging output"
+        },
+        {
+            "name": [
+                "-?",
+                "--help"
+            ],
+            "description": "give this help list"
+        },
+        {
+            "name": [
+                "-4",
+                "--ipv4"
+            ],
+            "description": "contact IPv4 hosts"
+        },
+        {
+            "name": [
+                "-6",
+                "--ipv6"
+            ],
+            "description": "contact IPv6 hosts"
+        },
+        {
+            "name": [
+                "-N",
+                "--netrc"
+            ],
+            "description": "select a specific initialization file",
+            "args": {
+                "name": "netrc",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-e",
+                "--no-edit"
+            ],
+            "description": "disable command line editing"
+        },
+        {
+            "name": [
+                "-g",
+                "--no-glob"
+            ],
+            "description": "turn off file name globbing"
+        },
+        {
+            "name": [
+                "-n",
+                "--no-login"
+            ],
+            "description": "do not automatically login to the remote system"
+        },
+        {
+            "name": [
+                "-i",
+                "--no-prompt"
+            ],
+            "description": "do not prompt during multiple file transfers"
+        },
+        {
+            "name": [
+                "-p",
+                "--passive"
+            ],
+            "description": "enable passive mode transfer, default for `pftp'"
+        },
+        {
+            "name": "--prompt",
+            "description": "print a command line PROMPT (optionally), even if not on a tty",
+            "args": {
+                "name": "prompt",
+                "isOptional": true
+            }
+        },
+        {
+            "name": [
+                "-t",
+                "--trace"
+            ],
+            "description": "enable packet tracing"
+        },
+        {
+            "name": "--usage",
+            "description": "give a short usage message"
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "verbose output"
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "print program version"
+        }
+    ]
+}

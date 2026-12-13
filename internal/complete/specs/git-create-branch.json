@@ -1,0 +1,27 @@
+{
+    "name": "git-create-branch",
+    "description": "Create a local branch, optionally with a remote tracking branch",
+    "options": [
+        {
+            "name": "--from",
+            "description": "Start point for branch, defaults to current branch",
+            "args": {
+                "name": "from"
+            }
+        },
+        {
+            "name": "--help",
+            "description": "show help"
+        },
+        {
+            "name": [
+                "-r",
+                "--remote"
+            ],
+            "description": "Setup remote tracking branch, defaults to origin",
+            "args": {
+                "name": "remote"
+            }
+        }
+    ]
+}

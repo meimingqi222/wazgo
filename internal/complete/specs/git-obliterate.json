@@ -1,0 +1,10 @@
+{
+    "name": "git-obliterate",
+    "description": "Completely remove a file from the repository, including past commits and tags",
+    "options": [
+        {
+            "name": "--help",
+            "description": "show help"
+        }
+    ]
+}

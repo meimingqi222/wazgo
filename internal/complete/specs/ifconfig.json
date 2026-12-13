@@ -1,0 +1,42 @@
+{
+    "name": "ifconfig",
+    "description": "Interface configuration",
+    "options": [
+        {
+            "name": "-C",
+            "description": "Show interface configuration"
+        },
+        {
+            "name": "-L",
+            "description": "Show link-layer address lifetime"
+        },
+        {
+            "name": "-a",
+            "description": "Display all interfaces"
+        },
+        {
+            "name": "-d",
+            "description": "Display interfaces that are down"
+        },
+        {
+            "name": "-l",
+            "description": "List interface names"
+        },
+        {
+            "name": "-m",
+            "description": "Display all supported media types"
+        },
+        {
+            "name": "-r",
+            "description": "Show additional reference count"
+        },
+        {
+            "name": "-u",
+            "description": "Display interfaces that are up"
+        },
+        {
+            "name": "-v",
+            "description": "Verbose mode"
+        }
+    ]
+}

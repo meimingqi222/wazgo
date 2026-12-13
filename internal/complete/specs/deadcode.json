@@ -1,0 +1,67 @@
+{
+    "name": "deadcode",
+    "description": "The deadcode command reports unreachable functions in Go programs",
+    "options": [
+        {
+            "name": "-cpuprofile",
+            "description": "write CPU profile to this file",
+            "args": {
+                "name": "cpuprofile",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-f",
+            "description": "format output records using template",
+            "args": {
+                "name": "f"
+            }
+        },
+        {
+            "name": "-filter",
+            "description": "report only packages matching this regular expression",
+            "args": {
+                "name": "filter"
+            }
+        },
+        {
+            "name": "-generated",
+            "description": "report dead functions in generated Go files"
+        },
+        {
+            "name": "-json",
+            "description": "output JSON records"
+        },
+        {
+            "name": "-line",
+            "description": "show output in a line-oriented format"
+        },
+        {
+            "name": "-memprofile",
+            "description": "write memory profile to this file",
+            "args": {
+                "name": "memprofile",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-tags",
+            "description": "comma-separated list of extra build tags",
+            "args": {
+                "name": "tags"
+            }
+        },
+        {
+            "name": "-test",
+            "description": "include implicit test packages and executables"
+        },
+        {
+            "name": "-whylive",
+            "description": "show a path from main to the named function",
+            "args": {
+                "name": "whylive",
+                "template": "filepaths"
+            }
+        }
+    ]
+}

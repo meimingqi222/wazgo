@@ -1,0 +1,10 @@
+{
+    "name": "fontrestore",
+    "description": "restore system fonts to a pristine state",
+    "options": [
+        {
+            "name": "-n",
+            "description": "Dry run"
+        }
+    ]
+}

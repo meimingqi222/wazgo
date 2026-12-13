@@ -1,0 +1,91 @@
+{
+    "name": "git-clang-format",
+    "description": "run clang-format on lines that differ",
+    "options": [
+        {
+            "name": "--binary",
+            "description": "path to clang-format",
+            "args": {
+                "name": "binary",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--cached",
+            "description": "format lines in the stage instead of the working dir"
+        },
+        {
+            "name": "--commit",
+            "description": "default commit to use if none is specified",
+            "args": {
+                "name": "commit"
+            }
+        },
+        {
+            "name": "--diff",
+            "description": "print a diff instead of applying the changes"
+        },
+        {
+            "name": "--diff_from_common_commit",
+            "description": "diff from common commit of two branches"
+        },
+        {
+            "name": "--diffstat",
+            "description": "print a diffstat instead of applying the changes"
+        },
+        {
+            "name": "--extensions",
+            "description": "comma-separated list of file extensions to format",
+            "args": {
+                "name": "extensions",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-f",
+                "--force"
+            ],
+            "description": "allow changes to unstaged files"
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "show this help message and exit"
+        },
+        {
+            "name": [
+                "-p",
+                "--patch"
+            ],
+            "description": "select hunks interactively"
+        },
+        {
+            "name": [
+                "-q",
+                "--quiet"
+            ],
+            "description": "print less information"
+        },
+        {
+            "name": "--staged",
+            "description": "format lines in the stage instead of the working dir"
+        },
+        {
+            "name": "--style",
+            "description": "passed to clang-format",
+            "args": {
+                "name": "style"
+            }
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "print extra information"
+        }
+    ]
+}

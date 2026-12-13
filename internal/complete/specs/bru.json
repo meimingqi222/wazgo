@@ -1,0 +1,95 @@
+{
+    "name": "bru",
+    "description": "Bruno CLI",
+    "subcommands": [
+        {
+            "name": "run",
+            "description": "Run a request",
+            "options": [
+                {
+                    "name": "--bail",
+                    "description": "Stop execution after a failure of a request, test, or assertion"
+                },
+                {
+                    "name": "--cacert",
+                    "description": "CA certificate to verify peer against",
+                    "args": {
+                        "name": "cacert"
+                    }
+                },
+                {
+                    "name": "--env",
+                    "description": "Environment variables",
+                    "args": {
+                        "name": "env"
+                    }
+                },
+                {
+                    "name": "--env-var",
+                    "description": "Overwrite a single environment variable, multiple usages possible",
+                    "args": {
+                        "name": "env-var"
+                    }
+                },
+                {
+                    "name": [
+                        "-f",
+                        "--format"
+                    ],
+                    "description": "Format of the file results",
+                    "args": {
+                        "name": "format",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Show help"
+                },
+                {
+                    "name": "--insecure",
+                    "description": "Allow insecure server connections"
+                },
+                {
+                    "name": [
+                        "-o",
+                        "--output"
+                    ],
+                    "description": "Path to write file results to",
+                    "args": {
+                        "name": "output",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "-r",
+                    "description": "Indicates a recursive run"
+                },
+                {
+                    "name": "--tests-only",
+                    "description": "Only run requests that have a test"
+                },
+                {
+                    "name": "--version",
+                    "description": "Show version number"
+                }
+            ]
+        }
+    ],
+    "options": [
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Show help"
+        },
+        {
+            "name": "--version",
+            "description": "Show version number"
+        }
+    ]
+}

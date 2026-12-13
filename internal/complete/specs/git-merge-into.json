@@ -1,0 +1,14 @@
+{
+    "name": "git-merge-into",
+    "description": "Merge source branch into destination, staying on current branch",
+    "options": [
+        {
+            "name": "--ff-only",
+            "description": "Refuse to merge unless fast-forward"
+        },
+        {
+            "name": "--help",
+            "description": "show help"
+        }
+    ]
+}

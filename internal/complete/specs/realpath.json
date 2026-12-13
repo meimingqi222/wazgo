@@ -1,0 +1,10 @@
+{
+    "name": "realpath",
+    "description": "return resolved physical path",
+    "options": [
+        {
+            "name": "-q",
+            "description": "Suppress warnings"
+        }
+    ]
+}

@@ -1,0 +1,62 @@
+{
+    "name": "mcxquery",
+    "description": "Managed Client (MCX) compositor query tool",
+    "options": [
+        {
+            "name": "--computer",
+            "description": "Computer record",
+            "args": {
+                "name": "computer"
+            }
+        },
+        {
+            "name": "--computerOnly",
+            "description": "Ignore values for -user and -group"
+        },
+        {
+            "name": "--forApple",
+            "description": "Convenience for bug reports"
+        },
+        {
+            "name": "--format",
+            "description": "Output format",
+            "args": {
+                "name": "format"
+            }
+        },
+        {
+            "name": "--group",
+            "description": "Group record",
+            "args": {
+                "name": "group"
+            }
+        },
+        {
+            "name": "--o",
+            "description": "Output file path",
+            "args": {
+                "name": "o",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--raw",
+            "description": "Dump Directory Service data"
+        },
+        {
+            "name": "--useCache",
+            "description": "Return cached settings"
+        },
+        {
+            "name": "--user",
+            "description": "User record",
+            "args": {
+                "name": "user"
+            }
+        },
+        {
+            "name": "--version",
+            "description": "Version"
+        }
+    ]
+}

@@ -1,0 +1,154 @@
+{
+    "name": "tinygo",
+    "description": "TinyGo is a Go compiler for small places",
+    "options": [
+        {
+            "name": "-cpuprofile",
+            "description": "cpuprofile output",
+            "args": {
+                "name": "cpuprofile"
+            }
+        },
+        {
+            "name": "-dumpssa",
+            "description": "dump internal Go SSA"
+        },
+        {
+            "name": "-gc",
+            "description": "garbage collector to use",
+            "args": {
+                "name": "gc"
+            }
+        },
+        {
+            "name": "-ldflags",
+            "description": "Go link tool compatible ldflags",
+            "args": {
+                "name": "ldflags"
+            }
+        },
+        {
+            "name": "-llvm-features",
+            "description": "comma separated LLVM features to enable",
+            "args": {
+                "name": "llvm-features"
+            }
+        },
+        {
+            "name": "-no-debug",
+            "description": "strip debug information"
+        },
+        {
+            "name": "-o",
+            "description": "output",
+            "args": {
+                "name": "o"
+            }
+        },
+        {
+            "name": "-ocd-commands",
+            "description": "OpenOCD commands, overriding target spec",
+            "args": {
+                "name": "ocd-commands"
+            }
+        },
+        {
+            "name": "-ocd-output",
+            "description": "print OCD daemon output during debug"
+        },
+        {
+            "name": "-opt",
+            "description": "optimization level",
+            "args": {
+                "name": "opt"
+            }
+        },
+        {
+            "name": "-panic",
+            "description": "panic strategy",
+            "args": {
+                "name": "panic"
+            }
+        },
+        {
+            "name": "-port",
+            "description": "flash port",
+            "args": {
+                "name": "port"
+            }
+        },
+        {
+            "name": "-print-allocs",
+            "description": "regular expression of functions for which heap allocations should be printed",
+            "args": {
+                "name": "print-allocs"
+            }
+        },
+        {
+            "name": "-print-stacks",
+            "description": "print stack sizes of goroutines"
+        },
+        {
+            "name": "-printir",
+            "description": "print LLVM IR"
+        },
+        {
+            "name": "-programmer",
+            "description": "which hardware programmer to use",
+            "args": {
+                "name": "programmer"
+            }
+        },
+        {
+            "name": "-scheduler",
+            "description": "which scheduler to use",
+            "args": {
+                "name": "scheduler"
+            }
+        },
+        {
+            "name": "-serial",
+            "description": "which serial output to use",
+            "args": {
+                "name": "serial"
+            }
+        },
+        {
+            "name": "-size",
+            "description": "print sizes",
+            "args": {
+                "name": "size"
+            }
+        },
+        {
+            "name": "-tags",
+            "description": "a space-separated list of extra build tags",
+            "args": {
+                "name": "tags"
+            }
+        },
+        {
+            "name": "-target",
+            "description": "chip/board name or JSON target specification file",
+            "args": {
+                "name": "target",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-verifyir",
+            "description": "run extra verification steps on LLVM IR"
+        },
+        {
+            "name": "-wasm-abi",
+            "description": "WebAssembly ABI conventions",
+            "args": {
+                "name": "wasm-abi"
+            }
+        },
+        {
+            "name": "-x",
+            "description": "Print commands"
+        }
+    ]
+}

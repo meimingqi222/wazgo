@@ -1,0 +1,139 @@
+{
+    "name": "gsa",
+    "description": "A tool for analyzing the size of compiled Go binaries",
+    "options": [
+        {
+            "name": "--compact",
+            "description": "Hide function details, replacement with size"
+        },
+        {
+            "name": [
+                "-f",
+                "--format"
+            ],
+            "description": "Output format",
+            "args": {
+                "name": "format"
+            }
+        },
+        {
+            "name": "--height",
+            "description": "Height of the svg treemap",
+            "args": {
+                "name": "height"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Show context-sensitive help"
+        },
+        {
+            "name": "--hide-main",
+            "description": "Hide main package"
+        },
+        {
+            "name": "--hide-sections",
+            "description": "Hide sections"
+        },
+        {
+            "name": "--hide-std",
+            "description": "Hide standard library"
+        },
+        {
+            "name": "--imports",
+            "description": "Try analyze package imports from source"
+        },
+        {
+            "name": "--indent",
+            "description": "Indentation for json output",
+            "args": {
+                "name": "indent"
+            }
+        },
+        {
+            "name": "--listen",
+            "description": "listen address",
+            "args": {
+                "name": "listen"
+            }
+        },
+        {
+            "name": "--margin-box",
+            "description": "Margin between boxes",
+            "args": {
+                "name": "margin-box"
+            }
+        },
+        {
+            "name": "--no-disasm",
+            "description": "Skip disassembly pass"
+        },
+        {
+            "name": "--no-dwarf",
+            "description": "Skip dwarf pass"
+        },
+        {
+            "name": "--no-symbol",
+            "description": "Skip symbol pass"
+        },
+        {
+            "name": "--open",
+            "description": "Open browser"
+        },
+        {
+            "name": [
+                "-o",
+                "--output"
+            ],
+            "description": "Write to file",
+            "args": {
+                "name": "output",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--padding-box",
+            "description": "Padding between box border and content",
+            "args": {
+                "name": "padding-box"
+            }
+        },
+        {
+            "name": "--padding-root",
+            "description": "Padding around root content",
+            "args": {
+                "name": "padding-root"
+            }
+        },
+        {
+            "name": "--tui",
+            "description": "Use terminal interface to explore the details"
+        },
+        {
+            "name": "--update-cache",
+            "description": "Update the cache file for the web UI"
+        },
+        {
+            "name": "--verbose",
+            "description": "Verbose output"
+        },
+        {
+            "name": "--version",
+            "description": "Show version"
+        },
+        {
+            "name": "--web",
+            "description": "use web interface to explore the details"
+        },
+        {
+            "name": "--width",
+            "description": "Width of the svg treemap",
+            "args": {
+                "name": "width"
+            }
+        }
+    ]
+}

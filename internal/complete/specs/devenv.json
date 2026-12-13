@@ -1,0 +1,632 @@
+{
+    "name": "devenv",
+    "description": "Fast, Declarative, Reproducible, and Composable Developer Environments",
+    "subcommands": [
+        {
+            "name": "allow",
+            "description": "Allow auto-activation for the current directory"
+        },
+        {
+            "name": "build",
+            "description": "Build any attribute in devenv.nix"
+        },
+        {
+            "name": "changelogs",
+            "description": "Show relevant changelogs"
+        },
+        {
+            "name": "container",
+            "description": "Build, copy, or run a container",
+            "subcommands": [
+                {
+                    "name": "build",
+                    "description": "Build a container"
+                },
+                {
+                    "name": "copy",
+                    "description": "Copy a container to registry",
+                    "options": [
+                        {
+                            "name": "--copy-args",
+                            "args": {
+                                "name": "copy-args"
+                            },
+                            "isRepeatable": true
+                        },
+                        {
+                            "name": [
+                                "-r",
+                                "--registry"
+                            ],
+                            "args": {
+                                "name": "registry"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "help",
+                    "description": "Print this message or the help of the given subcommand(s)"
+                },
+                {
+                    "name": "run",
+                    "description": "Run a container",
+                    "options": [
+                        {
+                            "name": "--copy-args",
+                            "args": {
+                                "name": "copy-args"
+                            },
+                            "isRepeatable": true
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "direnvrc",
+            "description": "Print a direnvrc that adds devenv support to direnv"
+        },
+        {
+            "name": "down",
+            "description": "Stop processes running in the background"
+        },
+        {
+            "name": "eval",
+            "description": "Evaluate any attribute in devenv.nix and return JSON"
+        },
+        {
+            "name": "gc",
+            "description": "Delete previous shell generations"
+        },
+        {
+            "name": "generate",
+            "description": "Generate devenv.yaml and devenv.nix using AI"
+        },
+        {
+            "name": "help",
+            "description": "Print this message or the help of the given subcommand(s)"
+        },
+        {
+            "name": "hook",
+            "description": "Print shell hook for auto-activation on directory change"
+        },
+        {
+            "name": [
+                "info",
+                "show"
+            ],
+            "description": "Print information about this developer environment"
+        },
+        {
+            "name": "init",
+            "description": "Scaffold devenv.yaml, devenv.nix, and .gitignore",
+            "options": [
+                {
+                    "name": "--include-envrc",
+                    "description": "Include .envrc file"
+                }
+            ]
+        },
+        {
+            "name": "inputs",
+            "description": "Add an input to devenv.yaml",
+            "subcommands": [
+                {
+                    "name": "add",
+                    "description": "Add an input to devenv.yaml",
+                    "options": [
+                        {
+                            "name": [
+                                "-f",
+                                "--follows"
+                            ],
+                            "description": "What inputs should follow your inputs?",
+                            "args": {
+                                "name": "follows"
+                            },
+                            "isRepeatable": true
+                        }
+                    ]
+                },
+                {
+                    "name": "help",
+                    "description": "Print this message or the help of the given subcommand(s)"
+                }
+            ]
+        },
+        {
+            "name": "lsp",
+            "description": "Start the nixd language server for devenv.nix",
+            "options": [
+                {
+                    "name": "--print-config",
+                    "description": "Print nixd configuration and exit"
+                }
+            ]
+        },
+        {
+            "name": "mcp",
+            "description": "Launch Model Context Protocol server for AI assistants",
+            "options": [
+                {
+                    "name": "--http",
+                    "description": "Run as HTTP server instead of stdio",
+                    "args": {
+                        "name": "http",
+                        "isOptional": true
+                    }
+                }
+            ]
+        },
+        {
+            "name": "processes",
+            "description": "Start or stop processes",
+            "subcommands": [
+                {
+                    "name": "attach",
+                    "description": "Attach to running processes and stream their status and logs until Ctrl-C, leaving them running"
+                },
+                {
+                    "name": "down",
+                    "description": "Stop processes running in the background"
+                },
+                {
+                    "name": "help",
+                    "description": "Print this message or the help of the given subcommand(s)"
+                },
+                {
+                    "name": "list",
+                    "description": "List all managed processes and their status"
+                },
+                {
+                    "name": "logs",
+                    "description": "Get logs for a process",
+                    "options": [
+                        {
+                            "name": [
+                                "-n",
+                                "--lines"
+                            ],
+                            "description": "Number of lines to show",
+                            "args": {
+                                "name": "lines"
+                            }
+                        },
+                        {
+                            "name": "--stderr",
+                            "description": "Show only stderr"
+                        },
+                        {
+                            "name": "--stdout",
+                            "description": "Show only stdout"
+                        }
+                    ]
+                },
+                {
+                    "name": "restart",
+                    "description": "Restart a process"
+                },
+                {
+                    "name": "start",
+                    "description": "Start a process, honoring its dependencies (or all processes if no name given)",
+                    "options": [
+                        {
+                            "name": [
+                                "-d",
+                                "--detach"
+                            ],
+                            "description": "Start processes in the background"
+                        }
+                    ]
+                },
+                {
+                    "name": "status",
+                    "description": "Get the status of a process"
+                },
+                {
+                    "name": "stop",
+                    "description": "Stop a running process (or all processes if no name given)"
+                },
+                {
+                    "name": "up",
+                    "description": "Start processes in the foreground",
+                    "options": [
+                        {
+                            "name": [
+                                "-d",
+                                "--detach"
+                            ],
+                            "description": "Start processes in the background"
+                        },
+                        {
+                            "name": [
+                                "-m",
+                                "--mode"
+                            ],
+                            "description": "The execution mode for process tasks (affects dependency resolution)",
+                            "args": {
+                                "name": "mode"
+                            }
+                        },
+                        {
+                            "name": "--no-strict-ports",
+                            "description": "Disable strict port mode, overriding strict_ports from devenv.yaml"
+                        },
+                        {
+                            "name": "--strict-ports",
+                            "description": "Error if a port is already in use instead of auto-allocating the next available port"
+                        }
+                    ]
+                },
+                {
+                    "name": "wait",
+                    "description": "Wait for all processes to be ready",
+                    "options": [
+                        {
+                            "name": "--timeout",
+                            "description": "Timeout in seconds",
+                            "args": {
+                                "name": "timeout"
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "repl",
+            "description": "Launch an interactive environment for inspecting the devenv configuration"
+        },
+        {
+            "name": "revoke",
+            "description": "Revoke auto-activation for the current directory"
+        },
+        {
+            "name": "search",
+            "description": "Search for packages and options in nixpkgs"
+        },
+        {
+            "name": "shell",
+            "description": "Activate the developer environment"
+        },
+        {
+            "name": "tasks",
+            "description": "Run tasks",
+            "subcommands": [
+                {
+                    "name": "help",
+                    "description": "Print this message or the help of the given subcommand(s)"
+                },
+                {
+                    "name": "list",
+                    "description": "List all available tasks",
+                    "options": [
+                        {
+                            "name": "--json",
+                            "description": "Print tasks as JSON for machine consumption"
+                        }
+                    ]
+                },
+                {
+                    "name": "run",
+                    "description": "Run tasks",
+                    "options": [
+                        {
+                            "name": "--input",
+                            "description": "Set a task input value (repeatable, value parsed as JSON if valid, otherwise string)",
+                            "args": {
+                                "name": "input"
+                            },
+                            "isRepeatable": true
+                        },
+                        {
+                            "name": "--input-json",
+                            "description": "Set task inputs from a JSON object string",
+                            "args": {
+                                "name": "input-json"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-m",
+                                "--mode"
+                            ],
+                            "description": "The execution mode for tasks (affects dependency resolution)",
+                            "args": {
+                                "name": "mode"
+                            }
+                        },
+                        {
+                            "name": "--show-output",
+                            "description": "Show task output for all tasks (equivalent to --verbose for tasks)"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": [
+                "test",
+                "ci"
+            ],
+            "description": "Run tests",
+            "options": [
+                {
+                    "name": "--override-dotfile",
+                    "description": "Override .devenv with a temporary directory for isolation"
+                }
+            ]
+        },
+        {
+            "name": "up",
+            "description": "Start processes in the foreground",
+            "options": [
+                {
+                    "name": [
+                        "-d",
+                        "--detach"
+                    ],
+                    "description": "Start processes in the background"
+                },
+                {
+                    "name": [
+                        "-m",
+                        "--mode"
+                    ],
+                    "description": "The execution mode for process tasks (affects dependency resolution)",
+                    "args": {
+                        "name": "mode"
+                    }
+                },
+                {
+                    "name": "--no-strict-ports",
+                    "description": "Disable strict port mode, overriding strict_ports from devenv.yaml"
+                },
+                {
+                    "name": "--strict-ports",
+                    "description": "Error if a port is already in use instead of auto-allocating the next available port"
+                }
+            ]
+        },
+        {
+            "name": "update",
+            "description": "Update devenv.lock from devenv.yaml inputs"
+        },
+        {
+            "name": "version",
+            "description": "Print the version of devenv"
+        }
+    ],
+    "options": [
+        {
+            "name": [
+                "-c",
+                "--clean"
+            ],
+            "description": "Ignore existing environment variables when entering the shell",
+            "args": {
+                "name": "clean",
+                "isOptional": true
+            },
+            "isPersistent": true,
+            "isRepeatable": true
+        },
+        {
+            "name": [
+                "-u",
+                "--cores"
+            ],
+            "description": "Number of CPU cores available to each build",
+            "args": {
+                "name": "cores"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "--eval-cache",
+            "description": "Enable caching of Nix evaluation results (default)",
+            "isPersistent": true
+        },
+        {
+            "name": "--from",
+            "description": "Source for devenv.nix",
+            "args": {
+                "name": "from"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Print help",
+            "isPersistent": true
+        },
+        {
+            "name": [
+                "-i",
+                "--impure"
+            ],
+            "description": "Relax the hermeticity of the environment",
+            "isPersistent": true
+        },
+        {
+            "name": [
+                "-j",
+                "--max-jobs"
+            ],
+            "description": "Maximum number of Nix builds to run concurrently",
+            "args": {
+                "name": "max-jobs"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "--nix-debugger",
+            "description": "Enter the Nix debugger on failure",
+            "isPersistent": true
+        },
+        {
+            "name": "--nix-option",
+            "description": "Pass additional options to nix commands",
+            "args": {
+                "name": "nix-option"
+            },
+            "isPersistent": true,
+            "isRepeatable": true
+        },
+        {
+            "name": "--no-eval-cache",
+            "description": "Disable caching of Nix evaluation results",
+            "isPersistent": true
+        },
+        {
+            "name": "--no-impure",
+            "description": "Force a hermetic environment, overriding config",
+            "isPersistent": true
+        },
+        {
+            "name": "--no-reload",
+            "description": "Disable auto-reload when config files change",
+            "isPersistent": true
+        },
+        {
+            "name": "--no-tui",
+            "description": "Disable the interactive terminal interface",
+            "isPersistent": true
+        },
+        {
+            "name": "--offline",
+            "description": "Disable substituters and consider all previously downloaded files up-to-date",
+            "isPersistent": true
+        },
+        {
+            "name": [
+                "-O",
+                "--option"
+            ],
+            "description": "Override configuration options with typed values",
+            "args": {
+                "name": "option"
+            },
+            "isPersistent": true,
+            "isRepeatable": true
+        },
+        {
+            "name": [
+                "-o",
+                "--override-input"
+            ],
+            "description": "Override inputs in devenv.yaml",
+            "args": {
+                "name": "override-input"
+            },
+            "isPersistent": true,
+            "isRepeatable": true
+        },
+        {
+            "name": [
+                "-P",
+                "--profile"
+            ],
+            "description": "Activate one or more profiles defined in devenv.nix",
+            "args": {
+                "name": "profile"
+            },
+            "isPersistent": true,
+            "isRepeatable": true
+        },
+        {
+            "name": [
+                "-q",
+                "--quiet"
+            ],
+            "description": "Silence all logs",
+            "isPersistent": true
+        },
+        {
+            "name": "--refresh-eval-cache",
+            "description": "Force a refresh of the Nix evaluation cache",
+            "isPersistent": true
+        },
+        {
+            "name": "--refresh-task-cache",
+            "description": "Force a refresh of the task cache",
+            "isPersistent": true
+        },
+        {
+            "name": "--reload",
+            "description": "Enable auto-reload when config files change (default)",
+            "isPersistent": true
+        },
+        {
+            "name": "--secretspec-profile",
+            "description": "Override the secretspec profile",
+            "args": {
+                "name": "secretspec-profile"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "--secretspec-provider",
+            "description": "Override the secretspec provider",
+            "args": {
+                "name": "secretspec-provider"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "--shell",
+            "description": "Shell to use for interactive sessions",
+            "args": {
+                "name": "shell"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": [
+                "-s",
+                "--system"
+            ],
+            "description": "Override the target system",
+            "args": {
+                "name": "system"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "--trace-to",
+            "description": "Enable tracing",
+            "args": {
+                "name": "trace-to"
+            },
+            "isPersistent": true,
+            "isRepeatable": true
+        },
+        {
+            "name": "--tui",
+            "description": "Enable the interactive terminal interface (default when interactive)",
+            "args": {
+                "name": "tui"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "Enable additional debug logs",
+            "isPersistent": true
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "Print version"
+        }
+    ]
+}

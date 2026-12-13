@@ -1,0 +1,142 @@
+{
+    "name": "patch",
+    "description": "apply a diff file to an original",
+    "options": [
+        {
+            "name": "-B",
+            "description": "Backup prefix",
+            "args": {
+                "name": "B"
+            }
+        },
+        {
+            "name": "-C",
+            "description": "Check patch"
+        },
+        {
+            "name": "-D",
+            "description": "Define symbol",
+            "args": {
+                "name": "D"
+            }
+        },
+        {
+            "name": "-E",
+            "description": "Remove empty files"
+        },
+        {
+            "name": "-F",
+            "description": "Max fuzz factor",
+            "args": {
+                "name": "F"
+            }
+        },
+        {
+            "name": "-N",
+            "description": "Forward-only"
+        },
+        {
+            "name": "-R",
+            "description": "Reverse patch"
+        },
+        {
+            "name": "-V",
+            "description": "Version control",
+            "args": {
+                "name": "V"
+            }
+        },
+        {
+            "name": "-b",
+            "description": "Save backups"
+        },
+        {
+            "name": "-c",
+            "description": "Context diff"
+        },
+        {
+            "name": "-d",
+            "description": "Change to directory",
+            "args": {
+                "name": "d",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "-e",
+            "description": "Ed script"
+        },
+        {
+            "name": "-f",
+            "description": "Force"
+        },
+        {
+            "name": "-i",
+            "description": "Input patchfile",
+            "args": {
+                "name": "i"
+            }
+        },
+        {
+            "name": "-l",
+            "description": "Ignore whitespace"
+        },
+        {
+            "name": "-n",
+            "description": "Normal diff"
+        },
+        {
+            "name": "-o",
+            "description": "Output file",
+            "args": {
+                "name": "o",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-p",
+            "description": "Strip count",
+            "args": {
+                "name": "p"
+            }
+        },
+        {
+            "name": "-r",
+            "description": "Reject file name",
+            "args": {
+                "name": "r",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-s",
+            "description": "Quiet"
+        },
+        {
+            "name": "-t",
+            "description": "Batch mode"
+        },
+        {
+            "name": "-u",
+            "description": "Unified diff"
+        },
+        {
+            "name": "-v",
+            "description": "Verbose"
+        },
+        {
+            "name": "-x",
+            "description": "Debug level",
+            "args": {
+                "name": "x"
+            }
+        },
+        {
+            "name": "-z",
+            "description": "Backup extension",
+            "args": {
+                "name": "z"
+            }
+        }
+    ]
+}

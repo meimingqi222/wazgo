@@ -1,0 +1,123 @@
+{
+    "name": "svg-term",
+    "description": "Share terminal sessions as razor-sharp animated SVG everywhere",
+    "options": [
+        {
+            "name": "--at",
+            "description": "timestamp of frame to render in ms [number]",
+            "args": {
+                "name": "at"
+            }
+        },
+        {
+            "name": "--cast",
+            "description": "asciinema cast id to download [string], required if no stdin provided [string]",
+            "args": {
+                "name": "cast"
+            }
+        },
+        {
+            "name": "--command",
+            "description": "command to record [string]",
+            "args": {
+                "name": "command"
+            }
+        },
+        {
+            "name": "--from",
+            "description": "lower range of timeline to render in ms [number]",
+            "args": {
+                "name": "from"
+            }
+        },
+        {
+            "name": "--height",
+            "description": "height in lines [number]",
+            "args": {
+                "name": "height"
+            }
+        },
+        {
+            "name": "--help",
+            "description": "print this help [boolean]"
+        },
+        {
+            "name": "--in",
+            "description": "json file to use as input [string]",
+            "args": {
+                "name": "in",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--no-cursor",
+            "description": "disable cursor rendering [boolean]"
+        },
+        {
+            "name": "--no-optimize",
+            "description": "disable svgo optimization [boolean]"
+        },
+        {
+            "name": "--out",
+            "description": "output file, emits to stdout if omitted, [string]",
+            "args": {
+                "name": "out",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--padding",
+            "description": "distance between text and image bounds, [number]",
+            "args": {
+                "name": "padding"
+            }
+        },
+        {
+            "name": "--padding-x",
+            "description": "distance between text and image bounds on x axis [number]",
+            "args": {
+                "name": "padding-x"
+            }
+        },
+        {
+            "name": "--padding-y",
+            "description": "distance between text and image bounds on y axis [number]",
+            "args": {
+                "name": "padding-y"
+            }
+        },
+        {
+            "name": "--profile",
+            "description": "terminal profile file to use, requires --term [string]",
+            "args": {
+                "name": "profile",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--term",
+            "description": "terminal profile format, requires --profile [string]",
+            "args": {
+                "name": "term"
+            }
+        },
+        {
+            "name": "--to",
+            "description": "upper range of timeline to render in ms [number]",
+            "args": {
+                "name": "to"
+            }
+        },
+        {
+            "name": "--width",
+            "description": "width in columns [number]",
+            "args": {
+                "name": "width"
+            }
+        },
+        {
+            "name": "--window",
+            "description": "render with window decorations [boolean]"
+        }
+    ]
+}

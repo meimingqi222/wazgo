@@ -1,0 +1,99 @@
+{
+    "name": "sdkmanager",
+    "description": "Android SDK manager",
+    "options": [
+        {
+            "name": "--channel",
+            "description": "Include packages in channels up to <channelId>",
+            "args": {
+                "name": "channel",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--help",
+            "description": "show help"
+        },
+        {
+            "name": "--include_obsolete",
+            "description": "show obsolete packages in the package listing"
+        },
+        {
+            "name": "--install",
+            "description": "installs or updates packages"
+        },
+        {
+            "name": "--licenses",
+            "description": "show and offer the option to accept licenses for all available packages"
+        },
+        {
+            "name": "--list",
+            "description": "all installed and available packages are printed out"
+        },
+        {
+            "name": "--list_installed",
+            "description": "all installed packages are printed out"
+        },
+        {
+            "name": "--no_https",
+            "description": "Force all connections to use http rather than https"
+        },
+        {
+            "name": "--package_file",
+            "description": "package file to use ",
+            "args": {
+                "name": "package_file",
+                "isOptional": true,
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--proxy",
+            "description": "Connect via a proxy of the given type",
+            "args": {
+                "name": "proxy",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--proxy_host",
+            "description": "IP or DNS address of the proxy to use",
+            "args": {
+                "name": "proxy_host",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--proxy_port",
+            "description": "Proxy port to connect to",
+            "args": {
+                "name": "proxy_port",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--sdk_root",
+            "description": "Use the specified SDK root instead of the SDK containing this tool",
+            "args": {
+                "name": "sdk_root",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--uninstall",
+            "description": "uninstall the listed packages"
+        },
+        {
+            "name": "--update",
+            "description": "all installed packages are updated to the latest version"
+        },
+        {
+            "name": "--verbose",
+            "description": "Enable verbose output."
+        },
+        {
+            "name": "--version",
+            "description": "prints the current version of sdkmanager"
+        }
+    ]
+}

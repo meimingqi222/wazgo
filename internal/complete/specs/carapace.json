@@ -1,0 +1,82 @@
+{
+    "name": "carapace",
+    "description": "A multi-shell completion binary",
+    "subcommands": [
+        {
+            "name": "help",
+            "description": "Help about any command"
+        }
+    ],
+    "options": [
+        {
+            "name": "--choice",
+            "description": "list or edit choices"
+        },
+        {
+            "name": "--clear-cache",
+            "description": "clear caches"
+        },
+        {
+            "name": "--codegen",
+            "description": "generate code for spec file"
+        },
+        {
+            "name": "--condition",
+            "description": "list or execute condition"
+        },
+        {
+            "name": "--detect",
+            "description": "detect bridge by invoking command"
+        },
+        {
+            "name": "--diff",
+            "description": "diff completion"
+        },
+        {
+            "name": "--edit",
+            "description": "edit files"
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "help for carapace"
+        },
+        {
+            "name": "--list",
+            "description": "list completers"
+        },
+        {
+            "name": "--macro",
+            "description": "list or execute macros"
+        },
+        {
+            "name": "--mcp",
+            "description": "run MCP server"
+        },
+        {
+            "name": "--run",
+            "description": "run spec"
+        },
+        {
+            "name": "--schema",
+            "description": "json schema for spec files"
+        },
+        {
+            "name": "--selfupdate",
+            "description": "update to nightly/stable"
+        },
+        {
+            "name": "--style",
+            "description": "set style"
+        },
+        {
+            "name": [
+                "-v",
+                "--version"
+            ],
+            "description": "version for carapace"
+        }
+    ]
+}

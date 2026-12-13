@@ -1,0 +1,14 @@
+{
+    "name": "kextload",
+    "description": "Load kernel extensions",
+    "options": [
+        {
+            "name": "-h",
+            "description": "Display help"
+        },
+        {
+            "name": "-v",
+            "description": "Verbose mode"
+        }
+    ]
+}

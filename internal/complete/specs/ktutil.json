@@ -1,0 +1,10 @@
+{
+    "name": "ktutil",
+    "description": "Kerberos keytab utility",
+    "options": [
+        {
+            "name": "-v",
+            "description": "Verbose"
+        }
+    ]
+}

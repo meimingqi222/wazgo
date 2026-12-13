@@ -1,0 +1,75 @@
+{
+    "name": "wakeonlan",
+    "description": "Send magic packets to wake-on-lan enabled computers",
+    "options": [
+        {
+            "name": [
+                "-d",
+                "--delay"
+            ],
+            "description": "delay between packets in seconds",
+            "args": {
+                "name": "delay"
+            }
+        },
+        {
+            "name": [
+                "-n",
+                "--dry-run"
+            ],
+            "description": "print commands without executing them"
+        },
+        {
+            "name": [
+                "-f",
+                "--file"
+            ],
+            "description": "read hardware addresses from file",
+            "args": {
+                "name": "file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "display help"
+        },
+        {
+            "name": [
+                "-i",
+                "--ip"
+            ],
+            "description": "destination IP address",
+            "args": {
+                "name": "ip"
+            }
+        },
+        {
+            "name": [
+                "-p",
+                "--port"
+            ],
+            "description": "destination port",
+            "args": {
+                "name": "port"
+            }
+        },
+        {
+            "name": [
+                "-q",
+                "--quiet"
+            ],
+            "description": "quiet mode"
+        },
+        {
+            "name": [
+                "-v",
+                "--version"
+            ],
+            "description": "display version"
+        }
+    ]
+}

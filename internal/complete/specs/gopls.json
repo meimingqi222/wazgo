@@ -1,0 +1,265 @@
+{
+    "name": "gopls",
+    "description": "gopls is a Go language server",
+    "subcommands": [
+        {
+            "name": "api-json",
+            "description": "print json describing gopls API"
+        },
+        {
+            "name": "bug",
+            "description": "report a bug in gopls"
+        },
+        {
+            "name": "help",
+            "description": "print usage information for subcommands"
+        },
+        {
+            "name": "licenses",
+            "description": "print licenses of included software"
+        },
+        {
+            "name": "serve",
+            "description": "run a server for Go code using the Language Server Protocol",
+            "options": [
+                {
+                    "name": "-debug",
+                    "description": "serve debug information on the supplied address",
+                    "args": {
+                        "name": "debug"
+                    }
+                },
+                {
+                    "name": "-listen",
+                    "description": "address on which to listen for remote connections. If prefixed by 'unix;', the subsequent address is assumed to be a unix domain socket. Otherwise, TCP is used.",
+                    "args": {
+                        "name": "listen"
+                    }
+                },
+                {
+                    "name": "-listen.timeout",
+                    "description": "when used with -listen, shut down the server when there are no connected clients for this duration",
+                    "args": {
+                        "name": "listen.timeout"
+                    }
+                },
+                {
+                    "name": "-logfile",
+                    "description": "filename to log to. if value is \"auto\", then logging to a default output file is enabled",
+                    "args": {
+                        "name": "logfile",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "-mcp.listen",
+                    "description": "experimental: address on which to listen for model context protocol connections. If port is localhost:0, pick a random port in localhost instead.",
+                    "args": {
+                        "name": "mcp.listen"
+                    }
+                },
+                {
+                    "name": "-mode",
+                    "description": "no effect",
+                    "args": {
+                        "name": "mode"
+                    }
+                },
+                {
+                    "name": "-port",
+                    "description": "port on which to run gopls for debugging purposes",
+                    "args": {
+                        "name": "port"
+                    }
+                },
+                {
+                    "name": "-remote.debug",
+                    "description": "when used with -remote=auto, the -debug value used to start the daemon",
+                    "args": {
+                        "name": "remote.debug"
+                    }
+                },
+                {
+                    "name": "-remote.listen.timeout",
+                    "description": "when used with -remote=auto, the -listen.timeout value used to start the daemon (default 1m0s)",
+                    "args": {
+                        "name": "remote.listen.timeout"
+                    }
+                },
+                {
+                    "name": "-remote.logfile",
+                    "description": "when used with -remote=auto, the -logfile value used to start the daemon",
+                    "args": {
+                        "name": "remote.logfile"
+                    }
+                },
+                {
+                    "name": "-rpc.trace",
+                    "description": "print the full rpc trace in lsp inspector format"
+                }
+            ]
+        },
+        {
+            "name": "version",
+            "description": "print the gopls version information",
+            "options": [
+                {
+                    "name": "--json",
+                    "description": "outputs in json format"
+                }
+            ]
+        }
+    ],
+    "options": [
+        {
+            "name": "-debug",
+            "description": "serve debug information on the supplied address",
+            "args": {
+                "name": "debug"
+            }
+        },
+        {
+            "name": "-listen",
+            "description": "address on which to listen for remote connections. If prefixed by 'unix;', the subsequent address is assumed to be a unix domain socket. Otherwise, TCP is used.",
+            "args": {
+                "name": "listen"
+            }
+        },
+        {
+            "name": "-listen.timeout",
+            "description": "when used with -listen, shut down the server when there are no connected clients for this duration",
+            "args": {
+                "name": "listen.timeout"
+            }
+        },
+        {
+            "name": "-logfile",
+            "description": "filename to log to. if value is \"auto\", then logging to a default output file is enabled",
+            "args": {
+                "name": "logfile",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-mcp.listen",
+            "description": "experimental: address on which to listen for model context protocol connections. If port is localhost:0, pick a random port in localhost instead.",
+            "args": {
+                "name": "mcp.listen"
+            }
+        },
+        {
+            "name": "-mode",
+            "description": "no effect",
+            "args": {
+                "name": "mode"
+            }
+        },
+        {
+            "name": "-ocagent",
+            "description": "the address of the ocagent (e.g. http://localhost:55678), or off (default \"off\")",
+            "args": {
+                "name": "ocagent"
+            }
+        },
+        {
+            "name": "-otel",
+            "description": "export telemetry to specified OpenTelemetry collector address (e.g. http://localhost:4318)",
+            "args": {
+                "name": "otel"
+            }
+        },
+        {
+            "name": "-port",
+            "description": "port on which to run gopls for debugging purposes",
+            "args": {
+                "name": "port"
+            }
+        },
+        {
+            "name": "-profile.alloc",
+            "description": "write alloc profile to this file",
+            "args": {
+                "name": "profile.alloc",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-profile.block",
+            "description": "write block profile to this file",
+            "args": {
+                "name": "profile.block",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-profile.cpu",
+            "description": "write CPU profile to this file",
+            "args": {
+                "name": "profile.cpu",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-profile.mem",
+            "description": "write memory profile to this file",
+            "args": {
+                "name": "profile.mem",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-profile.trace",
+            "description": "write trace log to this file",
+            "args": {
+                "name": "profile.trace",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-remote",
+            "description": "forward all commands to a remote lsp specified by this flag. With no special prefix, this is assumed to be a TCP address. If prefixed by 'unix;', the subsequent address is assumed to be a unix domain socket. If 'auto', or prefixed by 'auto;', the remote address is automatically resolved based on the executing environment.",
+            "args": {
+                "name": "remote"
+            }
+        },
+        {
+            "name": "-remote.debug",
+            "description": "when used with -remote=auto, the -debug value used to start the daemon",
+            "args": {
+                "name": "remote.debug"
+            }
+        },
+        {
+            "name": "-remote.listen.timeout",
+            "description": "when used with -remote=auto, the -listen.timeout value used to start the daemon (default 1m0s)",
+            "args": {
+                "name": "remote.listen.timeout"
+            }
+        },
+        {
+            "name": "-remote.logfile",
+            "description": "when used with -remote=auto, the -logfile value used to start the daemon",
+            "args": {
+                "name": "remote.logfile"
+            }
+        },
+        {
+            "name": "-rpc.trace",
+            "description": "print the full rpc trace in lsp inspector format"
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "verbose output"
+        },
+        {
+            "name": [
+                "-vv",
+                "--veryverbose"
+            ],
+            "description": "very verbose output"
+        }
+    ]
+}

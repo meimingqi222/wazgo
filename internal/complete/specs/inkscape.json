@@ -1,0 +1,480 @@
+{
+    "name": "inkscape",
+    "description": "an SVG (Scalable Vector Graphics) editing program",
+    "options": [
+        {
+            "name": "--action-list",
+            "description": "List all available actions"
+        },
+        {
+            "name": "--actions",
+            "description": "List of actions (with optional arguments) to execute",
+            "args": {
+                "name": "actions"
+            }
+        },
+        {
+            "name": "--actions-file",
+            "description": "Use a file to input actions list",
+            "args": {
+                "name": "actions-file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--active-window",
+            "description": "Use active window from commandline"
+        },
+        {
+            "name": "--app-id-tag",
+            "description": "Create a unique instance of Inkscape with the application ID 'org.inkscape.Inkscape.TAG'",
+            "args": {
+                "name": "app-id-tag"
+            }
+        },
+        {
+            "name": "--batch-process",
+            "description": "Close GUI after executing all actions/verbs"
+        },
+        {
+            "name": "--class",
+            "description": "Program class as used by the window manager",
+            "args": {
+                "name": "class"
+            }
+        },
+        {
+            "name": "--convert-dpi-method",
+            "description": "Method used to convert pre-0.92 document dpi",
+            "args": {
+                "name": "convert-dpi-method"
+            }
+        },
+        {
+            "name": "--dbus-listen",
+            "description": "Enter a listening loop for D-Bus messages in console mode"
+        },
+        {
+            "name": "--dbus-name",
+            "description": "Specify the D-Bus name; default is 'org.inkscape'",
+            "args": {
+                "name": "dbus-name"
+            }
+        },
+        {
+            "name": "--debug-info",
+            "description": "Print debugging information"
+        },
+        {
+            "name": "--display",
+            "description": "X display to use",
+            "args": {
+                "name": "display"
+            }
+        },
+        {
+            "name": [
+                "-a",
+                "--export-area"
+            ],
+            "description": "Area to export in SVG user units",
+            "args": {
+                "name": "export-area"
+            }
+        },
+        {
+            "name": [
+                "-D",
+                "--export-area-drawing"
+            ],
+            "description": "Area to export is whole drawing (ignoring page size)"
+        },
+        {
+            "name": [
+                "-C",
+                "--export-area-page"
+            ],
+            "description": "Area to export is page"
+        },
+        {
+            "name": "--export-area-snap",
+            "description": "Snap the bitmap export area outwards to the nearest integer values"
+        },
+        {
+            "name": [
+                "-b",
+                "--export-background"
+            ],
+            "description": "Background color for exported bitmaps (any SVG color string)",
+            "args": {
+                "name": "export-background"
+            }
+        },
+        {
+            "name": [
+                "-y",
+                "--export-background-opacity"
+            ],
+            "description": "Background opacity for exported bitmaps (0.0 to 1.0, or 1 to 255)",
+            "args": {
+                "name": "export-background-opacity"
+            }
+        },
+        {
+            "name": [
+                "-d",
+                "--export-dpi"
+            ],
+            "description": "Resolution for bitmaps and rasterized filters; default is 96",
+            "args": {
+                "name": "export-dpi"
+            }
+        },
+        {
+            "name": "--export-extension",
+            "description": "Extension ID to use for exporting",
+            "args": {
+                "name": "export-extension"
+            }
+        },
+        {
+            "name": [
+                "-o",
+                "--export-filename"
+            ],
+            "description": "Output file name (file type is guessed from extension)",
+            "args": {
+                "name": "export-filename",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--export-height"
+            ],
+            "description": "Bitmap height in pixels (overrides --export-dpi)",
+            "args": {
+                "name": "export-height"
+            }
+        },
+        {
+            "name": [
+                "-i",
+                "--export-id"
+            ],
+            "description": "ID(s) of object(s) to export",
+            "args": {
+                "name": "export-id"
+            }
+        },
+        {
+            "name": [
+                "-j",
+                "--export-id-only"
+            ],
+            "description": "Hide all objects except object with ID selected by export-id"
+        },
+        {
+            "name": "--export-ignore-filters",
+            "description": "Render objects without filters instead of rasterizing (PS/EPS/PDF)"
+        },
+        {
+            "name": "--export-latex",
+            "description": "Export text separately to LaTeX file (PS/EPS/PDF)"
+        },
+        {
+            "name": "--export-margin",
+            "description": "Margin around export area: units of page size for SVG, mm for PS/EPS/PDF",
+            "args": {
+                "name": "export-margin"
+            }
+        },
+        {
+            "name": "--export-overwrite",
+            "description": "Overwrite input file"
+        },
+        {
+            "name": "--export-page",
+            "description": "Page number to export",
+            "args": {
+                "name": "export-page"
+            }
+        },
+        {
+            "name": "--export-pdf-version",
+            "description": "PDF version (1.4 or 1.5)",
+            "args": {
+                "name": "export-pdf-version"
+            }
+        },
+        {
+            "name": [
+                "-l",
+                "--export-plain-svg"
+            ],
+            "description": "Remove Inkscape-specific SVG attributes/properties"
+        },
+        {
+            "name": "--export-png-antialias",
+            "description": "Antialias level for PNG export (0 to 3); default is 2",
+            "args": {
+                "name": "export-png-antialias"
+            }
+        },
+        {
+            "name": "--export-png-color-mode",
+            "description": "Colour mode (bit depth and colour type) for exported bitmaps",
+            "args": {
+                "name": "export-png-color-mode"
+            }
+        },
+        {
+            "name": "--export-png-compression",
+            "description": "Compression level for PNG export (0 to 9); default is 6",
+            "args": {
+                "name": "export-png-compression"
+            }
+        },
+        {
+            "name": "--export-png-use-dithering",
+            "description": "Force dithering or disables it",
+            "args": {
+                "name": "export-png-use-dithering"
+            }
+        },
+        {
+            "name": "--export-ps-level",
+            "description": "Postscript level (2 or 3); default is 3",
+            "args": {
+                "name": "export-ps-level"
+            }
+        },
+        {
+            "name": [
+                "-T",
+                "--export-text-to-path"
+            ],
+            "description": "Convert text to paths (PS/EPS/PDF/SVG)"
+        },
+        {
+            "name": "--export-type",
+            "description": "File type(s) to export",
+            "args": {
+                "name": "export-type",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-t",
+                "--export-use-hints"
+            ],
+            "description": "Use stored filename and DPI hints when exporting object selected by --export-id"
+        },
+        {
+            "name": [
+                "-w",
+                "--export-width"
+            ],
+            "description": "Bitmap width in pixels (overrides --export-dpi)",
+            "args": {
+                "name": "export-width"
+            }
+        },
+        {
+            "name": "--g-fatal-warnings",
+            "description": "Make all warnings fatal"
+        },
+        {
+            "name": "--gapplication-service",
+            "description": "Enter GApplication service mode (use from D-Bus service files)"
+        },
+        {
+            "name": "--gdk-debug",
+            "description": "GDK debugging flags to set",
+            "args": {
+                "name": "gdk-debug"
+            }
+        },
+        {
+            "name": "--gdk-no-debug",
+            "description": "GDK debugging flags to unset",
+            "args": {
+                "name": "gdk-no-debug"
+            }
+        },
+        {
+            "name": "--gtk-debug",
+            "description": "GTK+ debugging flags to set",
+            "args": {
+                "name": "gtk-debug"
+            }
+        },
+        {
+            "name": "--gtk-module",
+            "description": "Load additional GTK+ modules",
+            "args": {
+                "name": "gtk-module"
+            }
+        },
+        {
+            "name": "--gtk-no-debug",
+            "description": "GTK+ debugging flags to unset",
+            "args": {
+                "name": "gtk-no-debug"
+            }
+        },
+        {
+            "name": [
+                "-?",
+                "--help"
+            ],
+            "description": "Show help options"
+        },
+        {
+            "name": "--help-all",
+            "description": "Show all help options"
+        },
+        {
+            "name": "--help-gapplication",
+            "description": "Show GApplication options"
+        },
+        {
+            "name": "--help-gtk",
+            "description": "Show GTK+ Options"
+        },
+        {
+            "name": "--name",
+            "description": "Program name as used by the window manager",
+            "args": {
+                "name": "name"
+            }
+        },
+        {
+            "name": "--no-convert-text-baseline-spacing",
+            "description": "Do not fix pre-0.92 document's text baseline spacing on opening"
+        },
+        {
+            "name": [
+                "-n",
+                "--pages"
+            ],
+            "description": "Page numbers to import from multi-page document, i.e. PDF",
+            "args": {
+                "name": "pages"
+            }
+        },
+        {
+            "name": "--pdf-font-strategy",
+            "description": "How fonts are parsed in the internal PDF importer",
+            "args": {
+                "name": "pdf-font-strategy"
+            }
+        },
+        {
+            "name": "--pdf-poppler",
+            "description": "Use poppler when importing via commandline"
+        },
+        {
+            "name": [
+                "-p",
+                "--pipe"
+            ],
+            "description": "Read input file from standard input (stdin)"
+        },
+        {
+            "name": [
+                "-S",
+                "--query-all"
+            ],
+            "description": "Print bounding boxes of all objects"
+        },
+        {
+            "name": [
+                "-H",
+                "--query-height"
+            ],
+            "description": "Height of drawing or object (if specified by --query-id)"
+        },
+        {
+            "name": [
+                "-I",
+                "--query-id"
+            ],
+            "description": "ID(s) of object(s) to be queried",
+            "args": {
+                "name": "query-id"
+            }
+        },
+        {
+            "name": [
+                "-W",
+                "--query-width"
+            ],
+            "description": "Width of drawing or object (if specified by --query-id)"
+        },
+        {
+            "name": [
+                "-X",
+                "--query-x"
+            ],
+            "description": "X coordinate of drawing or object (if specified by --query-id)"
+        },
+        {
+            "name": [
+                "-Y",
+                "--query-y"
+            ],
+            "description": "Y coordinate of drawing or object (if specified by --query-id)"
+        },
+        {
+            "name": "--select",
+            "description": "Select objects: comma-separated list of IDs",
+            "args": {
+                "name": "select"
+            }
+        },
+        {
+            "name": "--shell",
+            "description": "Start Inkscape in interactive shell mode"
+        },
+        {
+            "name": "--system-data-directory",
+            "description": "Print system data directory"
+        },
+        {
+            "name": "--user-data-directory",
+            "description": "Print user data directory"
+        },
+        {
+            "name": "--vacuum-defs",
+            "description": "Remove unused definitions from the <defs> section(s) of document"
+        },
+        {
+            "name": "--verb",
+            "description": "List of verbs to execute",
+            "args": {
+                "name": "verb"
+            }
+        },
+        {
+            "name": "--verb-list",
+            "description": "List all available verbs"
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "Print Inkscape version"
+        },
+        {
+            "name": [
+                "-g",
+                "--with-gui"
+            ],
+            "description": "With graphical user interface (required by some actions/verbs)"
+        }
+    ]
+}

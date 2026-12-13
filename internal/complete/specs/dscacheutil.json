@@ -1,0 +1,57 @@
+{
+    "name": "dscacheutil",
+    "description": "directory service cache utility",
+    "options": [
+        {
+            "name": "-a",
+            "description": "Add key value to query",
+            "args": {
+                "name": "a"
+            }
+        },
+        {
+            "name": "--buckets",
+            "description": "Dump cache buckets with -cachedump"
+        },
+        {
+            "name": "--cachedump",
+            "description": "Dump the cache contents"
+        },
+        {
+            "name": "--configuration",
+            "description": "Show the current configuration"
+        },
+        {
+            "name": [
+                "-e",
+                "--entries"
+            ],
+            "description": "Limit cache dump to entries of category",
+            "args": {
+                "name": "entries"
+            }
+        },
+        {
+            "name": "--flushcache",
+            "description": "Flush the directory service cache"
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Display usage information"
+        },
+        {
+            "name": "-q",
+            "description": "Query the cache for category",
+            "args": {
+                "name": "q"
+            }
+        },
+        {
+            "name": "--statistics",
+            "description": "Show cache statistics"
+        }
+    ]
+}

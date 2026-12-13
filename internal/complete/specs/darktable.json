@@ -1,0 +1,141 @@
+{
+    "name": "darktable",
+    "description": "a digital photography workflow application",
+    "options": [
+        {
+            "name": "--cachedir",
+            "description": "user cache directory",
+            "args": {
+                "name": "cachedir",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "--conf",
+            "description": "override config values",
+            "args": {
+                "name": "conf"
+            }
+        },
+        {
+            "name": "--configdir",
+            "description": "user config directory",
+            "args": {
+                "name": "configdir",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "-d",
+            "description": "enable debug output",
+            "args": {
+                "name": "d"
+            }
+        },
+        {
+            "name": "--d-signal",
+            "description": "specify the signal to debug",
+            "args": {
+                "name": "d-signal"
+            }
+        },
+        {
+            "name": "--d-signal-act",
+            "description": "specify the signal action to debug",
+            "args": {
+                "name": "d-signal-act"
+            }
+        },
+        {
+            "name": "--datadir",
+            "description": "data directory",
+            "args": {
+                "name": "datadir",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "--disable-opencl",
+            "description": "prevent OpenCL initialization"
+        },
+        {
+            "name": "--dump-diff-pipe",
+            "description": "dump diff pipe for modules",
+            "args": {
+                "name": "dump-diff-pipe"
+            }
+        },
+        {
+            "name": "--dumpdir",
+            "description": "dump directory",
+            "args": {
+                "name": "dumpdir",
+                "template": "folders"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ]
+        },
+        {
+            "name": "--library",
+            "description": "library file",
+            "args": {
+                "name": "library",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--localedir",
+            "description": "locale directory",
+            "args": {
+                "name": "localedir",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "--luacmd",
+            "description": "lua command",
+            "args": {
+                "name": "luacmd"
+            }
+        },
+        {
+            "name": "--moduledir",
+            "description": "module directory",
+            "args": {
+                "name": "moduledir",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "--noiseprofiles",
+            "description": "noiseprofiles json file",
+            "args": {
+                "name": "noiseprofiles",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-t",
+            "description": "num openmp threads",
+            "args": {
+                "name": "t"
+            }
+        },
+        {
+            "name": "--tmpdir",
+            "description": "tmp directory",
+            "args": {
+                "name": "tmpdir",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "--version",
+            "description": "print version number"
+        }
+    ]
+}

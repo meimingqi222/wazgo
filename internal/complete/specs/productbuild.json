@@ -1,0 +1,65 @@
+{
+    "name": "productbuild",
+    "description": "build a product archive for the macOS Installer",
+    "options": [
+        {
+            "name": "--component",
+            "description": "Component path",
+            "args": {
+                "name": "component",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--content",
+            "description": "Content path",
+            "args": {
+                "name": "content",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--distribution",
+            "description": "Distribution path",
+            "args": {
+                "name": "distribution",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--package",
+            "description": "Package path",
+            "args": {
+                "name": "package",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--package-path",
+            "description": "Package search path",
+            "args": {
+                "name": "package-path",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--product",
+            "description": "Requirements plist",
+            "args": {
+                "name": "product"
+            }
+        },
+        {
+            "name": "--root",
+            "description": "Root path",
+            "args": {
+                "name": "root",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--synthesize",
+            "description": "Synthesize distribution"
+        }
+    ]
+}

@@ -1,0 +1,33 @@
+{
+    "name": "doas",
+    "description": "execute a command as another user",
+    "options": [
+        {
+            "name": "-C",
+            "description": "Parse and check configuration file, do not execute command",
+            "args": {
+                "name": "C",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-L",
+            "description": "Clear any persisted authentications and exit"
+        },
+        {
+            "name": "-n",
+            "description": "Non interactive mode, fail if password entry is needed"
+        },
+        {
+            "name": "-s",
+            "description": "Execute shell from $SHELL or /etc/passwd"
+        },
+        {
+            "name": "-u",
+            "description": "Execute command as specified user",
+            "args": {
+                "name": "u"
+            }
+        }
+    ]
+}

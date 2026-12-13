@@ -1,0 +1,33 @@
+{
+    "name": "dot_clean",
+    "description": "merge ._* files with corresponding native files",
+    "options": [
+        {
+            "name": "-f",
+            "description": "Flat merge"
+        },
+        {
+            "name": "--keep",
+            "description": "Keep policy: mostrecent, dotbar, native",
+            "args": {
+                "name": "keep"
+            }
+        },
+        {
+            "name": "-m",
+            "description": "Always delete dot underbar files"
+        },
+        {
+            "name": "-n",
+            "description": "Delete dot underbar file if there is no matching native file"
+        },
+        {
+            "name": "-s",
+            "description": "Follow symbolic links"
+        },
+        {
+            "name": "-v",
+            "description": "Print verbose output"
+        }
+    ]
+}

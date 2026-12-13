@@ -1,0 +1,53 @@
+{
+    "name": "clamd",
+    "description": "an anti-virus daemon",
+    "options": [
+        {
+            "name": [
+                "-c",
+                "--config-file"
+            ],
+            "description": "Read configuration from FILE",
+            "args": {
+                "name": "config-file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--debug",
+            "description": "Enable debug mode"
+        },
+        {
+            "name": [
+                "-F",
+                "--foreground"
+            ],
+            "description": "Run in foreground; do not daemonize"
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Show this help"
+        },
+        {
+            "name": [
+                "-l",
+                "--log"
+            ],
+            "description": "Log into FILE",
+            "args": {
+                "name": "log",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "Show version number"
+        }
+    ]
+}

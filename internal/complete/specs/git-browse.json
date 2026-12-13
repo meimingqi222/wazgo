@@ -1,0 +1,10 @@
+{
+    "name": "git-browse",
+    "description": "Opens  the  current  git repository website in your default web browser",
+    "options": [
+        {
+            "name": "--help",
+            "description": "show help"
+        }
+    ]
+}

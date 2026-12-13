@@ -1,0 +1,354 @@
+{
+    "name": "dlv",
+    "description": "Delve is a debugger for the Go programming language.",
+    "subcommands": [
+        {
+            "name": "attach",
+            "description": "Attach to running process and begin debugging.",
+            "options": [
+                {
+                    "name": "--continue",
+                    "description": "Continue the debugged process on start."
+                }
+            ]
+        },
+        {
+            "name": "backend",
+            "description": "Help about the --backend flag."
+        },
+        {
+            "name": "completion",
+            "description": "Generate the autocompletion script for the specified shell",
+            "subcommands": [
+                {
+                    "name": "bash",
+                    "description": "Generate the autocompletion script for bash",
+                    "options": [
+                        {
+                            "name": "--no-descriptions",
+                            "description": "disable completion descriptions"
+                        }
+                    ]
+                },
+                {
+                    "name": "fish",
+                    "description": "Generate the autocompletion script for fish",
+                    "options": [
+                        {
+                            "name": "--no-descriptions",
+                            "description": "disable completion descriptions"
+                        }
+                    ]
+                },
+                {
+                    "name": "powershell",
+                    "description": "Generate the autocompletion script for powershell",
+                    "options": [
+                        {
+                            "name": "--no-descriptions",
+                            "description": "disable completion descriptions"
+                        }
+                    ]
+                },
+                {
+                    "name": "zsh",
+                    "description": "Generate the autocompletion script for zsh",
+                    "options": [
+                        {
+                            "name": "--no-descriptions",
+                            "description": "disable completion descriptions"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "connect",
+            "description": "Connect to a headless debug server with a terminal client."
+        },
+        {
+            "name": "core",
+            "description": "Examine a core dump."
+        },
+        {
+            "name": "dap",
+            "description": "Starts a headless TCP server communicating via Debug Adaptor Protocol (DAP).",
+            "options": [
+                {
+                    "name": "--client-addr",
+                    "description": "host:port where the DAP client is waiting for the DAP server to dial in",
+                    "args": {
+                        "name": "client-addr"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "debug",
+            "description": "Compile and begin debugging main package in current directory, or the package specified.",
+            "options": [
+                {
+                    "name": "--continue",
+                    "description": "Continue the debugged process on start."
+                },
+                {
+                    "name": "--output",
+                    "description": "Output path for the binary.",
+                    "args": {
+                        "name": "output",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--tty",
+                    "description": "TTY to use for the target program",
+                    "args": {
+                        "name": "tty"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "exec",
+            "description": "Execute a precompiled binary, and begin a debug session.",
+            "options": [
+                {
+                    "name": "--continue",
+                    "description": "Continue the debugged process on start."
+                },
+                {
+                    "name": "--tty",
+                    "description": "TTY to use for the target program",
+                    "args": {
+                        "name": "tty"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "help",
+            "description": "Help about any command"
+        },
+        {
+            "name": "log",
+            "description": "Help about logging flags."
+        },
+        {
+            "name": "redirect",
+            "description": "Help about file redirection."
+        },
+        {
+            "name": "run",
+            "description": "Deprecated command. Use 'debug' instead."
+        },
+        {
+            "name": "test",
+            "description": "Compile test binary and begin debugging program.",
+            "options": [
+                {
+                    "name": "--output",
+                    "description": "Output path for the binary.",
+                    "args": {
+                        "name": "output",
+                        "template": "filepaths"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "trace",
+            "description": "Compile and begin tracing program.",
+            "options": [
+                {
+                    "name": "--ebpf",
+                    "description": "Trace using eBPF (experimental)."
+                },
+                {
+                    "name": [
+                        "-e",
+                        "--exec"
+                    ],
+                    "description": "Binary file to exec and trace.",
+                    "args": {
+                        "name": "exec",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--output",
+                    "description": "Output path for the binary.",
+                    "args": {
+                        "name": "output",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--pid"
+                    ],
+                    "description": "Pid to attach to.",
+                    "args": {
+                        "name": "pid"
+                    }
+                },
+                {
+                    "name": [
+                        "-s",
+                        "--stack"
+                    ],
+                    "description": "Show stack trace with given depth. (Ignored with -ebpf)",
+                    "args": {
+                        "name": "stack"
+                    }
+                },
+                {
+                    "name": [
+                        "-t",
+                        "--test"
+                    ],
+                    "description": "Trace a test binary."
+                }
+            ]
+        },
+        {
+            "name": "version",
+            "description": "Prints version.",
+            "options": [
+                {
+                    "name": [
+                        "-v",
+                        "--verbose"
+                    ],
+                    "description": "print verbose version info"
+                }
+            ]
+        }
+    ],
+    "options": [
+        {
+            "name": "--accept-multiclient",
+            "description": "Allows a headless server to accept multiple client connections via JSON-RPC or DAP.",
+            "isPersistent": true
+        },
+        {
+            "name": "--allow-non-terminal-interactive",
+            "description": "Allows interactive sessions of Delve that don't have a terminal as stdin, stdout and stderr",
+            "isPersistent": true
+        },
+        {
+            "name": "--api-version",
+            "description": "Selects JSON-RPC API version when headless. New clients should use v2. Can be reset via RPCServer.SetApiVersion. See Documentation/api/json-rpc/README.md.",
+            "args": {
+                "name": "api-version"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "--backend",
+            "description": "Backend selection (see 'dlv help backend').",
+            "args": {
+                "name": "backend"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "--build-flags",
+            "description": "Build flags, to be passed to the compiler. For example: --build-flags=\"-tags=integration -mod=vendor -cover -v\"",
+            "args": {
+                "name": "build-flags"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "--check-go-version",
+            "description": "Exits if the version of Go in use is not compatible (too old or too new) with the version of Delve.",
+            "isPersistent": true
+        },
+        {
+            "name": "--disable-aslr",
+            "description": "Disables address space randomization",
+            "isPersistent": true
+        },
+        {
+            "name": "--headless",
+            "description": "Run debug server only, in headless mode. Server will accept both JSON-RPC or DAP client connections.",
+            "isPersistent": true
+        },
+        {
+            "name": "--init",
+            "description": "Init file, executed by the terminal client.",
+            "args": {
+                "name": "init",
+                "template": "filepaths"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": [
+                "-l",
+                "--listen"
+            ],
+            "description": "Debugging server listen address.",
+            "args": {
+                "name": "listen"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "--log",
+            "description": "Enable debugging server logging.",
+            "isPersistent": true
+        },
+        {
+            "name": "--log-dest",
+            "description": "Writes logs to the specified file or file descriptor (see 'dlv help log').",
+            "args": {
+                "name": "log-dest",
+                "template": "filepaths"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "--log-output",
+            "description": "Comma separated list of components that should produce debug output (see 'dlv help log')",
+            "args": {
+                "name": "log-output"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "--only-same-user",
+            "description": "Only connections from the same user that started this instance of Delve are allowed to connect.",
+            "isPersistent": true
+        },
+        {
+            "name": [
+                "-r",
+                "--redirect"
+            ],
+            "description": "Specifies redirect rules for target process (see 'dlv help redirect')",
+            "args": {
+                "name": "redirect"
+            },
+            "isPersistent": true,
+            "isRepeatable": true
+        },
+        {
+            "name": "--wd",
+            "description": "Working directory for running the program.",
+            "args": {
+                "name": "wd",
+                "template": "folders"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "help for dlv"
+        }
+    ]
+}

@@ -1,0 +1,149 @@
+{
+    "name": "dive",
+    "description": "Docker Image Visualizer & Explorer",
+    "subcommands": [
+        {
+            "name": "build",
+            "description": "Builds and analyzes a docker image from a Dockerfile (this is a thin wrapper for the `docker build` command)."
+        },
+        {
+            "name": "completion",
+            "description": "Generate the autocompletion script for the specified shell",
+            "subcommands": [
+                {
+                    "name": "bash",
+                    "description": "Generate the autocompletion script for bash",
+                    "options": [
+                        {
+                            "name": "--no-descriptions",
+                            "description": "disable completion descriptions"
+                        }
+                    ]
+                },
+                {
+                    "name": "fish",
+                    "description": "Generate the autocompletion script for fish",
+                    "options": [
+                        {
+                            "name": "--no-descriptions",
+                            "description": "disable completion descriptions"
+                        }
+                    ]
+                },
+                {
+                    "name": "powershell",
+                    "description": "Generate the autocompletion script for powershell",
+                    "options": [
+                        {
+                            "name": "--no-descriptions",
+                            "description": "disable completion descriptions"
+                        }
+                    ]
+                },
+                {
+                    "name": "zsh",
+                    "description": "Generate the autocompletion script for zsh",
+                    "options": [
+                        {
+                            "name": "--no-descriptions",
+                            "description": "disable completion descriptions"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "help",
+            "description": "Help about any command"
+        },
+        {
+            "name": "version",
+            "description": "print the version number and exit (also --version)"
+        }
+    ],
+    "options": [
+        {
+            "name": "--config",
+            "description": "config file (default is $HOME/.dive.yaml, ~/.config/dive/*.yaml, or $XDG_CONFIG_HOME/dive.yaml)",
+            "args": {
+                "name": "config",
+                "template": "filepaths"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": [
+                "-i",
+                "--ignore-errors"
+            ],
+            "description": "ignore image parsing errors and run the analysis anyway",
+            "isPersistent": true
+        },
+        {
+            "name": "--source",
+            "description": "The container engine to fetch the image from. Allowed values: docker, podman, docker-archive",
+            "args": {
+                "name": "source"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": [
+                "-v",
+                "--version"
+            ],
+            "description": "display version number",
+            "isPersistent": true
+        },
+        {
+            "name": "--ci",
+            "description": "Skip the interactive TUI and validate against CI rules (same as env var CI=true)"
+        },
+        {
+            "name": "--ci-config",
+            "description": "If CI=true in the environment, use the given yaml to drive validation rules.",
+            "args": {
+                "name": "ci-config"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "help for dive"
+        },
+        {
+            "name": "--highestUserWastedPercent",
+            "description": "(only valid with --ci given) highest allowable percentage of bytes wasted (as a ratio between 0-1), otherwise CI validation will fail.",
+            "args": {
+                "name": "highestUserWastedPercent"
+            }
+        },
+        {
+            "name": "--highestWastedBytes",
+            "description": "(only valid with --ci given) highest allowable bytes wasted, otherwise CI validation will fail.",
+            "args": {
+                "name": "highestWastedBytes"
+            }
+        },
+        {
+            "name": [
+                "-j",
+                "--json"
+            ],
+            "description": "Skip the interactive TUI and write the layer analysis statistics to a given file.",
+            "args": {
+                "name": "json",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--lowestEfficiency",
+            "description": "(only valid with --ci given) lowest allowable image efficiency (as a ratio between 0-1), otherwise CI validation will fail.",
+            "args": {
+                "name": "lowestEfficiency"
+            }
+        }
+    ]
+}

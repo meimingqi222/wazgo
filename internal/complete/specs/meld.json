@@ -1,0 +1,76 @@
+{
+    "name": "meld",
+    "description": "Meld is a file and directory comparison tool",
+    "options": [
+        {
+            "name": [
+                "-a",
+                "--auto-compare"
+            ],
+            "description": "Automatically compare all differing files on startup"
+        },
+        {
+            "name": "--auto-merge",
+            "description": "Automatically merge files"
+        },
+        {
+            "name": "--comparison-file",
+            "description": "Load a saved comparison from a Meld comparison file",
+            "args": {
+                "name": "comparison-file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--diff",
+            "description": "Create a diff tab for the supplied files or folders"
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "show this help message and exit"
+        },
+        {
+            "name": [
+                "-l",
+                "--label"
+            ],
+            "description": "Set label to use instead of file name",
+            "args": {
+                "name": "label",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-n",
+                "--newtab"
+            ],
+            "description": "Open a new tab in an already running instance"
+        },
+        {
+            "name": [
+                "-o",
+                "--output"
+            ],
+            "description": "Set the target file for saving a merge result",
+            "args": {
+                "name": "output",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-u",
+                "--unified"
+            ],
+            "description": "Ignored for compatibility"
+        },
+        {
+            "name": "--version",
+            "description": "show program's version number and exit"
+        }
+    ]
+}

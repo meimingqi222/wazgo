@@ -1,0 +1,77 @@
+{
+    "name": "qlmanage",
+    "description": "Quick Look Server debug and management tool",
+    "options": [
+        {
+            "name": "--c",
+            "description": "Specify content type UTI",
+            "args": {
+                "name": "c"
+            }
+        },
+        {
+            "name": "--f",
+            "description": "Specify scale factor",
+            "args": {
+                "name": "f"
+            }
+        },
+        {
+            "name": "--g",
+            "description": "Specify generator",
+            "args": {
+                "name": "g"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Display extensive help"
+        },
+        {
+            "name": "--i",
+            "description": "Use icon mode"
+        },
+        {
+            "name": [
+                "-m",
+                "--info"
+            ],
+            "description": "Get information on Quick Look server"
+        },
+        {
+            "name": [
+                "-p",
+                "--preview"
+            ],
+            "description": "Display generated previews for the specified files"
+        },
+        {
+            "name": [
+                "-r",
+                "--reset"
+            ],
+            "description": "Reset Quick Look Server and all generator caches"
+        },
+        {
+            "name": "--s",
+            "description": "Specify thumbnail size",
+            "args": {
+                "name": "s"
+            }
+        },
+        {
+            "name": [
+                "-t",
+                "--thumbnail"
+            ],
+            "description": "Display generated thumbnails for the specified files"
+        },
+        {
+            "name": "--x",
+            "description": "Use XML output"
+        }
+    ]
+}

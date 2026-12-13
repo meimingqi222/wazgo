@@ -1,0 +1,174 @@
+{
+    "name": "dngconverter",
+    "description": "Adobe DNG Converter",
+    "options": [
+        {
+            "name": "-c",
+            "description": "output lossless compressed DNG files"
+        },
+        {
+            "name": "-count",
+            "description": "limit pixel count to <num> pixels/image",
+            "args": {
+                "name": "count"
+            }
+        },
+        {
+            "name": "-cr11.2",
+            "description": "set Camera Raw compatibility to 11.2 and later"
+        },
+        {
+            "name": "-cr12.4",
+            "description": "set Camera Raw compatibility to 12.4 and later"
+        },
+        {
+            "name": "-cr13.2",
+            "description": "set Camera Raw compatibility to 13.2 and later"
+        },
+        {
+            "name": "-cr14.0",
+            "description": "set Camera Raw compatibility to 14.0 and later"
+        },
+        {
+            "name": "-cr15.3",
+            "description": "set Camera Raw compatibility to 15.3 and later"
+        },
+        {
+            "name": "-cr2.4",
+            "description": "set Camera Raw compatibility to 2.4 and later"
+        },
+        {
+            "name": "-cr4.1",
+            "description": "set Camera Raw compatibility to 4.1 and later"
+        },
+        {
+            "name": "-cr4.6",
+            "description": "set Camera Raw compatibility to 4.6 and later"
+        },
+        {
+            "name": "-cr5.4",
+            "description": "set Camera Raw compatibility to 5.4 and later"
+        },
+        {
+            "name": "-cr6.6",
+            "description": "set Camera Raw compatibility to 6.6 and later"
+        },
+        {
+            "name": "-cr7.1",
+            "description": "set Camera Raw compatibility to 7.1 and later"
+        },
+        {
+            "name": "-d",
+            "description": "output converted files to the specified directory",
+            "args": {
+                "name": "d",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "-dng1.1",
+            "description": "set DNG backward version to 1.1"
+        },
+        {
+            "name": "-dng1.3",
+            "description": "set DNG backward version to 1.3"
+        },
+        {
+            "name": "-dng1.4",
+            "description": "set DNG backward version to 1.4"
+        },
+        {
+            "name": "-dng1.5",
+            "description": "set DNG backward version to 1.5"
+        },
+        {
+            "name": "-dng1.6",
+            "description": "set DNG backward version to 1.6"
+        },
+        {
+            "name": "-dng1.7",
+            "description": "set DNG backward version to 1.7"
+        },
+        {
+            "name": "-dng1.7.1",
+            "description": "set DNG backward version to 1.7.1"
+        },
+        {
+            "name": "-e",
+            "description": "embed original raw file inside DNG files"
+        },
+        {
+            "name": "-fl",
+            "description": "embed fast load data inside DNG files"
+        },
+        {
+            "name": "-jxl",
+            "description": "use JPEG XL compression, if supported by image type"
+        },
+        {
+            "name": "-jxl_distance",
+            "description": "set JPEG XL distance metric",
+            "args": {
+                "name": "jxl_distance"
+            }
+        },
+        {
+            "name": "-jxl_effort",
+            "description": "set JPEG XL effort level",
+            "args": {
+                "name": "jxl_effort"
+            }
+        },
+        {
+            "name": "-l",
+            "description": "output linear DNG files"
+        },
+        {
+            "name": "-losslessJXL",
+            "description": "uses Lossless JPEG XL compression"
+        },
+        {
+            "name": "-lossy",
+            "description": "use lossy compression"
+        },
+        {
+            "name": "-lossyMosaicJXL",
+            "description": "uses Lossy JPEG XL compression with Bayer images"
+        },
+        {
+            "name": "-mp",
+            "description": "process multiple raw files in parallel"
+        },
+        {
+            "name": "-o",
+            "description": "specify the name of the output DNG file",
+            "args": {
+                "name": "o",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-p0",
+            "description": "set JPEG preview size to none"
+        },
+        {
+            "name": "-p1",
+            "description": "set JPEG preview size to medium size (default)"
+        },
+        {
+            "name": "-p2",
+            "description": "set JPEG preview size to full size"
+        },
+        {
+            "name": "-side",
+            "description": "limit size to <num> pixels/side",
+            "args": {
+                "name": "side"
+            }
+        },
+        {
+            "name": "-u",
+            "description": "output uncompressed DNG files"
+        }
+    ]
+}

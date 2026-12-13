@@ -1,0 +1,510 @@
+{
+    "name": "clamscan",
+    "description": "scan files and directories for viruses",
+    "options": [
+        {
+            "name": "--alert-broken",
+            "description": "Alert on broken executable files (PE & ELF)"
+        },
+        {
+            "name": "--alert-broken-media",
+            "description": "Alert on broken graphics files (JPEG, TIFF, PNG, GIF)"
+        },
+        {
+            "name": "--alert-encrypted",
+            "description": "Alert on encrypted archives and documents"
+        },
+        {
+            "name": "--alert-encrypted-archive",
+            "description": "Alert on encrypted archives"
+        },
+        {
+            "name": "--alert-encrypted-doc",
+            "description": "Alert on encrypted documents"
+        },
+        {
+            "name": "--alert-exceeds-max",
+            "description": "Alert on files that exceed max file size, max scan size, or max recursion limit"
+        },
+        {
+            "name": "--alert-macros",
+            "description": "Alert on OLE2 files containing VBA macros"
+        },
+        {
+            "name": "--alert-partition-intersection",
+            "description": "Alert on raw DMG image files containing partition intersections"
+        },
+        {
+            "name": "--alert-phishing-cloak",
+            "description": "Alert on emails containing cloaked URLs"
+        },
+        {
+            "name": "--alert-phishing-ssl",
+            "description": "Alert on emails containing SSL mismatches in URLs"
+        },
+        {
+            "name": [
+                "-z",
+                "--allmatch"
+            ],
+            "description": "Continue scanning within file after finding a match"
+        },
+        {
+            "name": [
+                "-a",
+                "--archive-verbose"
+            ],
+            "description": "Show filenames inside scanned archives"
+        },
+        {
+            "name": "--bell",
+            "description": "Sound bell on virus detection"
+        },
+        {
+            "name": "--bytecode",
+            "description": "Load bytecode from the database"
+        },
+        {
+            "name": "--bytecode-timeout",
+            "description": "Set bytecode timeout (in milliseconds)",
+            "args": {
+                "name": "bytecode-timeout"
+            }
+        },
+        {
+            "name": "--bytecode-unsigned",
+            "description": "Load unsigned bytecode"
+        },
+        {
+            "name": "--copy",
+            "description": "Copy infected files into DIRECTORY",
+            "args": {
+                "name": "copy",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "--cross-fs",
+            "description": "Scan files and directories on other filesystems"
+        },
+        {
+            "name": [
+                "-d",
+                "--database"
+            ],
+            "description": "Load virus database from FILE or load all supported db files from DIR",
+            "args": {
+                "name": "database",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "--debug",
+            "description": "Enable libclamav's debug messages"
+        },
+        {
+            "name": "--detect-pua",
+            "description": "Detect Possibly Unwanted Applications"
+        },
+        {
+            "name": "--detect-structured",
+            "description": "Detect structured data (SSN, Credit Card)"
+        },
+        {
+            "name": "--disable-cache",
+            "description": "Disable caching and cache checks for hash sums of scanned files."
+        },
+        {
+            "name": "--dumpcerts",
+            "description": "Dump authenticode certificate chain in PE files"
+        },
+        {
+            "name": "--exclude",
+            "description": "Don't scan file names matching REGEX",
+            "args": {
+                "name": "exclude",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--exclude-dir",
+            "description": "Don't scan directories matching REGEX",
+            "args": {
+                "name": "exclude-dir",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "--exclude-pua",
+            "description": "Skip PUA sigs of category CAT",
+            "args": {
+                "name": "exclude-pua"
+            }
+        },
+        {
+            "name": [
+                "-f",
+                "--file-list"
+            ],
+            "description": "Scan files from FILE",
+            "args": {
+                "name": "file-list",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--follow-dir-symlinks",
+            "description": "Follow directory symlinks (0 = never, 1 = direct, 2 = always)"
+        },
+        {
+            "name": "--follow-file-symlinks",
+            "description": "Follow file symlinks (0 = never, 1 = direct, 2 = always)"
+        },
+        {
+            "name": "--gen-json",
+            "description": "Generate JSON metadata for the scanned file(s). For testing & development use ONLY."
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Show this help"
+        },
+        {
+            "name": "--heuristic-alerts",
+            "description": "Heuristic alerts"
+        },
+        {
+            "name": "--heuristic-scan-precedence",
+            "description": "Stop scanning as soon as a heuristic match is found"
+        },
+        {
+            "name": "--include",
+            "description": "Only scan file names matching REGEX",
+            "args": {
+                "name": "include",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--include-dir",
+            "description": "Only scan directories matching REGEX",
+            "args": {
+                "name": "include-dir",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "--include-pua",
+            "description": "Load PUA sigs of category CAT",
+            "args": {
+                "name": "include-pua"
+            }
+        },
+        {
+            "name": [
+                "-i",
+                "--infected"
+            ],
+            "description": "Only print infected files"
+        },
+        {
+            "name": "--leave-temps",
+            "description": "Do not remove temporary files"
+        },
+        {
+            "name": [
+                "-l",
+                "--log"
+            ],
+            "description": "Save scan report to FILE",
+            "args": {
+                "name": "log",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--max-dir-recursion",
+            "description": "Maximum directory recursion level",
+            "args": {
+                "name": "max-dir-recursion",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "--max-embeddedpe",
+            "description": "Maximum size file to check for embedded PE",
+            "args": {
+                "name": "max-embeddedpe",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--max-files",
+            "description": "The maximum number of files to scan for each container file (**)",
+            "args": {
+                "name": "max-files",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--max-filesize",
+            "description": "Files larger than this will be skipped and assumed clean",
+            "args": {
+                "name": "max-filesize",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--max-htmlnormalize",
+            "description": "Maximum size of HTML file to normalize",
+            "args": {
+                "name": "max-htmlnormalize",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--max-htmlnotags",
+            "description": "Maximum size of normalized HTML file to scan",
+            "args": {
+                "name": "max-htmlnotags",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--max-iconspe",
+            "description": "Maximum number of icons in PE file to be scanned",
+            "args": {
+                "name": "max-iconspe",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--max-partitions",
+            "description": "Maximum number of partitions in disk image to be scanned",
+            "args": {
+                "name": "max-partitions"
+            }
+        },
+        {
+            "name": "--max-rechwp3",
+            "description": "Maximum recursive calls to HWP3 parsing function",
+            "args": {
+                "name": "max-rechwp3"
+            }
+        },
+        {
+            "name": "--max-recursion",
+            "description": "Maximum archive recursion level for container file (**)",
+            "args": {
+                "name": "max-recursion",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--max-scansize",
+            "description": "The maximum amount of data to scan for each container file (**)",
+            "args": {
+                "name": "max-scansize",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--max-scantime",
+            "description": "Scan time longer than this will be skipped and assumed clean (milliseconds)",
+            "args": {
+                "name": "max-scantime"
+            }
+        },
+        {
+            "name": "--max-scriptnormalize",
+            "description": "Maximum size of script file to normalize",
+            "args": {
+                "name": "max-scriptnormalize",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--max-ziptypercg",
+            "description": "Maximum size zip to type reanalyze",
+            "args": {
+                "name": "max-ziptypercg"
+            }
+        },
+        {
+            "name": "--move",
+            "description": "Move infected files into DIRECTORY",
+            "args": {
+                "name": "move",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "--no-summary",
+            "description": "Disable summary at end of scanning"
+        },
+        {
+            "name": "--nocerts",
+            "description": "Disable authenticode certificate chain verification in PE files"
+        },
+        {
+            "name": "--normalize",
+            "description": "Normalize html, script, and text files. Use normalize=no for yara compatibility"
+        },
+        {
+            "name": "--official-db-only",
+            "description": "Only load official signatures"
+        },
+        {
+            "name": "--pcre-match-limit",
+            "description": "Maximum calls to the PCRE match function.",
+            "args": {
+                "name": "pcre-match-limit"
+            }
+        },
+        {
+            "name": "--pcre-max-filesize",
+            "description": "Maximum size file to perform PCRE subsig matching.",
+            "args": {
+                "name": "pcre-max-filesize",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--pcre-recmatch-limit",
+            "description": "Maximum recursive calls to the PCRE match function.",
+            "args": {
+                "name": "pcre-recmatch-limit"
+            }
+        },
+        {
+            "name": "--phishing-scan-urls",
+            "description": "Enable URL signature-based phishing detection"
+        },
+        {
+            "name": "--phishing-sigs",
+            "description": "Enable email signature-based phishing detection"
+        },
+        {
+            "name": "--quiet",
+            "description": "Only output error messages"
+        },
+        {
+            "name": [
+                "-r",
+                "--recursive"
+            ],
+            "description": "Scan subdirectories recursively"
+        },
+        {
+            "name": "--remove",
+            "description": "Remove infected files. Be careful!"
+        },
+        {
+            "name": "--scan-archive",
+            "description": "Scan archive files (supported by libclamav)"
+        },
+        {
+            "name": "--scan-elf",
+            "description": "Scan ELF files"
+        },
+        {
+            "name": "--scan-html",
+            "description": "Scan HTML files"
+        },
+        {
+            "name": "--scan-hwp3",
+            "description": "Scan HWP3 files"
+        },
+        {
+            "name": "--scan-mail",
+            "description": "Scan mail files"
+        },
+        {
+            "name": "--scan-ole2",
+            "description": "Scan OLE2 containers"
+        },
+        {
+            "name": "--scan-pdf",
+            "description": "Scan PDF files"
+        },
+        {
+            "name": "--scan-pe",
+            "description": "Scan PE files"
+        },
+        {
+            "name": "--scan-swf",
+            "description": "Scan SWF files"
+        },
+        {
+            "name": "--scan-xmldocs",
+            "description": "Scan xml-based document files"
+        },
+        {
+            "name": "--statistics",
+            "description": "Collect and print execution statistics"
+        },
+        {
+            "name": "--stdout",
+            "description": "Write to stdout instead of stderr. Does not affect 'debug' messages."
+        },
+        {
+            "name": "--structured-cc-count",
+            "description": "Min CC count to generate a detect",
+            "args": {
+                "name": "structured-cc-count"
+            }
+        },
+        {
+            "name": "--structured-cc-mode",
+            "description": "CC mode (0=credit debit and private label, 1=credit cards only",
+            "args": {
+                "name": "structured-cc-mode"
+            }
+        },
+        {
+            "name": "--structured-ssn-count",
+            "description": "Min SSN count to generate a detect",
+            "args": {
+                "name": "structured-ssn-count"
+            }
+        },
+        {
+            "name": "--structured-ssn-format",
+            "description": "SSN format (0=normal,1=stripped,2=both)",
+            "args": {
+                "name": "structured-ssn-format"
+            }
+        },
+        {
+            "name": [
+                "-o",
+                "--suppress-ok-results"
+            ],
+            "description": "Skip printing OK files"
+        },
+        {
+            "name": "--tempdir",
+            "description": "Create temporary files in DIRECTORY",
+            "args": {
+                "name": "tempdir",
+                "template": "folders"
+            }
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "Be verbose"
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "Print version number"
+        }
+    ]
+}

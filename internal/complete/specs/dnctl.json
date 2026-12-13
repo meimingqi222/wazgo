@@ -1,0 +1,33 @@
+{
+    "name": "dnctl",
+    "description": "traffic shaper control program",
+    "options": [
+        {
+            "name": "-a",
+            "description": "Display all entries"
+        },
+        {
+            "name": "-f",
+            "description": "Flush all queues and pipes"
+        },
+        {
+            "name": "-n",
+            "description": "Show numeric addresses only"
+        },
+        {
+            "name": "-p",
+            "description": "Preprocessor to use",
+            "args": {
+                "name": "p"
+            }
+        },
+        {
+            "name": "-q",
+            "description": "Quiet"
+        },
+        {
+            "name": "-s",
+            "description": "Show statistics"
+        }
+    ]
+}

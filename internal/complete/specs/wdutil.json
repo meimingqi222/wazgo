@@ -1,0 +1,60 @@
+{
+    "name": "wdutil",
+    "description": "Wireless Diagnostics command line utility",
+    "subcommands": [
+        {
+            "name": "clean",
+            "description": "clean Wi-Fi diagnostics data"
+        },
+        {
+            "name": "diagnose",
+            "description": "run diagnostic tests",
+            "options": [
+                {
+                    "name": [
+                        "-f",
+                        "--output"
+                    ],
+                    "description": "Output directory path",
+                    "args": {
+                        "name": "output",
+                        "template": "folders"
+                    }
+                },
+                {
+                    "name": [
+                        "-q",
+                        "--quiet"
+                    ],
+                    "description": "Suppress legal prompt and Finder window"
+                }
+            ]
+        },
+        {
+            "name": "dump",
+            "description": "dump Wi-Fi log buffer to file"
+        },
+        {
+            "name": "info",
+            "description": "display Wi-Fi information"
+        },
+        {
+            "name": "log",
+            "description": "enable or disable logging",
+            "options": [
+                {
+                    "name": "--system",
+                    "description": "Enable/disable system logging"
+                },
+                {
+                    "name": "--wifi",
+                    "description": "Enable/disable Wi-Fi logging"
+                }
+            ]
+        },
+        {
+            "name": "privateMAC",
+            "description": "set private MAC address mode (0/1)"
+        }
+    ]
+}

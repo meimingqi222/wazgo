@@ -1,0 +1,10 @@
+{
+    "name": "git-delete-branch",
+    "description": "Delete local and remote branch",
+    "options": [
+        {
+            "name": "--help",
+            "description": "show help"
+        }
+    ]
+}

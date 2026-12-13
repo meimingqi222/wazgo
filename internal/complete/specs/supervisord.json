@@ -1,0 +1,188 @@
+{
+    "name": "supervisord",
+    "description": "run a set of applications as daemons",
+    "options": [
+        {
+            "name": [
+                "-q",
+                "--childlogdir"
+            ],
+            "description": "the log directory for child process logs",
+            "args": {
+                "name": "childlogdir",
+                "template": "folders"
+            }
+        },
+        {
+            "name": [
+                "-c",
+                "--configuration"
+            ],
+            "description": "configuration file path ",
+            "args": {
+                "name": "configuration",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-d",
+                "--directory"
+            ],
+            "description": "directory to chdir to when daemonized",
+            "args": {
+                "name": "directory",
+                "template": "folders"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "print this usage message and exit"
+        },
+        {
+            "name": [
+                "-i",
+                "--identifier"
+            ],
+            "description": "identifier used for this instance of supervisord",
+            "args": {
+                "name": "identifier"
+            }
+        },
+        {
+            "name": [
+                "-l",
+                "--logfile"
+            ],
+            "description": "use FILENAME as logfile path",
+            "args": {
+                "name": "logfile",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-z",
+                "--logfile_backups"
+            ],
+            "description": "number of backups to keep when max bytes reached",
+            "args": {
+                "name": "logfile_backups"
+            }
+        },
+        {
+            "name": [
+                "-y",
+                "--logfile_maxbytes"
+            ],
+            "description": "use BYTES to limit the max size of logfile",
+            "args": {
+                "name": "logfile_maxbytes"
+            }
+        },
+        {
+            "name": [
+                "-e",
+                "--loglevel"
+            ],
+            "description": "use LEVEL as log level ",
+            "args": {
+                "name": "loglevel"
+            }
+        },
+        {
+            "name": [
+                "-a",
+                "--minfds"
+            ],
+            "description": "the minimum number of file descriptors for start success",
+            "args": {
+                "name": "minfds",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--minprocs",
+            "description": "the minimum number of processes available for start success",
+            "args": {
+                "name": "minprocs"
+            }
+        },
+        {
+            "name": [
+                "-k",
+                "--nocleanup"
+            ],
+            "description": "prevent the process from performing cleanup "
+        },
+        {
+            "name": [
+                "-n",
+                "--nodaemon"
+            ],
+            "description": "run in the foreground "
+        },
+        {
+            "name": [
+                "-j",
+                "--pidfile"
+            ],
+            "description": "write a pid file for the daemon process to FILENAME",
+            "args": {
+                "name": "pidfile",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--profile_options",
+            "description": "run supervisord under profiler and output results",
+            "args": {
+                "name": "profile_options"
+            }
+        },
+        {
+            "name": [
+                "-s",
+                "--silent"
+            ],
+            "description": "no logs to stdout "
+        },
+        {
+            "name": [
+                "-t",
+                "--strip_ansi"
+            ],
+            "description": "strip ansi escape codes from process output"
+        },
+        {
+            "name": [
+                "-m",
+                "--umask"
+            ],
+            "description": "use this umask for daemon subprocess ",
+            "args": {
+                "name": "umask"
+            }
+        },
+        {
+            "name": [
+                "-u",
+                "--user"
+            ],
+            "description": "run supervisord as this user ",
+            "args": {
+                "name": "user"
+            }
+        },
+        {
+            "name": [
+                "-v",
+                "--version"
+            ],
+            "description": "print supervisord version number and exit"
+        }
+    ]
+}

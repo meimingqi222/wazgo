@@ -1,0 +1,10 @@
+{
+    "name": "git-archive-file",
+    "description": "Export the current HEAD of the git repository to an archive",
+    "options": [
+        {
+            "name": "--help",
+            "description": "Display help message"
+        }
+    ]
+}

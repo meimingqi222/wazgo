@@ -1,0 +1,224 @@
+{
+    "name": "nix-build",
+    "description": "build a Nix expression",
+    "options": [
+        {
+            "name": "--arg",
+            "description": "Pass [name] [expr] to Nix functions.",
+            "args": {
+                "name": "arg"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--arg-from-file",
+            "description": "Pass the contents of file as the argument name to Nix functions",
+            "args": {
+                "name": "arg-from-file",
+                "template": "filepaths"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--arg-from-stdin",
+            "description": "Pass the contents of stdin as the argument name to Nix functions",
+            "args": {
+                "name": "arg-from-stdin"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--argstr",
+            "description": "Pass [name] [string] to Nix functions",
+            "args": {
+                "name": "argstr"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": [
+                "-A",
+                "--attr"
+            ],
+            "description": "Attribute to build",
+            "args": {
+                "name": "attr"
+            }
+        },
+        {
+            "name": "--check",
+            "description": "Rebuild an already built package and compare the result to the existing store paths"
+        },
+        {
+            "name": "--cores",
+            "description": "Maximum number of CPU cores to use inside a build",
+            "args": {
+                "name": "cores"
+            }
+        },
+        {
+            "name": "--debug",
+            "description": "Set the logging verbosity level to 'debug'"
+        },
+        {
+            "name": "--dry-run",
+            "description": "Show what store paths would be built or downloaded"
+        },
+        {
+            "name": "--eval-store",
+            "description": "The Nix store to use for evaluation",
+            "args": {
+                "name": "eval-store"
+            }
+        },
+        {
+            "name": [
+                "-E",
+                "--expr"
+            ],
+            "description": "Interpret command line arguments as Nix expressions"
+        },
+        {
+            "name": "--fallback",
+            "description": "Build from source if substitution fails"
+        },
+        {
+            "name": "--help",
+            "description": "Show usage information"
+        },
+        {
+            "name": "--impure",
+            "description": "Allow access to mutable paths and repositories"
+        },
+        {
+            "name": [
+                "-I",
+                "--include"
+            ],
+            "description": "Include paths",
+            "args": {
+                "name": "include"
+            }
+        },
+        {
+            "name": [
+                "-K",
+                "--keep-failed"
+            ],
+            "description": "Keep temporary directories of failed builds"
+        },
+        {
+            "name": [
+                "-k",
+                "--keep-going"
+            ],
+            "description": "Keep going after a build fails"
+        },
+        {
+            "name": "--log-format",
+            "description": "Set the format of log output",
+            "args": {
+                "name": "log-format"
+            }
+        },
+        {
+            "name": [
+                "-j",
+                "--max-jobs"
+            ],
+            "description": "Maximum number of parallel builds",
+            "args": {
+                "name": "max-jobs"
+            }
+        },
+        {
+            "name": "--max-silent-time",
+            "description": "Number of seconds of silence before a build is killed",
+            "args": {
+                "name": "max-silent-time"
+            }
+        },
+        {
+            "name": [
+                "-Q",
+                "--no-build-output"
+            ],
+            "description": "Do not show build output"
+        },
+        {
+            "name": "--no-gc-warning",
+            "description": "Disable warnings about not using --add-root"
+        },
+        {
+            "name": "--no-link",
+            "description": "Do not create a symlink to the output path"
+        },
+        {
+            "name": "--no-out-link",
+            "description": "Do not create a symlink to the output path"
+        },
+        {
+            "name": "--option",
+            "description": "Set the Nix configuration setting name to value",
+            "args": {
+                "name": "option"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": [
+                "-o",
+                "--out-link"
+            ],
+            "description": "Change the name of the symlink to the output path",
+            "args": {
+                "name": "out-link",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--override-flake",
+            "description": "Override the flake registries, redirecting original-ref to resolved-ref",
+            "args": {
+                "name": "override-flake"
+            }
+        },
+        {
+            "name": "--quiet",
+            "description": "Decrease the logging verbosity level"
+        },
+        {
+            "name": "--readonly-mode",
+            "description": "Do not write to the Nix store"
+        },
+        {
+            "name": "--repair",
+            "description": "During evaluation, rewrite missing or corrupted files in the Nix store"
+        },
+        {
+            "name": "--store",
+            "description": "The URL of the Nix store to use",
+            "args": {
+                "name": "store"
+            }
+        },
+        {
+            "name": "--timeout",
+            "description": "Number of seconds before a build is killed",
+            "args": {
+                "name": "timeout"
+            }
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "Increase the logging verbosity level"
+        },
+        {
+            "name": "--version",
+            "description": "Show version information"
+        }
+    ]
+}

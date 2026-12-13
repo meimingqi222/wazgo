@@ -1,0 +1,55 @@
+{
+    "name": "timeout",
+    "description": "run a command with a time limit",
+    "options": [
+        {
+            "name": [
+                "-f",
+                "--foreground"
+            ],
+            "description": "when not running timeout directly from a shell prompt, allow COMMAND to read from the TTY and get TTY signals"
+        },
+        {
+            "name": "--help",
+            "description": "display this help and exit"
+        },
+        {
+            "name": [
+                "-k",
+                "--kill-after"
+            ],
+            "description": "also send a KILL signal if COMMAND is still running this long after the initial signal was sent",
+            "args": {
+                "name": "kill-after"
+            }
+        },
+        {
+            "name": [
+                "-p",
+                "--preserve-status"
+            ],
+            "description": "exit with the same status as COMMAND, even when the command times out"
+        },
+        {
+            "name": [
+                "-s",
+                "--signal"
+            ],
+            "description": "specify the signal to be sent on timeout",
+            "args": {
+                "name": "signal"
+            }
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "diagnose to stderr any signal sent upon timeout"
+        },
+        {
+            "name": "--version",
+            "description": "output version information and exit"
+        }
+    ]
+}

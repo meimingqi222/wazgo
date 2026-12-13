@@ -1,0 +1,20 @@
+{
+    "name": "pwdx",
+    "description": "report current working directory of a process",
+    "options": [
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "display this help and exit"
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "output version information and exit"
+        }
+    ]
+}

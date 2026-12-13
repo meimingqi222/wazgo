@@ -1,0 +1,29 @@
+{
+    "name": "pdfattach",
+    "description": "Portable Document Format (PDF) document embedded file creator (version 3.03)",
+    "options": [
+        {
+            "name": "-?",
+            "description": "print usage information"
+        },
+        {
+            "name": "-h",
+            "description": "print usage information"
+        },
+        {
+            "name": [
+                "-help",
+                "--help"
+            ],
+            "description": "print usage information"
+        },
+        {
+            "name": "-replace",
+            "description": "replace embedded file with same name (if it exists)"
+        },
+        {
+            "name": "-v",
+            "description": "print copyright and version info"
+        }
+    ]
+}

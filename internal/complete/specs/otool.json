@@ -1,0 +1,61 @@
+{
+    "name": "otool",
+    "description": "Object file display tool",
+    "options": [
+        {
+            "name": "-D",
+            "description": "Display shared library id name"
+        },
+        {
+            "name": "-L",
+            "description": "Display shared libraries used"
+        },
+        {
+            "name": "-a",
+            "description": "Display archive header"
+        },
+        {
+            "name": "--arch",
+            "description": "Specify architecture type",
+            "args": {
+                "name": "arch"
+            }
+        },
+        {
+            "name": "-d",
+            "description": "Display contents of __DATA,__data section"
+        },
+        {
+            "name": "-f",
+            "description": "Display universal headers"
+        },
+        {
+            "name": "-h",
+            "description": "Display Mach-O header"
+        },
+        {
+            "name": "-l",
+            "description": "Display load commands"
+        },
+        {
+            "name": "-o",
+            "description": "Display contents of __OBJC segment"
+        },
+        {
+            "name": "-r",
+            "description": "Display relocation entries"
+        },
+        {
+            "name": "-t",
+            "description": "Display contents of (__TEXT,__text) section"
+        },
+        {
+            "name": "-v",
+            "description": "Verbose mode (disassemble with -t)"
+        },
+        {
+            "name": "--version",
+            "description": "Display the version"
+        }
+    ]
+}

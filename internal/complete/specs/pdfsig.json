@@ -1,0 +1,153 @@
+{
+    "name": "pdfsig",
+    "description": "Portable Document Format (PDF) digital signatures tool",
+    "options": [
+        {
+            "name": "-?",
+            "description": "print usage information"
+        },
+        {
+            "name": "-add-signature",
+            "description": "adds a new signature to the document"
+        },
+        {
+            "name": "-aia",
+            "description": "use Authority Information Access (AIA) extension for certificate fetching"
+        },
+        {
+            "name": "-assert-signer",
+            "description": "This option checks whether the signature covering the full document been made with the specified key. The key is either specified as a fingerprint or a file listing fingerprints. The fingerprint must be given or listed in compact format (no colons or spaces in between). If fpr_or_file specifies a file, empty lines are ignored as well as all lines starting with a hash sign. Only available for GnuPG backend.",
+            "args": {
+                "name": "assert-signer",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-backend",
+            "description": "use given backend for signing/verification",
+            "args": {
+                "name": "backend"
+            }
+        },
+        {
+            "name": "-digest",
+            "description": "name of the digest algorithm",
+            "args": {
+                "name": "digest"
+            }
+        },
+        {
+            "name": "-dump",
+            "description": "dump all signatures into current directory"
+        },
+        {
+            "name": "-enable-pgp",
+            "description": "Enable pgp signatures in the GnuPG backend. Only available for GnuPG backend"
+        },
+        {
+            "name": "-etsi",
+            "description": "create a signature of type ETSI.CAdES.detached instead of adbe.pkcs7.detached"
+        },
+        {
+            "name": "-h",
+            "description": "print usage information"
+        },
+        {
+            "name": [
+                "-help",
+                "--help"
+            ],
+            "description": "print usage information"
+        },
+        {
+            "name": "-kpw",
+            "description": "password for the signing key (might be missing if the key isn't password protected)",
+            "args": {
+                "name": "kpw"
+            }
+        },
+        {
+            "name": "-list-backends",
+            "description": "print cryptographic signature backends"
+        },
+        {
+            "name": "-list-nicks",
+            "description": "list available nicknames in the NSS database"
+        },
+        {
+            "name": "-new-signature-field-name",
+            "description": "field name used for the newly added signature. A random ID will be used if empty",
+            "args": {
+                "name": "new-signature-field-name"
+            }
+        },
+        {
+            "name": "-nick",
+            "description": "use the certificate with the given nickname/fingerprint for signing",
+            "args": {
+                "name": "nick"
+            }
+        },
+        {
+            "name": "-no-appearance",
+            "description": "don't add appearance information when signing existing fields"
+        },
+        {
+            "name": "-no-ocsp",
+            "description": "don't perform online OCSP certificate revocation check"
+        },
+        {
+            "name": "-nocert",
+            "description": "don't perform certificate validation"
+        },
+        {
+            "name": "-nss-pwd",
+            "description": "password to access the NSS database (if any)",
+            "args": {
+                "name": "nss-pwd"
+            }
+        },
+        {
+            "name": "-nssdir",
+            "description": "path to directory of libnss3 database",
+            "args": {
+                "name": "nssdir",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "-opw",
+            "description": "owner password (for encrypted files)",
+            "args": {
+                "name": "opw",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-reason",
+            "description": "reason for signing",
+            "args": {
+                "name": "reason"
+            }
+        },
+        {
+            "name": "-sign",
+            "description": "sign the document in the given signature field (by name or number)",
+            "args": {
+                "name": "sign"
+            }
+        },
+        {
+            "name": "-upw",
+            "description": "user password (for encrypted files)",
+            "args": {
+                "name": "upw",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-v",
+            "description": "print copyright and version info"
+        }
+    ]
+}

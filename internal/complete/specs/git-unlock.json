@@ -1,0 +1,10 @@
+{
+    "name": "git-unlock",
+    "description": "Unlock a file excluded from version control",
+    "options": [
+        {
+            "name": "--help",
+            "description": "show help"
+        }
+    ]
+}

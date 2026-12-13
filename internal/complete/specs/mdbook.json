@@ -1,0 +1,343 @@
+{
+    "name": "mdbook",
+    "description": "Creates a book from markdown files",
+    "subcommands": [
+        {
+            "name": "build",
+            "description": "Builds a book from its markdown files",
+            "options": [
+                {
+                    "name": [
+                        "-d",
+                        "--dest-dir"
+                    ],
+                    "description": "Output directory for the book",
+                    "args": {
+                        "name": "dest-dir",
+                        "template": "folders"
+                    }
+                },
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help"
+                },
+                {
+                    "name": [
+                        "-o",
+                        "--open"
+                    ],
+                    "description": "Opens the compiled book in a web browser"
+                },
+                {
+                    "name": [
+                        "-V",
+                        "--version"
+                    ],
+                    "description": "Print version"
+                }
+            ]
+        },
+        {
+            "name": "clean",
+            "description": "Deletes a built book",
+            "options": [
+                {
+                    "name": [
+                        "-d",
+                        "--dest-dir"
+                    ],
+                    "description": "Output directory for the book",
+                    "args": {
+                        "name": "dest-dir",
+                        "template": "folders"
+                    }
+                },
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help"
+                },
+                {
+                    "name": [
+                        "-V",
+                        "--version"
+                    ],
+                    "description": "Print version"
+                }
+            ]
+        },
+        {
+            "name": "completions",
+            "description": "Generate shell completions for your shell to stdout",
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help"
+                },
+                {
+                    "name": [
+                        "-V",
+                        "--version"
+                    ],
+                    "description": "Print version"
+                }
+            ]
+        },
+        {
+            "name": "help",
+            "description": "Print this message or the help of the given subcommand(s)",
+            "subcommands": [
+                {
+                    "name": "build",
+                    "description": "Builds a book from its markdown files"
+                },
+                {
+                    "name": "clean",
+                    "description": "Deletes a built book"
+                },
+                {
+                    "name": "completions",
+                    "description": "Generate shell completions for your shell to stdout"
+                },
+                {
+                    "name": "help",
+                    "description": "Print this message or the help of the given subcommand(s)"
+                },
+                {
+                    "name": "init",
+                    "description": "Creates the boilerplate structure and files for a new book"
+                },
+                {
+                    "name": "serve",
+                    "description": "Serves a book at http://localhost:3000, and rebuilds it on changes"
+                },
+                {
+                    "name": "test",
+                    "description": "Tests that a book's Rust code samples compile"
+                },
+                {
+                    "name": "watch",
+                    "description": "Watches a book's files and rebuilds it on changes"
+                }
+            ]
+        },
+        {
+            "name": "init",
+            "description": "Creates the boilerplate structure and files for a new book",
+            "options": [
+                {
+                    "name": "--force",
+                    "description": "Skips confirmation prompts"
+                },
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help"
+                },
+                {
+                    "name": "--ignore",
+                    "description": "Creates a VCS ignore file (i.e. .gitignore)",
+                    "args": {
+                        "name": "ignore",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--theme",
+                    "description": "Copies the default theme into your source folder"
+                },
+                {
+                    "name": "--title",
+                    "description": "Sets the book title",
+                    "args": {
+                        "name": "title"
+                    }
+                },
+                {
+                    "name": [
+                        "-V",
+                        "--version"
+                    ],
+                    "description": "Print version"
+                }
+            ]
+        },
+        {
+            "name": "serve",
+            "description": "Serves a book at http://localhost:3000, and rebuilds it on changes",
+            "options": [
+                {
+                    "name": [
+                        "-d",
+                        "--dest-dir"
+                    ],
+                    "description": "Output directory for the book",
+                    "args": {
+                        "name": "dest-dir",
+                        "template": "folders"
+                    }
+                },
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help"
+                },
+                {
+                    "name": [
+                        "-n",
+                        "--hostname"
+                    ],
+                    "description": "Hostname to listen on for HTTP connections",
+                    "args": {
+                        "name": "hostname"
+                    }
+                },
+                {
+                    "name": [
+                        "-o",
+                        "--open"
+                    ],
+                    "description": "Opens the compiled book in a web browser"
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--port"
+                    ],
+                    "description": "Port to use for HTTP connections",
+                    "args": {
+                        "name": "port"
+                    }
+                },
+                {
+                    "name": [
+                        "-V",
+                        "--version"
+                    ],
+                    "description": "Print version"
+                },
+                {
+                    "name": "--watcher",
+                    "description": "The filesystem watching technique",
+                    "args": {
+                        "name": "watcher"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "test",
+            "description": "Tests that a book's Rust code samples compile",
+            "options": [
+                {
+                    "name": [
+                        "-c",
+                        "--chapter"
+                    ],
+                    "args": {
+                        "name": "chapter"
+                    }
+                },
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help"
+                },
+                {
+                    "name": [
+                        "-L",
+                        "--library-path"
+                    ],
+                    "description": "A comma-separated list of directories to add to the crate search path when building tests",
+                    "args": {
+                        "name": "library-path",
+                        "template": "filepaths"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-V",
+                        "--version"
+                    ],
+                    "description": "Print version"
+                }
+            ]
+        },
+        {
+            "name": "watch",
+            "description": "Watches a book's files and rebuilds it on changes",
+            "options": [
+                {
+                    "name": [
+                        "-d",
+                        "--dest-dir"
+                    ],
+                    "description": "Output directory for the book",
+                    "args": {
+                        "name": "dest-dir",
+                        "template": "folders"
+                    }
+                },
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help"
+                },
+                {
+                    "name": [
+                        "-o",
+                        "--open"
+                    ],
+                    "description": "Opens the compiled book in a web browser"
+                },
+                {
+                    "name": [
+                        "-V",
+                        "--version"
+                    ],
+                    "description": "Print version"
+                },
+                {
+                    "name": "--watcher",
+                    "description": "The filesystem watching technique",
+                    "args": {
+                        "name": "watcher"
+                    }
+                }
+            ]
+        }
+    ],
+    "options": [
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Print help"
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "Print version"
+        }
+    ]
+}

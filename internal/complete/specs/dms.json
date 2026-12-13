@@ -1,0 +1,103 @@
+{
+    "name": "dms",
+    "description": "A UPnP DLNA Digital Media Server",
+    "options": [
+        {
+            "name": "-allowedIps",
+            "description": "allowed ip of clients, separated by comma",
+            "args": {
+                "name": "allowedIps"
+            }
+        },
+        {
+            "name": "-config",
+            "description": "json configuration file",
+            "args": {
+                "name": "config",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-deviceIcon",
+            "description": "device icon",
+            "args": {
+                "name": "deviceIcon"
+            }
+        },
+        {
+            "name": "-fFprobeCachePath",
+            "description": "path to FFprobe cache file (default \"~/.dms-ffprobe-cache\")",
+            "args": {
+                "name": "fFprobeCachePath",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-forceTranscodeTo",
+            "description": "force transcoding to certain format, supported: 'chromecast', 'vp8', 'web'",
+            "args": {
+                "name": "forceTranscodeTo"
+            }
+        },
+        {
+            "name": "-friendlyName",
+            "description": "server friendly name",
+            "args": {
+                "name": "friendlyName"
+            }
+        },
+        {
+            "name": "-http",
+            "description": "http server port (default \":1338\")",
+            "args": {
+                "name": "http"
+            }
+        },
+        {
+            "name": "-ifname",
+            "description": "specific SSDP network interface",
+            "args": {
+                "name": "ifname"
+            }
+        },
+        {
+            "name": "-ignoreHidden",
+            "description": "ignore hidden files and directories"
+        },
+        {
+            "name": "-ignoreUnreadable",
+            "description": "ignore unreadable files and directories"
+        },
+        {
+            "name": "-logHeaders",
+            "description": "log HTTP headers"
+        },
+        {
+            "name": "-noProbe",
+            "description": "disable media probing with ffprobe"
+        },
+        {
+            "name": "-noTranscode",
+            "description": "disable transcoding"
+        },
+        {
+            "name": "-notifyInterval",
+            "description": "interval between SSPD announces (default 30s)",
+            "args": {
+                "name": "notifyInterval"
+            }
+        },
+        {
+            "name": "-path",
+            "description": "browse root path",
+            "args": {
+                "name": "path",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-stallEventSubscribe",
+            "description": "workaround for some bad event subscribers"
+        }
+    ]
+}

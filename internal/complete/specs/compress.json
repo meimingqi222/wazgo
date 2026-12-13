@@ -1,0 +1,25 @@
+{
+    "name": "compress",
+    "description": "compress data",
+    "options": [
+        {
+            "name": "-b",
+            "description": "Limit code size to bits",
+            "args": {
+                "name": "b"
+            }
+        },
+        {
+            "name": "-c",
+            "description": "Write to stdout"
+        },
+        {
+            "name": "-f",
+            "description": "Force overwrite without prompting"
+        },
+        {
+            "name": "-v",
+            "description": "Print the percentage reduction of each file"
+        }
+    ]
+}

@@ -1,0 +1,695 @@
+{
+    "name": "docker-buildx",
+    "description": "Docker Buildx",
+    "subcommands": [
+        {
+            "name": [
+                "bake",
+                "f"
+            ],
+            "description": "Build from a file",
+            "options": [
+                {
+                    "name": [
+                        "-f",
+                        "--file"
+                    ],
+                    "description": "Build definition file",
+                    "args": {
+                        "name": "file",
+                        "template": "filepaths"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--load",
+                    "description": "Shorthand for \"--set=*.output=type=docker\""
+                },
+                {
+                    "name": "--metadata-file",
+                    "description": "Write build result metadata to the file",
+                    "args": {
+                        "name": "metadata-file",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--no-cache",
+                    "description": "Do not use cache when building the image"
+                },
+                {
+                    "name": "--print",
+                    "description": "Print the options without building"
+                },
+                {
+                    "name": "--progress",
+                    "description": "Set type of progress output (\"auto\", \"plain\", \"tty\"). Use plain to show container output",
+                    "args": {
+                        "name": "progress"
+                    }
+                },
+                {
+                    "name": "--pull",
+                    "description": "Always attempt to pull all referenced images"
+                },
+                {
+                    "name": "--push",
+                    "description": "Shorthand for \"--set=*.output=type=registry\""
+                },
+                {
+                    "name": "--set",
+                    "description": "Override target value (e.g., \"targetpattern.key=value\")",
+                    "args": {
+                        "name": "set"
+                    },
+                    "isRepeatable": true
+                }
+            ]
+        },
+        {
+            "name": [
+                "build",
+                "b"
+            ],
+            "description": "Start a build",
+            "options": [
+                {
+                    "name": "--add-host",
+                    "description": "Add a custom host-to-IP mapping (format: \"host:ip\")",
+                    "args": {
+                        "name": "add-host"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--allow",
+                    "description": "Allow extra privileged entitlement (e.g., \"network.host\", \"security.insecure\")",
+                    "args": {
+                        "name": "allow"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--build-arg",
+                    "description": "Set build-time variables",
+                    "args": {
+                        "name": "build-arg"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--build-context",
+                    "description": "Additional build contexts (e.g., name=path)",
+                    "args": {
+                        "name": "build-context",
+                        "template": "filepaths"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--cache-from",
+                    "description": "External cache sources (e.g., \"user/app:cache\", \"type=local,src=path/to/dir\")",
+                    "args": {
+                        "name": "cache-from",
+                        "template": "folders"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--cache-to",
+                    "description": "Cache export destinations (e.g., \"user/app:cache\", \"type=local,dest=path/to/dir\")",
+                    "args": {
+                        "name": "cache-to",
+                        "template": "folders"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--cgroup-parent",
+                    "description": "Optional parent cgroup for the container",
+                    "args": {
+                        "name": "cgroup-parent"
+                    }
+                },
+                {
+                    "name": "--compress",
+                    "description": "Compress the build context using gzip"
+                },
+                {
+                    "name": "--cpu-period",
+                    "description": "Limit the CPU CFS (Completely Fair Scheduler) period",
+                    "args": {
+                        "name": "cpu-period"
+                    }
+                },
+                {
+                    "name": "--cpu-quota",
+                    "description": "Limit the CPU CFS (Completely Fair Scheduler) quota",
+                    "args": {
+                        "name": "cpu-quota"
+                    }
+                },
+                {
+                    "name": [
+                        "-c",
+                        "--cpu-shares"
+                    ],
+                    "description": "CPU shares (relative weight)",
+                    "args": {
+                        "name": "cpu-shares"
+                    }
+                },
+                {
+                    "name": "--cpuset-cpus",
+                    "description": "CPUs in which to allow execution (\"0-3\", \"0,1\")",
+                    "args": {
+                        "name": "cpuset-cpus"
+                    }
+                },
+                {
+                    "name": "--cpuset-mems",
+                    "description": "MEMs in which to allow execution (\"0-3\", \"0,1\")",
+                    "args": {
+                        "name": "cpuset-mems"
+                    }
+                },
+                {
+                    "name": [
+                        "-f",
+                        "--file"
+                    ],
+                    "description": "Name of the Dockerfile (default: \"PATH/Dockerfile\")",
+                    "args": {
+                        "name": "file",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--force-rm",
+                    "description": "Always remove intermediate containers"
+                },
+                {
+                    "name": "--iidfile",
+                    "description": "Write the image ID to the file",
+                    "args": {
+                        "name": "iidfile",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--isolation",
+                    "description": "Container isolation technology",
+                    "args": {
+                        "name": "isolation"
+                    }
+                },
+                {
+                    "name": "--label",
+                    "description": "Set metadata for an image",
+                    "args": {
+                        "name": "label"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--load",
+                    "description": "Shorthand for \"--output=type=docker\""
+                },
+                {
+                    "name": [
+                        "-m",
+                        "--memory"
+                    ],
+                    "description": "Memory limit",
+                    "args": {
+                        "name": "memory"
+                    }
+                },
+                {
+                    "name": "--memory-swap",
+                    "description": "Swap limit equal to memory plus swap: \"-1\" to enable unlimited swap",
+                    "args": {
+                        "name": "memory-swap"
+                    }
+                },
+                {
+                    "name": "--metadata-file",
+                    "description": "Write build result metadata to the file",
+                    "args": {
+                        "name": "metadata-file",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--network",
+                    "description": "Set the networking mode for the \"RUN\" instructions during build",
+                    "args": {
+                        "name": "network"
+                    }
+                },
+                {
+                    "name": "--no-cache",
+                    "description": "Do not use cache when building the image"
+                },
+                {
+                    "name": "--no-cache-filter",
+                    "description": "Do not cache specified stages",
+                    "args": {
+                        "name": "no-cache-filter"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-o",
+                        "--output"
+                    ],
+                    "description": "Output destination (format: \"type=local,dest=path\")",
+                    "args": {
+                        "name": "output",
+                        "template": "filepaths"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--platform",
+                    "description": "Set target platform for build",
+                    "args": {
+                        "name": "platform"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--progress",
+                    "description": "Set type of progress output (\"auto\", \"plain\", \"tty\"). Use plain to show container output",
+                    "args": {
+                        "name": "progress"
+                    }
+                },
+                {
+                    "name": "--pull",
+                    "description": "Always attempt to pull all referenced images"
+                },
+                {
+                    "name": "--push",
+                    "description": "Shorthand for \"--output=type=registry\""
+                },
+                {
+                    "name": [
+                        "-q",
+                        "--quiet"
+                    ],
+                    "description": "Suppress the build output and print image ID on success"
+                },
+                {
+                    "name": "--rm",
+                    "description": "Remove intermediate containers after a successful build"
+                },
+                {
+                    "name": "--secret",
+                    "description": "Secret to expose to the build (format: \"id=mysecret[,src=/local/secret]\")",
+                    "args": {
+                        "name": "secret"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--security-opt",
+                    "description": "Security options",
+                    "args": {
+                        "name": "security-opt"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--shm-size",
+                    "description": "Size of \"/dev/shm\"",
+                    "args": {
+                        "name": "shm-size"
+                    }
+                },
+                {
+                    "name": "--squash",
+                    "description": "Squash newly built layers into a single new layer"
+                },
+                {
+                    "name": "--ssh",
+                    "description": "SSH agent socket or keys to expose to the build (format: \"default|<id>[=<socket>|<key>[,<key>]]\")",
+                    "args": {
+                        "name": "ssh"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-t",
+                        "--tag"
+                    ],
+                    "description": "Name and optionally a tag (format: \"name:tag\")",
+                    "args": {
+                        "name": "tag"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--target",
+                    "description": "Set the target build stage to build",
+                    "args": {
+                        "name": "target"
+                    }
+                },
+                {
+                    "name": "--ulimit",
+                    "description": "Ulimit options",
+                    "args": {
+                        "name": "ulimit"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "completion",
+            "description": "Generate the autocompletion script for the specified shell",
+            "subcommands": [
+                {
+                    "name": "bash",
+                    "description": "Generate the autocompletion script for bash",
+                    "options": [
+                        {
+                            "name": "--no-descriptions",
+                            "description": "disable completion descriptions"
+                        }
+                    ]
+                },
+                {
+                    "name": "fish",
+                    "description": "Generate the autocompletion script for fish",
+                    "options": [
+                        {
+                            "name": "--no-descriptions",
+                            "description": "disable completion descriptions"
+                        }
+                    ]
+                },
+                {
+                    "name": "powershell",
+                    "description": "Generate the autocompletion script for powershell",
+                    "options": [
+                        {
+                            "name": "--no-descriptions",
+                            "description": "disable completion descriptions"
+                        }
+                    ]
+                },
+                {
+                    "name": "zsh",
+                    "description": "Generate the autocompletion script for zsh",
+                    "options": [
+                        {
+                            "name": "--no-descriptions",
+                            "description": "disable completion descriptions"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "create",
+            "description": "Create a new builder instance",
+            "options": [
+                {
+                    "name": "--append",
+                    "description": "Append a node to builder instead of changing it"
+                },
+                {
+                    "name": "--bootstrap",
+                    "description": "Boot builder after creation"
+                },
+                {
+                    "name": "--buildkitd-flags",
+                    "description": "Flags for buildkitd daemon",
+                    "args": {
+                        "name": "buildkitd-flags"
+                    }
+                },
+                {
+                    "name": "--config",
+                    "description": "BuildKit config file",
+                    "args": {
+                        "name": "config",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--driver",
+                    "description": "Driver to use (available: \"docker-container\", \"kubernetes\", \"remote\")",
+                    "args": {
+                        "name": "driver"
+                    }
+                },
+                {
+                    "name": "--driver-opt",
+                    "description": "Options for the driver",
+                    "args": {
+                        "name": "driver-opt"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--leave",
+                    "description": "Remove a node from builder instead of changing it"
+                },
+                {
+                    "name": "--name",
+                    "description": "Builder instance name",
+                    "args": {
+                        "name": "name"
+                    }
+                },
+                {
+                    "name": "--node",
+                    "description": "Create/modify node with given name",
+                    "args": {
+                        "name": "node"
+                    }
+                },
+                {
+                    "name": "--platform",
+                    "description": "Fixed platforms for current node",
+                    "args": {
+                        "name": "platform"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--use",
+                    "description": "Set the current builder instance"
+                }
+            ]
+        },
+        {
+            "name": "du",
+            "description": "Disk usage",
+            "options": [
+                {
+                    "name": "--filter",
+                    "description": "Provide filter values",
+                    "args": {
+                        "name": "filter"
+                    }
+                },
+                {
+                    "name": "--verbose",
+                    "description": "Provide a more verbose output"
+                }
+            ]
+        },
+        {
+            "name": "help",
+            "description": "Help about any command"
+        },
+        {
+            "name": "imagetools",
+            "description": "Commands to work on images in registry",
+            "subcommands": [
+                {
+                    "name": "create",
+                    "description": "Create a new image based on source images",
+                    "options": [
+                        {
+                            "name": "--append",
+                            "description": "Append to existing manifest"
+                        },
+                        {
+                            "name": "--dry-run",
+                            "description": "Show final image instead of pushing"
+                        },
+                        {
+                            "name": [
+                                "-f",
+                                "--file"
+                            ],
+                            "description": "Read source descriptor from file",
+                            "args": {
+                                "name": "file",
+                                "template": "filepaths"
+                            },
+                            "isRepeatable": true
+                        },
+                        {
+                            "name": "--progress",
+                            "description": "Set type of progress output (\"auto\", \"plain\", \"tty\"). Use plain to show container output",
+                            "args": {
+                                "name": "progress"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-t",
+                                "--tag"
+                            ],
+                            "description": "Set reference for new image",
+                            "args": {
+                                "name": "tag"
+                            },
+                            "isRepeatable": true
+                        }
+                    ]
+                },
+                {
+                    "name": "inspect",
+                    "description": "Show details of an image in the registry",
+                    "options": [
+                        {
+                            "name": "--format",
+                            "description": "Format the output using the given Go template",
+                            "args": {
+                                "name": "format"
+                            }
+                        },
+                        {
+                            "name": "--raw",
+                            "description": "Show original, unformatted JSON manifest"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "inspect",
+            "description": "Inspect current builder instance",
+            "options": [
+                {
+                    "name": "--bootstrap",
+                    "description": "Ensure builder has booted before inspecting"
+                }
+            ]
+        },
+        {
+            "name": "ls",
+            "description": "List builder instances"
+        },
+        {
+            "name": "prune",
+            "description": "Remove build cache",
+            "options": [
+                {
+                    "name": [
+                        "-a",
+                        "--all"
+                    ],
+                    "description": "Include internal/frontend images"
+                },
+                {
+                    "name": "--filter",
+                    "description": "Provide filter values (e.g., \"until=24h\")",
+                    "args": {
+                        "name": "filter"
+                    }
+                },
+                {
+                    "name": [
+                        "-f",
+                        "--force"
+                    ],
+                    "description": "Do not prompt for confirmation"
+                },
+                {
+                    "name": "--keep-storage",
+                    "description": "Amount of disk space to keep for cache",
+                    "args": {
+                        "name": "keep-storage"
+                    }
+                },
+                {
+                    "name": "--verbose",
+                    "description": "Provide a more verbose output"
+                }
+            ]
+        },
+        {
+            "name": "rm",
+            "description": "Remove a builder instance",
+            "options": [
+                {
+                    "name": "--all-inactive",
+                    "description": "Remove all inactive builders"
+                },
+                {
+                    "name": [
+                        "-f",
+                        "--force"
+                    ],
+                    "description": "Do not prompt for confirmation"
+                },
+                {
+                    "name": "--keep-daemon",
+                    "description": "Keep the buildkitd daemon running"
+                },
+                {
+                    "name": "--keep-state",
+                    "description": "Keep BuildKit state"
+                }
+            ]
+        },
+        {
+            "name": "stop",
+            "description": "Stop builder instance"
+        },
+        {
+            "name": "use",
+            "description": "Set the current builder instance",
+            "options": [
+                {
+                    "name": "--default",
+                    "description": "Set builder as default for current context"
+                },
+                {
+                    "name": "--global",
+                    "description": "Builder persists context changes"
+                }
+            ]
+        },
+        {
+            "name": "version",
+            "description": "Show buildx version information"
+        }
+    ],
+    "options": [
+        {
+            "name": "--builder",
+            "description": "Override the configured builder instance",
+            "args": {
+                "name": "builder"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "help for ./buildx"
+        }
+    ]
+}

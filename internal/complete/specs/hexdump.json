@@ -1,0 +1,128 @@
+{
+    "name": "hexdump",
+    "description": "Display file contents in hexadecimal, decimal, octal, or ascii",
+    "options": [
+        {
+            "name": [
+                "-C",
+                "--canonical"
+            ],
+            "description": "canonical hex+ASCII display"
+        },
+        {
+            "name": [
+                "-L",
+                "--color"
+            ],
+            "description": "interpret color formatting specifiers",
+            "args": {
+                "name": "color",
+                "isOptional": true
+            }
+        },
+        {
+            "name": [
+                "-e",
+                "--format"
+            ],
+            "description": "format string to be used for displaying data",
+            "args": {
+                "name": "format"
+            }
+        },
+        {
+            "name": [
+                "-f",
+                "--format-file"
+            ],
+            "description": "file that contains format strings",
+            "args": {
+                "name": "format-file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "display this help"
+        },
+        {
+            "name": [
+                "-n",
+                "--length"
+            ],
+            "description": "interpret only length bytes of input",
+            "args": {
+                "name": "length"
+            }
+        },
+        {
+            "name": [
+                "-v",
+                "--no-squeezing"
+            ],
+            "description": "output identical lines"
+        },
+        {
+            "name": [
+                "-c",
+                "--one-byte-char"
+            ],
+            "description": "one-byte character display"
+        },
+        {
+            "name": [
+                "-X",
+                "--one-byte-hex"
+            ],
+            "description": "one-byte hexadecimal display"
+        },
+        {
+            "name": [
+                "-b",
+                "--one-byte-octal"
+            ],
+            "description": "one-byte octal display"
+        },
+        {
+            "name": [
+                "-s",
+                "--skip"
+            ],
+            "description": "skip offset bytes from the beginning",
+            "args": {
+                "name": "skip"
+            }
+        },
+        {
+            "name": [
+                "-d",
+                "--two-bytes-decimal"
+            ],
+            "description": "two-byte decimal display"
+        },
+        {
+            "name": [
+                "-x",
+                "--two-bytes-hex"
+            ],
+            "description": "two-byte hexadecimal display"
+        },
+        {
+            "name": [
+                "-o",
+                "--two-bytes-octal"
+            ],
+            "description": "two-byte octal display"
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "display version"
+        }
+    ]
+}

@@ -1,0 +1,257 @@
+{
+    "name": "nix-instantiate",
+    "description": "instantiate store derivations from Nix expression",
+    "options": [
+        {
+            "name": "--add-root",
+            "description": "Create a symlink to the output path",
+            "args": {
+                "name": "add-root",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--arg",
+            "description": "Pass [name] [expr] to Nix functions.",
+            "args": {
+                "name": "arg"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--arg-from-file",
+            "description": "Pass the contents of file as the argument name to Nix functions",
+            "args": {
+                "name": "arg-from-file",
+                "template": "filepaths"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--arg-from-stdin",
+            "description": "Pass the contents of stdin as the argument name to Nix functions",
+            "args": {
+                "name": "arg-from-stdin"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--argstr",
+            "description": "Pass [name] [string] to Nix functions",
+            "args": {
+                "name": "argstr"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": [
+                "-A",
+                "--attr"
+            ],
+            "description": "Attribute to build",
+            "args": {
+                "name": "attr"
+            }
+        },
+        {
+            "name": "--cores",
+            "description": "Maximum number of CPU cores to use inside a build",
+            "args": {
+                "name": "cores"
+            }
+        },
+        {
+            "name": "--debug",
+            "description": "Set the logging verbosity level to 'debug'"
+        },
+        {
+            "name": "--dry-run",
+            "description": "Show what store paths would be built or downloaded"
+        },
+        {
+            "name": "--eval",
+            "description": "Evaluate the input files, and print the resulting values on standard output"
+        },
+        {
+            "name": "--eval-only",
+            "description": "Evaluate the input files, and print the resulting values on standard output"
+        },
+        {
+            "name": "--eval-store",
+            "description": "The Nix store to use for evaluation",
+            "args": {
+                "name": "eval-store"
+            }
+        },
+        {
+            "name": [
+                "-E",
+                "--expr"
+            ],
+            "description": "Interpret command line arguments as Nix expressions"
+        },
+        {
+            "name": "--fallback",
+            "description": "Build from source if substitution fails"
+        },
+        {
+            "name": "--find-file",
+            "description": "Lookup files in the nix search path"
+        },
+        {
+            "name": "--help",
+            "description": "Show usage information"
+        },
+        {
+            "name": "--impure",
+            "description": "Allow access to mutable paths and repositories"
+        },
+        {
+            "name": [
+                "-I",
+                "--include"
+            ],
+            "description": "Include paths",
+            "args": {
+                "name": "include"
+            }
+        },
+        {
+            "name": "--indirect",
+            "description": "Create the symlink indirectly (obsolete)"
+        },
+        {
+            "name": "--json",
+            "description": "Print the result of --eval as JSON"
+        },
+        {
+            "name": [
+                "-K",
+                "--keep-failed"
+            ],
+            "description": "Keep temporary directories of failed builds"
+        },
+        {
+            "name": [
+                "-k",
+                "--keep-going"
+            ],
+            "description": "Keep going after a build fails"
+        },
+        {
+            "name": "--log-format",
+            "description": "Set the format of log output",
+            "args": {
+                "name": "log-format"
+            }
+        },
+        {
+            "name": [
+                "-j",
+                "--max-jobs"
+            ],
+            "description": "Maximum number of parallel builds",
+            "args": {
+                "name": "max-jobs"
+            }
+        },
+        {
+            "name": "--max-silent-time",
+            "description": "Number of seconds of silence before a build is killed",
+            "args": {
+                "name": "max-silent-time"
+            }
+        },
+        {
+            "name": [
+                "-Q",
+                "--no-build-output"
+            ],
+            "description": "Do not show build output"
+        },
+        {
+            "name": "--no-gc-warning",
+            "description": "Disable warnings about not using --add-root"
+        },
+        {
+            "name": "--no-location",
+            "description": "Do not print source location in XML output"
+        },
+        {
+            "name": "--option",
+            "description": "Set the Nix configuration setting name to value",
+            "args": {
+                "name": "option"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--override-flake",
+            "description": "Override the flake registries, redirecting original-ref to resolved-ref",
+            "args": {
+                "name": "override-flake"
+            }
+        },
+        {
+            "name": "--parse",
+            "description": "Just parse the input files, and print their abstract syntax trees on standard output in ATerm format."
+        },
+        {
+            "name": "--parse-only",
+            "description": "Just parse the input files, and print their abstract syntax trees on standard output in ATerm format."
+        },
+        {
+            "name": "--quiet",
+            "description": "Decrease the logging verbosity level"
+        },
+        {
+            "name": "--raw",
+            "description": "Print strings without quotes or escaping"
+        },
+        {
+            "name": "--read-write-mode",
+            "description": "Perform evaluation in read/write mode"
+        },
+        {
+            "name": "--readonly-mode",
+            "description": "Do not write to the Nix store"
+        },
+        {
+            "name": "--repair",
+            "description": "During evaluation, rewrite missing or corrupted files in the Nix store"
+        },
+        {
+            "name": "--store",
+            "description": "The URL of the Nix store to use",
+            "args": {
+                "name": "store"
+            }
+        },
+        {
+            "name": "--strict",
+            "description": "Recursively evaluate list elements and attributes."
+        },
+        {
+            "name": "--timeout",
+            "description": "Number of seconds before a build is killed",
+            "args": {
+                "name": "timeout"
+            }
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "Increase the logging verbosity level"
+        },
+        {
+            "name": "--version",
+            "description": "Show version information"
+        },
+        {
+            "name": "--xml",
+            "description": "Print the result of --eval as XML"
+        }
+    ]
+}

@@ -1,0 +1,31 @@
+{
+    "name": "dsmemberutil",
+    "description": "membership API operations",
+    "options": [
+        {
+            "name": "--checkmembership",
+            "description": "Check membership of user in group",
+            "args": {
+                "name": "checkmembership"
+            }
+        },
+        {
+            "name": "--getSID",
+            "description": "Get SID for user or group",
+            "args": {
+                "name": "getSID"
+            }
+        },
+        {
+            "name": "--getUUID",
+            "description": "Get UUID for user or group",
+            "args": {
+                "name": "getUUID"
+            }
+        },
+        {
+            "name": "-h",
+            "description": "Print help"
+        }
+    ]
+}

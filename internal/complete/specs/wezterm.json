@@ -1,0 +1,924 @@
+{
+    "name": "wezterm",
+    "description": "Wez's Terminal Emulator",
+    "subcommands": [
+        {
+            "name": "cli",
+            "description": "Interact with experimental mux server",
+            "subcommands": [
+                {
+                    "name": "activate-pane",
+                    "description": "Activate (focus) a pane",
+                    "options": [
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help"
+                        },
+                        {
+                            "name": "--pane-id",
+                            "description": "Specify the target pane",
+                            "args": {
+                                "name": "pane-id"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "activate-pane-direction",
+                    "description": "Activate an adjacent pane in the specified direction",
+                    "options": [
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help"
+                        },
+                        {
+                            "name": "--pane-id",
+                            "description": "Specify the current pane",
+                            "args": {
+                                "name": "pane-id"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "activate-tab",
+                    "description": "Activate a tab",
+                    "options": [
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help (see more with '--help')"
+                        },
+                        {
+                            "name": "--no-wrap",
+                            "description": "Prevents wrapping around"
+                        },
+                        {
+                            "name": "--pane-id",
+                            "description": "Specify the current pane",
+                            "args": {
+                                "name": "pane-id"
+                            }
+                        },
+                        {
+                            "name": "--tab-id",
+                            "description": "Specify the target tab by its id",
+                            "args": {
+                                "name": "tab-id"
+                            }
+                        },
+                        {
+                            "name": "--tab-index",
+                            "description": "Specify the target tab by its index",
+                            "args": {
+                                "name": "tab-index"
+                            }
+                        },
+                        {
+                            "name": "--tab-relative",
+                            "description": "Specify the target tab by its relative offset",
+                            "args": {
+                                "name": "tab-relative"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "adjust-pane-size",
+                    "description": "Adjust the size of a pane directionally",
+                    "options": [
+                        {
+                            "name": "--amount",
+                            "description": "Specify the number of cells to resize by, defaults to 1",
+                            "args": {
+                                "name": "amount"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help"
+                        },
+                        {
+                            "name": "--pane-id",
+                            "description": "Specify the target pane",
+                            "args": {
+                                "name": "pane-id"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "get-pane-direction",
+                    "description": "Determine the adjacent pane in the specified direction",
+                    "options": [
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help (see more with '--help')"
+                        },
+                        {
+                            "name": "--pane-id",
+                            "description": "Specify the current pane",
+                            "args": {
+                                "name": "pane-id"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "get-text",
+                    "description": "Retrieves the textual content of a pane and output it to stdout",
+                    "options": [
+                        {
+                            "name": "--end-line",
+                            "description": "The ending line number",
+                            "args": {
+                                "name": "end-line"
+                            }
+                        },
+                        {
+                            "name": "--escapes",
+                            "description": "Include escape sequences that color and style the text"
+                        },
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help"
+                        },
+                        {
+                            "name": "--pane-id",
+                            "description": "Specify the target pane",
+                            "args": {
+                                "name": "pane-id"
+                            }
+                        },
+                        {
+                            "name": "--start-line",
+                            "description": "The starting line number",
+                            "args": {
+                                "name": "start-line"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "help",
+                    "description": "Print this message or the help of the given subcommand(s)"
+                },
+                {
+                    "name": "kill-pane",
+                    "description": "Kill a pane",
+                    "options": [
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help"
+                        },
+                        {
+                            "name": "--pane-id",
+                            "description": "Specify the target pane",
+                            "args": {
+                                "name": "pane-id"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "list",
+                    "description": "list windows, tabs and panes",
+                    "options": [
+                        {
+                            "name": "--format",
+                            "description": "Controls the output format",
+                            "args": {
+                                "name": "format"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help"
+                        }
+                    ]
+                },
+                {
+                    "name": "list-clients",
+                    "description": "list clients",
+                    "options": [
+                        {
+                            "name": "--format",
+                            "description": "Controls the output format",
+                            "args": {
+                                "name": "format"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help"
+                        }
+                    ]
+                },
+                {
+                    "name": "move-pane-to-new-tab",
+                    "description": "Move a pane into a new tab",
+                    "options": [
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help"
+                        },
+                        {
+                            "name": "--new-window",
+                            "description": "Create tab in a new window"
+                        },
+                        {
+                            "name": "--pane-id",
+                            "description": "Specify the pane that should be moved",
+                            "args": {
+                                "name": "pane-id"
+                            }
+                        },
+                        {
+                            "name": "--window-id",
+                            "description": "Specify the window into which the new tab will be created",
+                            "args": {
+                                "name": "window-id"
+                            }
+                        },
+                        {
+                            "name": "--workspace",
+                            "description": "Override the default workspace name with the provided name",
+                            "args": {
+                                "name": "workspace"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "proxy",
+                    "description": "start rpc proxy pipe",
+                    "options": [
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help"
+                        }
+                    ]
+                },
+                {
+                    "name": "rename-workspace",
+                    "description": "Rename a workspace",
+                    "options": [
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help (see more with '--help')"
+                        },
+                        {
+                            "name": "--pane-id",
+                            "description": "Specify the current pane",
+                            "args": {
+                                "name": "pane-id"
+                            }
+                        },
+                        {
+                            "name": "--workspace",
+                            "description": "Specify the workspace to rename",
+                            "args": {
+                                "name": "workspace"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "send-text",
+                    "description": "Send text to a pane as though it were pasted",
+                    "options": [
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help"
+                        },
+                        {
+                            "name": "--no-paste",
+                            "description": "Send the text directly, rather than as a bracketed paste"
+                        },
+                        {
+                            "name": "--pane-id",
+                            "description": "Specify the target pane",
+                            "args": {
+                                "name": "pane-id"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "set-tab-title",
+                    "description": "Change the title of a tab",
+                    "options": [
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help (see more with '--help')"
+                        },
+                        {
+                            "name": "--pane-id",
+                            "description": "Specify the current pane",
+                            "args": {
+                                "name": "pane-id"
+                            }
+                        },
+                        {
+                            "name": "--tab-id",
+                            "description": "Specify the target tab by its id",
+                            "args": {
+                                "name": "tab-id"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "set-window-title",
+                    "description": "Change the title of a window",
+                    "options": [
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help (see more with '--help')"
+                        },
+                        {
+                            "name": "--pane-id",
+                            "description": "Specify the current pane",
+                            "args": {
+                                "name": "pane-id"
+                            }
+                        },
+                        {
+                            "name": "--window-id",
+                            "description": "Specify the target window by its id",
+                            "args": {
+                                "name": "window-id"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "spawn",
+                    "description": "Spawn a command into a new window or tab",
+                    "options": [
+                        {
+                            "name": "--cwd",
+                            "description": "Specify the current working directory for the initially spawned program",
+                            "args": {
+                                "name": "cwd",
+                                "template": "folders"
+                            }
+                        },
+                        {
+                            "name": "--domain-name",
+                            "args": {
+                                "name": "domain-name"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help"
+                        },
+                        {
+                            "name": "--new-window",
+                            "description": "Spawn into a new window, rather than a new tab"
+                        },
+                        {
+                            "name": "--pane-id",
+                            "description": "Specify the current pane",
+                            "args": {
+                                "name": "pane-id"
+                            }
+                        },
+                        {
+                            "name": "--window-id",
+                            "description": "Specify the window into which to spawn a tab",
+                            "args": {
+                                "name": "window-id"
+                            }
+                        },
+                        {
+                            "name": "--workspace",
+                            "description": "Override the default workspace name with the provided name",
+                            "args": {
+                                "name": "workspace"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "split-pane",
+                    "description": "Move a pane into a new tab",
+                    "options": [
+                        {
+                            "name": "--bottom",
+                            "description": "Split vertically, with the new pane on the bottom"
+                        },
+                        {
+                            "name": "--cells",
+                            "description": "The number of cells that the new split should have",
+                            "args": {
+                                "name": "cells"
+                            }
+                        },
+                        {
+                            "name": "--cwd",
+                            "description": "Specify the current working directory for the initially spawned program",
+                            "args": {
+                                "name": "cwd",
+                                "template": "folders"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help"
+                        },
+                        {
+                            "name": "--horizontal",
+                            "description": "Equivalent to `--right`"
+                        },
+                        {
+                            "name": "--left",
+                            "description": "Split horizontally, with the new pane on the left"
+                        },
+                        {
+                            "name": "--move-pane-id",
+                            "description": "Move the specified pane into the newly created split",
+                            "args": {
+                                "name": "move-pane-id"
+                            }
+                        },
+                        {
+                            "name": "--pane-id",
+                            "description": "Specify the pane that should be split",
+                            "args": {
+                                "name": "pane-id"
+                            }
+                        },
+                        {
+                            "name": "--percent",
+                            "description": "Specify the number of cells that the new split should have",
+                            "args": {
+                                "name": "percent"
+                            }
+                        },
+                        {
+                            "name": "--right",
+                            "description": "Split horizontally, with the new pane on the right"
+                        },
+                        {
+                            "name": "--top",
+                            "description": "Split vertically, with the new pane on the top"
+                        },
+                        {
+                            "name": "--top-level",
+                            "description": "Rather than splitting the active pane, split the entire window"
+                        }
+                    ]
+                }
+            ],
+            "options": [
+                {
+                    "name": "--class",
+                    "description": "Class of the gui instance",
+                    "args": {
+                        "name": "class"
+                    }
+                },
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help"
+                },
+                {
+                    "name": "--no-auto-start",
+                    "description": "Don't automatically start the server"
+                },
+                {
+                    "name": "--prefer-mux",
+                    "description": "Prefer connecting to a background mux server"
+                }
+            ]
+        },
+        {
+            "name": "connect",
+            "description": "Connect to wezterm multiplexer",
+            "options": [
+                {
+                    "name": "--class",
+                    "description": "Override the default windowing system class",
+                    "args": {
+                        "name": "class"
+                    }
+                },
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help (see more with '--help')"
+                },
+                {
+                    "name": "--position",
+                    "description": "Override the position for the initial window launched by this process",
+                    "args": {
+                        "name": "position"
+                    }
+                },
+                {
+                    "name": "--workspace",
+                    "description": "Override the default workspace with the provided name",
+                    "args": {
+                        "name": "workspace"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "help",
+            "description": "Print this message or the help of the given subcommand(s)"
+        },
+        {
+            "name": "imgcat",
+            "description": "Output an image to the terminal",
+            "options": [
+                {
+                    "name": "--height",
+                    "description": "Specify the display height",
+                    "args": {
+                        "name": "height"
+                    }
+                },
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help"
+                },
+                {
+                    "name": "--no-preserve-aspect-ratio",
+                    "description": "Do not respect the aspect ratio"
+                },
+                {
+                    "name": "--width",
+                    "description": "Specify the display width",
+                    "args": {
+                        "name": "width"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "ls-fonts",
+            "description": "Display information about fonts",
+            "options": [
+                {
+                    "name": "--codepoints",
+                    "description": "Explain which fonts are used to render the specified unicode code point sequence",
+                    "args": {
+                        "name": "codepoints"
+                    }
+                },
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help"
+                },
+                {
+                    "name": "--list-system",
+                    "description": "Whether to list all fonts available to the system"
+                },
+                {
+                    "name": "--rasterize-ascii",
+                    "description": "Show rasterized glyphs for the text in --text or --codepoints using ascii blocks"
+                },
+                {
+                    "name": "--text",
+                    "description": "Explain which fonts are used to render the supplied text string",
+                    "args": {
+                        "name": "text"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "record",
+            "description": "Record a terminal session as an asciicast",
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help"
+                }
+            ]
+        },
+        {
+            "name": "replay",
+            "description": "Replay an asciicast terminal session",
+            "options": [
+                {
+                    "name": "--cat",
+                    "description": "Just emit raw escape sequences all at once, with no timing information"
+                },
+                {
+                    "name": "--explain",
+                    "description": "Explain what is being sent/received"
+                },
+                {
+                    "name": "--explain-only",
+                    "description": "Don't replay, just show the explanation"
+                },
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help"
+                }
+            ]
+        },
+        {
+            "name": "serial",
+            "description": "Open a serial port",
+            "options": [
+                {
+                    "name": "--baud",
+                    "description": "Set the baud rate",
+                    "args": {
+                        "name": "baud"
+                    }
+                },
+                {
+                    "name": "--class",
+                    "description": "Override the default windowing system class",
+                    "args": {
+                        "name": "class"
+                    }
+                },
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help (see more with '--help')"
+                },
+                {
+                    "name": "--position",
+                    "description": "Override the position for the initial window launched by this process",
+                    "args": {
+                        "name": "position"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "set-working-directory",
+            "description": "Advise the terminal of the current working directory by emitting an OSC 7 escape sequence",
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help"
+                }
+            ]
+        },
+        {
+            "name": "shell-completion",
+            "description": "Generate shell completion information",
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help"
+                },
+                {
+                    "name": "--shell",
+                    "description": "Which shell to generate for",
+                    "args": {
+                        "name": "shell"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "show-keys",
+            "description": "Show key assignments",
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help"
+                },
+                {
+                    "name": "--key-table",
+                    "description": "In lua mode, show only the named key table",
+                    "args": {
+                        "name": "key-table"
+                    }
+                },
+                {
+                    "name": "--lua",
+                    "description": "Show the keys as lua config statements"
+                }
+            ]
+        },
+        {
+            "name": "ssh",
+            "description": "Establish an ssh session",
+            "options": [
+                {
+                    "name": "--class",
+                    "description": "Override the default windowing system class",
+                    "args": {
+                        "name": "class"
+                    }
+                },
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help (see more with '--help')"
+                },
+                {
+                    "name": "--position",
+                    "description": "Override the position for the initial window launched by this process",
+                    "args": {
+                        "name": "position"
+                    }
+                },
+                {
+                    "name": [
+                        "-o",
+                        "--ssh-option"
+                    ],
+                    "description": "Override specific SSH configuration options",
+                    "args": {
+                        "name": "ssh-option"
+                    }
+                },
+                {
+                    "name": "-v",
+                    "description": "Enable verbose ssh protocol tracing"
+                }
+            ]
+        },
+        {
+            "name": "start",
+            "description": "Start the GUI, optionally running an alternative program",
+            "options": [
+                {
+                    "name": "--always-new-process",
+                    "description": "Do not try to ask an existing wezterm GUI instance to start the command"
+                },
+                {
+                    "name": "--attach",
+                    "description": "Attach to already running pane of domain"
+                },
+                {
+                    "name": "--class",
+                    "description": "Override the default windowing system class",
+                    "args": {
+                        "name": "class"
+                    }
+                },
+                {
+                    "name": "--cwd",
+                    "description": "Specify the current working directory for the initially spawned program",
+                    "args": {
+                        "name": "cwd",
+                        "template": "folders"
+                    }
+                },
+                {
+                    "name": "--domain",
+                    "description": "Name of the multiplexer domain section from the configuration to which you'd like to connect",
+                    "args": {
+                        "name": "domain"
+                    }
+                },
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help (see more with '--help')"
+                },
+                {
+                    "name": "--no-auto-connect",
+                    "description": "Do not connect to domains marked as connect_automatically"
+                },
+                {
+                    "name": "--position",
+                    "description": "Override the position for the initial window launched by this process",
+                    "args": {
+                        "name": "position"
+                    }
+                },
+                {
+                    "name": "--workspace",
+                    "description": "Override the default workspace with the provided name",
+                    "args": {
+                        "name": "workspace"
+                    }
+                }
+            ]
+        }
+    ],
+    "options": [
+        {
+            "name": "--config",
+            "description": "Override specific configuration values",
+            "args": {
+                "name": "config"
+            }
+        },
+        {
+            "name": "--config-file",
+            "description": "Specify the configuration file to use, overrides the normal",
+            "args": {
+                "name": "config-file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Print help"
+        },
+        {
+            "name": [
+                "-n",
+                "--skip-config"
+            ],
+            "description": "Skip loading wezterm.lua"
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "Print version"
+        }
+    ]
+}

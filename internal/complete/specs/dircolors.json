@@ -1,0 +1,59 @@
+{
+    "name": "dircolors",
+    "description": "color setup for ls",
+    "options": [
+        {
+            "name": "--bourne-shell",
+            "description": "output Bourne shell code to set LS_COLORS",
+            "args": {
+                "name": "bourne-shell"
+            }
+        },
+        {
+            "name": "--c-shell",
+            "description": "output C shell code to set LS_COLORS",
+            "args": {
+                "name": "c-shell"
+            }
+        },
+        {
+            "name": [
+                "-c",
+                "--csh"
+            ],
+            "description": "output C shell code to set LS_COLORS",
+            "args": {
+                "name": "csh"
+            }
+        },
+        {
+            "name": "--help",
+            "description": "display this help and exit"
+        },
+        {
+            "name": [
+                "-p",
+                "--print-database"
+            ],
+            "description": "output defaults"
+        },
+        {
+            "name": "--print-ls-colors",
+            "description": "output fully escaped colors for display"
+        },
+        {
+            "name": [
+                "-b",
+                "--sh"
+            ],
+            "description": "output Bourne shell code to set LS_COLORS",
+            "args": {
+                "name": "sh"
+            }
+        },
+        {
+            "name": "--version",
+            "description": "output version information and exit"
+        }
+    ]
+}

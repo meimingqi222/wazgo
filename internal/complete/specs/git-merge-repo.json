@@ -1,0 +1,14 @@
+{
+    "name": "git-merge-repo",
+    "description": "Merge two repository histories",
+    "options": [
+        {
+            "name": "--help",
+            "description": "show help"
+        },
+        {
+            "name": "--squash",
+            "description": "Merge as a single commit without full history"
+        }
+    ]
+}

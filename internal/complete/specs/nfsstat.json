@@ -1,0 +1,63 @@
+{
+    "name": "nfsstat",
+    "description": "display NFS statistics",
+    "options": [
+        {
+            "name": "-3",
+            "description": "Print only NFS v3 statistics"
+        },
+        {
+            "name": "-4",
+            "description": "Print only NFS v4 statistics"
+        },
+        {
+            "name": "-E",
+            "description": "Show NFS protocol errors statistics"
+        },
+        {
+            "name": "-c",
+            "description": "Show NFS client statistics"
+        },
+        {
+            "name": "-e",
+            "description": "Show NFS server exported directory statistics"
+        },
+        {
+            "name": "-f",
+            "description": "Output format (JSON)",
+            "args": {
+                "name": "f"
+            }
+        },
+        {
+            "name": "-n",
+            "description": "Select NFS statistics by user/net",
+            "args": {
+                "name": "n"
+            }
+        },
+        {
+            "name": "-s",
+            "description": "Show NFS server statistics"
+        },
+        {
+            "name": "-u",
+            "description": "Show NFS server active user statistics"
+        },
+        {
+            "name": "-v",
+            "description": "Show additional information"
+        },
+        {
+            "name": "-w",
+            "description": "Wait interval between statistics display",
+            "args": {
+                "name": "w"
+            }
+        },
+        {
+            "name": "-z",
+            "description": "Zero NFS client and server statistics"
+        }
+    ]
+}

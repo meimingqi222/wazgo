@@ -1,0 +1,61 @@
+{
+    "name": "transmission-edit",
+    "description": "A command-line utility to modify .torrent files' announce URLs",
+    "options": [
+        {
+            "name": [
+                "-a",
+                "--add"
+            ],
+            "description": "Add an announce URL to the torrent's announce-list",
+            "args": {
+                "name": "add"
+            }
+        },
+        {
+            "name": [
+                "-d",
+                "--delete"
+            ],
+            "description": "Remove an announce URL from the torrent's announce-list",
+            "args": {
+                "name": "delete"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Show a short help page and exit"
+        },
+        {
+            "name": [
+                "-r",
+                "--replace"
+            ],
+            "description": "Substring search-and-replace inside a torrent's announce-list URLs",
+            "args": {
+                "name": "replace"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": [
+                "-s",
+                "--source"
+            ],
+            "description": "Sets the source tag within a torrent",
+            "args": {
+                "name": "source"
+            }
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "Show version number and exit"
+        }
+    ]
+}

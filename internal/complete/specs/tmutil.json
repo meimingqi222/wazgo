@@ -1,0 +1,385 @@
+{
+    "name": "tmutil",
+    "description": "Time Machine utility",
+    "subcommands": [
+        {
+            "name": "addexclusion",
+            "description": "configure an exclusion from Time Machine backups",
+            "options": [
+                {
+                    "name": [
+                        "-p",
+                        "--fixed-path"
+                    ],
+                    "description": "Configure fixed-path exclusion"
+                },
+                {
+                    "name": [
+                        "-v",
+                        "--volume"
+                    ],
+                    "description": "Configure volume exclusion"
+                }
+            ]
+        },
+        {
+            "name": "associatedisk",
+            "description": "bind a volume store directory to a local disk"
+        },
+        {
+            "name": "calculatedrift",
+            "description": "analyze backups and determine change between them"
+        },
+        {
+            "name": "compare",
+            "description": "perform a backup diff",
+            "options": [
+                {
+                    "name": "--D",
+                    "description": "Limit traversal depth",
+                    "args": {
+                        "name": "D"
+                    }
+                },
+                {
+                    "name": "--E",
+                    "description": "Don't take exclusions into account"
+                },
+                {
+                    "name": "--I",
+                    "description": "Ignore paths with a path component equal to name",
+                    "args": {
+                        "name": "I",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--U",
+                    "description": "Ignore logical volume identity"
+                },
+                {
+                    "name": "--X",
+                    "description": "Print output in XML property list format"
+                },
+                {
+                    "name": "--a",
+                    "description": "Compare all supported metadata"
+                },
+                {
+                    "name": "--at",
+                    "description": "Compare extended attributes"
+                },
+                {
+                    "name": "--c",
+                    "description": "Compare creation times"
+                },
+                {
+                    "name": "--d",
+                    "description": "Compare file data forks"
+                },
+                {
+                    "name": "--e",
+                    "description": "Compare ACLs"
+                },
+                {
+                    "name": "--f",
+                    "description": "Compare file flags"
+                },
+                {
+                    "name": "--g",
+                    "description": "Compare GIDs"
+                },
+                {
+                    "name": "--m",
+                    "description": "Compare file modes"
+                },
+                {
+                    "name": "--n",
+                    "description": "No metadata comparison"
+                },
+                {
+                    "name": "--s",
+                    "description": "Compare sizes"
+                },
+                {
+                    "name": "--t",
+                    "description": "Compare modification times"
+                },
+                {
+                    "name": "--u",
+                    "description": "Compare UIDs"
+                }
+            ]
+        },
+        {
+            "name": "delete",
+            "description": "delete backups with the specified timestamp",
+            "options": [
+                {
+                    "name": [
+                        "-d",
+                        "--destination"
+                    ],
+                    "description": "Backup mount point",
+                    "args": {
+                        "name": "destination"
+                    }
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--path"
+                    ],
+                    "description": "Specific path to delete",
+                    "args": {
+                        "name": "path",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-t",
+                        "--timestamp"
+                    ],
+                    "description": "Timestamp of backup to delete",
+                    "args": {
+                        "name": "timestamp"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "deleteinprogress",
+            "description": "delete all in-progress backups"
+        },
+        {
+            "name": "deletelocalsnapshots",
+            "description": "delete local Time Machine snapshots"
+        },
+        {
+            "name": "destinationinfo",
+            "description": "print information about configured destinations",
+            "options": [
+                {
+                    "name": [
+                        "-X",
+                        "--xml"
+                    ],
+                    "description": "Print output in XML property list format"
+                }
+            ]
+        },
+        {
+            "name": "disable",
+            "description": "turn off automatic backups"
+        },
+        {
+            "name": "enable",
+            "description": "turn on automatic backups"
+        },
+        {
+            "name": "inheritbackup",
+            "description": "claim a machine directory or sparsebundle"
+        },
+        {
+            "name": "isexcluded",
+            "description": "determine if an item is excluded from backups",
+            "options": [
+                {
+                    "name": [
+                        "-X",
+                        "--xml"
+                    ],
+                    "description": "Print output in XML property list format"
+                }
+            ]
+        },
+        {
+            "name": "latestbackup",
+            "description": "list this computer's latest completed backup",
+            "options": [
+                {
+                    "name": [
+                        "-d",
+                        "--destination"
+                    ],
+                    "description": "Destination volume to list backups from",
+                    "args": {
+                        "name": "destination"
+                    }
+                },
+                {
+                    "name": [
+                        "-m",
+                        "--mount"
+                    ],
+                    "description": "Attempt to mount backups"
+                },
+                {
+                    "name": [
+                        "-t",
+                        "--timestamp-only"
+                    ],
+                    "description": "Show only the backup timestamp"
+                }
+            ]
+        },
+        {
+            "name": "listbackups",
+            "description": "list all of this computer's completed backups",
+            "options": [
+                {
+                    "name": [
+                        "-d",
+                        "--destination"
+                    ],
+                    "description": "Destination volume to list backups from",
+                    "args": {
+                        "name": "destination"
+                    }
+                },
+                {
+                    "name": [
+                        "-m",
+                        "--mount"
+                    ],
+                    "description": "Attempt to mount backups"
+                },
+                {
+                    "name": [
+                        "-t",
+                        "--timestamp-only"
+                    ],
+                    "description": "Show only the backup timestamp"
+                }
+            ]
+        },
+        {
+            "name": "listlocalsnapshotdates",
+            "description": "list creation dates of local snapshots"
+        },
+        {
+            "name": "listlocalsnapshots",
+            "description": "list local Time Machine snapshots"
+        },
+        {
+            "name": "localsnapshot",
+            "description": "create new local Time Machine snapshots"
+        },
+        {
+            "name": "machinedirectory",
+            "description": "print the path to the current machine directory"
+        },
+        {
+            "name": "removedestination",
+            "description": "remove a destination from configuration"
+        },
+        {
+            "name": "removeexclusion",
+            "description": "configure Time Machine to back up an item",
+            "options": [
+                {
+                    "name": [
+                        "-p",
+                        "--fixed-path"
+                    ],
+                    "description": "Configure fixed-path exclusion"
+                },
+                {
+                    "name": [
+                        "-v",
+                        "--volume"
+                    ],
+                    "description": "Configure volume exclusion"
+                }
+            ]
+        },
+        {
+            "name": "restore",
+            "description": "restore an item from a backup",
+            "options": [
+                {
+                    "name": [
+                        "-v",
+                        "--verbose"
+                    ],
+                    "description": "Verbose output"
+                }
+            ]
+        },
+        {
+            "name": "setdestination",
+            "description": "configure a backup destination",
+            "options": [
+                {
+                    "name": [
+                        "-a",
+                        "--add"
+                    ],
+                    "description": "Add to the list of destinations"
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--password"
+                    ],
+                    "description": "Enter password at interactive prompt"
+                }
+            ]
+        },
+        {
+            "name": "setquota",
+            "description": "set the quota for a destination"
+        },
+        {
+            "name": "startbackup",
+            "description": "begin a backup",
+            "options": [
+                {
+                    "name": "--auto",
+                    "description": "Run in a mode similar to system-scheduled backups"
+                },
+                {
+                    "name": [
+                        "-b",
+                        "--block"
+                    ],
+                    "description": "Wait until the backup is finished"
+                },
+                {
+                    "name": [
+                        "-d",
+                        "--destination"
+                    ],
+                    "description": "Perform the backup to the specified destination ID",
+                    "args": {
+                        "name": "destination"
+                    }
+                },
+                {
+                    "name": [
+                        "-r",
+                        "--rotation"
+                    ],
+                    "description": "Allow automatic destination rotation"
+                }
+            ]
+        },
+        {
+            "name": "stopbackup",
+            "description": "cancel a backup in progress"
+        },
+        {
+            "name": "thinlocalsnapshots",
+            "description": "thin local Time Machine snapshots"
+        },
+        {
+            "name": "uniquesize",
+            "description": "analyze a path's unique size in backups"
+        },
+        {
+            "name": "verifychecksums",
+            "description": "verify checksums of data in a backup"
+        }
+    ]
+}

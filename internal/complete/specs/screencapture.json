@@ -1,0 +1,226 @@
+{
+    "name": "screencapture",
+    "description": "capture images from the screen",
+    "options": [
+        {
+            "name": "-C",
+            "description": "Capture the cursor as well as the screen"
+        },
+        {
+            "name": "-M",
+            "description": "Screen capture output will go to a new Mail message"
+        },
+        {
+            "name": "-P",
+            "description": "Screen capture output will open in Preview or QuickTime Player"
+        },
+        {
+            "name": "-S",
+            "description": "In window capture mode, capture the screen not the window"
+        },
+        {
+            "name": "-T",
+            "description": "Take the picture after a delay of <seconds>, default is 5",
+            "args": {
+                "name": "T"
+            }
+        },
+        {
+            "name": "-U",
+            "description": "Show interactive toolbar in interactive mode"
+        },
+        {
+            "name": "-W",
+            "description": "Start interaction in window selection mode"
+        },
+        {
+            "name": [
+                "-g",
+                "--audio-capture"
+            ],
+            "description": "Capture audio using default input during video recording"
+        },
+        {
+            "name": [
+                "-G",
+                "--audio-source"
+            ],
+            "description": "Capture audio using specified audio source ID during video recording",
+            "args": {
+                "name": "audio-source"
+            }
+        },
+        {
+            "name": [
+                "-B",
+                "--bundleid"
+            ],
+            "description": "Open screen capture output in app with bundle id",
+            "args": {
+                "name": "bundleid"
+            }
+        },
+        {
+            "name": [
+                "-k",
+                "--clicks"
+            ],
+            "description": "Show clicks in video recording mode"
+        },
+        {
+            "name": [
+                "-c",
+                "--clipboard"
+            ],
+            "description": "Force screen capture to go to the clipboard"
+        },
+        {
+            "name": [
+                "-p",
+                "--defaults"
+            ],
+            "description": "Use default settings for capture, ignore files argument"
+        },
+        {
+            "name": [
+                "-D",
+                "--display"
+            ],
+            "description": "Capture from the specified display (1=main, 2=secondary)",
+            "args": {
+                "name": "display"
+            }
+        },
+        {
+            "name": [
+                "-d",
+                "--display-errors"
+            ],
+            "description": "Display errors to the user graphically"
+        },
+        {
+            "name": [
+                "-t",
+                "--format"
+            ],
+            "description": "Image format: png (default), pdf, jpg, tiff, gif",
+            "args": {
+                "name": "format"
+            }
+        },
+        {
+            "name": [
+                "-i",
+                "--interactive"
+            ],
+            "description": "Capture screen interactively, by selection or window"
+        },
+        {
+            "name": "-m",
+            "description": "Only capture the main monitor"
+        },
+        {
+            "name": [
+                "-a",
+                "--no-attached"
+            ],
+            "description": "Do not capture windows attached to selected window"
+        },
+        {
+            "name": [
+                "-r",
+                "--no-dpi"
+            ],
+            "description": "Do not add screen dpi meta data to captured file"
+        },
+        {
+            "name": [
+                "-x",
+                "--no-sound"
+            ],
+            "description": "Do not play sounds"
+        },
+        {
+            "name": [
+                "-o",
+                "--open"
+            ],
+            "description": "In window capture mode, do not capture the shadow of the window"
+        },
+        {
+            "name": [
+                "-R",
+                "--region"
+            ],
+            "description": "Capture a region of the screen (x,y,width,height)",
+            "args": {
+                "name": "region"
+            }
+        },
+        {
+            "name": [
+                "-s",
+                "--screen"
+            ],
+            "description": "Only allow mouse selection mode"
+        },
+        {
+            "name": [
+                "-J",
+                "--style"
+            ],
+            "description": "Set the starting style of interactive capture (selection, window, video)",
+            "args": {
+                "name": "style"
+            }
+        },
+        {
+            "name": [
+                "-b",
+                "--touchbar"
+            ],
+            "description": "Capture Touch Bar (non-interactive modes only)"
+        },
+        {
+            "name": [
+                "-u",
+                "--ui"
+            ],
+            "description": "Present UI after screencapture is complete"
+        },
+        {
+            "name": [
+                "-V",
+                "--video"
+            ],
+            "description": "Capture a video recording for <seconds>",
+            "args": {
+                "name": "video"
+            }
+        },
+        {
+            "name": [
+                "-v",
+                "--video-recording"
+            ],
+            "description": "Capture video recording of the screen"
+        },
+        {
+            "name": [
+                "-w",
+                "--window"
+            ],
+            "description": "Only allow window selection mode"
+        },
+        {
+            "name": [
+                "-l",
+                "--windowid"
+            ],
+            "description": "Capture a specific window by window id",
+            "args": {
+                "name": "windowid"
+            }
+        }
+    ]
+}

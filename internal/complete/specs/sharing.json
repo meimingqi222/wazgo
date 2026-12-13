@@ -1,0 +1,114 @@
+{
+    "name": "sharing",
+    "description": "create share points for smb services",
+    "options": [
+        {
+            "name": [
+                "-a",
+                "--add"
+            ],
+            "description": "Add a new share point for the specified path",
+            "args": {
+                "name": "add",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-e",
+                "--edit"
+            ],
+            "description": "Edit the share point record",
+            "args": {
+                "name": "edit"
+            }
+        },
+        {
+            "name": [
+                "-E",
+                "--encrypted"
+            ],
+            "description": "Make share encrypted for smb v3+ (0/1)",
+            "args": {
+                "name": "encrypted"
+            }
+        },
+        {
+            "name": [
+                "-f",
+                "--format"
+            ],
+            "description": "Output format for listing (json)",
+            "args": {
+                "name": "format"
+            }
+        },
+        {
+            "name": [
+                "-g",
+                "--guest-flags"
+            ],
+            "description": "Enable/disable guest access for smb (001/000)",
+            "args": {
+                "name": "guest-flags"
+            }
+        },
+        {
+            "name": [
+                "-l",
+                "--list"
+            ],
+            "description": "List all existing share point records"
+        },
+        {
+            "name": [
+                "-n",
+                "--name"
+            ],
+            "description": "Customized record name",
+            "args": {
+                "name": "name"
+            }
+        },
+        {
+            "name": [
+                "-R",
+                "--read-only"
+            ],
+            "description": "Make share read only for smb (0/1)",
+            "args": {
+                "name": "read-only"
+            }
+        },
+        {
+            "name": [
+                "-r",
+                "--remove"
+            ],
+            "description": "Delete the share point record",
+            "args": {
+                "name": "remove"
+            }
+        },
+        {
+            "name": [
+                "-s",
+                "--smb-flags"
+            ],
+            "description": "Enable/disable sharing for smb (001/000)",
+            "args": {
+                "name": "smb-flags"
+            }
+        },
+        {
+            "name": [
+                "-S",
+                "--smb-name"
+            ],
+            "description": "Customized name for smb",
+            "args": {
+                "name": "smb-name"
+            }
+        }
+    ]
+}

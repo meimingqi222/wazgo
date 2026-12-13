@@ -1,0 +1,233 @@
+{
+    "name": "packer",
+    "description": "Create identical machine images for multiple platforms from a single source configuration.",
+    "subcommands": [
+        {
+            "name": "build",
+            "description": "build image(s) from template",
+            "options": [
+                {
+                    "name": "-color",
+                    "description": "Enable color output"
+                },
+                {
+                    "name": "-debug",
+                    "description": "Debug mode enabled for builds."
+                },
+                {
+                    "name": "-except",
+                    "description": "Run all builds and post-processors other than these.",
+                    "args": {
+                        "name": "except"
+                    }
+                },
+                {
+                    "name": "-force",
+                    "description": "Force a build to continue if artifacts exist, deletes existing artifacts."
+                },
+                {
+                    "name": "-machine-readable",
+                    "description": "Produce machine-readable output."
+                },
+                {
+                    "name": "-on-error",
+                    "description": "If the build fails do: clean up (default), abort, ask, or run-cleanup-provisioner.",
+                    "args": {
+                        "name": "on-error"
+                    }
+                },
+                {
+                    "name": "-only",
+                    "description": "Build only the specified builds.",
+                    "args": {
+                        "name": "only"
+                    }
+                },
+                {
+                    "name": "-parallel-builds",
+                    "description": "Number of builds to run in parallel. 1 disables parallelization. 0 means no limit (Default: 0)",
+                    "args": {
+                        "name": "parallel-builds"
+                    }
+                },
+                {
+                    "name": "-timestamp-ui",
+                    "description": "Enable prefixing of each ui output with an RFC3339 timestamp."
+                },
+                {
+                    "name": "-var",
+                    "description": "Variable for templates, can be used multiple times.",
+                    "args": {
+                        "name": "var"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-var-file",
+                    "description": "JSON or HCL2 file containing user variables.",
+                    "args": {
+                        "name": "var-file",
+                        "template": "filepaths"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "console",
+            "description": "creates a console for testing variable interpolation",
+            "options": [
+                {
+                    "name": "-var",
+                    "description": "Variable for templates, can be used multiple times.",
+                    "args": {
+                        "name": "var"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-var-file",
+                    "description": "JSON or HCL2 file containing user variables.",
+                    "args": {
+                        "name": "var-file",
+                        "template": "filepaths"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "fix",
+            "description": "fixes templates from old versions of packer",
+            "options": [
+                {
+                    "name": "-validate",
+                    "description": "If true (default), validates the fixed template."
+                }
+            ]
+        },
+        {
+            "name": "fmt",
+            "description": "Rewrites HCL2 config files to canonical format",
+            "options": [
+                {
+                    "name": "-check",
+                    "description": "Check if the input is formatted."
+                },
+                {
+                    "name": "-diff",
+                    "description": "Display diffs of formatting change"
+                },
+                {
+                    "name": "-recursive",
+                    "description": "Also process files in subdirectories."
+                },
+                {
+                    "name": "-write",
+                    "description": "Don't write to source files"
+                }
+            ]
+        },
+        {
+            "name": "hcl2-upgrade",
+            "description": "Rewrites HCL2 config files to canonical format",
+            "options": [
+                {
+                    "name": "-output-file",
+                    "description": "Set output file name.",
+                    "args": {
+                        "name": "output-file",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "-with-annotations",
+                    "description": "Add helper annotation comments to the file to help new HCL2 users understand the template format."
+                }
+            ]
+        },
+        {
+            "name": "init",
+            "description": "Install missing plugins or upgrade plugins",
+            "options": [
+                {
+                    "name": "-upgrade",
+                    "description": "On top of installing missing plugins, update installed plugins to the latest available version"
+                }
+            ]
+        },
+        {
+            "name": "inspect",
+            "description": "see components of a template",
+            "options": [
+                {
+                    "name": "-machine-readable",
+                    "description": "Machine-readable output"
+                }
+            ]
+        },
+        {
+            "name": "validate",
+            "description": "check that a template is valid",
+            "options": [
+                {
+                    "name": "-except",
+                    "description": "Validate all builds other than these.",
+                    "args": {
+                        "name": "except"
+                    }
+                },
+                {
+                    "name": "-machine-readable",
+                    "description": "Produce machine-readable output."
+                },
+                {
+                    "name": "-only",
+                    "description": "Validate only these builds.",
+                    "args": {
+                        "name": "only"
+                    }
+                },
+                {
+                    "name": "-syntax-only",
+                    "description": "Only check syntax. Do not verify config of the template."
+                },
+                {
+                    "name": "-var",
+                    "description": "Variable for templates, can be used multiple times.",
+                    "args": {
+                        "name": "var"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-var-file",
+                    "description": "JSON or HCL2 file containing user variables.",
+                    "args": {
+                        "name": "var-file",
+                        "template": "filepaths"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "version",
+            "description": "Prints the Packer version"
+        }
+    ],
+    "options": [
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "show help",
+            "isPersistent": true
+        },
+        {
+            "name": [
+                "-v",
+                "--version"
+            ],
+            "description": "show version"
+        }
+    ]
+}

@@ -1,0 +1,282 @@
+{
+    "name": "img2pdf",
+    "description": "losslessly convert raster images to PDF",
+    "options": [
+        {
+            "name": "--art-border",
+            "description": "border between the ArtBox and the MediaBox",
+            "args": {
+                "name": "art-border"
+            }
+        },
+        {
+            "name": "--author",
+            "description": "sets the author metadata value",
+            "args": {
+                "name": "author"
+            }
+        },
+        {
+            "name": [
+                "-a",
+                "--auto-orient"
+            ],
+            "description": "conditionally swap page dimensions to match input image orientation"
+        },
+        {
+            "name": "--bleed-border",
+            "description": "border between the BleedBox and the MediaBox",
+            "args": {
+                "name": "bleed-border"
+            }
+        },
+        {
+            "name": [
+                "-b",
+                "--border"
+            ],
+            "description": "minimal distance between image border and PDF page border",
+            "args": {
+                "name": "border"
+            }
+        },
+        {
+            "name": [
+                "-C",
+                "--colorspace"
+            ],
+            "description": "forces the PIL colorspace",
+            "args": {
+                "name": "colorspace"
+            }
+        },
+        {
+            "name": "--creationdate",
+            "description": "sets the UTC creation date metadata value",
+            "args": {
+                "name": "creationdate"
+            }
+        },
+        {
+            "name": "--creator",
+            "description": "sets the creator metadata value",
+            "args": {
+                "name": "creator"
+            }
+        },
+        {
+            "name": "--crop-border",
+            "description": "border between the CropBox and the MediaBox",
+            "args": {
+                "name": "crop-border"
+            }
+        },
+        {
+            "name": "--engine",
+            "description": "choose PDF engine (internal, pikepdf or pdfrw)",
+            "args": {
+                "name": "engine"
+            }
+        },
+        {
+            "name": "--first-frame-only",
+            "description": "only convert the first frame of multi-frame input images"
+        },
+        {
+            "name": [
+                "-f",
+                "--fit"
+            ],
+            "description": "fit the image using the given dimensions",
+            "args": {
+                "name": "fit"
+            }
+        },
+        {
+            "name": "--from-file",
+            "description": "read the list of images from FILE",
+            "args": {
+                "name": "from-file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--gui",
+            "description": "run experimental tkinter gui"
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "show this help message and exit"
+        },
+        {
+            "name": [
+                "-s",
+                "--imgsize"
+            ],
+            "description": "sets the size of the images on the PDF pages",
+            "args": {
+                "name": "imgsize"
+            }
+        },
+        {
+            "name": "--include-thumbnails",
+            "description": "create one page per frame including thumbnails"
+        },
+        {
+            "name": "--keywords",
+            "description": "sets the keywords metadata value",
+            "args": {
+                "name": "keywords"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--moddate",
+            "description": "sets the UTC modification date metadata value",
+            "args": {
+                "name": "moddate"
+            }
+        },
+        {
+            "name": [
+                "-D",
+                "--nodate"
+            ],
+            "description": "suppress timestamps in the output"
+        },
+        {
+            "name": "--orientation",
+            "description": "alias for --rotation",
+            "args": {
+                "name": "orientation"
+            }
+        },
+        {
+            "name": [
+                "-o",
+                "--output"
+            ],
+            "description": "output to a file instead of standard output",
+            "args": {
+                "name": "output",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-S",
+                "--pagesize"
+            ],
+            "description": "sets the size of the PDF pages",
+            "args": {
+                "name": "pagesize"
+            }
+        },
+        {
+            "name": "--pdfa",
+            "description": "output a PDF/A-1b compliant document",
+            "args": {
+                "name": "pdfa"
+            }
+        },
+        {
+            "name": "--pillow-limit-break",
+            "description": "disable Pillow decompression bomb size limit"
+        },
+        {
+            "name": "--producer",
+            "description": "sets the producer metadata value",
+            "args": {
+                "name": "producer"
+            }
+        },
+        {
+            "name": [
+                "-r",
+                "--rotation"
+            ],
+            "description": "specifies how input images should be rotated",
+            "args": {
+                "name": "rotation"
+            }
+        },
+        {
+            "name": "--subject",
+            "description": "sets the subject metadata value",
+            "args": {
+                "name": "subject"
+            }
+        },
+        {
+            "name": "--title",
+            "description": "sets the title metadata value",
+            "args": {
+                "name": "title"
+            }
+        },
+        {
+            "name": "--trim-border",
+            "description": "border between the TrimBox and the MediaBox",
+            "args": {
+                "name": "trim-border"
+            }
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "operate in verbose mode"
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "prints version information and exits"
+        },
+        {
+            "name": "--viewer-center-window",
+            "description": "instruct the PDF viewer to center the window"
+        },
+        {
+            "name": "--viewer-fit-window",
+            "description": "instruct the PDF viewer to resize the window to fit the page size"
+        },
+        {
+            "name": "--viewer-fullscreen",
+            "description": "instruct the PDF viewer to open in fullscreen mode"
+        },
+        {
+            "name": "--viewer-initial-page",
+            "description": "instruct the PDF viewer to show the given page",
+            "args": {
+                "name": "viewer-initial-page"
+            }
+        },
+        {
+            "name": "--viewer-magnification",
+            "description": "instruct the PDF viewer to open with a certain zoom level",
+            "args": {
+                "name": "viewer-magnification"
+            }
+        },
+        {
+            "name": "--viewer-page-layout",
+            "description": "instruct the PDF viewer how to arrange the pages on the screen",
+            "args": {
+                "name": "viewer-page-layout"
+            }
+        },
+        {
+            "name": "--viewer-panes",
+            "description": "instruct the PDF viewer which side panes to show",
+            "args": {
+                "name": "viewer-panes"
+            }
+        }
+    ]
+}

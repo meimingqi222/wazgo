@@ -1,0 +1,10 @@
+{
+    "name": "git-pull-request",
+    "description": "Create a pull request for a GitHub project",
+    "options": [
+        {
+            "name": "--help",
+            "description": "show help"
+        }
+    ]
+}

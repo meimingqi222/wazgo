@@ -1,0 +1,303 @@
+{
+    "name": "pigz",
+    "description": "compress or expand files",
+    "options": [
+        {
+            "name": "-0",
+            "description": "Compression level 0"
+        },
+        {
+            "name": "-1",
+            "description": "Compression level 1"
+        },
+        {
+            "name": "-11",
+            "description": "Compression level 11, zopfli"
+        },
+        {
+            "name": "-2",
+            "description": "Compression level 2"
+        },
+        {
+            "name": "-3",
+            "description": "Compression level 3"
+        },
+        {
+            "name": "-4",
+            "description": "Compression level 4"
+        },
+        {
+            "name": "-5",
+            "description": "Compression level 5"
+        },
+        {
+            "name": "-6",
+            "description": "Compression level 6"
+        },
+        {
+            "name": "-7",
+            "description": "Compression level 7"
+        },
+        {
+            "name": "-8",
+            "description": "Compression level 8"
+        },
+        {
+            "name": "-9",
+            "description": "Compression level 9"
+        },
+        {
+            "name": [
+                "-A",
+                "--alias"
+            ],
+            "description": "Use xxx as the name for any --zip entry from stdin",
+            "args": {
+                "name": "alias"
+            }
+        },
+        {
+            "name": "--best",
+            "description": "Compression levels 9"
+        },
+        {
+            "name": [
+                "-b",
+                "--blocksize"
+            ],
+            "description": "Set compression block size to mmmK (default 128K)",
+            "args": {
+                "name": "blocksize"
+            }
+        },
+        {
+            "name": [
+                "-C",
+                "--comment"
+            ],
+            "description": "Put comment ccc in the gzip or zip header",
+            "args": {
+                "name": "comment"
+            }
+        },
+        {
+            "name": [
+                "-d",
+                "--decompress"
+            ],
+            "description": "Decompress the compressed input"
+        },
+        {
+            "name": "--fast",
+            "description": "Compression levels 1"
+        },
+        {
+            "name": [
+                "-F",
+                "--first"
+            ],
+            "description": "Do iterations first, before block split for -11"
+        },
+        {
+            "name": [
+                "-f",
+                "--force"
+            ],
+            "description": "Force overwrite, compress .gz, links, and to terminal"
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Display a help screen and quit"
+        },
+        {
+            "name": [
+                "-H",
+                "--huffman"
+            ],
+            "description": "Use only Huffman coding for compression"
+        },
+        {
+            "name": [
+                "-i",
+                "--independent"
+            ],
+            "description": "Compress blocks independently for damage recovery"
+        },
+        {
+            "name": [
+                "-I",
+                "--iterations"
+            ],
+            "description": "Number of iterations for -11 optimization",
+            "args": {
+                "name": "iterations"
+            }
+        },
+        {
+            "name": [
+                "-k",
+                "--keep"
+            ],
+            "description": "Do not delete original file after processing"
+        },
+        {
+            "name": [
+                "-L",
+                "--license"
+            ],
+            "description": "Display the pigz license and quit"
+        },
+        {
+            "name": [
+                "-l",
+                "--list"
+            ],
+            "description": "List the contents of the compressed input"
+        },
+        {
+            "name": [
+                "-J",
+                "--maxsplits"
+            ],
+            "description": "Maximum number of split blocks for -11",
+            "args": {
+                "name": "maxsplits"
+            }
+        },
+        {
+            "name": [
+                "-N",
+                "--name"
+            ],
+            "description": "Store or restore file name and mod time"
+        },
+        {
+            "name": [
+                "-n",
+                "--no-name"
+            ],
+            "description": "Do not store or restore file name or mod time"
+        },
+        {
+            "name": [
+                "-m",
+                "--no-time"
+            ],
+            "description": "Do not store or restore mod time"
+        },
+        {
+            "name": [
+                "-O",
+                "--oneblock"
+            ],
+            "description": "Do not split into smaller blocks for -11"
+        },
+        {
+            "name": [
+                "-p",
+                "--processes"
+            ],
+            "description": "Allow up to n compression threads (default is the",
+            "args": {
+                "name": "processes"
+            }
+        },
+        {
+            "name": [
+                "-q",
+                "--quiet"
+            ],
+            "description": "Print no messages, even on error"
+        },
+        {
+            "name": [
+                "-r",
+                "--recursive"
+            ],
+            "description": "Process the contents of all subdirectories"
+        },
+        {
+            "name": [
+                "-U",
+                "--rle"
+            ],
+            "description": "Use run-length encoding for compression"
+        },
+        {
+            "name": [
+                "-R",
+                "--rsyncable"
+            ],
+            "description": "Input-determined block locations for rsync"
+        },
+        {
+            "name": [
+                "-c",
+                "--stdout"
+            ],
+            "description": "Write all processed output to stdout (won't delete)"
+        },
+        {
+            "name": [
+                "-S",
+                "--suffix"
+            ],
+            "description": "Use suffix .sss instead of .gz (for compression)",
+            "args": {
+                "name": "suffix"
+            }
+        },
+        {
+            "name": [
+                "-Y",
+                "--synchronous"
+            ],
+            "description": "Force output file write to permanent storage"
+        },
+        {
+            "name": [
+                "-t",
+                "--test"
+            ],
+            "description": "Test the integrity of the compressed input"
+        },
+        {
+            "name": [
+                "-M",
+                "--time"
+            ],
+            "description": "Store or restore mod time"
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "Provide more verbose output"
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "Show the version of pigz"
+        },
+        {
+            "name": [
+                "-K",
+                "--zip"
+            ],
+            "description": "Compress to PKWare zip (.zip) single entry format"
+        },
+        {
+            "name": [
+                "-z",
+                "--zlib"
+            ],
+            "description": "Compress to zlib (.zz) instead of gzip format"
+        }
+    ]
+}

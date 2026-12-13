@@ -1,0 +1,170 @@
+{
+    "name": "ptx",
+    "description": "produce a permuted index of file contents",
+    "options": [
+        {
+            "name": "-O",
+            "description": "generate output as roff directives",
+            "args": {
+                "name": "O"
+            }
+        },
+        {
+            "name": "-T",
+            "description": "generate output as TeX directives",
+            "args": {
+                "name": "T"
+            }
+        },
+        {
+            "name": [
+                "-A",
+                "--auto-reference"
+            ],
+            "description": "output automatically generated references"
+        },
+        {
+            "name": [
+                "-b",
+                "--break-file"
+            ],
+            "description": "word break characters in this FILE",
+            "args": {
+                "name": "break-file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-F",
+                "--flag-truncation"
+            ],
+            "description": "use STRING for flagging line truncations.",
+            "args": {
+                "name": "flag-truncation"
+            }
+        },
+        {
+            "name": "--format",
+            "description": "generate output as given directives",
+            "args": {
+                "name": "format"
+            }
+        },
+        {
+            "name": [
+                "-g",
+                "--gap-size"
+            ],
+            "description": "gap size in columns between output fields",
+            "args": {
+                "name": "gap-size"
+            }
+        },
+        {
+            "name": "--help",
+            "description": "display this help and exit"
+        },
+        {
+            "name": [
+                "-f",
+                "--ignore-case"
+            ],
+            "description": "fold lower case to upper case for sorting"
+        },
+        {
+            "name": [
+                "-i",
+                "--ignore-file"
+            ],
+            "description": "read ignore word list from FILE",
+            "args": {
+                "name": "ignore-file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-M",
+                "--macro-name"
+            ],
+            "description": "macro name to use instead of 'xx'",
+            "args": {
+                "name": "macro-name"
+            }
+        },
+        {
+            "name": [
+                "-o",
+                "--only-file"
+            ],
+            "description": "read only word list from this FILE",
+            "args": {
+                "name": "only-file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-r",
+                "--references"
+            ],
+            "description": "first field of each line is a reference"
+        },
+        {
+            "name": [
+                "-R",
+                "--right-side-refs"
+            ],
+            "description": "put references at right, not counted in -w"
+        },
+        {
+            "name": [
+                "-S",
+                "--sentence-regexp"
+            ],
+            "description": "for end of lines or end of sentences",
+            "args": {
+                "name": "sentence-regexp"
+            }
+        },
+        {
+            "name": [
+                "-G",
+                "--traditional"
+            ],
+            "description": "behave more like System V 'ptx'"
+        },
+        {
+            "name": [
+                "-t",
+                "--typeset-mode"
+            ],
+            "description": "- not implemented -"
+        },
+        {
+            "name": "--version",
+            "description": "output version information and exit"
+        },
+        {
+            "name": [
+                "-w",
+                "--width"
+            ],
+            "description": "output width in columns, reference excluded",
+            "args": {
+                "name": "width"
+            }
+        },
+        {
+            "name": [
+                "-W",
+                "--word-regexp"
+            ],
+            "description": "use REGEXP to match each keyword",
+            "args": {
+                "name": "word-regexp"
+            }
+        }
+    ]
+}

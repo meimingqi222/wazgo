@@ -1,0 +1,41 @@
+{
+    "name": "csreq",
+    "description": "expert tool for manipulating Code Signing Requirement data",
+    "options": [
+        {
+            "name": [
+                "-b",
+                "--binary"
+            ],
+            "description": "Write the requirement in binary form to the path",
+            "args": {
+                "name": "binary",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-r",
+                "--requirement"
+            ],
+            "description": "Specify the input requirement",
+            "args": {
+                "name": "requirement"
+            }
+        },
+        {
+            "name": [
+                "-t",
+                "--text"
+            ],
+            "description": "Write the requirement as text to stdout"
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "Increase verbosity of output"
+        }
+    ]
+}

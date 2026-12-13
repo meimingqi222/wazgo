@@ -1,0 +1,50 @@
+{
+    "name": "fsck_apfs",
+    "description": "APFS filesystem consistency check",
+    "options": [
+        {
+            "name": "-D",
+            "description": "Debug mode"
+        },
+        {
+            "name": "-S",
+            "description": "Verify only"
+        },
+        {
+            "name": "-T",
+            "description": "Test mode"
+        },
+        {
+            "name": "-W",
+            "description": "W flag"
+        },
+        {
+            "name": "-d",
+            "description": "Debug output"
+        },
+        {
+            "name": "-l",
+            "description": "Live filesystem"
+        },
+        {
+            "name": "-n",
+            "description": "Assume no to all questions"
+        },
+        {
+            "name": "-o",
+            "description": "Optimize"
+        },
+        {
+            "name": "-q",
+            "description": "Quiet mode"
+        },
+        {
+            "name": "-s",
+            "description": "Strict mode"
+        },
+        {
+            "name": "-y",
+            "description": "Assume yes to all questions"
+        }
+    ]
+}

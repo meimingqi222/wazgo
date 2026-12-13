@@ -1,0 +1,174 @@
+{
+    "name": "conky",
+    "description": "A system  monitor for X originally based on the torsmo code",
+    "options": [
+        {
+            "name": [
+                "-a",
+                "--alignment"
+            ],
+            "description": "text alignment on screen",
+            "args": {
+                "name": "alignment"
+            }
+        },
+        {
+            "name": [
+                "-c",
+                "--config"
+            ],
+            "description": "config file to load",
+            "args": {
+                "name": "config",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-d",
+                "--daemonize"
+            ],
+            "description": "daemonize, fork to background"
+        },
+        {
+            "name": [
+                "-D",
+                "--debug"
+            ],
+            "description": "increase debugging output, ie. -DD for more debugging"
+        },
+        {
+            "name": [
+                "-X",
+                "--display"
+            ],
+            "description": "X11 display to use",
+            "args": {
+                "name": "display"
+            }
+        },
+        {
+            "name": [
+                "-b",
+                "--double-buffer"
+            ],
+            "description": "double buffer (prevents flickering)"
+        },
+        {
+            "name": [
+                "-f",
+                "--font"
+            ],
+            "description": "font to use",
+            "args": {
+                "name": "font"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "help"
+        },
+        {
+            "name": "-i",
+            "description": "number of times to update conky (and quit)",
+            "args": {
+                "name": "i"
+            }
+        },
+        {
+            "name": [
+                "-u",
+                "--interval"
+            ],
+            "description": "update interval",
+            "args": {
+                "name": "interval"
+            }
+        },
+        {
+            "name": [
+                "-o",
+                "--own-window"
+            ],
+            "description": "create own window to draw"
+        },
+        {
+            "name": [
+                "-p",
+                "--pause"
+            ],
+            "description": "pause for SECS seconds at startup before doing anything",
+            "args": {
+                "name": "pause"
+            }
+        },
+        {
+            "name": [
+                "-C",
+                "--print-config"
+            ],
+            "description": "print the builtin default config to stdout"
+        },
+        {
+            "name": [
+                "-q",
+                "--quiet"
+            ],
+            "description": "quiet mode"
+        },
+        {
+            "name": [
+                "-t",
+                "--text"
+            ],
+            "description": "text to render, remember single quotes, like -t '$uptime'",
+            "args": {
+                "name": "text"
+            }
+        },
+        {
+            "name": [
+                "-v",
+                "--version"
+            ],
+            "description": "version"
+        },
+        {
+            "name": [
+                "-w",
+                "--window-id"
+            ],
+            "description": "window id to draw",
+            "args": {
+                "name": "window-id"
+            }
+        },
+        {
+            "name": "-x",
+            "description": "x position",
+            "args": {
+                "name": "x"
+            }
+        },
+        {
+            "name": [
+                "-m",
+                "--xinerama-head"
+            ],
+            "description": "Xinerama monitor index (0=first)",
+            "args": {
+                "name": "xinerama-head"
+            }
+        },
+        {
+            "name": "-y",
+            "description": "y position",
+            "args": {
+                "name": "y"
+            }
+        }
+    ]
+}

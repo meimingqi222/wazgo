@@ -1,0 +1,106 @@
+{
+    "name": "traceroute6",
+    "description": "print the route IPv6 packets will take to a network node",
+    "options": [
+        {
+            "name": "-I",
+            "description": "Use ICMP ECHO instead of UDP"
+        },
+        {
+            "name": "-N",
+            "description": "Numeric output"
+        },
+        {
+            "name": "-T",
+            "description": "Use TCP SYN"
+        },
+        {
+            "name": "-U",
+            "description": "Use UDP datagrams"
+        },
+        {
+            "name": "-a",
+            "description": "Resolve addresses"
+        },
+        {
+            "name": "-d",
+            "description": "Set SO_DEBUG"
+        },
+        {
+            "name": "-e",
+            "description": "Echo"
+        },
+        {
+            "name": "-f",
+            "description": "First hop",
+            "args": {
+                "name": "f"
+            }
+        },
+        {
+            "name": "-g",
+            "description": "Gateway",
+            "args": {
+                "name": "g"
+            }
+        },
+        {
+            "name": "-l",
+            "description": "Display TTL"
+        },
+        {
+            "name": "-m",
+            "description": "Max hop limit",
+            "args": {
+                "name": "m"
+            }
+        },
+        {
+            "name": "-n",
+            "description": "Numeric output"
+        },
+        {
+            "name": "-p",
+            "description": "Port",
+            "args": {
+                "name": "p"
+            }
+        },
+        {
+            "name": "-q",
+            "description": "Number of probes",
+            "args": {
+                "name": "q"
+            }
+        },
+        {
+            "name": "-r",
+            "description": "Bypass routing tables"
+        },
+        {
+            "name": "-s",
+            "description": "Source address",
+            "args": {
+                "name": "s"
+            }
+        },
+        {
+            "name": "-t",
+            "description": "Traffic class",
+            "args": {
+                "name": "t"
+            }
+        },
+        {
+            "name": "-v",
+            "description": "Verbose"
+        },
+        {
+            "name": "-w",
+            "description": "Wait time",
+            "args": {
+                "name": "w"
+            }
+        }
+    ]
+}

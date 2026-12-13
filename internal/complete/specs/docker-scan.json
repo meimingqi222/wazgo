@@ -1,0 +1,63 @@
+{
+    "name": "docker-scan",
+    "description": "A tool to scan your images",
+    "options": [
+        {
+            "name": "--accept-license",
+            "description": "Accept using a third party scanning provider"
+        },
+        {
+            "name": "--dependency-tree",
+            "description": "Show dependency tree with scan results"
+        },
+        {
+            "name": "--exclude-base",
+            "description": "Exclude base image from vulnerability scanning (requires --file)"
+        },
+        {
+            "name": [
+                "-f",
+                "--file"
+            ],
+            "description": "Dockerfile associated with image, provides more detailed results",
+            "args": {
+                "name": "file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--group-issues",
+            "description": "Aggregate duplicated vulnerabilities and group them to a single one (requires --json)"
+        },
+        {
+            "name": "--json",
+            "description": "Output results in JSON format"
+        },
+        {
+            "name": "--login",
+            "description": "Authenticate to the scan provider using an optional token (with --token), or web base token if empty"
+        },
+        {
+            "name": "--reject-license",
+            "description": "Reject using a third party scanning provider"
+        },
+        {
+            "name": "--severity",
+            "description": "Only report vulnerabilities of provided level or higher (low|medium|high)",
+            "args": {
+                "name": "severity"
+            }
+        },
+        {
+            "name": "--token",
+            "description": "Authentication token to login to the third party scanning provider",
+            "args": {
+                "name": "token"
+            }
+        },
+        {
+            "name": "--version",
+            "description": "Display version of the scan plugin"
+        }
+    ]
+}

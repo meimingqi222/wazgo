@@ -1,0 +1,17 @@
+{
+    "name": "git-force-clone",
+    "description": "Clone a repo, destroying local changes if the target directory exists",
+    "options": [
+        {
+            "name": "--branch",
+            "description": "Checkout this branch after clone",
+            "args": {
+                "name": "branch"
+            }
+        },
+        {
+            "name": "--help",
+            "description": "show help"
+        }
+    ]
+}

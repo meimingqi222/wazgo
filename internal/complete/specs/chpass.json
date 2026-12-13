@@ -1,0 +1,28 @@
+{
+    "name": "chpass",
+    "description": "add or change user database information",
+    "options": [
+        {
+            "name": "-l",
+            "description": "Location of the directory node",
+            "args": {
+                "name": "l",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "-s",
+            "description": "Shell to change to",
+            "args": {
+                "name": "s"
+            }
+        },
+        {
+            "name": "-u",
+            "description": "User name to use when authenticating",
+            "args": {
+                "name": "u"
+            }
+        }
+    ]
+}

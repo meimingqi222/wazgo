@@ -1,0 +1,55 @@
+{
+    "name": "dc",
+    "description": "an arbitrary precision calculator",
+    "options": [
+        {
+            "name": [
+                "-e",
+                "--expression"
+            ],
+            "description": "evaluate expression",
+            "args": {
+                "name": "expression"
+            }
+        },
+        {
+            "name": [
+                "-f",
+                "--file"
+            ],
+            "description": "evaluate contents of file",
+            "args": {
+                "name": "file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "display this help and exit"
+        },
+        {
+            "name": [
+                "-i",
+                "--interactive"
+            ],
+            "description": "force interactive mode"
+        },
+        {
+            "name": "--max-recursion",
+            "description": "limit recursion depth",
+            "args": {
+                "name": "max-recursion"
+            }
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "output version information and exit"
+        }
+    ]
+}

@@ -1,0 +1,788 @@
+{
+    "name": "kmutil",
+    "description": "Kernel manager utility",
+    "subcommands": [
+        {
+            "name": "create",
+            "description": "Create one or more new kernel collection artifacts",
+            "options": [
+                {
+                    "name": [
+                        "-a",
+                        "--arch"
+                    ],
+                    "description": "Architecture to use",
+                    "args": {
+                        "name": "arch"
+                    }
+                },
+                {
+                    "name": [
+                        "-A",
+                        "--auxiliary-path"
+                    ],
+                    "description": "Path to the auxiliary kernel collection",
+                    "args": {
+                        "name": "auxiliary-path",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-B",
+                        "--boot-path"
+                    ],
+                    "description": "Path to the boot kernel collection",
+                    "args": {
+                        "name": "boot-path",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--build",
+                    "description": "System build version number",
+                    "args": {
+                        "name": "build"
+                    }
+                },
+                {
+                    "name": [
+                        "-b",
+                        "--bundle-identifier"
+                    ],
+                    "description": "Search for and include this identifier",
+                    "args": {
+                        "name": "bundle-identifier"
+                    }
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--bundle-path"
+                    ],
+                    "description": "Include the bundle specified at this path",
+                    "args": {
+                        "name": "bundle-path",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--compress",
+                    "description": "Compress the collection using LZFSE"
+                },
+                {
+                    "name": [
+                        "-f",
+                        "--filter"
+                    ],
+                    "description": "Filter results by predicate (overridden)",
+                    "args": {
+                        "name": "filter"
+                    }
+                },
+                {
+                    "name": [
+                        "-F",
+                        "--filter-all"
+                    ],
+                    "description": "Filter results by predicate (not overridden)",
+                    "args": {
+                        "name": "filter-all"
+                    }
+                },
+                {
+                    "name": "--force",
+                    "description": "Force a collection rebuild even if nothing changed"
+                },
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Show help information"
+                },
+                {
+                    "name": "--img4-encode",
+                    "description": "Encode the collection in an img4 payload"
+                },
+                {
+                    "name": "--include-volume-kexts",
+                    "description": "Include kexts installed on the ARV (Apple Silicon only)"
+                },
+                {
+                    "name": "--kdk",
+                    "description": "Path to the kdk to use",
+                    "args": {
+                        "name": "kdk",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-k",
+                        "--kernel"
+                    ],
+                    "description": "Path to the kernel to use",
+                    "args": {
+                        "name": "kernel",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-m",
+                        "--manifest"
+                    ],
+                    "description": "Source build manifest for kernel collection rebuilding",
+                    "args": {
+                        "name": "manifest"
+                    }
+                },
+                {
+                    "name": [
+                        "-n",
+                        "--new"
+                    ],
+                    "description": "Which types of artifact to build: boot, sys, or aux",
+                    "args": {
+                        "name": "new"
+                    }
+                },
+                {
+                    "name": [
+                        "-z",
+                        "--no-authorization"
+                    ],
+                    "description": "Skip approval checks"
+                },
+                {
+                    "name": [
+                        "-L",
+                        "--no-system-collection"
+                    ],
+                    "description": "Don't look for or generate a system collection"
+                },
+                {
+                    "name": "--no-variant-extension",
+                    "description": "Don't append build variant as extension to path"
+                },
+                {
+                    "name": [
+                        "-r",
+                        "--repository"
+                    ],
+                    "description": "Paths to directories containing extensions",
+                    "args": {
+                        "name": "repository"
+                    }
+                },
+                {
+                    "name": "--sdk",
+                    "description": "Path to the sdk to use",
+                    "args": {
+                        "name": "sdk",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--split-ro-rx-tags",
+                    "description": "Split RO RX region payload property tags for iBoot"
+                },
+                {
+                    "name": [
+                        "-s",
+                        "--strip"
+                    ],
+                    "description": "Strip mode: none, all, or allkexts",
+                    "args": {
+                        "name": "strip"
+                    }
+                },
+                {
+                    "name": [
+                        "-S",
+                        "--system-path"
+                    ],
+                    "description": "Path to the system kernel collection",
+                    "args": {
+                        "name": "system-path",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-V",
+                        "--variant-suffix"
+                    ],
+                    "description": "Image suffix for the kernel variant",
+                    "args": {
+                        "name": "variant-suffix"
+                    }
+                },
+                {
+                    "name": [
+                        "-v",
+                        "--verbose"
+                    ],
+                    "description": "Toggle verbosity"
+                },
+                {
+                    "name": [
+                        "-R",
+                        "--volume-root"
+                    ],
+                    "description": "The target volume",
+                    "args": {
+                        "name": "volume-root"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "inspect",
+            "description": "Inspect and display a kext collection's contents",
+            "options": [
+                {
+                    "name": [
+                        "-a",
+                        "--arch"
+                    ],
+                    "description": "Architecture to use",
+                    "args": {
+                        "name": "arch"
+                    }
+                },
+                {
+                    "name": [
+                        "-A",
+                        "--auxiliary-path"
+                    ],
+                    "description": "Path to the auxiliary kernel collection",
+                    "args": {
+                        "name": "auxiliary-path",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-B",
+                        "--boot-path"
+                    ],
+                    "description": "Path to the boot kernel collection",
+                    "args": {
+                        "name": "boot-path",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-b",
+                        "--bundle-identifier"
+                    ],
+                    "description": "Search for and include this identifier",
+                    "args": {
+                        "name": "bundle-identifier"
+                    }
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--bundle-path"
+                    ],
+                    "description": "Include the bundle specified at this path",
+                    "args": {
+                        "name": "bundle-path",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--elide-identifier",
+                    "description": "Do not include this identifier in the results",
+                    "args": {
+                        "name": "elide-identifier"
+                    }
+                },
+                {
+                    "name": [
+                        "-f",
+                        "--filter"
+                    ],
+                    "description": "Filter results by predicate (overridden)",
+                    "args": {
+                        "name": "filter"
+                    }
+                },
+                {
+                    "name": [
+                        "-F",
+                        "--filter-all"
+                    ],
+                    "description": "Filter results by predicate (not overridden)",
+                    "args": {
+                        "name": "filter-all"
+                    }
+                },
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Show help information"
+                },
+                {
+                    "name": "--json",
+                    "description": "Print the section layout as JSON"
+                },
+                {
+                    "name": [
+                        "-z",
+                        "--no-authorization"
+                    ],
+                    "description": "Skip approval checks"
+                },
+                {
+                    "name": "--no-header",
+                    "description": "Don't show the header describing the collection"
+                },
+                {
+                    "name": "--no-variant-extension",
+                    "description": "Don't append build variant as extension to path"
+                },
+                {
+                    "name": "--optional-identifier",
+                    "description": "Search for and include this identifier if possible",
+                    "args": {
+                        "name": "optional-identifier"
+                    }
+                },
+                {
+                    "name": "--show-collection-metadata",
+                    "description": "Print the metadata of the collection(s)"
+                },
+                {
+                    "name": "--show-extension-info",
+                    "description": "Show extension information (default)"
+                },
+                {
+                    "name": "--show-fileset-entries",
+                    "description": "Print fileset entries of the mach header(s)"
+                },
+                {
+                    "name": "--show-kernel-uuid",
+                    "description": "Print the UUID of the kernel in the collection"
+                },
+                {
+                    "name": "--show-kernel-uuid-only",
+                    "description": "Print only the UUID of the kernel"
+                },
+                {
+                    "name": "--show-kext-load-addresses",
+                    "description": "Print the load addresses of each kext"
+                },
+                {
+                    "name": "--show-kext-uuids",
+                    "description": "Print the UUIDs of each kext"
+                },
+                {
+                    "name": "--show-mach-boot-properties",
+                    "description": "Print derived Mach-O boot properties"
+                },
+                {
+                    "name": "--show-mach-header",
+                    "description": "Print the mach header(s) in the collection(s)"
+                },
+                {
+                    "name": "--show-prelink-info",
+                    "description": "Dump the __PRELINK_INFO section(s)"
+                },
+                {
+                    "name": [
+                        "-S",
+                        "--system-path"
+                    ],
+                    "description": "Path to the system kernel collection",
+                    "args": {
+                        "name": "system-path",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-V",
+                        "--variant-suffix"
+                    ],
+                    "description": "Image suffix for the kernel variant",
+                    "args": {
+                        "name": "variant-suffix"
+                    }
+                },
+                {
+                    "name": [
+                        "-v",
+                        "--verbose"
+                    ],
+                    "description": "Toggle verbosity"
+                }
+            ]
+        },
+        {
+            "name": "load",
+            "description": "Load one or more extensions",
+            "options": [
+                {
+                    "name": [
+                        "-a",
+                        "--arch"
+                    ],
+                    "description": "Architecture to use",
+                    "args": {
+                        "name": "arch"
+                    }
+                },
+                {
+                    "name": "--build",
+                    "description": "System build version number",
+                    "args": {
+                        "name": "build"
+                    }
+                },
+                {
+                    "name": [
+                        "-b",
+                        "--bundle-identifier"
+                    ],
+                    "description": "Search for and include this identifier",
+                    "args": {
+                        "name": "bundle-identifier"
+                    }
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--bundle-path"
+                    ],
+                    "description": "Include the bundle specified at this path",
+                    "args": {
+                        "name": "bundle-path",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Show help information"
+                },
+                {
+                    "name": "--kdk",
+                    "description": "Path to the kdk to use",
+                    "args": {
+                        "name": "kdk",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--load-style",
+                    "description": "Load style: start-only, match-only, start-and-match",
+                    "args": {
+                        "name": "load-style"
+                    }
+                },
+                {
+                    "name": [
+                        "-z",
+                        "--no-authorization"
+                    ],
+                    "description": "Skip approval checks"
+                },
+                {
+                    "name": [
+                        "-e",
+                        "--no-default-repositories"
+                    ],
+                    "description": "Don't use default repositories for kexts"
+                },
+                {
+                    "name": [
+                        "-P",
+                        "--personality-name"
+                    ],
+                    "description": "Send the named personality to the catalog",
+                    "args": {
+                        "name": "personality-name"
+                    }
+                },
+                {
+                    "name": [
+                        "-r",
+                        "--repository"
+                    ],
+                    "description": "Paths to directories containing extensions",
+                    "args": {
+                        "name": "repository"
+                    }
+                },
+                {
+                    "name": "--sdk",
+                    "description": "Path to the sdk to use",
+                    "args": {
+                        "name": "sdk",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-v",
+                        "--verbose"
+                    ],
+                    "description": "Toggle verbosity"
+                },
+                {
+                    "name": [
+                        "-R",
+                        "--volume-root"
+                    ],
+                    "description": "The target volume",
+                    "args": {
+                        "name": "volume-root"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "showloaded",
+            "description": "Show the loaded state of extensions on the system",
+            "options": [
+                {
+                    "name": [
+                        "-a",
+                        "--arch"
+                    ],
+                    "description": "Architecture to use",
+                    "args": {
+                        "name": "arch"
+                    }
+                },
+                {
+                    "name": "--arch-info",
+                    "description": "Include architecture info in output"
+                },
+                {
+                    "name": [
+                        "-b",
+                        "--bundle-identifier"
+                    ],
+                    "description": "Search for and include this identifier",
+                    "args": {
+                        "name": "bundle-identifier"
+                    }
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--bundle-path"
+                    ],
+                    "description": "Include the bundle specified at this path",
+                    "args": {
+                        "name": "bundle-path",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--collection",
+                    "description": "Restrict load info to a particular collection kind",
+                    "args": {
+                        "name": "collection"
+                    }
+                },
+                {
+                    "name": "--elide-identifier",
+                    "description": "Do not include this identifier in the results",
+                    "args": {
+                        "name": "elide-identifier"
+                    }
+                },
+                {
+                    "name": [
+                        "-f",
+                        "--filter"
+                    ],
+                    "description": "Filter results by predicate (overridden by other arguments)",
+                    "args": {
+                        "name": "filter"
+                    }
+                },
+                {
+                    "name": [
+                        "-F",
+                        "--filter-all"
+                    ],
+                    "description": "Filter results by predicate (not overridden by other arguments)",
+                    "args": {
+                        "name": "filter-all"
+                    }
+                },
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Show help information"
+                },
+                {
+                    "name": "--list-only",
+                    "description": "Print the list only, omitting column headers"
+                },
+                {
+                    "name": [
+                        "-z",
+                        "--no-authorization"
+                    ],
+                    "description": "Skip approval checks"
+                },
+                {
+                    "name": "--no-kernel-components",
+                    "description": "Omit kernel components from output"
+                },
+                {
+                    "name": "--optional-identifier",
+                    "description": "Search for and include this identifier if possible",
+                    "args": {
+                        "name": "optional-identifier"
+                    }
+                },
+                {
+                    "name": "--show",
+                    "description": "Restrict output: loaded, unloaded, or all",
+                    "args": {
+                        "name": "show"
+                    }
+                },
+                {
+                    "name": "--show-kernel",
+                    "description": "Show kernel information in output"
+                },
+                {
+                    "name": "--show-mach-headers",
+                    "description": "Show the Mach-O headers of loaded extensions"
+                },
+                {
+                    "name": "--sort",
+                    "description": "Sort by load address instead of by load tag"
+                },
+                {
+                    "name": [
+                        "-V",
+                        "--variant-suffix"
+                    ],
+                    "description": "Image suffix for the kernel variant",
+                    "args": {
+                        "name": "variant-suffix"
+                    }
+                },
+                {
+                    "name": [
+                        "-v",
+                        "--verbose"
+                    ],
+                    "description": "Toggle verbosity"
+                }
+            ]
+        },
+        {
+            "name": "unload",
+            "description": "Unload the named kexts and all personalities",
+            "options": [
+                {
+                    "name": [
+                        "-a",
+                        "--arch"
+                    ],
+                    "description": "Architecture to use",
+                    "args": {
+                        "name": "arch"
+                    }
+                },
+                {
+                    "name": [
+                        "-b",
+                        "--bundle-identifier"
+                    ],
+                    "description": "Search for and include this identifier",
+                    "args": {
+                        "name": "bundle-identifier"
+                    }
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--bundle-path"
+                    ],
+                    "description": "Include the bundle specified at this path",
+                    "args": {
+                        "name": "bundle-path",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-c",
+                        "--class-name"
+                    ],
+                    "description": "Terminate all instances of IOService class",
+                    "args": {
+                        "name": "class-name"
+                    }
+                },
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Show help information"
+                },
+                {
+                    "name": [
+                        "-z",
+                        "--no-authorization"
+                    ],
+                    "description": "Skip approval checks"
+                },
+                {
+                    "name": [
+                        "-P",
+                        "--personalities-only"
+                    ],
+                    "description": "Terminate services and remove personalities only"
+                },
+                {
+                    "name": [
+                        "-V",
+                        "--variant-suffix"
+                    ],
+                    "description": "Image suffix for the kernel variant",
+                    "args": {
+                        "name": "variant-suffix"
+                    }
+                },
+                {
+                    "name": [
+                        "-v",
+                        "--verbose"
+                    ],
+                    "description": "Toggle verbosity"
+                }
+            ]
+        }
+    ],
+    "options": [
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Show help information"
+        }
+    ]
+}

@@ -1,0 +1,103 @@
+{
+    "name": "mtree",
+    "description": "compare file hierarchies",
+    "options": [
+        {
+            "name": "-D",
+            "description": "Do not set XATTR_SHOWCOMPRESSION flag"
+        },
+        {
+            "name": "-K",
+            "description": "Add the specified keywords to the current set",
+            "args": {
+                "name": "K"
+            }
+        },
+        {
+            "name": "-L",
+            "description": "Follow all symbolic links"
+        },
+        {
+            "name": "-P",
+            "description": "Do not follow symbolic links"
+        },
+        {
+            "name": "-S",
+            "description": "Skip calculating digest of extended attributes"
+        },
+        {
+            "name": "-U",
+            "description": "Modify owner, group, permissions, and modification time"
+        },
+        {
+            "name": "-c",
+            "description": "Print a specification for the file hierarchy"
+        },
+        {
+            "name": "-d",
+            "description": "Ignore everything except directory type files"
+        },
+        {
+            "name": "-e",
+            "description": "Do not complain about files not in the spec"
+        },
+        {
+            "name": "-f",
+            "description": "Read the specification from file",
+            "args": {
+                "name": "f",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-i",
+            "description": "Indent the output 4 spaces per directory level"
+        },
+        {
+            "name": "-k",
+            "description": "Use the specified keywords",
+            "args": {
+                "name": "k"
+            }
+        },
+        {
+            "name": "-n",
+            "description": "Do not emit pathname comments"
+        },
+        {
+            "name": "-p",
+            "description": "Use the specified path as the root of the file hierarchy",
+            "args": {
+                "name": "p",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-q",
+            "description": "Quiet mode"
+        },
+        {
+            "name": "-r",
+            "description": "Remove files not described in the specification"
+        },
+        {
+            "name": "-s",
+            "description": "Use the specified seed for the hash",
+            "args": {
+                "name": "s"
+            }
+        },
+        {
+            "name": "-u",
+            "description": "Same as -U, but return status 2 if changes fail"
+        },
+        {
+            "name": "-w",
+            "description": "Make some error conditions non-fatal warnings"
+        },
+        {
+            "name": "-x",
+            "description": "Do not descend below mount points"
+        }
+    ]
+}

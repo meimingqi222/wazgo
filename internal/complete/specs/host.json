@@ -1,0 +1,100 @@
+{
+    "name": "host",
+    "description": "DNS lookup utility",
+    "options": [
+        {
+            "name": "-4",
+            "description": "Use IPv4 only for query transport"
+        },
+        {
+            "name": "-6",
+            "description": "Use IPv6 only for query transport"
+        },
+        {
+            "name": "-C",
+            "description": "Check consistency"
+        },
+        {
+            "name": "-N",
+            "description": "Number of dots",
+            "args": {
+                "name": "N"
+            }
+        },
+        {
+            "name": "-R",
+            "description": "Number of retries",
+            "args": {
+                "name": "R"
+            }
+        },
+        {
+            "name": "-T",
+            "description": "TCP mode"
+        },
+        {
+            "name": "-W",
+            "description": "Wait time",
+            "args": {
+                "name": "W"
+            }
+        },
+        {
+            "name": "-a",
+            "description": "All"
+        },
+        {
+            "name": "-c",
+            "description": "Query class",
+            "args": {
+                "name": "c"
+            }
+        },
+        {
+            "name": "-d",
+            "description": "Print debugging traces"
+        },
+        {
+            "name": "-i",
+            "description": "Obsolete"
+        },
+        {
+            "name": "-l",
+            "description": "List zone"
+        },
+        {
+            "name": "-m",
+            "description": "Memory debugging flag",
+            "args": {
+                "name": "m"
+            }
+        },
+        {
+            "name": "-n",
+            "description": "Ignore reverse lookup"
+        },
+        {
+            "name": "-r",
+            "description": "Disable recursion"
+        },
+        {
+            "name": "-s",
+            "description": "Do not send queries to server"
+        },
+        {
+            "name": "-t",
+            "description": "Query type",
+            "args": {
+                "name": "t"
+            }
+        },
+        {
+            "name": "-v",
+            "description": "Verbose"
+        },
+        {
+            "name": "-w",
+            "description": "Wait forever"
+        }
+    ]
+}

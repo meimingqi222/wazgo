@@ -1,0 +1,55 @@
+{
+    "name": "present",
+    "description": "present implements parsing and rendering of present file",
+    "options": [
+        {
+            "name": "-base",
+            "description": "base path for slide template and static resources",
+            "args": {
+                "name": "base",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-content",
+            "description": "base path for presentation content",
+            "args": {
+                "name": "content",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "show help"
+        },
+        {
+            "name": "-http",
+            "description": "HTTP service address",
+            "args": {
+                "name": "http"
+            }
+        },
+        {
+            "name": "-notes",
+            "description": "enable presenter notes"
+        },
+        {
+            "name": "-orighost",
+            "description": "host component of web origin URL",
+            "args": {
+                "name": "orighost"
+            }
+        },
+        {
+            "name": "-play",
+            "description": "enable playground"
+        },
+        {
+            "name": "-use_playground",
+            "description": "run code snippets using play.golang.org"
+        }
+    ]
+}

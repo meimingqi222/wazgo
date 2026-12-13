@@ -1,0 +1,90 @@
+{
+    "name": "gdown",
+    "description": "Google Drive Public File Downloader when Curl/Wget Fails",
+    "options": [
+        {
+            "name": [
+                "-c",
+                "--continue"
+            ],
+            "description": "resume getting partially-downloaded files while skipping fully downloaded ones"
+        },
+        {
+            "name": "--folder",
+            "description": "download entire folder instead of a single file"
+        },
+        {
+            "name": "--format",
+            "description": "Format of Google Docs, Spreadsheets, and Slides",
+            "args": {
+                "name": "format"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "show this help message and exit"
+        },
+        {
+            "name": "--json",
+            "description": "list file or folder contents as a JSON array on stdout instead of downloading"
+        },
+        {
+            "name": "--no-check-certificate",
+            "description": "don't check the server's TLS certificate"
+        },
+        {
+            "name": "--no-cookies",
+            "description": "don't use cookies in ~/.cache/gdown/cookies.txt"
+        },
+        {
+            "name": [
+                "-O",
+                "--output"
+            ],
+            "description": "output file name/path",
+            "args": {
+                "name": "output",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--proxy",
+            "description": "download using the specified proxy",
+            "args": {
+                "name": "proxy"
+            }
+        },
+        {
+            "name": [
+                "-q",
+                "--quiet"
+            ],
+            "description": "suppress logging except errors"
+        },
+        {
+            "name": "--speed",
+            "description": "download speed limit in second",
+            "args": {
+                "name": "speed"
+            }
+        },
+        {
+            "name": "--user-agent",
+            "description": "User-Agent to use for downloading file",
+            "args": {
+                "name": "user-agent",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "display version"
+        }
+    ]
+}

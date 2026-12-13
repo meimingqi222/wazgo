@@ -1,0 +1,218 @@
+{
+    "name": "freeze",
+    "description": "Generate images of code and terminal output",
+    "options": [
+        {
+            "name": [
+                "-b",
+                "--background"
+            ],
+            "description": "Apply a background fill",
+            "args": {
+                "name": "background"
+            }
+        },
+        {
+            "name": "--border.color",
+            "description": "Border color",
+            "args": {
+                "name": "border.color"
+            }
+        },
+        {
+            "name": [
+                "-r",
+                "--border.radius"
+            ],
+            "description": "Corner radius of window",
+            "args": {
+                "name": "border.radius"
+            }
+        },
+        {
+            "name": "--border.width",
+            "description": "Border width thickness",
+            "args": {
+                "name": "border.width"
+            }
+        },
+        {
+            "name": [
+                "-c",
+                "--config"
+            ],
+            "description": "Base configuration file or template",
+            "args": {
+                "name": "config",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-x",
+                "--execute"
+            ],
+            "description": "Capture output of command execution",
+            "args": {
+                "name": "execute"
+            }
+        },
+        {
+            "name": "--font.family",
+            "description": "Font family to use for code",
+            "args": {
+                "name": "font.family"
+            }
+        },
+        {
+            "name": "--font.file",
+            "description": "Font file to embed",
+            "args": {
+                "name": "font.file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--font.ligatures",
+            "description": "Use ligatures in the font"
+        },
+        {
+            "name": "--font.size",
+            "description": "Font size to use for code",
+            "args": {
+                "name": "font.size"
+            }
+        },
+        {
+            "name": [
+                "-H",
+                "--height"
+            ],
+            "description": "Height of terminal window",
+            "args": {
+                "name": "height"
+            }
+        },
+        {
+            "name": [
+                "-i",
+                "--interactive"
+            ],
+            "description": "Use an interactive form for configuration options"
+        },
+        {
+            "name": [
+                "-l",
+                "--language"
+            ],
+            "description": "Language of code file",
+            "args": {
+                "name": "language",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--line-height",
+            "description": "Line height relative to font size",
+            "args": {
+                "name": "line-height"
+            }
+        },
+        {
+            "name": "--lines",
+            "description": "Lines to capture (start,end)",
+            "args": {
+                "name": "lines"
+            }
+        },
+        {
+            "name": [
+                "-m",
+                "--margin"
+            ],
+            "description": "Apply margin to the window",
+            "args": {
+                "name": "margin"
+            }
+        },
+        {
+            "name": [
+                "-o",
+                "--output"
+            ],
+            "description": "Output location for .svg, .png, or .webp",
+            "args": {
+                "name": "output"
+            }
+        },
+        {
+            "name": [
+                "-p",
+                "--padding"
+            ],
+            "description": "Apply padding to the code",
+            "args": {
+                "name": "padding"
+            }
+        },
+        {
+            "name": "--shadow.blur",
+            "description": "Shadow Gaussian Blur",
+            "args": {
+                "name": "shadow.blur"
+            }
+        },
+        {
+            "name": "--shadow.x",
+            "description": "Shadow offset x coordinate",
+            "args": {
+                "name": "shadow.x"
+            }
+        },
+        {
+            "name": "--shadow.y",
+            "description": "Shadow offset y coordinate",
+            "args": {
+                "name": "shadow.y"
+            }
+        },
+        {
+            "name": "--show-line-numbers",
+            "description": "Show line numbers"
+        },
+        {
+            "name": [
+                "-t",
+                "--theme"
+            ],
+            "description": "Theme to use for syntax highlighting",
+            "args": {
+                "name": "theme"
+            }
+        },
+        {
+            "name": [
+                "-W",
+                "--width"
+            ],
+            "description": "Width of terminal window",
+            "args": {
+                "name": "width"
+            }
+        },
+        {
+            "name": "--window",
+            "description": "Display window controls"
+        },
+        {
+            "name": [
+                "-w",
+                "--wrap"
+            ],
+            "description": "Wrap lines at a specific width",
+            "args": {
+                "name": "wrap"
+            }
+        }
+    ]
+}

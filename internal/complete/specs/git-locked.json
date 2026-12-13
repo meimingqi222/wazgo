@@ -1,0 +1,10 @@
+{
+    "name": "git-locked",
+    "description": "List local locked files",
+    "options": [
+        {
+            "name": "--help",
+            "description": "show help"
+        }
+    ]
+}

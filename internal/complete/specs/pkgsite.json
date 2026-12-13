@@ -1,0 +1,61 @@
+{
+    "name": "pkgsite",
+    "description": "Pkgsite extracts and generates documentation for Go programs",
+    "options": [
+        {
+            "name": "-cache",
+            "description": "fetch from the module cache"
+        },
+        {
+            "name": "-cachedir",
+            "description": "module cache directory",
+            "args": {
+                "name": "cachedir",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "-dev",
+            "description": "enable developer mode"
+        },
+        {
+            "name": "-gopath_mode",
+            "description": "assume that local modules' paths are relative to GOPATH/src"
+        },
+        {
+            "name": "-gorepo",
+            "description": "path to Go repo on local filesystem",
+            "args": {
+                "name": "gorepo",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-http",
+            "description": "HTTP service address to listen for incoming requests on",
+            "args": {
+                "name": "http"
+            }
+        },
+        {
+            "name": "-list",
+            "description": "for each path, serve all modules in build list"
+        },
+        {
+            "name": "-open",
+            "description": "open a browser window to the server's address"
+        },
+        {
+            "name": "-proxy",
+            "description": "fetch from GOPROXY if not found locally"
+        },
+        {
+            "name": "-static",
+            "description": "path to folder containing static files served",
+            "args": {
+                "name": "static",
+                "template": "folders"
+            }
+        }
+    ]
+}

@@ -1,0 +1,21 @@
+{
+    "name": "factor",
+    "description": "factor numbers",
+    "options": [
+        {
+            "name": [
+                "-h",
+                "--exponents"
+            ],
+            "description": "print repeated factors in form p^e unless e is 1"
+        },
+        {
+            "name": "--help",
+            "description": "display this help and exit"
+        },
+        {
+            "name": "--version",
+            "description": "output version information and exit"
+        }
+    ]
+}

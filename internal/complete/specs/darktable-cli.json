@@ -1,0 +1,109 @@
+{
+    "name": "darktable-cli",
+    "description": "a command line darktable variant",
+    "options": [
+        {
+            "name": "--apply-custom-presets",
+            "description": "custom preset",
+            "args": {
+                "name": "apply-custom-presets"
+            }
+        },
+        {
+            "name": "--bpp",
+            "description": "bit depth",
+            "args": {
+                "name": "bpp"
+            }
+        },
+        {
+            "name": "--export_masks",
+            "description": "export masks",
+            "args": {
+                "name": "export_masks"
+            }
+        },
+        {
+            "name": "--height",
+            "description": "max height",
+            "args": {
+                "name": "height"
+            }
+        },
+        {
+            "name": "--hq",
+            "description": "high quality resampling",
+            "args": {
+                "name": "hq"
+            }
+        },
+        {
+            "name": "--icc-file",
+            "description": "specify icc filename, default to NONE",
+            "args": {
+                "name": "icc-file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--icc-intent",
+            "description": "specify icc intent, default to LAST",
+            "args": {
+                "name": "icc-intent"
+            }
+        },
+        {
+            "name": "--icc-type",
+            "description": "specify icc type, default to NONE",
+            "args": {
+                "name": "icc-type"
+            }
+        },
+        {
+            "name": "--import",
+            "description": "specify input file or dir",
+            "args": {
+                "name": "import",
+                "template": "folders"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--out-ext",
+            "description": "output extension, default from output destination or '.jpg'",
+            "args": {
+                "name": "out-ext"
+            }
+        },
+        {
+            "name": "--style",
+            "description": "style name",
+            "args": {
+                "name": "style"
+            }
+        },
+        {
+            "name": "--style-overwrite"
+        },
+        {
+            "name": "--upscale",
+            "description": "upscaling",
+            "args": {
+                "name": "upscale"
+            }
+        },
+        {
+            "name": "--verbose"
+        },
+        {
+            "name": "--version"
+        },
+        {
+            "name": "--width",
+            "description": "max width",
+            "args": {
+                "name": "width"
+            }
+        }
+    ]
+}

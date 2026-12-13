@@ -1,0 +1,354 @@
+{
+    "name": "mitmproxy",
+    "description": "interactive, SSL/TLS-capable intercepting proxy",
+    "options": [
+        {
+            "name": "--allow-hosts",
+            "description": "Opposite of --ignore-hosts",
+            "args": {
+                "name": "allow-hosts"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--anticache",
+            "description": "Strip out request headers that might cause the server to return 304-not-modified"
+        },
+        {
+            "name": "--anticomp",
+            "description": "Try to convince servers to send us un-compressed data"
+        },
+        {
+            "name": "--cert-passphrase",
+            "description": "Passphrase for decrypting the private key provided in the --cert option",
+            "args": {
+                "name": "cert-passphrase"
+            }
+        },
+        {
+            "name": "--certs",
+            "description": "SSL certificates of the form \"[domain=]path\"",
+            "args": {
+                "name": "certs",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-C",
+                "--client-replay"
+            ],
+            "description": "Replay client requests from a saved file",
+            "args": {
+                "name": "client-replay",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--commands",
+            "description": "Show all commands and their signatures"
+        },
+        {
+            "name": "--console-layout",
+            "description": "Console layout",
+            "args": {
+                "name": "console-layout"
+            }
+        },
+        {
+            "name": "--console-layout-headers",
+            "description": "Show layout component headers"
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "show this help message and exit"
+        },
+        {
+            "name": "--http2",
+            "description": "Enable HTTP/2 support"
+        },
+        {
+            "name": "--ignore-hosts",
+            "description": "Ignore host and forward all traffic without processing it",
+            "args": {
+                "name": "ignore-hosts"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--intercept",
+            "description": "Intercept filter expression",
+            "args": {
+                "name": "intercept"
+            }
+        },
+        {
+            "name": "--key-size",
+            "description": "TLS key size for certificates and CA",
+            "args": {
+                "name": "key-size"
+            }
+        },
+        {
+            "name": "--listen-host",
+            "description": "Address to bind proxy to",
+            "args": {
+                "name": "listen-host"
+            }
+        },
+        {
+            "name": [
+                "-p",
+                "--listen-port"
+            ],
+            "description": "Proxy service port",
+            "args": {
+                "name": "listen-port"
+            }
+        },
+        {
+            "name": "--map-local",
+            "description": "Map remote resources to a local file",
+            "args": {
+                "name": "map-local",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-M",
+                "--map-remote"
+            ],
+            "description": "Map remote resources to another remote URL",
+            "args": {
+                "name": "map-remote"
+            }
+        },
+        {
+            "name": [
+                "-m",
+                "--mode"
+            ],
+            "description": "Set mode",
+            "args": {
+                "name": "mode"
+            }
+        },
+        {
+            "name": [
+                "-B",
+                "--modify-body"
+            ],
+            "description": "Replacement pattern",
+            "args": {
+                "name": "modify-body"
+            }
+        },
+        {
+            "name": [
+                "-H",
+                "--modify-headers"
+            ],
+            "description": "Header modify pattern",
+            "args": {
+                "name": "modify-headers"
+            }
+        },
+        {
+            "name": "--no-anticache",
+            "description": "Do not strip out request headers that might cause the server to return 304-not-modified"
+        },
+        {
+            "name": "--no-anticomp",
+            "description": "Do not try to convince servers to send us un-compressed data"
+        },
+        {
+            "name": "--no-console-layout-headers",
+            "description": "Do not show layout component headers"
+        },
+        {
+            "name": "--no-http2",
+            "description": "Disable HTTP/2 support"
+        },
+        {
+            "name": "--no-rawtcp",
+            "description": "Disable raw TCP connections"
+        },
+        {
+            "name": [
+                "-n",
+                "--no-server"
+            ],
+            "description": "Do not start a proxy server"
+        },
+        {
+            "name": "--no-server-replay-kill-extra",
+            "description": "Do not kill extra requests during replay"
+        },
+        {
+            "name": "--no-server-replay-nopop",
+            "description": "Remove flows from server replay state after use"
+        },
+        {
+            "name": "--no-server-replay-refresh"
+        },
+        {
+            "name": "--no-showhost",
+            "description": "Do not use the Host header to construct URLs for display"
+        },
+        {
+            "name": "--no-ssl-insecure",
+            "description": "Verify upstream server SSL/TLS certificates"
+        },
+        {
+            "name": "--options",
+            "description": "Show all options and their default values"
+        },
+        {
+            "name": "--proxyauth",
+            "description": "Require proxy authentication",
+            "args": {
+                "name": "proxyauth"
+            }
+        },
+        {
+            "name": [
+                "-q",
+                "--quiet"
+            ],
+            "description": "Quiet"
+        },
+        {
+            "name": "--rawtcp",
+            "description": "Enable raw TCP connections"
+        },
+        {
+            "name": [
+                "-r",
+                "--rfile"
+            ],
+            "description": "Read flows from file",
+            "args": {
+                "name": "rfile",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-w",
+                "--save-stream-file"
+            ],
+            "description": "Stream flows to file as they arrive",
+            "args": {
+                "name": "save-stream-file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-s",
+                "--scripts"
+            ],
+            "description": "Execute a script",
+            "args": {
+                "name": "scripts"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--server",
+            "description": "Start a proxy server"
+        },
+        {
+            "name": [
+                "-S",
+                "--server-replay"
+            ],
+            "description": "Replay server responses from a saved file",
+            "args": {
+                "name": "server-replay",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--server-replay-kill-extra",
+            "description": "Kill extra requests during replay"
+        },
+        {
+            "name": "--server-replay-nopop",
+            "description": "Don't remove flows from server replay state after use"
+        },
+        {
+            "name": "--server-replay-refresh",
+            "description": "Refresh server replay responses by adjusting date, expires and last-modified headers"
+        },
+        {
+            "name": "--set",
+            "description": "Set an option",
+            "args": {
+                "name": "set"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--showhost",
+            "description": "Use the Host header to construct URLs for display"
+        },
+        {
+            "name": [
+                "-k",
+                "--ssl-insecure"
+            ],
+            "description": "Do not verify upstream server SSL/TLS certificates"
+        },
+        {
+            "name": "--stickyauth",
+            "description": "Set sticky auth filter",
+            "args": {
+                "name": "stickyauth"
+            }
+        },
+        {
+            "name": "--stickycookie",
+            "description": "Set sticky cookie filter",
+            "args": {
+                "name": "stickycookie"
+            }
+        },
+        {
+            "name": "--tcp-hosts",
+            "description": "Generic TCP SSL proxy mode for all hosts that match the pattern",
+            "args": {
+                "name": "tcp-hosts"
+            }
+        },
+        {
+            "name": "--upstream-auth",
+            "description": "Add HTTP Basic authentication to upstream proxy and reverse proxy requests",
+            "args": {
+                "name": "upstream-auth"
+            }
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "Increase log verbosity"
+        },
+        {
+            "name": "--version",
+            "description": "show version number and exit"
+        },
+        {
+            "name": "--view-filter",
+            "description": "Limit the view to matching flows",
+            "args": {
+                "name": "view-filter"
+            }
+        }
+    ]
+}

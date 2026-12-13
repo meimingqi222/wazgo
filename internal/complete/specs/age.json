@@ -1,0 +1,95 @@
+{
+    "name": "age",
+    "description": "simple, modern, and secure file encryption",
+    "options": [
+        {
+            "name": [
+                "-a",
+                "--armor"
+            ],
+            "description": "Encrypt to a PEM encoded format."
+        },
+        {
+            "name": [
+                "-d",
+                "--decrypt"
+            ],
+            "description": "Decrypt the input to the output."
+        },
+        {
+            "name": [
+                "-e",
+                "--encrypt"
+            ],
+            "description": "Encrypt the input to the output. Default if omitted."
+        },
+        {
+            "name": [
+                "-i",
+                "--identity"
+            ],
+            "description": "Use the identity file at PATH. Can be repeated.",
+            "args": {
+                "name": "identity",
+                "template": "filepaths"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": [
+                "-o",
+                "--output"
+            ],
+            "description": "Write the result to the file at path OUTPUT.",
+            "args": {
+                "name": "output",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-p",
+                "--passphrase"
+            ],
+            "description": "Encrypt with a passphrase."
+        },
+        {
+            "name": [
+                "-j",
+                "--plugin"
+            ],
+            "description": "Use the data-less plugin with name NAME. Can be repeated.",
+            "args": {
+                "name": "plugin"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": [
+                "-r",
+                "--recipient"
+            ],
+            "description": "Encrypt to the specified RECIPIENT. Can be repeated.",
+            "args": {
+                "name": "recipient"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": [
+                "-R",
+                "--recipients-file"
+            ],
+            "description": "Encrypt to recipients listed at PATH. Can be repeated.",
+            "args": {
+                "name": "recipients-file",
+                "template": "filepaths"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--version",
+            "description": "Print the version."
+        }
+    ]
+}

@@ -1,0 +1,152 @@
+{
+    "name": "templ",
+    "description": "A language for writing HTML user interfaces in Go",
+    "subcommands": [
+        {
+            "name": "fmt",
+            "description": "Format *.templ files",
+            "options": [
+                {
+                    "name": "-help",
+                    "description": "Print help and exit."
+                }
+            ]
+        },
+        {
+            "name": "generate",
+            "description": "Generate Go code from *.templ files",
+            "options": [
+                {
+                    "name": "-cmd",
+                    "description": "Set the command to run after generating code",
+                    "args": {
+                        "name": "cmd"
+                    }
+                },
+                {
+                    "name": "-f",
+                    "description": "Optionally generates code for a single file",
+                    "args": {
+                        "name": "f",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "-help",
+                    "description": "Print help and exit."
+                },
+                {
+                    "name": "-path",
+                    "description": "Generates code for all files in path",
+                    "args": {
+                        "name": "path",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "-pprof",
+                    "description": "Port to start pprof web server on",
+                    "args": {
+                        "name": "pprof"
+                    }
+                },
+                {
+                    "name": "-proxy",
+                    "description": "Set the URL to proxy",
+                    "args": {
+                        "name": "proxy"
+                    }
+                },
+                {
+                    "name": "-proxyport",
+                    "description": "The port the proxy will listen on",
+                    "args": {
+                        "name": "proxyport"
+                    }
+                },
+                {
+                    "name": "-sourceMapVisualisations",
+                    "description": "Generate HTML files to visualise the templ code"
+                },
+                {
+                    "name": "-w",
+                    "description": "Number of workers to run in parallel",
+                    "args": {
+                        "name": "w"
+                    }
+                },
+                {
+                    "name": "-watch",
+                    "description": "Watch the path for changes and regenerate code"
+                }
+            ]
+        },
+        {
+            "name": "lsp",
+            "description": "Start LSP server",
+            "options": [
+                {
+                    "name": "-goplsLog",
+                    "description": "The file to log gopls output, or leave empty to disable logging.",
+                    "args": {
+                        "name": "goplsLog",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "-goplsRPCTrace",
+                    "description": "Set gopls to log input and output messages"
+                },
+                {
+                    "name": "-help",
+                    "description": "Print help and exit"
+                },
+                {
+                    "name": "-http",
+                    "description": "Enable http debug server by setting a listen address",
+                    "args": {
+                        "name": "http"
+                    }
+                },
+                {
+                    "name": "-log",
+                    "description": "The file to log templ LSP output to, or leave empty to disable logging",
+                    "args": {
+                        "name": "log",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "-pprof",
+                    "description": "Enable pprof web server"
+                }
+            ]
+        },
+        {
+            "name": "migrate",
+            "description": "Migrate *.templ files",
+            "options": [
+                {
+                    "name": "-f",
+                    "description": "Optionally migrate a single file",
+                    "args": {
+                        "name": "f",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "-help",
+                    "description": "Print help and exit"
+                },
+                {
+                    "name": "-path",
+                    "description": "Migrates code for all files in path",
+                    "args": {
+                        "name": "path",
+                        "template": "filepaths"
+                    }
+                }
+            ]
+        }
+    ]
+}

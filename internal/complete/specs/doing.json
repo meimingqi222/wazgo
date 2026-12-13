@@ -1,0 +1,745 @@
+{
+    "name": "doing",
+    "description": "CLI for repository/issue workflow on Azure Devops",
+    "subcommands": [
+        {
+            "name": "doing",
+            "description": "Create a .doing-cli-config file",
+            "options": [
+                {
+                    "name": "--help",
+                    "description": "Show this message and exit."
+                }
+            ]
+        },
+        {
+            "name": "issue",
+            "description": "Work with issues",
+            "subcommands": [
+                {
+                    "name": "close",
+                    "description": "Close a specific WORK_ITEM_ID",
+                    "options": [
+                        {
+                            "name": "--help",
+                            "description": "Show this message and exit."
+                        }
+                    ]
+                },
+                {
+                    "name": "create",
+                    "description": "Create an issue",
+                    "options": [
+                        {
+                            "name": "--add-to-current-sprint",
+                            "description": "If the item needs to be added to the current sprint"
+                        },
+                        {
+                            "name": [
+                                "-a",
+                                "--assignee"
+                            ],
+                            "description": "Emailadres or alias of person to assign",
+                            "args": {
+                                "name": "assignee"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-b",
+                                "--body"
+                            ],
+                            "description": "Optional description of the work item",
+                            "args": {
+                                "name": "body"
+                            }
+                        },
+                        {
+                            "name": "--do-not-add-to-current-sprint",
+                            "description": "If the item needs to be added to the current sprint"
+                        },
+                        {
+                            "name": "--help",
+                            "description": "Show this message and exit"
+                        },
+                        {
+                            "name": [
+                                "-l",
+                                "--label"
+                            ],
+                            "description": "Attach tags (labels) to work item",
+                            "args": {
+                                "name": "label"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-m",
+                                "--mine"
+                            ],
+                            "description": "Assign issue to yourself"
+                        },
+                        {
+                            "name": "--not-mine",
+                            "description": "Do not assign issue to yourself"
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--parent"
+                            ],
+                            "description": "To create a child work item, specify the ID of the parent work item",
+                            "args": {
+                                "name": "parent"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-s",
+                                "--story_points"
+                            ],
+                            "description": "The number of story points to assign assigned if not specified",
+                            "args": {
+                                "name": "story_points"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-t",
+                                "--type"
+                            ],
+                            "description": "Type of work item",
+                            "args": {
+                                "name": "type"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "list",
+                    "description": "List issues related to the project",
+                    "options": [
+                        {
+                            "name": [
+                                "-a",
+                                "--assignee"
+                            ],
+                            "description": "Filter by assignee",
+                            "args": {
+                                "name": "assignee"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-A",
+                                "--author"
+                            ],
+                            "description": "Filter by author",
+                            "args": {
+                                "name": "author"
+                            }
+                        },
+                        {
+                            "name": "--help",
+                            "description": "Show this message and exit"
+                        },
+                        {
+                            "name": [
+                                "-l",
+                                "--label"
+                            ],
+                            "description": "Filter by labels",
+                            "args": {
+                                "name": "label"
+                            }
+                        },
+                        {
+                            "name": "--no-show_state",
+                            "description": "Do not show column with work item state"
+                        },
+                        {
+                            "name": "--no-web",
+                            "description": "Open overview of issues in the web browser"
+                        },
+                        {
+                            "name": [
+                                "-o",
+                                "--output_format"
+                            ],
+                            "description": "Output format",
+                            "args": {
+                                "name": "output_format"
+                            }
+                        },
+                        {
+                            "name": "--show_state",
+                            "description": "Show column with work item state"
+                        },
+                        {
+                            "name": [
+                                "-s",
+                                "--state"
+                            ],
+                            "description": "Filter by state",
+                            "args": {
+                                "name": "state"
+                            }
+                        },
+                        {
+                            "name": "--story_points",
+                            "description": "Filter on number of story points",
+                            "args": {
+                                "name": "story_points"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-t",
+                                "--type"
+                            ],
+                            "description": "Type of work item",
+                            "args": {
+                                "name": "type"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-w",
+                                "--web"
+                            ],
+                            "description": "Open overview of issues in the web browser"
+                        }
+                    ]
+                }
+            ],
+            "options": [
+                {
+                    "name": "--help",
+                    "description": "Show this message and exit."
+                }
+            ]
+        },
+        {
+            "name": "list",
+            "description": "List issues related to the project",
+            "options": [
+                {
+                    "name": [
+                        "-a",
+                        "--assignee"
+                    ],
+                    "description": "Filter by assignee",
+                    "args": {
+                        "name": "assignee"
+                    }
+                },
+                {
+                    "name": [
+                        "-A",
+                        "--author"
+                    ],
+                    "description": "Filter by author",
+                    "args": {
+                        "name": "author"
+                    }
+                },
+                {
+                    "name": "--help",
+                    "description": "Show this message and exit"
+                },
+                {
+                    "name": [
+                        "-l",
+                        "--label"
+                    ],
+                    "description": "Filter by labels",
+                    "args": {
+                        "name": "label"
+                    }
+                },
+                {
+                    "name": [
+                        "-o",
+                        "--output_format"
+                    ],
+                    "description": "Output format",
+                    "args": {
+                        "name": "output_format"
+                    }
+                },
+                {
+                    "name": [
+                        "-s",
+                        "--state"
+                    ],
+                    "description": "Filter by state",
+                    "args": {
+                        "name": "state"
+                    }
+                },
+                {
+                    "name": "--story_points",
+                    "description": "Filter on number of story points",
+                    "args": {
+                        "name": "story_points"
+                    }
+                },
+                {
+                    "name": [
+                        "-t",
+                        "--type"
+                    ],
+                    "description": "Type of work item",
+                    "args": {
+                        "name": "type"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "open",
+            "description": "Quickly open certain links",
+            "subcommands": [
+                {
+                    "name": "board",
+                    "description": "Open board view",
+                    "options": [
+                        {
+                            "name": "--help",
+                            "description": "Show this message and exit."
+                        }
+                    ]
+                },
+                {
+                    "name": "branch",
+                    "description": "Open a specific BRANCH_NAME",
+                    "options": [
+                        {
+                            "name": "--help",
+                            "description": "Show this message and exit."
+                        }
+                    ]
+                },
+                {
+                    "name": "branches",
+                    "description": "Open an overview of the repositories' branches",
+                    "options": [
+                        {
+                            "name": "--help",
+                            "description": "Show this message and exit."
+                        }
+                    ]
+                },
+                {
+                    "name": "issue",
+                    "description": "Open a specific WORK_ITEM_ID",
+                    "options": [
+                        {
+                            "name": "--help",
+                            "description": "Show this message and exit."
+                        }
+                    ]
+                },
+                {
+                    "name": "issues",
+                    "description": "Open all active issues view",
+                    "options": [
+                        {
+                            "name": "--help",
+                            "description": "Show this message and exit."
+                        }
+                    ]
+                },
+                {
+                    "name": "pipe",
+                    "description": "Open latest pipeline runs for repository view",
+                    "options": [
+                        {
+                            "name": "--help",
+                            "description": "Show this message and exit."
+                        }
+                    ]
+                },
+                {
+                    "name": "policies",
+                    "description": "Will show the default branch policies by default",
+                    "options": [
+                        {
+                            "name": "--help",
+                            "description": "Show this message and exit."
+                        }
+                    ]
+                },
+                {
+                    "name": "pr",
+                    "description": "Open a specific PULLREQUEST_ID",
+                    "options": [
+                        {
+                            "name": "--help",
+                            "description": "Show this message and exit."
+                        }
+                    ]
+                },
+                {
+                    "name": "prs",
+                    "description": "Open active PRs for repository view",
+                    "options": [
+                        {
+                            "name": "--help",
+                            "description": "Show this message and exit."
+                        }
+                    ]
+                },
+                {
+                    "name": "repo",
+                    "description": "Open repository view",
+                    "options": [
+                        {
+                            "name": "--help",
+                            "description": "Show this message and exit."
+                        }
+                    ]
+                },
+                {
+                    "name": "sprint",
+                    "description": "Open current sprint view",
+                    "options": [
+                        {
+                            "name": "--help",
+                            "description": "Show this message and exit."
+                        }
+                    ]
+                }
+            ],
+            "options": [
+                {
+                    "name": "--help",
+                    "description": "Show this message and exit."
+                }
+            ]
+        },
+        {
+            "name": "pr",
+            "description": "Work with pull requests",
+            "subcommands": [
+                {
+                    "name": "checkout",
+                    "description": "Check out a pull request in git",
+                    "options": [
+                        {
+                            "name": "--help",
+                            "description": "Show this message and exit."
+                        }
+                    ]
+                },
+                {
+                    "name": "close",
+                    "description": "Close a specific PR_ID",
+                    "options": [
+                        {
+                            "name": "--help",
+                            "description": "Show this message and exit."
+                        }
+                    ]
+                },
+                {
+                    "name": "create",
+                    "description": "Create a pull request from a work item ID",
+                    "options": [
+                        {
+                            "name": "--auto-complete",
+                            "description": "Set the PR to complete autom. when all policies have passed"
+                        },
+                        {
+                            "name": "--branch-prefix",
+                            "description": "The prefix to be prepended to the branch name",
+                            "args": {
+                                "name": "branch-prefix"
+                            }
+                        },
+                        {
+                            "name": "--checkout",
+                            "description": "Run git commands to checkout remote branch locally"
+                        },
+                        {
+                            "name": [
+                                "-b",
+                                "--default-branch"
+                            ],
+                            "description": "The name of the branch to branch from and to",
+                            "args": {
+                                "name": "default-branch"
+                            }
+                        },
+                        {
+                            "name": "--delete-source-branch",
+                            "description": "Set to delete source branch when pull request completes"
+                        },
+                        {
+                            "name": "--draft",
+                            "description": "Create draft/WIP pull request"
+                        },
+                        {
+                            "name": "--help",
+                            "description": "Show this message and exit"
+                        },
+                        {
+                            "name": "--no-auto-complete",
+                            "description": "Set the PR to complete autom. when all policies have passed"
+                        },
+                        {
+                            "name": "--no-checkout",
+                            "description": "Do not run git commands to checkout remote branch locally"
+                        },
+                        {
+                            "name": "--no-delete-source-branch",
+                            "description": "Set to delete source branch when pull request completes"
+                        },
+                        {
+                            "name": "--no-draft",
+                            "description": "Do not create draft/WIP pull request"
+                        },
+                        {
+                            "name": "--no-self-approve",
+                            "description": "Do not add yourself as reviewer and add your approval"
+                        },
+                        {
+                            "name": "--no-web",
+                            "description": "Open newly created issue in the web browser"
+                        },
+                        {
+                            "name": [
+                                "-r",
+                                "--reviewers"
+                            ],
+                            "description": "Space separated list of reviewer emails or aliases",
+                            "args": {
+                                "name": "reviewers"
+                            }
+                        },
+                        {
+                            "name": "--self-approve",
+                            "description": "Add yourself as reviewer and add your approval"
+                        },
+                        {
+                            "name": [
+                                "-w",
+                                "--web"
+                            ],
+                            "description": "Open newly created issue in the web browser"
+                        }
+                    ]
+                },
+                {
+                    "name": "list",
+                    "description": "List pull requests related to the project",
+                    "options": [
+                        {
+                            "name": [
+                                "-a",
+                                "--assignee"
+                            ],
+                            "description": "Filter by assigned reviewers",
+                            "args": {
+                                "name": "assignee"
+                            }
+                        },
+                        {
+                            "name": "--help",
+                            "description": "Show this message and exit"
+                        },
+                        {
+                            "name": [
+                                "-l",
+                                "--label"
+                            ],
+                            "description": "Filter by labels",
+                            "args": {
+                                "name": "label"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-L",
+                                "--limit"
+                            ],
+                            "description": "Maximum number of items to fetch",
+                            "args": {
+                                "name": "limit"
+                            }
+                        },
+                        {
+                            "name": "--no-web",
+                            "description": "Open overview of issues in the web browser"
+                        },
+                        {
+                            "name": [
+                                "-s",
+                                "--state"
+                            ],
+                            "description": "Filter by state",
+                            "args": {
+                                "name": "state"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-w",
+                                "--web"
+                            ],
+                            "description": "Open overview of issues in the web browser"
+                        }
+                    ]
+                },
+                {
+                    "name": "open",
+                    "description": "Alias: `doing open pr`",
+                    "options": [
+                        {
+                            "name": "--help",
+                            "description": "Show this message and exit."
+                        }
+                    ]
+                }
+            ],
+            "options": [
+                {
+                    "name": "--help",
+                    "description": "Show this message and exit."
+                }
+            ]
+        },
+        {
+            "name": "workon",
+            "description": "Create issue with PR and switch git branch",
+            "options": [
+                {
+                    "name": "--add-to-current-sprint",
+                    "description": "Add item to the current sprint"
+                },
+                {
+                    "name": "--auto-complete",
+                    "description": "Set the PR to complete autom. when all policies have passed"
+                },
+                {
+                    "name": "--branch-prefix",
+                    "description": "The prefix to be prepended to the branch name",
+                    "args": {
+                        "name": "branch-prefix"
+                    }
+                },
+                {
+                    "name": "--checkout",
+                    "description": "Run git commands to checkout remote branch locally"
+                },
+                {
+                    "name": [
+                        "-b",
+                        "--default-branch"
+                    ],
+                    "description": "The name of the branch to branch from and to",
+                    "args": {
+                        "name": "default-branch"
+                    }
+                },
+                {
+                    "name": "--delete-source-branch",
+                    "description": "Set to delete source branch when pull request completes"
+                },
+                {
+                    "name": "--do-not-add-to-current-sprint",
+                    "description": "Do not add item to the current sprint"
+                },
+                {
+                    "name": "--draft",
+                    "description": "Create draft/WIP pull request"
+                },
+                {
+                    "name": "--help",
+                    "description": "Show this message and exit"
+                },
+                {
+                    "name": [
+                        "-l",
+                        "--label"
+                    ],
+                    "description": "Attach tags (labels) to work item",
+                    "args": {
+                        "name": "label"
+                    }
+                },
+                {
+                    "name": "--no-auto-complete",
+                    "description": "Do not set the PR to complete autom. when all policies have passed"
+                },
+                {
+                    "name": "--no-checkout",
+                    "description": "Do not run git commands to checkout remote branch locally"
+                },
+                {
+                    "name": "--no-delete-source-branch",
+                    "description": "Set to delete source branch when pull request completes"
+                },
+                {
+                    "name": "--no-draft",
+                    "description": "Do not create draft/WIP pull request"
+                },
+                {
+                    "name": "--no-self-approve",
+                    "description": "Do not add yourself as reviewer and add your approval"
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--parent"
+                    ],
+                    "description": "To create a child work item, specify the ID of the parent work item",
+                    "args": {
+                        "name": "parent"
+                    }
+                },
+                {
+                    "name": [
+                        "-r",
+                        "--reviewers"
+                    ],
+                    "description": "Space separated list of reviewer emails",
+                    "args": {
+                        "name": "reviewers"
+                    }
+                },
+                {
+                    "name": "--self-approve",
+                    "description": "Add yourself as reviewer and add your approval"
+                },
+                {
+                    "name": [
+                        "-s",
+                        "--story-points"
+                    ],
+                    "description": "The number of story points to assign",
+                    "args": {
+                        "name": "story-points"
+                    }
+                },
+                {
+                    "name": "--type",
+                    "description": "Type of work item",
+                    "args": {
+                        "name": "type"
+                    }
+                }
+            ]
+        }
+    ],
+    "options": [
+        {
+            "name": "--help",
+            "description": "Show this message and exit."
+        },
+        {
+            "name": "--version",
+            "description": "Show the version and exit."
+        }
+    ]
+}

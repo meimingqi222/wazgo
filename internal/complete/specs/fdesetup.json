@@ -1,0 +1,318 @@
+{
+    "name": "fdesetup",
+    "description": "fdesetup utility",
+    "subcommands": [
+        {
+            "name": "add",
+            "description": "Add user(s) to existing FileVault",
+            "options": [
+                {
+                    "name": "--inputplist",
+                    "description": "Read configuration from stdin"
+                },
+                {
+                    "name": "--quiet",
+                    "description": "No status during operation"
+                },
+                {
+                    "name": "--user",
+                    "description": "Short user name",
+                    "args": {
+                        "name": "user"
+                    }
+                },
+                {
+                    "name": "--usertoadd",
+                    "description": "Additional user name",
+                    "args": {
+                        "name": "usertoadd"
+                    }
+                },
+                {
+                    "name": "--uuid",
+                    "description": "User UUID",
+                    "args": {
+                        "name": "uuid"
+                    }
+                },
+                {
+                    "name": "--verbose",
+                    "description": "Enable verbose mode"
+                }
+            ]
+        },
+        {
+            "name": "authrestart",
+            "description": "Restart computer and unlock FileVault one time"
+        },
+        {
+            "name": "changerecovery",
+            "description": "Change or add recovery key",
+            "options": [
+                {
+                    "name": "--inputplist",
+                    "description": "Read configuration from stdin"
+                },
+                {
+                    "name": "--institutional",
+                    "description": "Specify an institutional recovery key"
+                },
+                {
+                    "name": "--norecoverykey",
+                    "description": "Do not return a recovery key"
+                },
+                {
+                    "name": "--outputplist",
+                    "description": "Output key and computer info to stdout"
+                },
+                {
+                    "name": "--personal",
+                    "description": "Specify a personal recovery key"
+                },
+                {
+                    "name": "--verbose",
+                    "description": "Enable verbose mode"
+                }
+            ]
+        },
+        {
+            "name": "disable",
+            "description": "Disable FileVault"
+        },
+        {
+            "name": "enable",
+            "description": "Enable FileVault and optionally add user(s)",
+            "options": [
+                {
+                    "name": "--certificate",
+                    "description": "Path to a DER encoded certificate file",
+                    "args": {
+                        "name": "certificate",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--defer",
+                    "description": "Defer enabling FileVault",
+                    "args": {
+                        "name": "defer"
+                    }
+                },
+                {
+                    "name": "--delayminutes",
+                    "description": "Number of minutes before restart",
+                    "args": {
+                        "name": "delayminutes"
+                    }
+                },
+                {
+                    "name": "--device",
+                    "description": "FV context information location",
+                    "args": {
+                        "name": "device"
+                    }
+                },
+                {
+                    "name": "--dontaskatlogout",
+                    "description": "Don't prompt at user logout"
+                },
+                {
+                    "name": "--forceatlogin",
+                    "description": "Force user to enable at login after n times",
+                    "args": {
+                        "name": "forceatlogin"
+                    }
+                },
+                {
+                    "name": "--forcerestart",
+                    "description": "Force restart after enabling"
+                },
+                {
+                    "name": "--inputplist",
+                    "description": "Read configuration from stdin"
+                },
+                {
+                    "name": "--institutional",
+                    "description": "Specify an institutional recovery key"
+                },
+                {
+                    "name": "--key",
+                    "description": "Path to authentication keychain private key file",
+                    "args": {
+                        "name": "key",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--keychain",
+                    "description": "Use FileVaultMaster.keychain"
+                },
+                {
+                    "name": "--norecoverykey",
+                    "description": "Do not return a recovery key"
+                },
+                {
+                    "name": "--outputplist",
+                    "description": "Output key and computer info to stdout"
+                },
+                {
+                    "name": "--personal",
+                    "description": "Specify a personal recovery key"
+                },
+                {
+                    "name": "--prompt",
+                    "description": "Always prompt for authentication"
+                },
+                {
+                    "name": "--quiet",
+                    "description": "No status during enable"
+                },
+                {
+                    "name": "--user",
+                    "description": "Short user name",
+                    "args": {
+                        "name": "user"
+                    }
+                },
+                {
+                    "name": "--usertoadd",
+                    "description": "Additional user name when enabling",
+                    "args": {
+                        "name": "usertoadd"
+                    }
+                },
+                {
+                    "name": "--uuid",
+                    "description": "User UUID",
+                    "args": {
+                        "name": "uuid"
+                    }
+                },
+                {
+                    "name": "--verbose",
+                    "description": "Enable verbose mode"
+                }
+            ]
+        },
+        {
+            "name": "hasinstitutionalrecoverykey",
+            "description": "Check if an institutional recovery key has been set"
+        },
+        {
+            "name": "haspersonalrecoverykey",
+            "description": "Check if a personal recovery key has been set"
+        },
+        {
+            "name": "help",
+            "description": "Print help for a subcommand"
+        },
+        {
+            "name": "isactive",
+            "description": "Check if the volume is encrypted"
+        },
+        {
+            "name": "list",
+            "description": "List users or locked volumes",
+            "options": [
+                {
+                    "name": "--extended",
+                    "description": "Show extended information"
+                },
+                {
+                    "name": "--offline",
+                    "description": "Display offline, locked volumes"
+                },
+                {
+                    "name": "--verbose",
+                    "description": "Enable verbose mode"
+                }
+            ]
+        },
+        {
+            "name": "remove",
+            "description": "Remove user from FileVault",
+            "options": [
+                {
+                    "name": "--quiet",
+                    "description": "No status during operation"
+                },
+                {
+                    "name": "--user",
+                    "description": "Short user name",
+                    "args": {
+                        "name": "user"
+                    }
+                },
+                {
+                    "name": "--uuid",
+                    "description": "User UUID",
+                    "args": {
+                        "name": "uuid"
+                    }
+                },
+                {
+                    "name": "--verbose",
+                    "description": "Enable verbose mode"
+                }
+            ]
+        },
+        {
+            "name": "removerecovery",
+            "description": "Remove recovery key",
+            "options": [
+                {
+                    "name": "--verbose",
+                    "description": "Enable verbose mode"
+                }
+            ]
+        },
+        {
+            "name": "showdeferralinfo",
+            "description": "Display deferral configuration information"
+        },
+        {
+            "name": "status",
+            "description": "Return current FileVault status",
+            "options": [
+                {
+                    "name": "--device",
+                    "description": "Specify the device to check"
+                },
+                {
+                    "name": "--extended",
+                    "description": "Show extended information"
+                },
+                {
+                    "name": "--verbose",
+                    "description": "Enable verbose mode"
+                }
+            ]
+        },
+        {
+            "name": "supportsauthrestart",
+            "description": "Check if the system supports authenticated restart"
+        },
+        {
+            "name": "sync",
+            "description": "Synchronize existing FileVault user information",
+            "options": [
+                {
+                    "name": "--verbose",
+                    "description": "Enable verbose mode"
+                }
+            ]
+        },
+        {
+            "name": "usingrecoverykey",
+            "description": "Check if a recovery key is currently in use"
+        },
+        {
+            "name": "validaterecovery",
+            "description": "Check if the recovery key is valid"
+        },
+        {
+            "name": "version",
+            "description": "Print version"
+        }
+    ]
+}

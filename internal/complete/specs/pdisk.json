@@ -1,0 +1,76 @@
+{
+    "name": "pdisk",
+    "description": "Apple partition table editor",
+    "options": [
+        {
+            "name": [
+                "-a",
+                "--abbr"
+            ],
+            "description": "Abbreviate the partition types shown in the partition list"
+        },
+        {
+            "name": [
+                "-c",
+                "--compute_size"
+            ],
+            "description": "Ignore the device size listed in the partition table"
+        },
+        {
+            "name": [
+                "-d",
+                "--debug"
+            ],
+            "description": "Turn on debugging"
+        },
+        {
+            "name": [
+                "-f",
+                "--fname"
+            ],
+            "description": "Show HFS volume names instead of partition name"
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Print a short help message"
+        },
+        {
+            "name": [
+                "-i",
+                "--interactive"
+            ],
+            "description": "Go into interactive mode"
+        },
+        {
+            "name": [
+                "-l",
+                "--list"
+            ],
+            "description": "List partition tables for the specified devices"
+        },
+        {
+            "name": [
+                "-L",
+                "--logical"
+            ],
+            "description": "Show partition limits in logical blocks"
+        },
+        {
+            "name": [
+                "-r",
+                "--readonly"
+            ],
+            "description": "Prevent pdisk from writing to the device"
+        },
+        {
+            "name": [
+                "-v",
+                "--version"
+            ],
+            "description": "Print the version number"
+        }
+    ]
+}

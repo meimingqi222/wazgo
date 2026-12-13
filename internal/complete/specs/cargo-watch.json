@@ -1,0 +1,200 @@
+{
+    "name": "cargo-watch",
+    "description": "Watches over your Cargo project’s source",
+    "options": [
+        {
+            "name": "-B",
+            "description": "Inject RUST_BACKTRACE=VALUE (generally you want to set it to 1) into the environment",
+            "args": {
+                "name": "B"
+            }
+        },
+        {
+            "name": "-L",
+            "description": "Inject RUST_LOG=VALUE into the environment --use-shell <use-shell>",
+            "args": {
+                "name": "L"
+            }
+        },
+        {
+            "name": [
+                "-c",
+                "--clear"
+            ],
+            "description": "Clear the screen before each run"
+        },
+        {
+            "name": "--debug",
+            "description": "Show debug output"
+        },
+        {
+            "name": [
+                "-d",
+                "--delay"
+            ],
+            "description": "File updates debounce delay in seconds [default: 0.5]",
+            "args": {
+                "name": "delay",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-E",
+                "--env"
+            ],
+            "description": "Set environment variables for the command",
+            "args": {
+                "name": "env"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--env-file",
+            "description": "Set environment variables from a .env file",
+            "args": {
+                "name": "env-file",
+                "template": "filepaths"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": [
+                "-x",
+                "--exec"
+            ],
+            "description": "Cargo command(s) to execute on changes [default: check]",
+            "args": {
+                "name": "exec"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--features",
+            "description": "List of features passed to cargo invocations",
+            "args": {
+                "name": "features"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Display this message"
+        },
+        {
+            "name": [
+                "-i",
+                "--ignore"
+            ],
+            "description": "Ignore a glob/gitignore-style pattern",
+            "args": {
+                "name": "ignore"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--ignore-nothing",
+            "description": "Ignore nothing, not even target/ and .git/"
+        },
+        {
+            "name": "--no-dot-ignores",
+            "description": "Don’t use .ignore files"
+        },
+        {
+            "name": "--no-process-group",
+            "description": "Do not use a process group when running the command"
+        },
+        {
+            "name": "--no-restart",
+            "description": "Don’t restart command while it’s still running"
+        },
+        {
+            "name": "--no-vcs-ignores",
+            "description": "Don’t use .gitignore files"
+        },
+        {
+            "name": [
+                "-N",
+                "--notify"
+            ],
+            "description": "Send a desktop notification when watchexec notices a change (experimental, behaviour may change)"
+        },
+        {
+            "name": "--poll",
+            "description": "Force use of polling for file changes"
+        },
+        {
+            "name": "--postpone",
+            "description": "Postpone first run until a file changes"
+        },
+        {
+            "name": [
+                "-q",
+                "--quiet"
+            ],
+            "description": "Suppress output from cargo-watch itself"
+        },
+        {
+            "name": [
+                "-s",
+                "--shell"
+            ],
+            "description": "Shell command(s) to execute on changes",
+            "args": {
+                "name": "shell"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--skip-local-deps",
+            "description": "Don't try to find local dependencies of the current crate and watch their working directories. Only watch the current directory."
+        },
+        {
+            "name": "--use-shell",
+            "description": "Use a different shell. E.g. --use-shell=bash",
+            "args": {
+                "name": "use-shell"
+            }
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "Display version information"
+        },
+        {
+            "name": [
+                "-w",
+                "--watch"
+            ],
+            "description": "Watch specific file(s) or folder(s). Disables finding and watching local dependencies.",
+            "args": {
+                "name": "watch",
+                "template": "folders"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--watch-when-idle",
+            "description": "Ignore events emitted while the commands run."
+        },
+        {
+            "name": "--why",
+            "description": "Show paths that changed"
+        },
+        {
+            "name": [
+                "-C",
+                "--workdir"
+            ],
+            "description": "Change working directory before running command [default: crate root]",
+            "args": {
+                "name": "workdir",
+                "template": "folders"
+            }
+        }
+    ]
+}

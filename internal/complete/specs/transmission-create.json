@@ -1,0 +1,96 @@
+{
+    "name": "transmission-create",
+    "description": "A command-line utility to create .torrent files",
+    "options": [
+        {
+            "name": "--anonymize",
+            "description": "Omit the optional \"created by\" and \"created date\" keys"
+        },
+        {
+            "name": [
+                "-c",
+                "--comment"
+            ],
+            "description": "Add a comment to the torrent file",
+            "args": {
+                "name": "comment",
+                "template": "filepaths"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Show a short help page and exit"
+        },
+        {
+            "name": [
+                "-o",
+                "--outfile"
+            ],
+            "description": "Name of output torrent file",
+            "args": {
+                "name": "outfile",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-s",
+                "--piecesize"
+            ],
+            "description": "Set the size of the torrent pieces in KiB",
+            "args": {
+                "name": "piecesize"
+            }
+        },
+        {
+            "name": [
+                "-p",
+                "--private"
+            ],
+            "description": "Flag the torrent as intended for use on private trackers"
+        },
+        {
+            "name": [
+                "-r",
+                "--source"
+            ],
+            "description": "Set the torrent's source for private trackers",
+            "args": {
+                "name": "source"
+            }
+        },
+        {
+            "name": [
+                "-t",
+                "--tracker"
+            ],
+            "description": "Add a tracker's announce URL to the torrent",
+            "args": {
+                "name": "tracker"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "Show version number and exit"
+        },
+        {
+            "name": [
+                "-w",
+                "--webseed"
+            ],
+            "description": "Add a webseed URL",
+            "args": {
+                "name": "webseed"
+            },
+            "isRepeatable": true
+        }
+    ]
+}

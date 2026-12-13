@@ -1,0 +1,33 @@
+{
+    "name": "nix-install-package",
+    "description": "install a package from a binary cache",
+    "options": [
+        {
+            "name": "--help",
+            "description": "Show usage information"
+        },
+        {
+            "name": "--non-interactive",
+            "description": "Do not ask for confirmation"
+        },
+        {
+            "name": [
+                "-p",
+                "--profile"
+            ],
+            "description": "Path to profile",
+            "args": {
+                "name": "profile",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--set",
+            "description": "Set profile to contain exactly one derivation"
+        },
+        {
+            "name": "--url",
+            "description": "Interpret the source as a URL"
+        }
+    ]
+}

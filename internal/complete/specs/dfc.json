@@ -1,0 +1,114 @@
+{
+    "name": "dfc",
+    "description": "report file system space usage information with style",
+    "options": [
+        {
+            "name": "-M",
+            "description": "do not print \"mounted on\""
+        },
+        {
+            "name": "-T",
+            "description": "show filesystem type"
+        },
+        {
+            "name": "-W",
+            "description": "wide filename (un truncate)"
+        },
+        {
+            "name": "-a",
+            "description": "print all mounted filesystem"
+        },
+        {
+            "name": "-b",
+            "description": "do not show the graph bar"
+        },
+        {
+            "name": "-c",
+            "description": "choose color mode.",
+            "args": {
+                "name": "c"
+            }
+        },
+        {
+            "name": "-d",
+            "description": "show used size"
+        },
+        {
+            "name": "-e",
+            "description": "export to specified format.",
+            "args": {
+                "name": "e"
+            }
+        },
+        {
+            "name": "-f",
+            "description": "disable auto-adjust mode (force display)"
+        },
+        {
+            "name": "-h",
+            "description": "print this message"
+        },
+        {
+            "name": "-i",
+            "description": "info about inodes"
+        },
+        {
+            "name": "-l",
+            "description": "only show information about locally mounted file systems"
+        },
+        {
+            "name": "-m",
+            "description": "use metric (SI unit)"
+        },
+        {
+            "name": "-n",
+            "description": "do not print header"
+        },
+        {
+            "name": "-o",
+            "description": "show mount flags"
+        },
+        {
+            "name": "-p",
+            "description": "filter by file system name.",
+            "args": {
+                "name": "p",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-q",
+            "description": "sort the output.",
+            "args": {
+                "name": "q"
+            }
+        },
+        {
+            "name": "-s",
+            "description": "sum the total usage"
+        },
+        {
+            "name": "-t",
+            "description": "filter by file system type.",
+            "args": {
+                "name": "t",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-u",
+            "description": "choose the unit in which to show the values.",
+            "args": {
+                "name": "u"
+            }
+        },
+        {
+            "name": "-v",
+            "description": "print program version"
+        },
+        {
+            "name": "-w",
+            "description": "use a wider bar"
+        }
+    ]
+}

@@ -1,0 +1,120 @@
+{
+    "name": "newfs_apfs",
+    "description": "Create APFS filesystem",
+    "options": [
+        {
+            "name": "-A",
+            "description": "Add a volume to an existing container"
+        },
+        {
+            "name": "-C",
+            "description": "Create a container only, with no volume"
+        },
+        {
+            "name": "-D",
+            "description": "Opt in of UUID from role"
+        },
+        {
+            "name": "-E",
+            "description": "Enable volume encryption"
+        },
+        {
+            "name": "-G",
+            "description": "GID of the root volume",
+            "args": {
+                "name": "G"
+            }
+        },
+        {
+            "name": "-R",
+            "description": "Volume role",
+            "args": {
+                "name": "R"
+            }
+        },
+        {
+            "name": "-S",
+            "description": "Password key for volume encryption",
+            "args": {
+                "name": "S"
+            }
+        },
+        {
+            "name": "-T",
+            "description": "Resulting file system is case-sensitive"
+        },
+        {
+            "name": "-U",
+            "description": "UID of the root volume",
+            "args": {
+                "name": "U"
+            }
+        },
+        {
+            "name": "-a",
+            "description": "Add all existing volumes"
+        },
+        {
+            "name": "-b",
+            "description": "Block size of the container",
+            "args": {
+                "name": "b"
+            }
+        },
+        {
+            "name": "-c",
+            "description": "Create a case-sensitive volume"
+        },
+        {
+            "name": "-e",
+            "description": "Create a case-sensitive volume"
+        },
+        {
+            "name": "-i",
+            "description": "Create a case-insensitive volume"
+        },
+        {
+            "name": "-o",
+            "description": "Additional volume formatting options",
+            "args": {
+                "name": "o"
+            }
+        },
+        {
+            "name": "-q",
+            "description": "Volume quota (upper limit)",
+            "args": {
+                "name": "q"
+            }
+        },
+        {
+            "name": "-r",
+            "description": "Volume reserve size",
+            "args": {
+                "name": "r"
+            }
+        },
+        {
+            "name": "-s",
+            "description": "Volume size",
+            "args": {
+                "name": "s"
+            }
+        },
+        {
+            "name": "-v",
+            "description": "Volume name",
+            "args": {
+                "name": "v"
+            }
+        },
+        {
+            "name": "-w",
+            "description": "Wait for volume to be fully published"
+        },
+        {
+            "name": "-x",
+            "description": "Do not warn about unusual volume names"
+        }
+    ]
+}

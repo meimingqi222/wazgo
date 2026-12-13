@@ -1,0 +1,33 @@
+{
+    "name": "git-summary",
+    "description": "Show repository summary",
+    "options": [
+        {
+            "name": "--dedup-by-email",
+            "description": "Merge duplicate authors by email"
+        },
+        {
+            "name": "--full-path",
+            "description": "Show full repository path"
+        },
+        {
+            "name": "--help",
+            "description": "show help"
+        },
+        {
+            "name": "--line",
+            "description": "Summarize by lines instead of commits"
+        },
+        {
+            "name": "--no-merges",
+            "description": "Exclude merge commits"
+        },
+        {
+            "name": "--output-style",
+            "description": "Output style: tabular or oneline",
+            "args": {
+                "name": "output-style"
+            }
+        }
+    ]
+}

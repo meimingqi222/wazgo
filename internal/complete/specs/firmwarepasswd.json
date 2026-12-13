@@ -1,0 +1,53 @@
+{
+    "name": "firmwarepasswd",
+    "description": "Set firmware password",
+    "options": [
+        {
+            "name": "--allow-oroms",
+            "description": "Permit option roms execution"
+        },
+        {
+            "name": "--check",
+            "description": "Check firmware password"
+        },
+        {
+            "name": "--delete",
+            "description": "Delete firmware password"
+        },
+        {
+            "name": "--disable-reset-capability",
+            "description": "Disable reset capability"
+        },
+        {
+            "name": "--enable-reset-capability",
+            "description": "Enable reset capability"
+        },
+        {
+            "name": "-h",
+            "description": "Display help"
+        },
+        {
+            "name": "--mode",
+            "description": "Show mode"
+        },
+        {
+            "name": "--setmode",
+            "description": "Set mode (command/full)",
+            "args": {
+                "name": "setmode"
+            }
+        },
+        {
+            "name": "--setpasswd",
+            "description": "Set password"
+        },
+        {
+            "name": "--unlockseed",
+            "description": "Generate unlock seed"
+        },
+        {
+            "name": "--verify",
+            "description": "Verify password"
+        }
+    ]
+}

@@ -1,0 +1,29 @@
+{
+    "name": "avmediainfo",
+    "description": "display media file metadata",
+    "options": [
+        {
+            "name": "--format",
+            "description": "Display format"
+        },
+        {
+            "name": "--formatType",
+            "description": "Format type",
+            "args": {
+                "name": "formatType"
+            }
+        },
+        {
+            "name": "--help",
+            "description": "Show help"
+        },
+        {
+            "name": "--metadata",
+            "description": "Display metadata"
+        },
+        {
+            "name": "--tracks",
+            "description": "Display tracks"
+        }
+    ]
+}

@@ -1,0 +1,36 @@
+{
+    "name": "sc_usage",
+    "description": "show system call usage statistics",
+    "options": [
+        {
+            "name": "-E",
+            "description": "Execute command",
+            "args": {
+                "name": "E"
+            }
+        },
+        {
+            "name": "-c",
+            "description": "Codefile path",
+            "args": {
+                "name": "c",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-e",
+            "description": "Sort by call count"
+        },
+        {
+            "name": "-l",
+            "description": "Scrolling output"
+        },
+        {
+            "name": "-s",
+            "description": "Sampling interval",
+            "args": {
+                "name": "s"
+            }
+        }
+    ]
+}

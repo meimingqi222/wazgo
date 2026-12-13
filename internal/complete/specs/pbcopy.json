@@ -1,0 +1,23 @@
+{
+    "name": "pbcopy",
+    "description": "provide copying to the pasteboard",
+    "options": [
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Display usage information"
+        },
+        {
+            "name": [
+                "-p",
+                "--pboard"
+            ],
+            "description": "Specify pasteboard: general, ruler, find, or font",
+            "args": {
+                "name": "pboard"
+            }
+        }
+    ]
+}

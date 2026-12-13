@@ -1,0 +1,57 @@
+{
+    "name": "git-release",
+    "description": "Commit, tag and push changes to the repository",
+    "options": [
+        {
+            "name": "-c",
+            "description": "Generate changelog"
+        },
+        {
+            "name": "--help",
+            "description": "show help"
+        },
+        {
+            "name": "-m",
+            "description": "Commit message",
+            "args": {
+                "name": "m"
+            }
+        },
+        {
+            "name": "--no-empty-commit",
+            "description": "Don't create an empty commit"
+        },
+        {
+            "name": "--prefix",
+            "description": "Tag prefix",
+            "args": {
+                "name": "prefix"
+            }
+        },
+        {
+            "name": "-r",
+            "description": "Remote to push to",
+            "args": {
+                "name": "r"
+            }
+        },
+        {
+            "name": "-s",
+            "description": "Create a signed tag"
+        },
+        {
+            "name": "--semver",
+            "description": "Semantic version: major, minor, or patch",
+            "args": {
+                "name": "semver"
+            }
+        },
+        {
+            "name": "-u",
+            "description": "Sign the tag with the given key id",
+            "args": {
+                "name": "u"
+            }
+        }
+    ]
+}

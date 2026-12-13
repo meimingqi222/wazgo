@@ -1,0 +1,1161 @@
+{
+    "name": "zfs",
+    "description": "configure ZFS file systems",
+    "subcommands": [
+        {
+            "name": "allow",
+            "description": "delegate permissions on a dataset",
+            "options": [
+                {
+                    "name": "-c",
+                    "description": "set create-time permissions"
+                },
+                {
+                    "name": "-d",
+                    "description": "allow for descendants only"
+                },
+                {
+                    "name": "-e",
+                    "description": "delegate to everyone"
+                },
+                {
+                    "name": "-g",
+                    "description": "delegate to group"
+                },
+                {
+                    "name": "-l",
+                    "description": "allow locally only"
+                },
+                {
+                    "name": "-s",
+                    "description": "define or add to permission set",
+                    "args": {
+                        "name": "s"
+                    }
+                },
+                {
+                    "name": "-u",
+                    "description": "delegate to user"
+                }
+            ]
+        },
+        {
+            "name": "bookmark",
+            "description": "create a bookmark of a snapshot or bookmark"
+        },
+        {
+            "name": "change-key",
+            "description": "change encryption key for a dataset",
+            "options": [
+                {
+                    "name": "-i",
+                    "description": "inherit key from parent"
+                },
+                {
+                    "name": "-l",
+                    "description": "load key before changing it"
+                },
+                {
+                    "name": "-o",
+                    "description": "set encryption property",
+                    "args": {
+                        "name": "o"
+                    },
+                    "isRepeatable": true
+                }
+            ]
+        },
+        {
+            "name": "clone",
+            "description": "create a clone of a snapshot",
+            "options": [
+                {
+                    "name": "-o",
+                    "description": "set property",
+                    "args": {
+                        "name": "o"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-p",
+                    "description": "create parent datasets"
+                },
+                {
+                    "name": "-u",
+                    "description": "do not mount the newly created file system"
+                }
+            ]
+        },
+        {
+            "name": "create",
+            "description": "create a new dataset",
+            "options": [
+                {
+                    "name": "-P",
+                    "description": "machine-parsable verbose output"
+                },
+                {
+                    "name": "-V",
+                    "description": "create a volume of the given size",
+                    "args": {
+                        "name": "V"
+                    }
+                },
+                {
+                    "name": "-b",
+                    "description": "equivalent to -o volblocksize=blocksize",
+                    "args": {
+                        "name": "b"
+                    }
+                },
+                {
+                    "name": "-n",
+                    "description": "dry-run"
+                },
+                {
+                    "name": "-o",
+                    "description": "set property",
+                    "args": {
+                        "name": "o"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-p",
+                    "description": "create parent datasets"
+                },
+                {
+                    "name": "-s",
+                    "description": "create sparse volume"
+                },
+                {
+                    "name": "-u",
+                    "description": "do not mount the new filesystem"
+                },
+                {
+                    "name": "-v",
+                    "description": "verbose"
+                }
+            ]
+        },
+        {
+            "name": "destroy",
+            "description": "destroy a dataset",
+            "options": [
+                {
+                    "name": "-R",
+                    "description": "recursively destroy dependents"
+                },
+                {
+                    "name": "-d",
+                    "description": "defer snapshot destruction"
+                },
+                {
+                    "name": "-f",
+                    "description": "force unmount"
+                },
+                {
+                    "name": "-n",
+                    "description": "dry-run"
+                },
+                {
+                    "name": "-p",
+                    "description": "machine-parsable verbose output"
+                },
+                {
+                    "name": "-r",
+                    "description": "recursively destroy children"
+                },
+                {
+                    "name": "-v",
+                    "description": "verbose"
+                }
+            ]
+        },
+        {
+            "name": "diff",
+            "description": "show differences between snapshots",
+            "options": [
+                {
+                    "name": "-F",
+                    "description": "display file type"
+                },
+                {
+                    "name": "-H",
+                    "description": "scripting mode"
+                },
+                {
+                    "name": "-h",
+                    "description": "display path names without escaping"
+                },
+                {
+                    "name": "-t",
+                    "description": "display inode change time"
+                }
+            ]
+        },
+        {
+            "name": "get",
+            "description": "display properties for datasets",
+            "options": [
+                {
+                    "name": "-H",
+                    "description": "scripting mode"
+                },
+                {
+                    "name": "-d",
+                    "description": "limit recursion depth",
+                    "args": {
+                        "name": "d"
+                    }
+                },
+                {
+                    "name": [
+                        "-j",
+                        "--json"
+                    ],
+                    "description": "display output in JSON format"
+                },
+                {
+                    "name": "--json-int",
+                    "description": "display numbers in integer format for JSON output"
+                },
+                {
+                    "name": "-o",
+                    "description": "columns to display",
+                    "args": {
+                        "name": "o"
+                    }
+                },
+                {
+                    "name": "-p",
+                    "description": "display exact values"
+                },
+                {
+                    "name": "-r",
+                    "description": "recurse children"
+                },
+                {
+                    "name": "-s",
+                    "description": "property sources to display",
+                    "args": {
+                        "name": "s"
+                    }
+                },
+                {
+                    "name": "-t",
+                    "description": "dataset types to display",
+                    "args": {
+                        "name": "t"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "groupspace",
+            "description": "display group space usage",
+            "options": [
+                {
+                    "name": "-H",
+                    "description": "scripting mode"
+                },
+                {
+                    "name": "-S",
+                    "description": "sort descending by field",
+                    "args": {
+                        "name": "S"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-i",
+                    "description": "translate SID to POSIX ID"
+                },
+                {
+                    "name": "-n",
+                    "description": "print numeric ID instead of name"
+                },
+                {
+                    "name": "-o",
+                    "description": "fields to display",
+                    "args": {
+                        "name": "o"
+                    }
+                },
+                {
+                    "name": "-p",
+                    "description": "display exact values"
+                },
+                {
+                    "name": "-s",
+                    "description": "sort ascending by field",
+                    "args": {
+                        "name": "s"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-t",
+                    "description": "type filter",
+                    "args": {
+                        "name": "t"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "hold",
+            "description": "add a hold on a snapshot",
+            "options": [
+                {
+                    "name": "-r",
+                    "description": "apply recursively"
+                }
+            ]
+        },
+        {
+            "name": "holds",
+            "description": "list holds on a snapshot",
+            "options": [
+                {
+                    "name": "-H",
+                    "description": "scripting mode"
+                },
+                {
+                    "name": "-p",
+                    "description": "display timestamps as unix epoch"
+                },
+                {
+                    "name": "-r",
+                    "description": "list holds on descendent snapshots"
+                }
+            ]
+        },
+        {
+            "name": "inherit",
+            "description": "clear property to inherit from parent",
+            "options": [
+                {
+                    "name": "-S",
+                    "description": "revert to received value"
+                },
+                {
+                    "name": "-r",
+                    "description": "apply recursively"
+                }
+            ]
+        },
+        {
+            "name": "jail",
+            "description": "attach a filesystem to a jail"
+        },
+        {
+            "name": "list",
+            "description": "list datasets and their properties",
+            "options": [
+                {
+                    "name": "-H",
+                    "description": "scripting mode"
+                },
+                {
+                    "name": "-S",
+                    "description": "sort descending by property",
+                    "args": {
+                        "name": "S"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-d",
+                    "description": "limit recursion depth",
+                    "args": {
+                        "name": "d"
+                    }
+                },
+                {
+                    "name": [
+                        "-j",
+                        "--json"
+                    ],
+                    "description": "JSON output"
+                },
+                {
+                    "name": "--json-int",
+                    "description": "print numbers as integers in JSON output"
+                },
+                {
+                    "name": "-o",
+                    "description": "properties to display",
+                    "args": {
+                        "name": "o"
+                    }
+                },
+                {
+                    "name": "-p",
+                    "description": "display exact values"
+                },
+                {
+                    "name": "-r",
+                    "description": "recurse children"
+                },
+                {
+                    "name": "-s",
+                    "description": "sort ascending by property",
+                    "args": {
+                        "name": "s"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-t",
+                    "description": "dataset types to display",
+                    "args": {
+                        "name": "t"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "load-key",
+            "description": "load encryption key for a dataset",
+            "options": [
+                {
+                    "name": "-L",
+                    "description": "use keylocation instead of the keylocation property",
+                    "args": {
+                        "name": "L"
+                    }
+                },
+                {
+                    "name": "-a",
+                    "description": "load keys for all encryption roots in all imported pools"
+                },
+                {
+                    "name": "-n",
+                    "description": "dry-run"
+                },
+                {
+                    "name": "-r",
+                    "description": "load keys recursively"
+                }
+            ]
+        },
+        {
+            "name": "mount",
+            "description": "mount a ZFS filesystem",
+            "options": [
+                {
+                    "name": "-O",
+                    "description": "perform overlay mount"
+                },
+                {
+                    "name": "-R",
+                    "description": "mount with all children"
+                },
+                {
+                    "name": "-a",
+                    "description": "mount all available filesystems"
+                },
+                {
+                    "name": "-f",
+                    "description": "force mount"
+                },
+                {
+                    "name": [
+                        "-j",
+                        "--json"
+                    ],
+                    "description": "display mounted filesystems in JSON format"
+                },
+                {
+                    "name": "-l",
+                    "description": "load encryption keys while mounting"
+                },
+                {
+                    "name": "-o",
+                    "description": "temporary mount options",
+                    "args": {
+                        "name": "o"
+                    }
+                },
+                {
+                    "name": "-v",
+                    "description": "report mount progress"
+                }
+            ]
+        },
+        {
+            "name": "program",
+            "description": "execute a ZFS channel program",
+            "options": [
+                {
+                    "name": [
+                        "-j",
+                        "--json"
+                    ],
+                    "description": "display channel program output in JSON format"
+                },
+                {
+                    "name": "-m",
+                    "description": "memory limit in bytes",
+                    "args": {
+                        "name": "m"
+                    }
+                },
+                {
+                    "name": "-n",
+                    "description": "dry-run"
+                },
+                {
+                    "name": "-t",
+                    "description": "limit the number of Lua instructions to execute",
+                    "args": {
+                        "name": "t"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "project",
+            "description": "manage project IDs and inheritance",
+            "options": [
+                {
+                    "name": "-0",
+                    "description": "delimit with NUL instead of newline"
+                },
+                {
+                    "name": "-C",
+                    "description": "clear project inherit flag"
+                },
+                {
+                    "name": "-c",
+                    "description": "check project ID and flags"
+                },
+                {
+                    "name": "-d",
+                    "description": "show/check the directory itself, not its children"
+                },
+                {
+                    "name": "-k",
+                    "description": "keep the project ID unchanged when clearing"
+                },
+                {
+                    "name": "-l",
+                    "description": "list project ID and inherit flag"
+                },
+                {
+                    "name": "-p",
+                    "description": "set project ID",
+                    "args": {
+                        "name": "p"
+                    }
+                },
+                {
+                    "name": "-r",
+                    "description": "apply recursively"
+                },
+                {
+                    "name": "-s",
+                    "description": "set project inherit flag"
+                }
+            ]
+        },
+        {
+            "name": "projectspace",
+            "description": "display project space usage",
+            "options": [
+                {
+                    "name": "-H",
+                    "description": "scripting mode"
+                },
+                {
+                    "name": "-S",
+                    "description": "sort descending by field",
+                    "args": {
+                        "name": "S"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-o",
+                    "description": "fields to display",
+                    "args": {
+                        "name": "o"
+                    }
+                },
+                {
+                    "name": "-p",
+                    "description": "display exact values"
+                },
+                {
+                    "name": "-s",
+                    "description": "sort ascending by field",
+                    "args": {
+                        "name": "s"
+                    },
+                    "isRepeatable": true
+                }
+            ]
+        },
+        {
+            "name": "promote",
+            "description": "promote a clone to an independent filesystem"
+        },
+        {
+            "name": [
+                "receive",
+                "recv"
+            ],
+            "description": "receive a send stream",
+            "options": [
+                {
+                    "name": "-A",
+                    "description": "abort an interrupted receive"
+                },
+                {
+                    "name": "-F",
+                    "description": "force rollback before receive"
+                },
+                {
+                    "name": "-M",
+                    "description": "force unmount during receive"
+                },
+                {
+                    "name": "-c",
+                    "description": "repair corruption from stream"
+                },
+                {
+                    "name": "-d",
+                    "description": "discard pool name from send path"
+                },
+                {
+                    "name": "-e",
+                    "description": "use only final path component"
+                },
+                {
+                    "name": "-h",
+                    "description": "skip receiving holds"
+                },
+                {
+                    "name": "-n",
+                    "description": "dry-run"
+                },
+                {
+                    "name": "-o",
+                    "description": "set property",
+                    "args": {
+                        "name": "o"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-s",
+                    "description": "save partial state on interrupt"
+                },
+                {
+                    "name": "-u",
+                    "description": "do not mount received filesystem"
+                },
+                {
+                    "name": "-v",
+                    "description": "verbose"
+                },
+                {
+                    "name": "-x",
+                    "description": "exclude property",
+                    "args": {
+                        "name": "x"
+                    },
+                    "isRepeatable": true
+                }
+            ]
+        },
+        {
+            "name": "redact",
+            "description": "create a redaction bookmark"
+        },
+        {
+            "name": "release",
+            "description": "release a hold on a snapshot",
+            "options": [
+                {
+                    "name": "-r",
+                    "description": "apply recursively"
+                }
+            ]
+        },
+        {
+            "name": "rename",
+            "description": "rename a dataset",
+            "options": [
+                {
+                    "name": "-f",
+                    "description": "force unmount"
+                },
+                {
+                    "name": "-p",
+                    "description": "create parent datasets"
+                },
+                {
+                    "name": "-r",
+                    "description": "recursively rename snapshots"
+                },
+                {
+                    "name": "-u",
+                    "description": "do not remount"
+                }
+            ]
+        },
+        {
+            "name": "rewrite",
+            "description": "rewrite specified files without modification",
+            "options": [
+                {
+                    "name": "-P",
+                    "description": "perform physical rewrite, preserving logical birth time"
+                },
+                {
+                    "name": "-l",
+                    "description": "rewrite at most this many bytes",
+                    "args": {
+                        "name": "l"
+                    }
+                },
+                {
+                    "name": "-o",
+                    "description": "start at this offset in bytes",
+                    "args": {
+                        "name": "o"
+                    }
+                },
+                {
+                    "name": "-r",
+                    "description": "apply recursively"
+                },
+                {
+                    "name": "-v",
+                    "description": "print names of all successfully rewritten files"
+                },
+                {
+                    "name": "-x",
+                    "description": "don't cross file system mount points when recursing"
+                }
+            ]
+        },
+        {
+            "name": "rollback",
+            "description": "rollback to a snapshot",
+            "options": [
+                {
+                    "name": "-R",
+                    "description": "destroy later snapshots and clones"
+                },
+                {
+                    "name": "-f",
+                    "description": "force unmount"
+                },
+                {
+                    "name": "-r",
+                    "description": "destroy later snapshots"
+                }
+            ]
+        },
+        {
+            "name": "send",
+            "description": "generate a send stream",
+            "options": [
+                {
+                    "name": "-I",
+                    "description": "send all intermediary snapshots",
+                    "args": {
+                        "name": "I"
+                    }
+                },
+                {
+                    "name": [
+                        "-b",
+                        "--backup"
+                    ],
+                    "description": "send only received property values"
+                },
+                {
+                    "name": [
+                        "-c",
+                        "--compressed"
+                    ],
+                    "description": "use compressed WRITE records"
+                },
+                {
+                    "name": [
+                        "-D",
+                        "--dedup"
+                    ],
+                    "description": "deduplicate (deprecated, accepted for compatibility only)"
+                },
+                {
+                    "name": [
+                        "-n",
+                        "--dryrun"
+                    ],
+                    "description": "dry-run"
+                },
+                {
+                    "name": [
+                        "-e",
+                        "--embed"
+                    ],
+                    "description": "use WRITE_EMBEDDED records"
+                },
+                {
+                    "name": [
+                        "-X",
+                        "--exclude"
+                    ],
+                    "description": "exclude datasets from replication",
+                    "args": {
+                        "name": "exclude"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-h",
+                        "--holds"
+                    ],
+                    "description": "include snapshot holds"
+                },
+                {
+                    "name": "-i",
+                    "description": "send incremental from snapshot",
+                    "args": {
+                        "name": "i"
+                    }
+                },
+                {
+                    "name": [
+                        "-L",
+                        "--large-block"
+                    ],
+                    "description": "allow large blocks"
+                },
+                {
+                    "name": [
+                        "-P",
+                        "--parsable"
+                    ],
+                    "description": "machine-parsable output"
+                },
+                {
+                    "name": [
+                        "-V",
+                        "--proctitle"
+                    ],
+                    "description": "show data rate in process title"
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--props"
+                    ],
+                    "description": "include dataset properties"
+                },
+                {
+                    "name": [
+                        "-w",
+                        "--raw"
+                    ],
+                    "description": "raw send for encrypted datasets"
+                },
+                {
+                    "name": [
+                        "-d",
+                        "--redact"
+                    ],
+                    "description": "redaction bookmark",
+                    "args": {
+                        "name": "redact"
+                    }
+                },
+                {
+                    "name": [
+                        "-R",
+                        "--replicate"
+                    ],
+                    "description": "replicate"
+                },
+                {
+                    "name": [
+                        "-S",
+                        "--saved"
+                    ],
+                    "description": "send saved (partially received) dataset state"
+                },
+                {
+                    "name": [
+                        "-s",
+                        "--skip-missing"
+                    ],
+                    "description": "skip missing snapshots"
+                },
+                {
+                    "name": "-t",
+                    "description": "resume send with token",
+                    "args": {
+                        "name": "t"
+                    }
+                },
+                {
+                    "name": [
+                        "-v",
+                        "--verbose"
+                    ],
+                    "description": "verbose"
+                }
+            ]
+        },
+        {
+            "name": "set",
+            "description": "set property on datasets",
+            "options": [
+                {
+                    "name": "-u",
+                    "description": "update property without mounting or sharing"
+                }
+            ]
+        },
+        {
+            "name": "share",
+            "description": "share a ZFS filesystem",
+            "options": [
+                {
+                    "name": "-a",
+                    "description": "share all available filesystems"
+                },
+                {
+                    "name": "-l",
+                    "description": "load encryption keys while sharing"
+                }
+            ]
+        },
+        {
+            "name": [
+                "snapshot",
+                "snap"
+            ],
+            "description": "create a snapshot",
+            "options": [
+                {
+                    "name": "-o",
+                    "description": "set property",
+                    "args": {
+                        "name": "o"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-r",
+                    "description": "recursively snapshot children"
+                }
+            ]
+        },
+        {
+            "name": "unallow",
+            "description": "revoke delegated permissions",
+            "options": [
+                {
+                    "name": "-c",
+                    "description": "remove create-time permissions"
+                },
+                {
+                    "name": "-d",
+                    "description": "remove from descendants only"
+                },
+                {
+                    "name": "-e",
+                    "description": "remove from everyone"
+                },
+                {
+                    "name": "-g",
+                    "description": "remove from group"
+                },
+                {
+                    "name": "-l",
+                    "description": "remove locally only"
+                },
+                {
+                    "name": "-r",
+                    "description": "recursively remove"
+                },
+                {
+                    "name": "-s",
+                    "description": "remove from permission set",
+                    "args": {
+                        "name": "s"
+                    }
+                },
+                {
+                    "name": "-u",
+                    "description": "remove from user"
+                }
+            ]
+        },
+        {
+            "name": "unjail",
+            "description": "detach a filesystem from a jail"
+        },
+        {
+            "name": "unload-key",
+            "description": "unload encryption key for a dataset",
+            "options": [
+                {
+                    "name": "-a",
+                    "description": "unload keys for all encryption roots in all imported pools"
+                },
+                {
+                    "name": "-r",
+                    "description": "unload keys recursively"
+                }
+            ]
+        },
+        {
+            "name": [
+                "unmount",
+                "umount"
+            ],
+            "description": "unmount a ZFS filesystem",
+            "options": [
+                {
+                    "name": "-a",
+                    "description": "unmount all available filesystems"
+                },
+                {
+                    "name": "-f",
+                    "description": "force unmount"
+                },
+                {
+                    "name": "-u",
+                    "description": "unload encryption keys"
+                }
+            ]
+        },
+        {
+            "name": "unshare",
+            "description": "unshare a ZFS filesystem",
+            "options": [
+                {
+                    "name": "-a",
+                    "description": "unshare all shared filesystems"
+                }
+            ]
+        },
+        {
+            "name": "unzone",
+            "description": "detach a filesystem from a user namespace"
+        },
+        {
+            "name": "upgrade",
+            "description": "manage on-disk version of ZFS filesystems",
+            "options": [
+                {
+                    "name": "-V",
+                    "description": "upgrade to specified version",
+                    "args": {
+                        "name": "V"
+                    }
+                },
+                {
+                    "name": "-a",
+                    "description": "upgrade all file systems on all imported pools"
+                },
+                {
+                    "name": "-r",
+                    "description": "upgrade file system and all descendent file systems"
+                },
+                {
+                    "name": "-v",
+                    "description": "display currently supported file system versions"
+                }
+            ]
+        },
+        {
+            "name": "userspace",
+            "description": "display user space usage",
+            "options": [
+                {
+                    "name": "-H",
+                    "description": "scripting mode"
+                },
+                {
+                    "name": "-S",
+                    "description": "sort descending by field",
+                    "args": {
+                        "name": "S"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-i",
+                    "description": "translate SID to POSIX ID"
+                },
+                {
+                    "name": "-n",
+                    "description": "print numeric ID instead of name"
+                },
+                {
+                    "name": "-o",
+                    "description": "fields to display",
+                    "args": {
+                        "name": "o"
+                    }
+                },
+                {
+                    "name": "-p",
+                    "description": "display exact values"
+                },
+                {
+                    "name": "-s",
+                    "description": "sort ascending by field",
+                    "args": {
+                        "name": "s"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-t",
+                    "description": "type filter",
+                    "args": {
+                        "name": "t"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "version",
+            "description": "display zfs userland utility and kernel module version",
+            "options": [
+                {
+                    "name": "-j",
+                    "description": "JSON output"
+                }
+            ]
+        },
+        {
+            "name": "wait",
+            "description": "wait for background activity to stop",
+            "options": [
+                {
+                    "name": "-t",
+                    "description": "activity type to wait for",
+                    "args": {
+                        "name": "t"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "zone",
+            "description": "attach a filesystem to a user namespace"
+        }
+    ]
+}

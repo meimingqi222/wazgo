@@ -1,0 +1,42 @@
+{
+    "name": "tor-browser",
+    "description": "Tor Browser",
+    "options": [
+        {
+            "name": "--dir",
+            "description": "The Tor-Browser directory to use",
+            "args": {
+                "name": "dir",
+                "template": "folders"
+            }
+        },
+        {
+            "name": [
+                "-e",
+                "--erase"
+            ],
+            "description": "Erase the copy in your home directory"
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Show this help message and exit"
+        },
+        {
+            "name": [
+                "-r",
+                "--refresh"
+            ],
+            "description": "Refresh the copy in your home directory and launch tor-browser"
+        },
+        {
+            "name": [
+                "-u",
+                "--update"
+            ],
+            "description": "Search in AUR for a new release and install it"
+        }
+    ]
+}

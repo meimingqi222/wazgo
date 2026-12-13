@@ -1,0 +1,76 @@
+{
+    "name": "xattr",
+    "description": "display and manipulate extended attributes",
+    "options": [
+        {
+            "name": [
+                "-c",
+                "--clear"
+            ],
+            "description": "Remove all attributes"
+        },
+        {
+            "name": [
+                "-d",
+                "--delete"
+            ],
+            "description": "Delete the given attribute name"
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Display help message"
+        },
+        {
+            "name": [
+                "-x",
+                "--hex"
+            ],
+            "description": "Force attribute value in hexadecimal representation"
+        },
+        {
+            "name": [
+                "-l",
+                "--long"
+            ],
+            "description": "Display attribute names and values"
+        },
+        {
+            "name": [
+                "-p",
+                "--print"
+            ],
+            "description": "Print the value associated with the given attribute name"
+        },
+        {
+            "name": [
+                "-r",
+                "--recursive"
+            ],
+            "description": "Act on the entire contents of a directory recursively"
+        },
+        {
+            "name": [
+                "-s",
+                "--symlink"
+            ],
+            "description": "Act on the symbolic link itself"
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "Force the file name to be displayed"
+        },
+        {
+            "name": [
+                "-w",
+                "--write"
+            ],
+            "description": "Write the given attribute name with the given value"
+        }
+    ]
+}

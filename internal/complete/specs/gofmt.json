@@ -1,0 +1,41 @@
+{
+    "name": "gofmt",
+    "description": "format Go source code",
+    "options": [
+        {
+            "name": "--cpuprofile",
+            "description": "write cpu profile to this file",
+            "args": {
+                "name": "cpuprofile",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-d",
+            "description": "display diffs instead of rewriting files"
+        },
+        {
+            "name": "-e",
+            "description": "report all errors (not just the first 10 on different lines)"
+        },
+        {
+            "name": "-l",
+            "description": "list files whose formatting differs from gofmt's"
+        },
+        {
+            "name": "-r",
+            "description": "rewrite rule",
+            "args": {
+                "name": "r"
+            }
+        },
+        {
+            "name": "-s",
+            "description": "simplify code"
+        },
+        {
+            "name": "-w",
+            "description": "write result to (source) file instead of stdout"
+        }
+    ]
+}

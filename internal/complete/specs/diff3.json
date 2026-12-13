@@ -1,0 +1,105 @@
+{
+    "name": "diff3",
+    "description": "compare three files line by line",
+    "options": [
+        {
+            "name": "-X",
+            "description": "like -x, but bracket conflicts"
+        },
+        {
+            "name": "--diff-program",
+            "description": "use PROGRAM to compare files",
+            "args": {
+                "name": "diff-program",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-3",
+                "--easy-only"
+            ],
+            "description": "like -e, but incorporate only nonoverlapping changes"
+        },
+        {
+            "name": [
+                "-e",
+                "--ed"
+            ],
+            "description": "output ed script incorporating changes"
+        },
+        {
+            "name": "--help",
+            "description": "display this help and exit"
+        },
+        {
+            "name": "-i",
+            "description": "append 'w' and 'q' commands to ed scripts"
+        },
+        {
+            "name": [
+                "-T",
+                "--initial-tab"
+            ],
+            "description": "make tabs line up by prepending a tab"
+        },
+        {
+            "name": [
+                "-L",
+                "--label"
+            ],
+            "description": "use LABEL instead of file name",
+            "args": {
+                "name": "label",
+                "template": "filepaths"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": [
+                "-m",
+                "--merge"
+            ],
+            "description": "output actual merged file"
+        },
+        {
+            "name": [
+                "-x",
+                "--overlap-only"
+            ],
+            "description": "like -e, but incorporate only overlapping changes"
+        },
+        {
+            "name": [
+                "-A",
+                "--show-all"
+            ],
+            "description": "output all changes, bracketing conflicts"
+        },
+        {
+            "name": [
+                "-E",
+                "--show-overlap"
+            ],
+            "description": "like -e, but bracket conflicts"
+        },
+        {
+            "name": "--strip-trailing-cr",
+            "description": "strip trailing carriage return on input"
+        },
+        {
+            "name": [
+                "-a",
+                "--text"
+            ],
+            "description": "treat all files as text"
+        },
+        {
+            "name": [
+                "-v",
+                "--version"
+            ],
+            "description": "output version information and exit"
+        }
+    ]
+}

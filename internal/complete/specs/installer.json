@@ -1,0 +1,111 @@
+{
+    "name": "installer",
+    "description": "system software and package installer tool",
+    "options": [
+        {
+            "name": "--allow",
+            "description": "Allow"
+        },
+        {
+            "name": "--applyChoiceChangesXML",
+            "description": "Path to XML file",
+            "args": {
+                "name": "applyChoiceChangesXML",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--config",
+            "description": "Display configuration"
+        },
+        {
+            "name": "--dominfo",
+            "description": "Display domain information"
+        },
+        {
+            "name": "--dumplog",
+            "description": "Dump log"
+        },
+        {
+            "name": "--file",
+            "description": "Path to file",
+            "args": {
+                "name": "file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--help",
+            "description": "Display help"
+        },
+        {
+            "name": "--lang",
+            "description": "ISO language code",
+            "args": {
+                "name": "lang"
+            }
+        },
+        {
+            "name": "--listiso",
+            "description": "List ISO languages"
+        },
+        {
+            "name": "--pkg",
+            "description": "Path to package",
+            "args": {
+                "name": "pkg",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--pkginfo",
+            "description": "Display package information"
+        },
+        {
+            "name": "--plist",
+            "description": "Display as plist"
+        },
+        {
+            "name": "--query",
+            "description": "Query flag",
+            "args": {
+                "name": "query"
+            }
+        },
+        {
+            "name": "--showChoicesAfterApplyingChangesXML",
+            "description": "Path to XML file",
+            "args": {
+                "name": "showChoicesAfterApplyingChangesXML",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--showChoicesXML",
+            "description": "Display choices XML"
+        },
+        {
+            "name": "--target",
+            "description": "Target device",
+            "args": {
+                "name": "target"
+            }
+        },
+        {
+            "name": "--verbose",
+            "description": "Verbose"
+        },
+        {
+            "name": "--verboseR",
+            "description": "Verbose (regular)"
+        },
+        {
+            "name": "--vers",
+            "description": "Display version"
+        },
+        {
+            "name": "--volinfo",
+            "description": "Display volume information"
+        }
+    ]
+}

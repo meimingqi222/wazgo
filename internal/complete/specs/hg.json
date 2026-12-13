@@ -1,0 +1,4202 @@
+{
+    "name": "hg",
+    "description": "Mercurial distributed SCM",
+    "subcommands": [
+        {
+            "name": "abort",
+            "description": "abort an unfinished operation (EXPERIMENTAL)",
+            "options": [
+                {
+                    "name": [
+                        "-n",
+                        "--dry-run"
+                    ],
+                    "description": "do not perform actions, just print output"
+                }
+            ]
+        },
+        {
+            "name": "add",
+            "description": "add the specified files on the next commit",
+            "options": [
+                {
+                    "name": [
+                        "-n",
+                        "--dry-run"
+                    ],
+                    "description": "do not perform actions, just print output"
+                },
+                {
+                    "name": [
+                        "-X",
+                        "--exclude"
+                    ],
+                    "description": "exclude names matching the given patterns",
+                    "args": {
+                        "name": "exclude"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-I",
+                        "--include"
+                    ],
+                    "description": "include names matching the given patterns",
+                    "args": {
+                        "name": "include"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-S",
+                        "--subrepos"
+                    ],
+                    "description": "recurse into subrepositories"
+                }
+            ]
+        },
+        {
+            "name": "addremove",
+            "description": "add all new files, delete all missing files",
+            "options": [
+                {
+                    "name": [
+                        "-n",
+                        "--dry-run"
+                    ],
+                    "description": "do not perform actions, just print output"
+                },
+                {
+                    "name": [
+                        "-X",
+                        "--exclude"
+                    ],
+                    "description": "exclude names matching the given patterns",
+                    "args": {
+                        "name": "exclude"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-I",
+                        "--include"
+                    ],
+                    "description": "include names matching the given patterns",
+                    "args": {
+                        "name": "include"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-s",
+                        "--similarity"
+                    ],
+                    "description": "guess renamed files by similarity (0<=s<=100)",
+                    "args": {
+                        "name": "similarity",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-S",
+                        "--subrepos"
+                    ],
+                    "description": "recurse into subrepositories"
+                }
+            ]
+        },
+        {
+            "name": [
+                "annotate",
+                "blame"
+            ],
+            "description": "show changeset information by line for each file",
+            "options": [
+                {
+                    "name": [
+                        "-c",
+                        "--changeset"
+                    ],
+                    "description": "list the changeset"
+                },
+                {
+                    "name": [
+                        "-d",
+                        "--date"
+                    ],
+                    "description": "list the date (short with -q)"
+                },
+                {
+                    "name": [
+                        "-X",
+                        "--exclude"
+                    ],
+                    "description": "exclude names matching the given patterns",
+                    "args": {
+                        "name": "exclude"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-f",
+                        "--file"
+                    ],
+                    "description": "list the filename"
+                },
+                {
+                    "name": "--follow",
+                    "description": "follow copies/renames and list the filename (DEPRECATED)"
+                },
+                {
+                    "name": [
+                        "-w",
+                        "--ignore-all-space"
+                    ],
+                    "description": "ignore white space when comparing lines"
+                },
+                {
+                    "name": [
+                        "-B",
+                        "--ignore-blank-lines"
+                    ],
+                    "description": "ignore changes whose lines are all blank"
+                },
+                {
+                    "name": [
+                        "-Z",
+                        "--ignore-space-at-eol"
+                    ],
+                    "description": "ignore changes in whitespace at EOL"
+                },
+                {
+                    "name": [
+                        "-b",
+                        "--ignore-space-change"
+                    ],
+                    "description": "ignore changes in the amount of white space"
+                },
+                {
+                    "name": [
+                        "-I",
+                        "--include"
+                    ],
+                    "description": "include names matching the given patterns",
+                    "args": {
+                        "name": "include"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-l",
+                        "--line-number"
+                    ],
+                    "description": "show line number at the first appearance"
+                },
+                {
+                    "name": [
+                        "-L",
+                        "--line-range"
+                    ],
+                    "description": "follow line range of specified file (EXPERIMENTAL)",
+                    "args": {
+                        "name": "line-range",
+                        "template": "filepaths"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--no-follow",
+                    "description": "don't follow copies and renames"
+                },
+                {
+                    "name": [
+                        "-n",
+                        "--number"
+                    ],
+                    "description": "list the revision number (default)"
+                },
+                {
+                    "name": [
+                        "-r",
+                        "--rev"
+                    ],
+                    "description": "annotate the specified revision",
+                    "args": {
+                        "name": "rev"
+                    }
+                },
+                {
+                    "name": "--skip",
+                    "description": "revset to not display (EXPERIMENTAL)",
+                    "args": {
+                        "name": "skip"
+                    }
+                },
+                {
+                    "name": [
+                        "-T",
+                        "--template"
+                    ],
+                    "description": "display with template",
+                    "args": {
+                        "name": "template"
+                    }
+                },
+                {
+                    "name": [
+                        "-a",
+                        "--text"
+                    ],
+                    "description": "treat all files as text"
+                },
+                {
+                    "name": [
+                        "-u",
+                        "--user"
+                    ],
+                    "description": "list the author (long with -v)"
+                }
+            ]
+        },
+        {
+            "name": "archive",
+            "description": "create an unversioned archive of a repository revision",
+            "options": [
+                {
+                    "name": [
+                        "-X",
+                        "--exclude"
+                    ],
+                    "description": "exclude names matching the given patterns",
+                    "args": {
+                        "name": "exclude"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-I",
+                        "--include"
+                    ],
+                    "description": "include names matching the given patterns",
+                    "args": {
+                        "name": "include"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--no-decode",
+                    "description": "do not pass files through decoders"
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--prefix"
+                    ],
+                    "description": "directory prefix for files in archive",
+                    "args": {
+                        "name": "prefix",
+                        "template": "folders"
+                    }
+                },
+                {
+                    "name": [
+                        "-r",
+                        "--rev"
+                    ],
+                    "description": "revision to distribute",
+                    "args": {
+                        "name": "rev"
+                    }
+                },
+                {
+                    "name": [
+                        "-S",
+                        "--subrepos"
+                    ],
+                    "description": "recurse into subrepositories"
+                },
+                {
+                    "name": [
+                        "-t",
+                        "--type"
+                    ],
+                    "description": "type of distribution to create",
+                    "args": {
+                        "name": "type"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "backout",
+            "description": "reverse effect of earlier changeset",
+            "options": [
+                {
+                    "name": "--commit",
+                    "description": "commit if no conflicts were encountered (DEPRECATED)"
+                },
+                {
+                    "name": [
+                        "-d",
+                        "--date"
+                    ],
+                    "description": "record the specified date as commit date",
+                    "args": {
+                        "name": "date"
+                    }
+                },
+                {
+                    "name": [
+                        "-e",
+                        "--edit"
+                    ],
+                    "description": "invoke editor on commit messages"
+                },
+                {
+                    "name": [
+                        "-X",
+                        "--exclude"
+                    ],
+                    "description": "exclude names matching the given patterns",
+                    "args": {
+                        "name": "exclude"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-I",
+                        "--include"
+                    ],
+                    "description": "include names matching the given patterns",
+                    "args": {
+                        "name": "include"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-l",
+                        "--logfile"
+                    ],
+                    "description": "read commit message from file",
+                    "args": {
+                        "name": "logfile",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--merge",
+                    "description": "merge with old dirstate parent after backout"
+                },
+                {
+                    "name": [
+                        "-m",
+                        "--message"
+                    ],
+                    "description": "use text as commit message",
+                    "args": {
+                        "name": "message"
+                    }
+                },
+                {
+                    "name": "--no-commit",
+                    "description": "do not commit"
+                },
+                {
+                    "name": "--parent",
+                    "description": "parent to choose when backing out merge (DEPRECATED)",
+                    "args": {
+                        "name": "parent"
+                    }
+                },
+                {
+                    "name": [
+                        "-r",
+                        "--rev"
+                    ],
+                    "description": "revision to backout",
+                    "args": {
+                        "name": "rev"
+                    }
+                },
+                {
+                    "name": [
+                        "-t",
+                        "--tool"
+                    ],
+                    "description": "specify merge tool",
+                    "args": {
+                        "name": "tool"
+                    }
+                },
+                {
+                    "name": [
+                        "-u",
+                        "--user"
+                    ],
+                    "description": "record the specified user as committer",
+                    "args": {
+                        "name": "user"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "bisect",
+            "description": "subdivision search of changesets",
+            "options": [
+                {
+                    "name": [
+                        "-b",
+                        "--bad"
+                    ],
+                    "description": "mark changeset bad"
+                },
+                {
+                    "name": [
+                        "-c",
+                        "--command"
+                    ],
+                    "description": "use command to check changeset state",
+                    "args": {
+                        "name": "command"
+                    }
+                },
+                {
+                    "name": [
+                        "-e",
+                        "--extend"
+                    ],
+                    "description": "extend the bisect range"
+                },
+                {
+                    "name": [
+                        "-g",
+                        "--good"
+                    ],
+                    "description": "mark changeset good"
+                },
+                {
+                    "name": [
+                        "-U",
+                        "--noupdate"
+                    ],
+                    "description": "do not update to target"
+                },
+                {
+                    "name": [
+                        "-r",
+                        "--reset"
+                    ],
+                    "description": "reset bisect state"
+                },
+                {
+                    "name": [
+                        "-s",
+                        "--skip"
+                    ],
+                    "description": "skip testing changeset"
+                }
+            ]
+        },
+        {
+            "name": [
+                "bookmarks",
+                "bookmark"
+            ],
+            "description": "create a new bookmark or list existing bookmarks",
+            "options": [
+                {
+                    "name": [
+                        "-d",
+                        "--delete"
+                    ],
+                    "description": "delete a given bookmark"
+                },
+                {
+                    "name": [
+                        "-f",
+                        "--force"
+                    ],
+                    "description": "force"
+                },
+                {
+                    "name": [
+                        "-i",
+                        "--inactive"
+                    ],
+                    "description": "mark a bookmark inactive"
+                },
+                {
+                    "name": [
+                        "-l",
+                        "--list"
+                    ],
+                    "description": "list existing bookmarks"
+                },
+                {
+                    "name": [
+                        "-m",
+                        "--rename"
+                    ],
+                    "description": "rename a given bookmark",
+                    "args": {
+                        "name": "rename"
+                    }
+                },
+                {
+                    "name": [
+                        "-r",
+                        "--rev"
+                    ],
+                    "description": "revision for bookmark action",
+                    "args": {
+                        "name": "rev"
+                    }
+                },
+                {
+                    "name": [
+                        "-T",
+                        "--template"
+                    ],
+                    "description": "display with template",
+                    "args": {
+                        "name": "template"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "branch",
+            "description": "set or show the current branch name",
+            "options": [
+                {
+                    "name": [
+                        "-C",
+                        "--clean"
+                    ],
+                    "description": "reset branch name to parent branch name"
+                },
+                {
+                    "name": [
+                        "-f",
+                        "--force"
+                    ],
+                    "description": "set branch name even if it shadows an existing branch"
+                },
+                {
+                    "name": [
+                        "-r",
+                        "--rev"
+                    ],
+                    "description": "change branches of the given revs (EXPERIMENTAL)",
+                    "args": {
+                        "name": "rev"
+                    },
+                    "isRepeatable": true
+                }
+            ]
+        },
+        {
+            "name": "branches",
+            "description": "list repository named branches",
+            "options": [
+                {
+                    "name": [
+                        "-a",
+                        "--active"
+                    ],
+                    "description": "show only branches that have unmerged heads (DEPRECATED)"
+                },
+                {
+                    "name": [
+                        "-c",
+                        "--closed"
+                    ],
+                    "description": "show normal and closed branches"
+                },
+                {
+                    "name": [
+                        "-r",
+                        "--rev"
+                    ],
+                    "description": "show branch name(s) of the given rev",
+                    "args": {
+                        "name": "rev"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-T",
+                        "--template"
+                    ],
+                    "description": "display with template",
+                    "args": {
+                        "name": "template"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "bundle",
+            "description": "create a bundle file",
+            "options": [
+                {
+                    "name": [
+                        "-a",
+                        "--all"
+                    ],
+                    "description": "bundle all changesets in the repository"
+                },
+                {
+                    "name": "--base",
+                    "description": "a base changeset assumed to be available at the destination",
+                    "args": {
+                        "name": "base"
+                    }
+                },
+                {
+                    "name": [
+                        "-b",
+                        "--branch"
+                    ],
+                    "description": "a specific branch you would like to bundle",
+                    "args": {
+                        "name": "branch"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--exact",
+                    "description": "compute the base from the revision specified"
+                },
+                {
+                    "name": [
+                        "-f",
+                        "--force"
+                    ],
+                    "description": "run even when the destination is unrelated"
+                },
+                {
+                    "name": "--insecure",
+                    "description": "do not verify server certificate (ignoring web.cacerts config)"
+                },
+                {
+                    "name": "--remotecmd",
+                    "description": "specify hg command to run on the remote side",
+                    "args": {
+                        "name": "remotecmd"
+                    }
+                },
+                {
+                    "name": [
+                        "-r",
+                        "--rev"
+                    ],
+                    "description": "a changeset intended to be added to the destination",
+                    "args": {
+                        "name": "rev"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-e",
+                        "--ssh"
+                    ],
+                    "description": "specify ssh command to use",
+                    "args": {
+                        "name": "ssh"
+                    }
+                },
+                {
+                    "name": [
+                        "-t",
+                        "--type"
+                    ],
+                    "description": "bundle compression type to use",
+                    "args": {
+                        "name": "type"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "cat",
+            "description": "output the current or given revision of files",
+            "options": [
+                {
+                    "name": "--decode",
+                    "description": "apply any matching decode filter"
+                },
+                {
+                    "name": [
+                        "-X",
+                        "--exclude"
+                    ],
+                    "description": "exclude names matching the given patterns",
+                    "args": {
+                        "name": "exclude"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-I",
+                        "--include"
+                    ],
+                    "description": "include names matching the given patterns",
+                    "args": {
+                        "name": "include"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-o",
+                        "--output"
+                    ],
+                    "description": "print output to file with formatted name",
+                    "args": {
+                        "name": "output",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-r",
+                        "--rev"
+                    ],
+                    "description": "print the given revision",
+                    "args": {
+                        "name": "rev"
+                    }
+                },
+                {
+                    "name": [
+                        "-T",
+                        "--template"
+                    ],
+                    "description": "display with template",
+                    "args": {
+                        "name": "template"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "clone",
+            "description": "make a copy of an existing repository",
+            "options": [
+                {
+                    "name": [
+                        "-b",
+                        "--branch"
+                    ],
+                    "description": "do not clone everything, but include this branch's changesets and their ancestors",
+                    "args": {
+                        "name": "branch"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--insecure",
+                    "description": "do not verify server certificate (ignoring web.cacerts config)"
+                },
+                {
+                    "name": [
+                        "-U",
+                        "--noupdate"
+                    ],
+                    "description": "the clone will include an empty working directory (only a repository)"
+                },
+                {
+                    "name": "--pull",
+                    "description": "use pull protocol to copy metadata"
+                },
+                {
+                    "name": "--remotecmd",
+                    "description": "specify hg command to run on the remote side",
+                    "args": {
+                        "name": "remotecmd"
+                    }
+                },
+                {
+                    "name": [
+                        "-r",
+                        "--rev"
+                    ],
+                    "description": "do not clone everything, but include this changeset and its ancestors",
+                    "args": {
+                        "name": "rev"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-e",
+                        "--ssh"
+                    ],
+                    "description": "specify ssh command to use",
+                    "args": {
+                        "name": "ssh"
+                    }
+                },
+                {
+                    "name": "--stream",
+                    "description": "clone with minimal data processing"
+                },
+                {
+                    "name": "--uncompressed",
+                    "description": "an alias to --stream (DEPRECATED)"
+                },
+                {
+                    "name": [
+                        "-u",
+                        "--updaterev"
+                    ],
+                    "description": "revision, tag, or branch to check out",
+                    "args": {
+                        "name": "updaterev"
+                    }
+                }
+            ]
+        },
+        {
+            "name": [
+                "commit",
+                "ci"
+            ],
+            "description": "commit the specified files or all outstanding changes",
+            "options": [
+                {
+                    "name": [
+                        "-A",
+                        "--addremove"
+                    ],
+                    "description": "mark new/missing files as added/removed before committing"
+                },
+                {
+                    "name": "--amend",
+                    "description": "amend the parent of the working directory"
+                },
+                {
+                    "name": "--close-branch",
+                    "description": "mark a branch head as closed"
+                },
+                {
+                    "name": [
+                        "-d",
+                        "--date"
+                    ],
+                    "description": "record the specified date as commit date",
+                    "args": {
+                        "name": "date"
+                    }
+                },
+                {
+                    "name": "--draft",
+                    "description": "use the draft phase for committing"
+                },
+                {
+                    "name": [
+                        "-e",
+                        "--edit"
+                    ],
+                    "description": "invoke editor on commit messages"
+                },
+                {
+                    "name": [
+                        "-X",
+                        "--exclude"
+                    ],
+                    "description": "exclude names matching the given patterns",
+                    "args": {
+                        "name": "exclude"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--force-close-branch",
+                    "description": "forcibly close branch from a non-head changeset (ADVANCED)"
+                },
+                {
+                    "name": [
+                        "-I",
+                        "--include"
+                    ],
+                    "description": "include names matching the given patterns",
+                    "args": {
+                        "name": "include"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-i",
+                        "--interactive"
+                    ],
+                    "description": "use interactive mode"
+                },
+                {
+                    "name": [
+                        "-l",
+                        "--logfile"
+                    ],
+                    "description": "read commit message from file",
+                    "args": {
+                        "name": "logfile",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-m",
+                        "--message"
+                    ],
+                    "description": "use text as commit message",
+                    "args": {
+                        "name": "message"
+                    }
+                },
+                {
+                    "name": [
+                        "-s",
+                        "--secret"
+                    ],
+                    "description": "use the secret phase for committing"
+                },
+                {
+                    "name": [
+                        "-S",
+                        "--subrepos"
+                    ],
+                    "description": "recurse into subrepositories"
+                },
+                {
+                    "name": [
+                        "-u",
+                        "--user"
+                    ],
+                    "description": "record the specified user as committer",
+                    "args": {
+                        "name": "user"
+                    }
+                }
+            ]
+        },
+        {
+            "name": [
+                "config",
+                "showconfig",
+                "debugconfig"
+            ],
+            "description": "show combined config settings from all hgrc files",
+            "options": [
+                {
+                    "name": [
+                        "-e",
+                        "--edit"
+                    ],
+                    "description": "edit user config"
+                },
+                {
+                    "name": "--exp-all-known",
+                    "description": "show all known config option (EXPERIMENTAL)"
+                },
+                {
+                    "name": [
+                        "-g",
+                        "--global"
+                    ],
+                    "description": "edit global config"
+                },
+                {
+                    "name": [
+                        "-l",
+                        "--local"
+                    ],
+                    "description": "edit repository config"
+                },
+                {
+                    "name": "--non-shared",
+                    "description": "edit non shared config"
+                },
+                {
+                    "name": "--shared",
+                    "description": "edit shared source repository config"
+                },
+                {
+                    "name": "--source",
+                    "description": "show source of configuration value"
+                },
+                {
+                    "name": [
+                        "-T",
+                        "--template"
+                    ],
+                    "description": "display with template",
+                    "args": {
+                        "name": "template"
+                    }
+                },
+                {
+                    "name": [
+                        "-u",
+                        "--untrusted"
+                    ],
+                    "description": "show untrusted configuration options"
+                }
+            ]
+        },
+        {
+            "name": "continue",
+            "description": "resumes an interrupted operation (EXPERIMENTAL)",
+            "options": [
+                {
+                    "name": [
+                        "-n",
+                        "--dry-run"
+                    ],
+                    "description": "do not perform actions, just print output"
+                }
+            ]
+        },
+        {
+            "name": [
+                "copy",
+                "cp"
+            ],
+            "description": "mark files as copied for the next commit",
+            "options": [
+                {
+                    "name": [
+                        "-A",
+                        "--after"
+                    ],
+                    "description": "record a copy that has already occurred"
+                },
+                {
+                    "name": "--at-rev",
+                    "description": "(un)mark copies in the given revision (EXPERIMENTAL)",
+                    "args": {
+                        "name": "at-rev"
+                    }
+                },
+                {
+                    "name": [
+                        "-n",
+                        "--dry-run"
+                    ],
+                    "description": "do not perform actions, just print output"
+                },
+                {
+                    "name": [
+                        "-X",
+                        "--exclude"
+                    ],
+                    "description": "exclude names matching the given patterns",
+                    "args": {
+                        "name": "exclude"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-f",
+                        "--force"
+                    ],
+                    "description": "forcibly copy over an existing managed file"
+                },
+                {
+                    "name": "--forget",
+                    "description": "unmark a destination file as copied"
+                },
+                {
+                    "name": [
+                        "-I",
+                        "--include"
+                    ],
+                    "description": "include names matching the given patterns",
+                    "args": {
+                        "name": "include"
+                    },
+                    "isRepeatable": true
+                }
+            ]
+        },
+        {
+            "name": "diff",
+            "description": "diff repository (or selected files)",
+            "options": [
+                {
+                    "name": "--binary",
+                    "description": "generate binary diffs in git mode (default)"
+                },
+                {
+                    "name": [
+                        "-c",
+                        "--change"
+                    ],
+                    "description": "change made by revision",
+                    "args": {
+                        "name": "change"
+                    }
+                },
+                {
+                    "name": [
+                        "-X",
+                        "--exclude"
+                    ],
+                    "description": "exclude names matching the given patterns",
+                    "args": {
+                        "name": "exclude"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--from",
+                    "description": "revision to diff from",
+                    "args": {
+                        "name": "from"
+                    }
+                },
+                {
+                    "name": [
+                        "-g",
+                        "--git"
+                    ],
+                    "description": "use git extended diff format (DEFAULT: diff.git)"
+                },
+                {
+                    "name": [
+                        "-w",
+                        "--ignore-all-space"
+                    ],
+                    "description": "ignore white space when comparing lines"
+                },
+                {
+                    "name": [
+                        "-B",
+                        "--ignore-blank-lines"
+                    ],
+                    "description": "ignore changes whose lines are all blank"
+                },
+                {
+                    "name": "--ignore-changes-from-ancestors",
+                    "description": "only compare the change made by the selected revision (EXPERIMENTAL)"
+                },
+                {
+                    "name": [
+                        "-Z",
+                        "--ignore-space-at-eol"
+                    ],
+                    "description": "ignore changes in whitespace at EOL"
+                },
+                {
+                    "name": [
+                        "-b",
+                        "--ignore-space-change"
+                    ],
+                    "description": "ignore changes in the amount of white space"
+                },
+                {
+                    "name": [
+                        "-I",
+                        "--include"
+                    ],
+                    "description": "include names matching the given patterns",
+                    "args": {
+                        "name": "include"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--nodates",
+                    "description": "omit dates from diff headers"
+                },
+                {
+                    "name": "--noprefix",
+                    "description": "omit a/ and b/ prefixes from filenames"
+                },
+                {
+                    "name": [
+                        "-r",
+                        "--rev"
+                    ],
+                    "description": "revision (DEPRECATED)",
+                    "args": {
+                        "name": "rev"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--reverse",
+                    "description": "produce a diff that undoes the changes"
+                },
+                {
+                    "name": "--root",
+                    "description": "produce diffs relative to subdirectory",
+                    "args": {
+                        "name": "root"
+                    }
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--show-function"
+                    ],
+                    "description": "show which function each change is in (DEFAULT: diff.showfunc)"
+                },
+                {
+                    "name": "--stat",
+                    "description": "output diffstat-style summary of changes"
+                },
+                {
+                    "name": [
+                        "-S",
+                        "--subrepos"
+                    ],
+                    "description": "recurse into subrepositories"
+                },
+                {
+                    "name": [
+                        "-a",
+                        "--text"
+                    ],
+                    "description": "treat all files as text"
+                },
+                {
+                    "name": "--to",
+                    "description": "revision to diff to",
+                    "args": {
+                        "name": "to"
+                    }
+                },
+                {
+                    "name": [
+                        "-U",
+                        "--unified"
+                    ],
+                    "description": "number of lines of context to show",
+                    "args": {
+                        "name": "unified"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "export",
+            "description": "dump the header and diffs for one or more changesets",
+            "options": [
+                {
+                    "name": "--binary",
+                    "description": "generate binary diffs in git mode (default)"
+                },
+                {
+                    "name": [
+                        "-B",
+                        "--bookmark"
+                    ],
+                    "description": "export changes only reachable by given bookmark",
+                    "args": {
+                        "name": "bookmark"
+                    }
+                },
+                {
+                    "name": [
+                        "-g",
+                        "--git"
+                    ],
+                    "description": "use git extended diff format (DEFAULT: diff.git)"
+                },
+                {
+                    "name": "--nodates",
+                    "description": "omit dates from diff headers"
+                },
+                {
+                    "name": [
+                        "-o",
+                        "--output"
+                    ],
+                    "description": "print output to file with formatted name",
+                    "args": {
+                        "name": "output",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-r",
+                        "--rev"
+                    ],
+                    "description": "revisions to export",
+                    "args": {
+                        "name": "rev"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--switch-parent",
+                    "description": "diff against the second parent"
+                },
+                {
+                    "name": [
+                        "-T",
+                        "--template"
+                    ],
+                    "description": "display with template",
+                    "args": {
+                        "name": "template"
+                    }
+                },
+                {
+                    "name": [
+                        "-a",
+                        "--text"
+                    ],
+                    "description": "treat all files as text"
+                }
+            ]
+        },
+        {
+            "name": "files",
+            "description": "list tracked files",
+            "options": [
+                {
+                    "name": [
+                        "-X",
+                        "--exclude"
+                    ],
+                    "description": "exclude names matching the given patterns",
+                    "args": {
+                        "name": "exclude"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-I",
+                        "--include"
+                    ],
+                    "description": "include names matching the given patterns",
+                    "args": {
+                        "name": "include"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-0",
+                        "--print0"
+                    ],
+                    "description": "end filenames with NUL, for use with xargs"
+                },
+                {
+                    "name": [
+                        "-r",
+                        "--rev"
+                    ],
+                    "description": "search the repository as it is in REV",
+                    "args": {
+                        "name": "rev"
+                    }
+                },
+                {
+                    "name": [
+                        "-S",
+                        "--subrepos"
+                    ],
+                    "description": "recurse into subrepositories"
+                },
+                {
+                    "name": [
+                        "-T",
+                        "--template"
+                    ],
+                    "description": "display with template",
+                    "args": {
+                        "name": "template"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "forget",
+            "description": "forget the specified files on the next commit",
+            "options": [
+                {
+                    "name": [
+                        "-n",
+                        "--dry-run"
+                    ],
+                    "description": "do not perform actions, just print output"
+                },
+                {
+                    "name": [
+                        "-X",
+                        "--exclude"
+                    ],
+                    "description": "exclude names matching the given patterns",
+                    "args": {
+                        "name": "exclude"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-I",
+                        "--include"
+                    ],
+                    "description": "include names matching the given patterns",
+                    "args": {
+                        "name": "include"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-i",
+                        "--interactive"
+                    ],
+                    "description": "use interactive mode"
+                }
+            ]
+        },
+        {
+            "name": "graft",
+            "description": "copy changes from other branches onto the current branch",
+            "options": [
+                {
+                    "name": "--abort",
+                    "description": "abort interrupted graft"
+                },
+                {
+                    "name": "--base",
+                    "description": "base revision when doing the graft merge (ADVANCED)",
+                    "args": {
+                        "name": "base"
+                    }
+                },
+                {
+                    "name": [
+                        "-c",
+                        "--continue"
+                    ],
+                    "description": "resume interrupted graft"
+                },
+                {
+                    "name": [
+                        "-D",
+                        "--currentdate"
+                    ],
+                    "description": "record the current date as commit date"
+                },
+                {
+                    "name": [
+                        "-U",
+                        "--currentuser"
+                    ],
+                    "description": "record the current user as committer"
+                },
+                {
+                    "name": [
+                        "-d",
+                        "--date"
+                    ],
+                    "description": "record the specified date as commit date",
+                    "args": {
+                        "name": "date"
+                    }
+                },
+                {
+                    "name": [
+                        "-n",
+                        "--dry-run"
+                    ],
+                    "description": "do not perform actions, just print output"
+                },
+                {
+                    "name": [
+                        "-e",
+                        "--edit"
+                    ],
+                    "description": "invoke editor on commit messages"
+                },
+                {
+                    "name": [
+                        "-f",
+                        "--force"
+                    ],
+                    "description": "force graft"
+                },
+                {
+                    "name": "--log",
+                    "description": "append graft info to log message"
+                },
+                {
+                    "name": "--no-commit",
+                    "description": "don't commit, just apply the changes in working directory"
+                },
+                {
+                    "name": [
+                        "-r",
+                        "--rev"
+                    ],
+                    "description": "revisions to graft",
+                    "args": {
+                        "name": "rev"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--stop",
+                    "description": "stop interrupted graft"
+                },
+                {
+                    "name": "--to",
+                    "description": "graft to this destination, in-memory (EXPERIMENTAL)",
+                    "args": {
+                        "name": "to"
+                    }
+                },
+                {
+                    "name": [
+                        "-t",
+                        "--tool"
+                    ],
+                    "description": "specify merge tool",
+                    "args": {
+                        "name": "tool"
+                    }
+                },
+                {
+                    "name": [
+                        "-u",
+                        "--user"
+                    ],
+                    "description": "record the specified user as committer",
+                    "args": {
+                        "name": "user"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "grep",
+            "description": "search for a pattern in specified files",
+            "options": [
+                {
+                    "name": "--all",
+                    "description": "an alias to --diff (DEPRECATED)"
+                },
+                {
+                    "name": "--all-files",
+                    "description": "include all files in the changeset while grepping (DEPRECATED)"
+                },
+                {
+                    "name": [
+                        "-d",
+                        "--date"
+                    ],
+                    "description": "list the date (short with -q)"
+                },
+                {
+                    "name": "--diff",
+                    "description": "search revision differences for when the pattern was added or removed"
+                },
+                {
+                    "name": [
+                        "-X",
+                        "--exclude"
+                    ],
+                    "description": "exclude names matching the given patterns",
+                    "args": {
+                        "name": "exclude"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-l",
+                        "--files-with-matches"
+                    ],
+                    "description": "print only filenames and revisions that match"
+                },
+                {
+                    "name": [
+                        "-f",
+                        "--follow"
+                    ],
+                    "description": "follow changeset history, or file history across copies and renames"
+                },
+                {
+                    "name": [
+                        "-i",
+                        "--ignore-case"
+                    ],
+                    "description": "ignore case when matching"
+                },
+                {
+                    "name": [
+                        "-I",
+                        "--include"
+                    ],
+                    "description": "include names matching the given patterns",
+                    "args": {
+                        "name": "include"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-n",
+                        "--line-number"
+                    ],
+                    "description": "print matching line numbers"
+                },
+                {
+                    "name": [
+                        "-0",
+                        "--print0"
+                    ],
+                    "description": "end fields with NUL"
+                },
+                {
+                    "name": [
+                        "-r",
+                        "--rev"
+                    ],
+                    "description": "search files changed within revision range",
+                    "args": {
+                        "name": "rev",
+                        "template": "filepaths"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-T",
+                        "--template"
+                    ],
+                    "description": "display with template",
+                    "args": {
+                        "name": "template"
+                    }
+                },
+                {
+                    "name": [
+                        "-a",
+                        "--text"
+                    ],
+                    "description": "treat all files as text"
+                },
+                {
+                    "name": [
+                        "-u",
+                        "--user"
+                    ],
+                    "description": "list the author (long with -v)"
+                }
+            ]
+        },
+        {
+            "name": "heads",
+            "description": "show branch heads",
+            "options": [
+                {
+                    "name": [
+                        "-a",
+                        "--active"
+                    ],
+                    "description": "show active branchheads only (DEPRECATED)"
+                },
+                {
+                    "name": [
+                        "-c",
+                        "--closed"
+                    ],
+                    "description": "show normal and closed branch heads"
+                },
+                {
+                    "name": [
+                        "-r",
+                        "--rev"
+                    ],
+                    "description": "show only heads which are descendants of STARTREV",
+                    "args": {
+                        "name": "rev"
+                    }
+                },
+                {
+                    "name": "--style",
+                    "description": "display using template map file (DEPRECATED)",
+                    "args": {
+                        "name": "style",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-T",
+                        "--template"
+                    ],
+                    "description": "display with template",
+                    "args": {
+                        "name": "template"
+                    }
+                },
+                {
+                    "name": [
+                        "-t",
+                        "--topo"
+                    ],
+                    "description": "show topological heads only"
+                }
+            ]
+        },
+        {
+            "name": "help",
+            "description": "show help for a given topic or a help overview",
+            "options": [
+                {
+                    "name": [
+                        "-c",
+                        "--command"
+                    ],
+                    "description": "show only help for commands"
+                },
+                {
+                    "name": [
+                        "-e",
+                        "--extension"
+                    ],
+                    "description": "show only help for extensions"
+                },
+                {
+                    "name": [
+                        "-k",
+                        "--keyword"
+                    ],
+                    "description": "show topics matching keyword"
+                },
+                {
+                    "name": [
+                        "-s",
+                        "--system"
+                    ],
+                    "description": "show help for specific platform(s)",
+                    "args": {
+                        "name": "system"
+                    },
+                    "isRepeatable": true
+                }
+            ]
+        },
+        {
+            "name": [
+                "identify",
+                "id"
+            ],
+            "description": "identify the working directory or specified revision",
+            "options": [
+                {
+                    "name": [
+                        "-B",
+                        "--bookmarks"
+                    ],
+                    "description": "show bookmarks"
+                },
+                {
+                    "name": [
+                        "-b",
+                        "--branch"
+                    ],
+                    "description": "show branch"
+                },
+                {
+                    "name": [
+                        "-i",
+                        "--id"
+                    ],
+                    "description": "show global revision id"
+                },
+                {
+                    "name": "--insecure",
+                    "description": "do not verify server certificate (ignoring web.cacerts config)"
+                },
+                {
+                    "name": [
+                        "-n",
+                        "--num"
+                    ],
+                    "description": "show local revision number"
+                },
+                {
+                    "name": "--remotecmd",
+                    "description": "specify hg command to run on the remote side",
+                    "args": {
+                        "name": "remotecmd"
+                    }
+                },
+                {
+                    "name": [
+                        "-r",
+                        "--rev"
+                    ],
+                    "description": "identify the specified revision",
+                    "args": {
+                        "name": "rev"
+                    }
+                },
+                {
+                    "name": [
+                        "-e",
+                        "--ssh"
+                    ],
+                    "description": "specify ssh command to use",
+                    "args": {
+                        "name": "ssh"
+                    }
+                },
+                {
+                    "name": [
+                        "-t",
+                        "--tags"
+                    ],
+                    "description": "show tags"
+                },
+                {
+                    "name": [
+                        "-T",
+                        "--template"
+                    ],
+                    "description": "display with template",
+                    "args": {
+                        "name": "template"
+                    }
+                }
+            ]
+        },
+        {
+            "name": [
+                "import",
+                "patch"
+            ],
+            "description": "import an ordered set of patches",
+            "options": [
+                {
+                    "name": [
+                        "-b",
+                        "--base"
+                    ],
+                    "description": "base path (DEPRECATED)",
+                    "args": {
+                        "name": "base",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--bypass",
+                    "description": "apply patch without touching the working directory"
+                },
+                {
+                    "name": [
+                        "-d",
+                        "--date"
+                    ],
+                    "description": "record the specified date as commit date",
+                    "args": {
+                        "name": "date"
+                    }
+                },
+                {
+                    "name": [
+                        "-e",
+                        "--edit"
+                    ],
+                    "description": "invoke editor on commit messages"
+                },
+                {
+                    "name": "--exact",
+                    "description": "abort if patch would apply lossily"
+                },
+                {
+                    "name": [
+                        "-f",
+                        "--force"
+                    ],
+                    "description": "skip check for outstanding uncommitted changes (DEPRECATED)"
+                },
+                {
+                    "name": "--import-branch",
+                    "description": "use any branch information in patch (implied by --exact)"
+                },
+                {
+                    "name": [
+                        "-l",
+                        "--logfile"
+                    ],
+                    "description": "read commit message from file",
+                    "args": {
+                        "name": "logfile",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-m",
+                        "--message"
+                    ],
+                    "description": "use text as commit message",
+                    "args": {
+                        "name": "message"
+                    }
+                },
+                {
+                    "name": "--no-commit",
+                    "description": "don't commit, just update the working directory"
+                },
+                {
+                    "name": "--partial",
+                    "description": "commit even if some hunks fail"
+                },
+                {
+                    "name": "--prefix",
+                    "description": "apply patch to subdirectory",
+                    "args": {
+                        "name": "prefix"
+                    }
+                },
+                {
+                    "name": "--secret",
+                    "description": "use the secret phase for committing"
+                },
+                {
+                    "name": [
+                        "-s",
+                        "--similarity"
+                    ],
+                    "description": "guess renamed files by similarity (0<=s<=100)",
+                    "args": {
+                        "name": "similarity",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--strip"
+                    ],
+                    "description": "directory strip option for patch.",
+                    "args": {
+                        "name": "strip",
+                        "template": "folders"
+                    }
+                },
+                {
+                    "name": [
+                        "-u",
+                        "--user"
+                    ],
+                    "description": "record the specified user as committer",
+                    "args": {
+                        "name": "user"
+                    }
+                }
+            ]
+        },
+        {
+            "name": [
+                "incoming",
+                "in"
+            ],
+            "description": "show new changesets found in source",
+            "options": [
+                {
+                    "name": [
+                        "-B",
+                        "--bookmarks"
+                    ],
+                    "description": "compare bookmarks"
+                },
+                {
+                    "name": [
+                        "-b",
+                        "--branch"
+                    ],
+                    "description": "a specific branch you would like to pull",
+                    "args": {
+                        "name": "branch"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--bundle",
+                    "description": "file to store the bundles into",
+                    "args": {
+                        "name": "bundle",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-f",
+                        "--force"
+                    ],
+                    "description": "run even if remote repository is unrelated"
+                },
+                {
+                    "name": [
+                        "-g",
+                        "--git"
+                    ],
+                    "description": "use git extended diff format"
+                },
+                {
+                    "name": [
+                        "-G",
+                        "--graph"
+                    ],
+                    "description": "show the revision DAG"
+                },
+                {
+                    "name": "--insecure",
+                    "description": "do not verify server certificate (ignoring web.cacerts config)"
+                },
+                {
+                    "name": [
+                        "-l",
+                        "--limit"
+                    ],
+                    "description": "limit number of changes displayed",
+                    "args": {
+                        "name": "limit"
+                    }
+                },
+                {
+                    "name": [
+                        "-n",
+                        "--newest-first"
+                    ],
+                    "description": "show newest record first"
+                },
+                {
+                    "name": [
+                        "-M",
+                        "--no-merges"
+                    ],
+                    "description": "do not show merges"
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--patch"
+                    ],
+                    "description": "show patch"
+                },
+                {
+                    "name": "--remote-hidden",
+                    "description": "include changesets hidden on the remote (EXPERIMENTAL)"
+                },
+                {
+                    "name": "--remotecmd",
+                    "description": "specify hg command to run on the remote side",
+                    "args": {
+                        "name": "remotecmd"
+                    }
+                },
+                {
+                    "name": [
+                        "-r",
+                        "--rev"
+                    ],
+                    "description": "a remote changeset intended to be added",
+                    "args": {
+                        "name": "rev"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-e",
+                        "--ssh"
+                    ],
+                    "description": "specify ssh command to use",
+                    "args": {
+                        "name": "ssh"
+                    }
+                },
+                {
+                    "name": "--stat",
+                    "description": "output diffstat-style summary of changes"
+                },
+                {
+                    "name": "--style",
+                    "description": "display using template map file (DEPRECATED)",
+                    "args": {
+                        "name": "style",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-S",
+                        "--subrepos"
+                    ],
+                    "description": "recurse into subrepositories"
+                },
+                {
+                    "name": [
+                        "-T",
+                        "--template"
+                    ],
+                    "description": "display with template",
+                    "args": {
+                        "name": "template"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "init",
+            "description": "create a new repository in the given directory",
+            "options": [
+                {
+                    "name": "--insecure",
+                    "description": "do not verify server certificate (ignoring web.cacerts config)"
+                },
+                {
+                    "name": "--remotecmd",
+                    "description": "specify hg command to run on the remote side",
+                    "args": {
+                        "name": "remotecmd"
+                    }
+                },
+                {
+                    "name": [
+                        "-e",
+                        "--ssh"
+                    ],
+                    "description": "specify ssh command to use",
+                    "args": {
+                        "name": "ssh"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "locate",
+            "description": "locate files matching specific patterns (DEPRECATED)",
+            "options": [
+                {
+                    "name": [
+                        "-X",
+                        "--exclude"
+                    ],
+                    "description": "exclude names matching the given patterns",
+                    "args": {
+                        "name": "exclude"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-f",
+                        "--fullpath"
+                    ],
+                    "description": "print complete paths from the filesystem root"
+                },
+                {
+                    "name": [
+                        "-I",
+                        "--include"
+                    ],
+                    "description": "include names matching the given patterns",
+                    "args": {
+                        "name": "include"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-0",
+                        "--print0"
+                    ],
+                    "description": "end filenames with NUL, for use with xargs"
+                },
+                {
+                    "name": [
+                        "-r",
+                        "--rev"
+                    ],
+                    "description": "search the repository as it is in REV",
+                    "args": {
+                        "name": "rev"
+                    }
+                }
+            ]
+        },
+        {
+            "name": [
+                "log",
+                "history"
+            ],
+            "description": "show revision history of entire repository or files",
+            "options": [
+                {
+                    "name": [
+                        "-B",
+                        "--bookmark"
+                    ],
+                    "description": "show changesets within the given bookmark",
+                    "args": {
+                        "name": "bookmark"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-b",
+                        "--branch"
+                    ],
+                    "description": "show changesets within the given named branch",
+                    "args": {
+                        "name": "branch"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-C",
+                        "--copies"
+                    ],
+                    "description": "show copied files"
+                },
+                {
+                    "name": [
+                        "-d",
+                        "--date"
+                    ],
+                    "description": "show revisions matching date spec",
+                    "args": {
+                        "name": "date"
+                    }
+                },
+                {
+                    "name": [
+                        "-X",
+                        "--exclude"
+                    ],
+                    "description": "exclude names matching the given patterns",
+                    "args": {
+                        "name": "exclude"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-f",
+                        "--follow"
+                    ],
+                    "description": "follow changeset history, or file history across copies and renames"
+                },
+                {
+                    "name": "--follow-first",
+                    "description": "only follow the first parent of merge changesets (DEPRECATED)"
+                },
+                {
+                    "name": [
+                        "-g",
+                        "--git"
+                    ],
+                    "description": "use git extended diff format"
+                },
+                {
+                    "name": [
+                        "-G",
+                        "--graph"
+                    ],
+                    "description": "show the revision DAG"
+                },
+                {
+                    "name": [
+                        "-I",
+                        "--include"
+                    ],
+                    "description": "include names matching the given patterns",
+                    "args": {
+                        "name": "include"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-k",
+                        "--keyword"
+                    ],
+                    "description": "do case-insensitive search for a given text",
+                    "args": {
+                        "name": "keyword"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-l",
+                        "--limit"
+                    ],
+                    "description": "limit number of changes displayed",
+                    "args": {
+                        "name": "limit"
+                    }
+                },
+                {
+                    "name": [
+                        "-L",
+                        "--line-range"
+                    ],
+                    "description": "follow line range of specified file (EXPERIMENTAL)",
+                    "args": {
+                        "name": "line-range",
+                        "template": "filepaths"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-M",
+                        "--no-merges"
+                    ],
+                    "description": "do not show merges"
+                },
+                {
+                    "name": "--only-branch",
+                    "description": "show only changesets within the given named branch (DEPRECATED)",
+                    "args": {
+                        "name": "only-branch"
+                    }
+                },
+                {
+                    "name": [
+                        "-m",
+                        "--only-merges"
+                    ],
+                    "description": "show only merges (DEPRECATED) (use -r \"merge()\" instead)"
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--patch"
+                    ],
+                    "description": "show patch"
+                },
+                {
+                    "name": [
+                        "-P",
+                        "--prune"
+                    ],
+                    "description": "do not display revision or any of its ancestors",
+                    "args": {
+                        "name": "prune"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--removed",
+                    "description": "include revisions where files were removed"
+                },
+                {
+                    "name": [
+                        "-r",
+                        "--rev"
+                    ],
+                    "description": "revisions to select or follow from",
+                    "args": {
+                        "name": "rev"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--stat",
+                    "description": "output diffstat-style summary of changes"
+                },
+                {
+                    "name": "--style",
+                    "description": "display using template map file (DEPRECATED)",
+                    "args": {
+                        "name": "style",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-T",
+                        "--template"
+                    ],
+                    "description": "display with template",
+                    "args": {
+                        "name": "template"
+                    }
+                },
+                {
+                    "name": [
+                        "-u",
+                        "--user"
+                    ],
+                    "description": "revisions committed by user",
+                    "args": {
+                        "name": "user"
+                    },
+                    "isRepeatable": true
+                }
+            ]
+        },
+        {
+            "name": "manifest",
+            "description": "output the current or given revision of the project manifest",
+            "options": [
+                {
+                    "name": "--all",
+                    "description": "list files from all revisions"
+                },
+                {
+                    "name": [
+                        "-r",
+                        "--rev"
+                    ],
+                    "description": "revision to display",
+                    "args": {
+                        "name": "rev"
+                    }
+                },
+                {
+                    "name": [
+                        "-T",
+                        "--template"
+                    ],
+                    "description": "display with template",
+                    "args": {
+                        "name": "template"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "merge",
+            "description": "merge another revision into working directory",
+            "options": [
+                {
+                    "name": "--abort",
+                    "description": "abort the ongoing merge"
+                },
+                {
+                    "name": [
+                        "-f",
+                        "--force"
+                    ],
+                    "description": "force a merge including outstanding changes (DEPRECATED)"
+                },
+                {
+                    "name": [
+                        "-P",
+                        "--preview"
+                    ],
+                    "description": "review revisions to merge (no merge is performed)"
+                },
+                {
+                    "name": [
+                        "-r",
+                        "--rev"
+                    ],
+                    "description": "revision to merge",
+                    "args": {
+                        "name": "rev"
+                    }
+                },
+                {
+                    "name": [
+                        "-t",
+                        "--tool"
+                    ],
+                    "description": "specify merge tool",
+                    "args": {
+                        "name": "tool"
+                    }
+                }
+            ]
+        },
+        {
+            "name": [
+                "outgoing",
+                "out"
+            ],
+            "description": "show changesets not found in the destination",
+            "options": [
+                {
+                    "name": [
+                        "-B",
+                        "--bookmarks"
+                    ],
+                    "description": "compare bookmarks"
+                },
+                {
+                    "name": [
+                        "-b",
+                        "--branch"
+                    ],
+                    "description": "a specific branch you would like to push",
+                    "args": {
+                        "name": "branch"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-f",
+                        "--force"
+                    ],
+                    "description": "run even when the destination is unrelated"
+                },
+                {
+                    "name": [
+                        "-g",
+                        "--git"
+                    ],
+                    "description": "use git extended diff format"
+                },
+                {
+                    "name": [
+                        "-G",
+                        "--graph"
+                    ],
+                    "description": "show the revision DAG"
+                },
+                {
+                    "name": "--insecure",
+                    "description": "do not verify server certificate (ignoring web.cacerts config)"
+                },
+                {
+                    "name": [
+                        "-l",
+                        "--limit"
+                    ],
+                    "description": "limit number of changes displayed",
+                    "args": {
+                        "name": "limit"
+                    }
+                },
+                {
+                    "name": [
+                        "-n",
+                        "--newest-first"
+                    ],
+                    "description": "show newest record first"
+                },
+                {
+                    "name": [
+                        "-M",
+                        "--no-merges"
+                    ],
+                    "description": "do not show merges"
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--patch"
+                    ],
+                    "description": "show patch"
+                },
+                {
+                    "name": "--remotecmd",
+                    "description": "specify hg command to run on the remote side",
+                    "args": {
+                        "name": "remotecmd"
+                    }
+                },
+                {
+                    "name": [
+                        "-r",
+                        "--rev"
+                    ],
+                    "description": "a changeset intended to be included in the destination",
+                    "args": {
+                        "name": "rev"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-e",
+                        "--ssh"
+                    ],
+                    "description": "specify ssh command to use",
+                    "args": {
+                        "name": "ssh"
+                    }
+                },
+                {
+                    "name": "--stat",
+                    "description": "output diffstat-style summary of changes"
+                },
+                {
+                    "name": "--style",
+                    "description": "display using template map file (DEPRECATED)",
+                    "args": {
+                        "name": "style",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-S",
+                        "--subrepos"
+                    ],
+                    "description": "recurse into subrepositories"
+                },
+                {
+                    "name": [
+                        "-T",
+                        "--template"
+                    ],
+                    "description": "display with template",
+                    "args": {
+                        "name": "template"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "parents",
+            "description": "show the parents of the working directory or revision (DEPRECATED)",
+            "options": [
+                {
+                    "name": [
+                        "-r",
+                        "--rev"
+                    ],
+                    "description": "show parents of the specified revision",
+                    "args": {
+                        "name": "rev"
+                    }
+                },
+                {
+                    "name": "--style",
+                    "description": "display using template map file (DEPRECATED)",
+                    "args": {
+                        "name": "style",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-T",
+                        "--template"
+                    ],
+                    "description": "display with template",
+                    "args": {
+                        "name": "template"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "paths",
+            "description": "show aliases for remote repositories",
+            "options": [
+                {
+                    "name": [
+                        "-T",
+                        "--template"
+                    ],
+                    "description": "display with template",
+                    "args": {
+                        "name": "template"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "phase",
+            "description": "set or show the current phase name",
+            "options": [
+                {
+                    "name": [
+                        "-d",
+                        "--draft"
+                    ],
+                    "description": "set changeset phase to draft"
+                },
+                {
+                    "name": [
+                        "-f",
+                        "--force"
+                    ],
+                    "description": "allow to move boundary backward"
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--public"
+                    ],
+                    "description": "set changeset phase to public"
+                },
+                {
+                    "name": [
+                        "-r",
+                        "--rev"
+                    ],
+                    "description": "target revision",
+                    "args": {
+                        "name": "rev"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-s",
+                        "--secret"
+                    ],
+                    "description": "set changeset phase to secret"
+                }
+            ]
+        },
+        {
+            "name": "pull",
+            "description": "pull changes from the specified source",
+            "options": [
+                {
+                    "name": [
+                        "-B",
+                        "--bookmark"
+                    ],
+                    "description": "bookmark to pull",
+                    "args": {
+                        "name": "bookmark"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-b",
+                        "--branch"
+                    ],
+                    "description": "a specific branch you would like to pull",
+                    "args": {
+                        "name": "branch"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--confirm",
+                    "description": "confirm pull before applying changes"
+                },
+                {
+                    "name": [
+                        "-f",
+                        "--force"
+                    ],
+                    "description": "run even when remote repository is unrelated"
+                },
+                {
+                    "name": "--insecure",
+                    "description": "do not verify server certificate (ignoring web.cacerts config)"
+                },
+                {
+                    "name": "--remote-hidden",
+                    "description": "include changesets hidden on the remote (EXPERIMENTAL)"
+                },
+                {
+                    "name": "--remotecmd",
+                    "description": "specify hg command to run on the remote side",
+                    "args": {
+                        "name": "remotecmd"
+                    }
+                },
+                {
+                    "name": [
+                        "-r",
+                        "--rev"
+                    ],
+                    "description": "a remote changeset intended to be added",
+                    "args": {
+                        "name": "rev"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-e",
+                        "--ssh"
+                    ],
+                    "description": "specify ssh command to use",
+                    "args": {
+                        "name": "ssh"
+                    }
+                },
+                {
+                    "name": [
+                        "-u",
+                        "--update"
+                    ],
+                    "description": "update to new branch head if new descendants were pulled"
+                }
+            ]
+        },
+        {
+            "name": [
+                "purge",
+                "clean"
+            ],
+            "description": "removes files not tracked by Mercurial",
+            "options": [
+                {
+                    "name": [
+                        "-a",
+                        "--abort-on-err"
+                    ],
+                    "description": "abort if an error occurs"
+                },
+                {
+                    "name": "--all",
+                    "description": "purge ignored files too"
+                },
+                {
+                    "name": "--confirm",
+                    "description": "ask before permanently deleting files"
+                },
+                {
+                    "name": "--dirs",
+                    "description": "purge empty directories"
+                },
+                {
+                    "name": [
+                        "-X",
+                        "--exclude"
+                    ],
+                    "description": "exclude names matching the given patterns",
+                    "args": {
+                        "name": "exclude"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--files",
+                    "description": "purge files"
+                },
+                {
+                    "name": [
+                        "-i",
+                        "--ignored"
+                    ],
+                    "description": "purge only ignored files"
+                },
+                {
+                    "name": [
+                        "-I",
+                        "--include"
+                    ],
+                    "description": "include names matching the given patterns",
+                    "args": {
+                        "name": "include"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--print"
+                    ],
+                    "description": "print filenames instead of deleting them"
+                },
+                {
+                    "name": [
+                        "-0",
+                        "--print0"
+                    ],
+                    "description": "end filenames with NUL, for use with xargs (implies -p/--print)"
+                }
+            ]
+        },
+        {
+            "name": "push",
+            "description": "push changes to the specified destination",
+            "options": [
+                {
+                    "name": "--all-bookmarks",
+                    "description": "push all bookmarks (EXPERIMENTAL)"
+                },
+                {
+                    "name": [
+                        "-B",
+                        "--bookmark"
+                    ],
+                    "description": "bookmark to push",
+                    "args": {
+                        "name": "bookmark"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-b",
+                        "--branch"
+                    ],
+                    "description": "a specific branch you would like to push",
+                    "args": {
+                        "name": "branch"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-f",
+                        "--force"
+                    ],
+                    "description": "force push"
+                },
+                {
+                    "name": "--insecure",
+                    "description": "do not verify server certificate (ignoring web.cacerts config)"
+                },
+                {
+                    "name": "--new-branch",
+                    "description": "allow pushing a new branch"
+                },
+                {
+                    "name": "--publish",
+                    "description": "push the changeset as public (EXPERIMENTAL)"
+                },
+                {
+                    "name": "--pushvars",
+                    "description": "variables that can be sent to server (ADVANCED)",
+                    "args": {
+                        "name": "pushvars"
+                    }
+                },
+                {
+                    "name": "--remotecmd",
+                    "description": "specify hg command to run on the remote side",
+                    "args": {
+                        "name": "remotecmd"
+                    }
+                },
+                {
+                    "name": [
+                        "-r",
+                        "--rev"
+                    ],
+                    "description": "a changeset intended to be included in the destination",
+                    "args": {
+                        "name": "rev"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-e",
+                        "--ssh"
+                    ],
+                    "description": "specify ssh command to use",
+                    "args": {
+                        "name": "ssh"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "recover",
+            "description": "roll back an interrupted transaction",
+            "options": [
+                {
+                    "name": "--verify",
+                    "description": "run `hg verify` after successful recover"
+                }
+            ]
+        },
+        {
+            "name": [
+                "remove",
+                "rm"
+            ],
+            "description": "remove the specified files on the next commit",
+            "options": [
+                {
+                    "name": [
+                        "-A",
+                        "--after"
+                    ],
+                    "description": "record delete for missing files"
+                },
+                {
+                    "name": [
+                        "-n",
+                        "--dry-run"
+                    ],
+                    "description": "do not perform actions, just print output"
+                },
+                {
+                    "name": [
+                        "-X",
+                        "--exclude"
+                    ],
+                    "description": "exclude names matching the given patterns",
+                    "args": {
+                        "name": "exclude"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-f",
+                        "--force"
+                    ],
+                    "description": "forget added files, delete modified files"
+                },
+                {
+                    "name": [
+                        "-I",
+                        "--include"
+                    ],
+                    "description": "include names matching the given patterns",
+                    "args": {
+                        "name": "include"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-S",
+                        "--subrepos"
+                    ],
+                    "description": "recurse into subrepositories"
+                }
+            ]
+        },
+        {
+            "name": [
+                "rename",
+                "move",
+                "mv"
+            ],
+            "description": "rename files; equivalent of copy + remove",
+            "options": [
+                {
+                    "name": [
+                        "-A",
+                        "--after"
+                    ],
+                    "description": "record a rename that has already occurred"
+                },
+                {
+                    "name": "--at-rev",
+                    "description": "(un)mark renames in the given revision (EXPERIMENTAL)",
+                    "args": {
+                        "name": "at-rev"
+                    }
+                },
+                {
+                    "name": [
+                        "-n",
+                        "--dry-run"
+                    ],
+                    "description": "do not perform actions, just print output"
+                },
+                {
+                    "name": [
+                        "-X",
+                        "--exclude"
+                    ],
+                    "description": "exclude names matching the given patterns",
+                    "args": {
+                        "name": "exclude"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-f",
+                        "--force"
+                    ],
+                    "description": "forcibly move over an existing managed file"
+                },
+                {
+                    "name": "--forget",
+                    "description": "unmark a destination file as renamed"
+                },
+                {
+                    "name": [
+                        "-I",
+                        "--include"
+                    ],
+                    "description": "include names matching the given patterns",
+                    "args": {
+                        "name": "include"
+                    },
+                    "isRepeatable": true
+                }
+            ]
+        },
+        {
+            "name": "resolve",
+            "description": "redo merges or set/view the merge status of files",
+            "options": [
+                {
+                    "name": [
+                        "-a",
+                        "--all"
+                    ],
+                    "description": "select all unresolved files"
+                },
+                {
+                    "name": [
+                        "-X",
+                        "--exclude"
+                    ],
+                    "description": "exclude names matching the given patterns",
+                    "args": {
+                        "name": "exclude"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-I",
+                        "--include"
+                    ],
+                    "description": "include names matching the given patterns",
+                    "args": {
+                        "name": "include"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-l",
+                        "--list"
+                    ],
+                    "description": "list state of files needing merge"
+                },
+                {
+                    "name": [
+                        "-m",
+                        "--mark"
+                    ],
+                    "description": "mark files as resolved"
+                },
+                {
+                    "name": [
+                        "-n",
+                        "--no-status"
+                    ],
+                    "description": "hide status prefix"
+                },
+                {
+                    "name": "--re-merge",
+                    "description": "re-merge files"
+                },
+                {
+                    "name": [
+                        "-T",
+                        "--template"
+                    ],
+                    "description": "display with template",
+                    "args": {
+                        "name": "template"
+                    }
+                },
+                {
+                    "name": [
+                        "-t",
+                        "--tool"
+                    ],
+                    "description": "specify merge tool",
+                    "args": {
+                        "name": "tool"
+                    }
+                },
+                {
+                    "name": [
+                        "-u",
+                        "--unmark"
+                    ],
+                    "description": "mark files as unresolved"
+                }
+            ]
+        },
+        {
+            "name": "revert",
+            "description": "restore files to their checkout state",
+            "options": [
+                {
+                    "name": [
+                        "-a",
+                        "--all"
+                    ],
+                    "description": "revert all changes when no arguments given"
+                },
+                {
+                    "name": [
+                        "-d",
+                        "--date"
+                    ],
+                    "description": "tipmost revision matching date",
+                    "args": {
+                        "name": "date"
+                    }
+                },
+                {
+                    "name": [
+                        "-n",
+                        "--dry-run"
+                    ],
+                    "description": "do not perform actions, just print output"
+                },
+                {
+                    "name": [
+                        "-X",
+                        "--exclude"
+                    ],
+                    "description": "exclude names matching the given patterns",
+                    "args": {
+                        "name": "exclude"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-I",
+                        "--include"
+                    ],
+                    "description": "include names matching the given patterns",
+                    "args": {
+                        "name": "include"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-i",
+                        "--interactive"
+                    ],
+                    "description": "interactively select the changes"
+                },
+                {
+                    "name": [
+                        "-C",
+                        "--no-backup"
+                    ],
+                    "description": "do not save backup copies of files"
+                },
+                {
+                    "name": [
+                        "-r",
+                        "--rev"
+                    ],
+                    "description": "revert to the specified revision",
+                    "args": {
+                        "name": "rev"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "rollback",
+            "description": "roll back the last transaction (DANGEROUS) (DEPRECATED)",
+            "options": [
+                {
+                    "name": [
+                        "-n",
+                        "--dry-run"
+                    ],
+                    "description": "do not perform actions, just print output"
+                },
+                {
+                    "name": [
+                        "-f",
+                        "--force"
+                    ],
+                    "description": "ignore safety measures"
+                }
+            ]
+        },
+        {
+            "name": "root",
+            "description": "print the root (top) of the current working directory",
+            "options": [
+                {
+                    "name": "--share-source",
+                    "description": "print the share source root instead"
+                },
+                {
+                    "name": [
+                        "-T",
+                        "--template"
+                    ],
+                    "description": "display with template",
+                    "args": {
+                        "name": "template"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "serve",
+            "description": "start stand-alone webserver",
+            "options": [
+                {
+                    "name": [
+                        "-A",
+                        "--accesslog"
+                    ],
+                    "description": "name of access log file to write to",
+                    "args": {
+                        "name": "accesslog",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-a",
+                        "--address"
+                    ],
+                    "description": "address to listen on (default: all interfaces)",
+                    "args": {
+                        "name": "address"
+                    }
+                },
+                {
+                    "name": "--certificate",
+                    "description": "SSL certificate file",
+                    "args": {
+                        "name": "certificate",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--cmdserver",
+                    "description": "for remote clients (ADVANCED)",
+                    "args": {
+                        "name": "cmdserver"
+                    }
+                },
+                {
+                    "name": [
+                        "-d",
+                        "--daemon"
+                    ],
+                    "description": "run server in background"
+                },
+                {
+                    "name": "--daemon-postexec",
+                    "description": "used internally by daemon mode",
+                    "args": {
+                        "name": "daemon-postexec"
+                    }
+                },
+                {
+                    "name": [
+                        "-E",
+                        "--errorlog"
+                    ],
+                    "description": "name of error log file to write to",
+                    "args": {
+                        "name": "errorlog",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-6",
+                        "--ipv6"
+                    ],
+                    "description": "use IPv6 instead of IPv4"
+                },
+                {
+                    "name": [
+                        "-n",
+                        "--name"
+                    ],
+                    "description": "name to show in web pages (default: working directory)",
+                    "args": {
+                        "name": "name",
+                        "template": "folders"
+                    }
+                },
+                {
+                    "name": "--pid-file",
+                    "description": "name of file to write process ID to",
+                    "args": {
+                        "name": "pid-file",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--port"
+                    ],
+                    "description": "port to listen on (default: 8000)",
+                    "args": {
+                        "name": "port"
+                    }
+                },
+                {
+                    "name": "--prefix",
+                    "description": "prefix path to serve from (default: server root)",
+                    "args": {
+                        "name": "prefix",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--print-url",
+                    "description": "start and print only the URL"
+                },
+                {
+                    "name": "--stdio",
+                    "description": "for remote clients (ADVANCED)"
+                },
+                {
+                    "name": "--style",
+                    "description": "template style to use",
+                    "args": {
+                        "name": "style"
+                    }
+                },
+                {
+                    "name": [
+                        "-S",
+                        "--subrepos"
+                    ],
+                    "description": "recurse into subrepositories"
+                },
+                {
+                    "name": [
+                        "-t",
+                        "--templates"
+                    ],
+                    "description": "web templates to use",
+                    "args": {
+                        "name": "templates"
+                    }
+                },
+                {
+                    "name": "--web-conf",
+                    "description": "name of the hgweb config file (see 'hg help hgweb')",
+                    "args": {
+                        "name": "web-conf",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--webdir-conf",
+                    "description": "name of the hgweb config file (DEPRECATED)",
+                    "args": {
+                        "name": "webdir-conf",
+                        "template": "filepaths"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "shelve",
+            "description": "save and set aside changes from the working directory",
+            "options": [
+                {
+                    "name": [
+                        "-A",
+                        "--addremove"
+                    ],
+                    "description": "mark new/missing files as added/removed before shelving"
+                },
+                {
+                    "name": "--cleanup",
+                    "description": "delete all shelved changes"
+                },
+                {
+                    "name": "--date",
+                    "description": "shelve with the specified commit date",
+                    "args": {
+                        "name": "date"
+                    }
+                },
+                {
+                    "name": [
+                        "-d",
+                        "--delete"
+                    ],
+                    "description": "delete the named shelved change(s)"
+                },
+                {
+                    "name": [
+                        "-e",
+                        "--edit"
+                    ],
+                    "description": "invoke editor on commit messages"
+                },
+                {
+                    "name": [
+                        "-X",
+                        "--exclude"
+                    ],
+                    "description": "exclude names matching the given patterns",
+                    "args": {
+                        "name": "exclude"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-I",
+                        "--include"
+                    ],
+                    "description": "include names matching the given patterns",
+                    "args": {
+                        "name": "include"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-i",
+                        "--interactive"
+                    ],
+                    "description": "interactive mode"
+                },
+                {
+                    "name": [
+                        "-k",
+                        "--keep"
+                    ],
+                    "description": "shelve, but keep changes in the working directory"
+                },
+                {
+                    "name": [
+                        "-l",
+                        "--list"
+                    ],
+                    "description": "list current shelves"
+                },
+                {
+                    "name": [
+                        "-m",
+                        "--message"
+                    ],
+                    "description": "use text as shelve message",
+                    "args": {
+                        "name": "message"
+                    }
+                },
+                {
+                    "name": [
+                        "-n",
+                        "--name"
+                    ],
+                    "description": "use the given name for the shelved commit",
+                    "args": {
+                        "name": "name"
+                    }
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--patch"
+                    ],
+                    "description": "output patches for changes (provide the names of the shelved changes as positional arguments)"
+                },
+                {
+                    "name": "--stat",
+                    "description": "output diffstat-style summary of changes (provide the names of the shelved changes as positional arguments)"
+                },
+                {
+                    "name": [
+                        "-u",
+                        "--unknown"
+                    ],
+                    "description": "store unknown files in the shelve"
+                }
+            ]
+        },
+        {
+            "name": [
+                "status",
+                "st"
+            ],
+            "description": "show changed files in the working directory",
+            "options": [
+                {
+                    "name": [
+                        "-a",
+                        "--added"
+                    ],
+                    "description": "show only added files"
+                },
+                {
+                    "name": [
+                        "-A",
+                        "--all"
+                    ],
+                    "description": "show status of all files"
+                },
+                {
+                    "name": "--change",
+                    "description": "list the changed files of a revision",
+                    "args": {
+                        "name": "change",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-c",
+                        "--clean"
+                    ],
+                    "description": "show only files without changes"
+                },
+                {
+                    "name": [
+                        "-C",
+                        "--copies"
+                    ],
+                    "description": "show source of copied files (DEFAULT: ui.statuscopies)"
+                },
+                {
+                    "name": [
+                        "-d",
+                        "--deleted"
+                    ],
+                    "description": "show only missing files"
+                },
+                {
+                    "name": [
+                        "-X",
+                        "--exclude"
+                    ],
+                    "description": "exclude names matching the given patterns",
+                    "args": {
+                        "name": "exclude"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-i",
+                        "--ignored"
+                    ],
+                    "description": "show only ignored files"
+                },
+                {
+                    "name": [
+                        "-I",
+                        "--include"
+                    ],
+                    "description": "include names matching the given patterns",
+                    "args": {
+                        "name": "include"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-m",
+                        "--modified"
+                    ],
+                    "description": "show only modified files"
+                },
+                {
+                    "name": [
+                        "-n",
+                        "--no-status"
+                    ],
+                    "description": "hide status prefix"
+                },
+                {
+                    "name": [
+                        "-0",
+                        "--print0"
+                    ],
+                    "description": "end filenames with NUL, for use with xargs"
+                },
+                {
+                    "name": [
+                        "-r",
+                        "--removed"
+                    ],
+                    "description": "show only removed files"
+                },
+                {
+                    "name": "--rev",
+                    "description": "show difference from revision",
+                    "args": {
+                        "name": "rev"
+                    }
+                },
+                {
+                    "name": [
+                        "-S",
+                        "--subrepos"
+                    ],
+                    "description": "recurse into subrepositories"
+                },
+                {
+                    "name": [
+                        "-T",
+                        "--template"
+                    ],
+                    "description": "display with template",
+                    "args": {
+                        "name": "template"
+                    }
+                },
+                {
+                    "name": [
+                        "-t",
+                        "--terse"
+                    ],
+                    "description": "show the terse output (EXPERIMENTAL)",
+                    "args": {
+                        "name": "terse"
+                    }
+                },
+                {
+                    "name": [
+                        "-u",
+                        "--unknown"
+                    ],
+                    "description": "show only unknown (not tracked) files"
+                }
+            ]
+        },
+        {
+            "name": [
+                "summary",
+                "sum"
+            ],
+            "description": "summarize working directory state",
+            "options": [
+                {
+                    "name": "--remote",
+                    "description": "check for push and pull"
+                }
+            ]
+        },
+        {
+            "name": "tag",
+            "description": "add one or more tags for the current or given revision",
+            "options": [
+                {
+                    "name": [
+                        "-d",
+                        "--date"
+                    ],
+                    "description": "record the specified date as commit date",
+                    "args": {
+                        "name": "date"
+                    }
+                },
+                {
+                    "name": [
+                        "-e",
+                        "--edit"
+                    ],
+                    "description": "invoke editor on commit messages"
+                },
+                {
+                    "name": [
+                        "-f",
+                        "--force"
+                    ],
+                    "description": "force tag"
+                },
+                {
+                    "name": [
+                        "-l",
+                        "--local"
+                    ],
+                    "description": "make the tag local"
+                },
+                {
+                    "name": [
+                        "-m",
+                        "--message"
+                    ],
+                    "description": "use text as commit message",
+                    "args": {
+                        "name": "message"
+                    }
+                },
+                {
+                    "name": "--remove",
+                    "description": "remove a tag"
+                },
+                {
+                    "name": [
+                        "-r",
+                        "--rev"
+                    ],
+                    "description": "revision to tag",
+                    "args": {
+                        "name": "rev"
+                    }
+                },
+                {
+                    "name": [
+                        "-u",
+                        "--user"
+                    ],
+                    "description": "record the specified user as committer",
+                    "args": {
+                        "name": "user"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "tags",
+            "description": "list repository tags",
+            "options": [
+                {
+                    "name": [
+                        "-T",
+                        "--template"
+                    ],
+                    "description": "display with template",
+                    "args": {
+                        "name": "template"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "tip",
+            "description": "show the tip revision (DEPRECATED)",
+            "options": [
+                {
+                    "name": [
+                        "-g",
+                        "--git"
+                    ],
+                    "description": "use git extended diff format"
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--patch"
+                    ],
+                    "description": "show patch"
+                },
+                {
+                    "name": "--style",
+                    "description": "display using template map file (DEPRECATED)",
+                    "args": {
+                        "name": "style",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-T",
+                        "--template"
+                    ],
+                    "description": "display with template",
+                    "args": {
+                        "name": "template"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "unbundle",
+            "description": "apply one or more bundle files",
+            "options": [
+                {
+                    "name": [
+                        "-u",
+                        "--update"
+                    ],
+                    "description": "update to new branch head if changesets were unbundled"
+                }
+            ]
+        },
+        {
+            "name": "unshelve",
+            "description": "restore a shelved change to the working directory",
+            "options": [
+                {
+                    "name": [
+                        "-a",
+                        "--abort"
+                    ],
+                    "description": "abort an incomplete unshelve operation"
+                },
+                {
+                    "name": [
+                        "-c",
+                        "--continue"
+                    ],
+                    "description": "continue an incomplete unshelve operation"
+                },
+                {
+                    "name": "--date",
+                    "description": "set date for temporary commits (DEPRECATED)",
+                    "args": {
+                        "name": "date"
+                    }
+                },
+                {
+                    "name": [
+                        "-i",
+                        "--interactive"
+                    ],
+                    "description": "use interactive mode (EXPERIMENTAL)"
+                },
+                {
+                    "name": [
+                        "-k",
+                        "--keep"
+                    ],
+                    "description": "keep shelve after unshelving"
+                },
+                {
+                    "name": [
+                        "-n",
+                        "--name"
+                    ],
+                    "description": "restore shelved change with given name",
+                    "args": {
+                        "name": "name"
+                    }
+                },
+                {
+                    "name": [
+                        "-t",
+                        "--tool"
+                    ],
+                    "description": "specify merge tool",
+                    "args": {
+                        "name": "tool"
+                    }
+                }
+            ]
+        },
+        {
+            "name": [
+                "update",
+                "up",
+                "checkout",
+                "co"
+            ],
+            "description": "update working directory (or switch revisions)",
+            "options": [
+                {
+                    "name": [
+                        "-c",
+                        "--check"
+                    ],
+                    "description": "require clean working directory"
+                },
+                {
+                    "name": [
+                        "-C",
+                        "--clean"
+                    ],
+                    "description": "discard uncommitted changes (no backup)"
+                },
+                {
+                    "name": [
+                        "-d",
+                        "--date"
+                    ],
+                    "description": "tipmost revision matching date",
+                    "args": {
+                        "name": "date"
+                    }
+                },
+                {
+                    "name": [
+                        "-m",
+                        "--merge"
+                    ],
+                    "description": "merge uncommitted changes"
+                },
+                {
+                    "name": [
+                        "-r",
+                        "--rev"
+                    ],
+                    "description": "revision",
+                    "args": {
+                        "name": "rev"
+                    }
+                },
+                {
+                    "name": [
+                        "-t",
+                        "--tool"
+                    ],
+                    "description": "specify merge tool",
+                    "args": {
+                        "name": "tool"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "verify",
+            "description": "verify the integrity of the repository",
+            "options": [
+                {
+                    "name": "--full",
+                    "description": "perform more checks (EXPERIMENTAL)"
+                }
+            ]
+        },
+        {
+            "name": "version",
+            "description": "output version and copyright information",
+            "options": [
+                {
+                    "name": [
+                        "-T",
+                        "--template"
+                    ],
+                    "description": "display with template",
+                    "args": {
+                        "name": "template"
+                    }
+                }
+            ]
+        }
+    ],
+    "options": [
+        {
+            "name": "--color",
+            "description": "when to colorize (boolean, always, auto, never, or debug)",
+            "args": {
+                "name": "color"
+            }
+        },
+        {
+            "name": "--config",
+            "description": "set/override config option (use 'section.name=value')",
+            "args": {
+                "name": "config"
+            }
+        },
+        {
+            "name": "--config-file",
+            "description": "load config file to set/override config options",
+            "args": {
+                "name": "config-file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--cwd",
+            "description": "change working directory",
+            "args": {
+                "name": "cwd",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "--debug",
+            "description": "enable debugging output"
+        },
+        {
+            "name": "--debugger",
+            "description": "start debugger"
+        },
+        {
+            "name": "--encoding",
+            "description": "set the charset encoding",
+            "args": {
+                "name": "encoding"
+            }
+        },
+        {
+            "name": "--encodingmode",
+            "description": "set the charset encoding mode",
+            "args": {
+                "name": "encodingmode"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "display help and exit"
+        },
+        {
+            "name": "--hidden",
+            "description": "consider hidden changesets"
+        },
+        {
+            "name": [
+                "-y",
+                "--noninteractive"
+            ],
+            "description": "do not prompt, automatically pick the first choice for all prompts"
+        },
+        {
+            "name": "--pager",
+            "description": "when to paginate (boolean, always, auto, or never)",
+            "args": {
+                "name": "pager"
+            }
+        },
+        {
+            "name": "--profile",
+            "description": "print command execution profile"
+        },
+        {
+            "name": [
+                "-q",
+                "--quiet"
+            ],
+            "description": "suppress output"
+        },
+        {
+            "name": [
+                "-R",
+                "--repository"
+            ],
+            "description": "repository root directory or name of overlay bundle file",
+            "args": {
+                "name": "repository",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "--time",
+            "description": "time how long the command takes"
+        },
+        {
+            "name": "--traceback",
+            "description": "always print a traceback on exception"
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "enable additional output"
+        },
+        {
+            "name": "--version",
+            "description": "output version information and exit"
+        }
+    ]
+}

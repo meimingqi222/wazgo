@@ -1,0 +1,116 @@
+{
+    "name": "spctl",
+    "description": "SecAssessment system policy security",
+    "options": [
+        {
+            "name": "--add",
+            "description": "Add rule(s) to the rule database"
+        },
+        {
+            "name": "--anchor",
+            "description": "Indicate arguments are hashes of anchor certificates"
+        },
+        {
+            "name": [
+                "-a",
+                "--assess"
+            ],
+            "description": "Perform an assessment on the files given"
+        },
+        {
+            "name": "--continue",
+            "description": "Continue assessing additional files after failure"
+        },
+        {
+            "name": "--disable",
+            "description": "Disable rule(s) in the rule database"
+        },
+        {
+            "name": "--disable-status",
+            "description": "Query whether the option is available"
+        },
+        {
+            "name": "--enable",
+            "description": "Enable rule(s) in the rule database"
+        },
+        {
+            "name": "--global-disable",
+            "description": "Reveal the option to allow apps from anywhere"
+        },
+        {
+            "name": "--global-enable",
+            "description": "Enable the assessment subsystem"
+        },
+        {
+            "name": "--hash",
+            "description": "Indicate arguments are code directory hashes"
+        },
+        {
+            "name": "--ignore-cache",
+            "description": "Do not query or use the assessment object cache"
+        },
+        {
+            "name": "--label",
+            "description": "Specify a string label to attach to or find in rules",
+            "args": {
+                "name": "label"
+            }
+        },
+        {
+            "name": "--no-cache",
+            "description": "Do not place outcomes into the assessment object cache"
+        },
+        {
+            "name": "--path",
+            "description": "Indicate arguments denote paths to files on disk"
+        },
+        {
+            "name": "--priority",
+            "description": "Specify the priority of the rule(s)",
+            "args": {
+                "name": "priority"
+            }
+        },
+        {
+            "name": "--raw",
+            "description": "Write output as raw XML plist"
+        },
+        {
+            "name": "--remove",
+            "description": "Remove rule(s) from the rule database"
+        },
+        {
+            "name": "--requirement",
+            "description": "Indicate arguments are code requirement source"
+        },
+        {
+            "name": "--reset-default",
+            "description": "Reset the system policy database to default"
+        },
+        {
+            "name": "--rule",
+            "description": "Indicate arguments are index numbers of existing rules"
+        },
+        {
+            "name": "--status",
+            "description": "Query whether the assessment subsystem is enabled"
+        },
+        {
+            "name": [
+                "-t",
+                "--type"
+            ],
+            "description": "Specify the type of assessment",
+            "args": {
+                "name": "type"
+            }
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "Request more verbose output"
+        }
+    ]
+}

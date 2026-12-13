@@ -1,0 +1,187 @@
+{
+    "name": "pkgutil",
+    "description": "query and manipulate macOS Installer packages and receipts",
+    "options": [
+        {
+            "name": "--bom",
+            "description": "Extract BOM files from the flat pkg at path",
+            "args": {
+                "name": "bom",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--check-signature",
+            "description": "Check the signature on the package at path",
+            "args": {
+                "name": "check-signature",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--edit-pkg",
+            "description": "Specifies an existing receipt to be modified in-place by --learn",
+            "args": {
+                "name": "edit-pkg"
+            }
+        },
+        {
+            "name": "--expand",
+            "description": "Expand the flat package at pkg-path into a directory",
+            "args": {
+                "name": "expand",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "--export-plist",
+            "description": "Print receipt information in plist format",
+            "args": {
+                "name": "export-plist"
+            }
+        },
+        {
+            "name": "--file-info",
+            "description": "Show the metadata known about path",
+            "args": {
+                "name": "file-info",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--file-info-plist",
+            "description": "Show metadata in plist format",
+            "args": {
+                "name": "file-info-plist",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--files",
+            "description": "List all files installed under the package-id",
+            "args": {
+                "name": "files",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--flatten",
+            "description": "Flatten the directory into a flat package",
+            "args": {
+                "name": "flatten",
+                "template": "folders"
+            }
+        },
+        {
+            "name": [
+                "-f",
+                "--force"
+            ],
+            "description": "Don't ask for confirmation before performing destructive operation"
+        },
+        {
+            "name": "--forget",
+            "description": "Discard all receipt data about package-id",
+            "args": {
+                "name": "forget"
+            }
+        },
+        {
+            "name": "--group-pkgs",
+            "description": "List packages that are members of this group-id",
+            "args": {
+                "name": "group-pkgs"
+            }
+        },
+        {
+            "name": "--groups",
+            "description": "List all of the package groups"
+        },
+        {
+            "name": "--groups-plist",
+            "description": "List all package groups in plist format"
+        },
+        {
+            "name": "--help",
+            "description": "A brief summary of commands and usage"
+        },
+        {
+            "name": "--learn",
+            "description": "Update the ACLs of the given path in the receipt",
+            "args": {
+                "name": "learn",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--only-dirs",
+            "description": "List only directories in --files listing"
+        },
+        {
+            "name": "--only-files",
+            "description": "List only files in --files listing"
+        },
+        {
+            "name": "--packages",
+            "description": "List all installed package IDs"
+        },
+        {
+            "name": "--payload-files",
+            "description": "List files archived within the payload",
+            "args": {
+                "name": "payload-files",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--pkg-groups",
+            "description": "List package groups this package-id is a member of",
+            "args": {
+                "name": "pkg-groups"
+            }
+        },
+        {
+            "name": "--pkg-info",
+            "description": "Print extended information about the specified package-id",
+            "args": {
+                "name": "pkg-info"
+            }
+        },
+        {
+            "name": "--pkg-info-plist",
+            "description": "Print extended info in plist format",
+            "args": {
+                "name": "pkg-info-plist"
+            }
+        },
+        {
+            "name": "--pkgs",
+            "description": "List all installed package IDs matching REGEXP",
+            "args": {
+                "name": "pkgs"
+            }
+        },
+        {
+            "name": "--pkgs-plist",
+            "description": "List all installed package IDs in plist format"
+        },
+        {
+            "name": "--regexp",
+            "description": "Try to match package-id arguments as a regular expression"
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "Output in human-readable format"
+        },
+        {
+            "name": "--volume",
+            "description": "Perform all operations on the specified volume",
+            "args": {
+                "name": "volume"
+            }
+        }
+    ]
+}

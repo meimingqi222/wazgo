@@ -1,0 +1,1199 @@
+{
+    "name": "maturin",
+    "description": "Build and publish crates with pyo3, cffi and uniffi bindings as well as rust binaries as python packages",
+    "subcommands": [
+        {
+            "name": "build",
+            "description": "Build the crate into python packages",
+            "options": [
+                {
+                    "name": "-Z",
+                    "description": "Unstable (nightly-only) flags to Cargo",
+                    "args": {
+                        "name": "Z"
+                    }
+                },
+                {
+                    "name": "--all-features",
+                    "description": "Activate all available features"
+                },
+                {
+                    "name": "--auditwheel",
+                    "description": "Audit wheel for manylinux compliance",
+                    "args": {
+                        "name": "auditwheel"
+                    }
+                },
+                {
+                    "name": [
+                        "-b",
+                        "--bindings"
+                    ],
+                    "description": "Which kind of bindings to use",
+                    "args": {
+                        "name": "bindings"
+                    }
+                },
+                {
+                    "name": "--color",
+                    "description": "Coloring: auto, always, never",
+                    "args": {
+                        "name": "color"
+                    }
+                },
+                {
+                    "name": "--compatibility",
+                    "description": "Control the platform tag and PyPI compatibility",
+                    "args": {
+                        "name": "compatibility"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--compression-enable-large-file-support",
+                    "description": "Whether to use large file support for ZIP files"
+                },
+                {
+                    "name": "--compression-level",
+                    "description": "Zip compression level. Defaults to method default",
+                    "args": {
+                        "name": "compression-level"
+                    }
+                },
+                {
+                    "name": "--compression-method",
+                    "description": "Zip compression method",
+                    "args": {
+                        "name": "compression-method"
+                    }
+                },
+                {
+                    "name": "--config",
+                    "description": "Override a configuration value (unstable)",
+                    "args": {
+                        "name": "config"
+                    }
+                },
+                {
+                    "name": [
+                        "-F",
+                        "--features"
+                    ],
+                    "description": "Space or comma separated list of features to activate",
+                    "args": {
+                        "name": "features"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-f",
+                        "--find-interpreter"
+                    ],
+                    "description": "Find interpreters from the host machine"
+                },
+                {
+                    "name": "--frozen",
+                    "description": "Require Cargo.lock and cache are up to date"
+                },
+                {
+                    "name": "--future-incompat-report",
+                    "description": "Outputs a future incompatibility report at the end of the build (unstable)"
+                },
+                {
+                    "name": "--generate-stubs",
+                    "description": "Auto generate Python type stubs by introspecting the binary"
+                },
+                {
+                    "name": "--ignore-rust-version",
+                    "description": "Ignore `rust-version` specification in packages"
+                },
+                {
+                    "name": "--include-debuginfo",
+                    "description": "Include debug info files in the wheel"
+                },
+                {
+                    "name": [
+                        "-i",
+                        "--interpreter"
+                    ],
+                    "description": "The python versions to build wheels for, given as the executables of interpreters",
+                    "args": {
+                        "name": "interpreter"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-j",
+                        "--jobs"
+                    ],
+                    "description": "Number of parallel jobs, defaults to # of CPUs",
+                    "args": {
+                        "name": "jobs"
+                    }
+                },
+                {
+                    "name": "--locked",
+                    "description": "Require Cargo.lock is up to date"
+                },
+                {
+                    "name": [
+                        "-m",
+                        "--manifest-path"
+                    ],
+                    "description": "Path to Cargo.toml",
+                    "args": {
+                        "name": "manifest-path",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--no-default-features",
+                    "description": "Do not activate the `default` feature"
+                },
+                {
+                    "name": "--offline",
+                    "description": "Run without accessing the network"
+                },
+                {
+                    "name": [
+                        "-o",
+                        "--out"
+                    ],
+                    "description": "The directory to store the built wheels in",
+                    "args": {
+                        "name": "out",
+                        "template": "folders"
+                    }
+                },
+                {
+                    "name": "--pgo",
+                    "description": "Build with Profile-Guided Optimization (PGO)"
+                },
+                {
+                    "name": "--profile",
+                    "description": "Build artifacts with the specified Cargo profile",
+                    "args": {
+                        "name": "profile"
+                    }
+                },
+                {
+                    "name": [
+                        "-q",
+                        "--quiet"
+                    ],
+                    "description": "Do not print cargo log messages"
+                },
+                {
+                    "name": [
+                        "-r",
+                        "--release"
+                    ],
+                    "description": "Build artifacts in release mode, with optimizations"
+                },
+                {
+                    "name": "--sbom-include",
+                    "description": "Additional SBOM files to include in the `.dist-info/sboms` directory",
+                    "args": {
+                        "name": "sbom-include",
+                        "template": "folders"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--sdist",
+                    "description": "Build a source distribution and build wheels from it"
+                },
+                {
+                    "name": "--strip",
+                    "description": "Strip the library for minimum file size",
+                    "args": {
+                        "name": "strip",
+                        "isOptional": true,
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--target",
+                    "description": "Build for the target triple",
+                    "args": {
+                        "name": "target"
+                    }
+                },
+                {
+                    "name": "--target-dir",
+                    "description": "Directory for all generated artifacts",
+                    "args": {
+                        "name": "target-dir",
+                        "template": "folders"
+                    }
+                },
+                {
+                    "name": "--timings",
+                    "description": "Timing output formats (unstable) (comma separated): html, json",
+                    "args": {
+                        "name": "timings"
+                    }
+                },
+                {
+                    "name": [
+                        "-v",
+                        "--verbose"
+                    ],
+                    "description": "Use verbose output (-vv very verbose/build.rs output)",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--zig",
+                    "description": "For manylinux targets, use zig to ensure compliance for the chosen manylinux version"
+                }
+            ]
+        },
+        {
+            "name": "develop",
+            "description": "Install the crate as module in the current virtualenv",
+            "options": [
+                {
+                    "name": "-Z",
+                    "description": "Unstable (nightly-only) flags to Cargo",
+                    "args": {
+                        "name": "Z"
+                    }
+                },
+                {
+                    "name": "--all-features",
+                    "description": "Activate all available features"
+                },
+                {
+                    "name": [
+                        "-b",
+                        "--bindings"
+                    ],
+                    "description": "Which kind of bindings to use",
+                    "args": {
+                        "name": "bindings"
+                    }
+                },
+                {
+                    "name": "--color",
+                    "description": "Coloring: auto, always, never",
+                    "args": {
+                        "name": "color"
+                    }
+                },
+                {
+                    "name": "--compression-enable-large-file-support",
+                    "description": "Whether to use large file support for ZIP files"
+                },
+                {
+                    "name": "--compression-level",
+                    "description": "Zip compression level. Defaults to method default",
+                    "args": {
+                        "name": "compression-level"
+                    }
+                },
+                {
+                    "name": "--compression-method",
+                    "description": "Zip compression method",
+                    "args": {
+                        "name": "compression-method"
+                    }
+                },
+                {
+                    "name": "--config",
+                    "description": "Override a configuration value (unstable)",
+                    "args": {
+                        "name": "config"
+                    }
+                },
+                {
+                    "name": [
+                        "-E",
+                        "--extras"
+                    ],
+                    "description": "Install extra requires aka. optional dependencies",
+                    "args": {
+                        "name": "extras"
+                    }
+                },
+                {
+                    "name": [
+                        "-F",
+                        "--features"
+                    ],
+                    "description": "Space or comma separated list of features to activate",
+                    "args": {
+                        "name": "features"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--frozen",
+                    "description": "Require Cargo.lock and cache are up to date"
+                },
+                {
+                    "name": "--future-incompat-report",
+                    "description": "Outputs a future incompatibility report at the end of the build (unstable)"
+                },
+                {
+                    "name": "--generate-stubs",
+                    "description": "Auto generate Python type stubs by introspecting the binary"
+                },
+                {
+                    "name": [
+                        "-G",
+                        "--group"
+                    ],
+                    "description": "Install dependency groups defined in pyproject.toml (PEP 735)",
+                    "args": {
+                        "name": "group"
+                    }
+                },
+                {
+                    "name": "--ignore-rust-version",
+                    "description": "Ignore `rust-version` specification in packages"
+                },
+                {
+                    "name": [
+                        "-j",
+                        "--jobs"
+                    ],
+                    "description": "Number of parallel jobs, defaults to # of CPUs",
+                    "args": {
+                        "name": "jobs"
+                    }
+                },
+                {
+                    "name": "--locked",
+                    "description": "Require Cargo.lock is up to date"
+                },
+                {
+                    "name": [
+                        "-m",
+                        "--manifest-path"
+                    ],
+                    "description": "Path to Cargo.toml",
+                    "args": {
+                        "name": "manifest-path",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--no-default-features",
+                    "description": "Do not activate the `default` feature"
+                },
+                {
+                    "name": "--offline",
+                    "description": "Run without accessing the network"
+                },
+                {
+                    "name": "--pip-path",
+                    "description": "Use a specific pip installation instead of the default one",
+                    "args": {
+                        "name": "pip-path",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--profile",
+                    "description": "Build artifacts with the specified Cargo profile",
+                    "args": {
+                        "name": "profile"
+                    }
+                },
+                {
+                    "name": [
+                        "-q",
+                        "--quiet"
+                    ],
+                    "description": "Do not print cargo log messages"
+                },
+                {
+                    "name": [
+                        "-r",
+                        "--release"
+                    ],
+                    "description": "Pass --release to cargo"
+                },
+                {
+                    "name": "--skip-install",
+                    "description": "Skip installation, only build the extension module inplace"
+                },
+                {
+                    "name": "--strip",
+                    "description": "Strip the library for minimum file size"
+                },
+                {
+                    "name": "--target",
+                    "description": "Build for the target triple",
+                    "args": {
+                        "name": "target"
+                    }
+                },
+                {
+                    "name": "--target-dir",
+                    "description": "Directory for all generated artifacts",
+                    "args": {
+                        "name": "target-dir",
+                        "template": "folders"
+                    }
+                },
+                {
+                    "name": "--timings",
+                    "description": "Timing output formats (unstable) (comma separated): html, json",
+                    "args": {
+                        "name": "timings"
+                    }
+                },
+                {
+                    "name": "--uv",
+                    "description": "Use `uv` to install packages instead of `pip`"
+                },
+                {
+                    "name": [
+                        "-v",
+                        "--verbose"
+                    ],
+                    "description": "Use verbose output (-vv very verbose/build.rs output)",
+                    "isRepeatable": true
+                }
+            ]
+        },
+        {
+            "name": "generate-ci",
+            "description": "Generate CI configuration",
+            "options": [
+                {
+                    "name": [
+                        "-m",
+                        "--manifest-path"
+                    ],
+                    "description": "Path to Cargo.toml",
+                    "args": {
+                        "name": "manifest-path",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-o",
+                        "--output"
+                    ],
+                    "description": "Output path",
+                    "args": {
+                        "name": "output",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--platform",
+                    "description": "Platform support",
+                    "args": {
+                        "name": "platform"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--pytest",
+                    "description": "Enable pytest"
+                },
+                {
+                    "name": "--skip-attestation",
+                    "description": "Skip artifact attestation"
+                },
+                {
+                    "name": [
+                        "-v",
+                        "--verbose"
+                    ],
+                    "description": "Use verbose output",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--zig",
+                    "description": "Use zig to do cross compilation"
+                }
+            ]
+        },
+        {
+            "name": "generate-stubs",
+            "description": "Autogenerate type stubs",
+            "options": [
+                {
+                    "name": "-Z",
+                    "description": "Unstable (nightly-only) flags to Cargo",
+                    "args": {
+                        "name": "Z"
+                    }
+                },
+                {
+                    "name": "--all-features",
+                    "description": "Activate all available features"
+                },
+                {
+                    "name": [
+                        "-b",
+                        "--bindings"
+                    ],
+                    "description": "Which kind of bindings to use",
+                    "args": {
+                        "name": "bindings"
+                    }
+                },
+                {
+                    "name": "--color",
+                    "description": "Coloring: auto, always, never",
+                    "args": {
+                        "name": "color"
+                    }
+                },
+                {
+                    "name": "--config",
+                    "description": "Override a configuration value (unstable)",
+                    "args": {
+                        "name": "config"
+                    }
+                },
+                {
+                    "name": [
+                        "-F",
+                        "--features"
+                    ],
+                    "description": "Space or comma separated list of features to activate",
+                    "args": {
+                        "name": "features"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-f",
+                        "--find-interpreter"
+                    ],
+                    "description": "Find interpreters from the host machine"
+                },
+                {
+                    "name": "--frozen",
+                    "description": "Require Cargo.lock and cache are up to date"
+                },
+                {
+                    "name": "--future-incompat-report",
+                    "description": "Outputs a future incompatibility report at the end of the build (unstable)"
+                },
+                {
+                    "name": "--ignore-rust-version",
+                    "description": "Ignore `rust-version` specification in packages"
+                },
+                {
+                    "name": [
+                        "-i",
+                        "--interpreter"
+                    ],
+                    "description": "The python versions to build wheels for, given as the executables of interpreters",
+                    "args": {
+                        "name": "interpreter"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-j",
+                        "--jobs"
+                    ],
+                    "description": "Number of parallel jobs, defaults to # of CPUs",
+                    "args": {
+                        "name": "jobs"
+                    }
+                },
+                {
+                    "name": "--locked",
+                    "description": "Require Cargo.lock is up to date"
+                },
+                {
+                    "name": [
+                        "-m",
+                        "--manifest-path"
+                    ],
+                    "description": "Path to Cargo.toml",
+                    "args": {
+                        "name": "manifest-path",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--no-default-features",
+                    "description": "Do not activate the `default` feature"
+                },
+                {
+                    "name": "--offline",
+                    "description": "Run without accessing the network"
+                },
+                {
+                    "name": [
+                        "-o",
+                        "--out"
+                    ],
+                    "description": "The directory to store the type stubs in",
+                    "args": {
+                        "name": "out",
+                        "template": "folders"
+                    }
+                },
+                {
+                    "name": "--profile",
+                    "description": "Build artifacts with the specified Cargo profile",
+                    "args": {
+                        "name": "profile"
+                    }
+                },
+                {
+                    "name": [
+                        "-q",
+                        "--quiet"
+                    ],
+                    "description": "Do not print cargo log messages"
+                },
+                {
+                    "name": "--target",
+                    "description": "Build for the target triple",
+                    "args": {
+                        "name": "target"
+                    }
+                },
+                {
+                    "name": "--target-dir",
+                    "description": "Directory for all generated artifacts",
+                    "args": {
+                        "name": "target-dir",
+                        "template": "folders"
+                    }
+                },
+                {
+                    "name": "--timings",
+                    "description": "Timing output formats (unstable) (comma separated): html, json",
+                    "args": {
+                        "name": "timings"
+                    }
+                },
+                {
+                    "name": [
+                        "-v",
+                        "--verbose"
+                    ],
+                    "description": "Use verbose output (-vv very verbose/build.rs output)",
+                    "isRepeatable": true
+                }
+            ]
+        },
+        {
+            "name": "help",
+            "description": "Print this message or the help of the given subcommand(s)"
+        },
+        {
+            "name": "init",
+            "description": "Create a new cargo project in an existing directory",
+            "options": [
+                {
+                    "name": [
+                        "-b",
+                        "--bindings"
+                    ],
+                    "description": "Which kind of bindings to use",
+                    "args": {
+                        "name": "bindings"
+                    }
+                },
+                {
+                    "name": "--mixed",
+                    "description": "Use mixed Rust/Python project layout"
+                },
+                {
+                    "name": "--name",
+                    "description": "Set the resulting package name, defaults to the directory name",
+                    "args": {
+                        "name": "name",
+                        "template": "folders"
+                    }
+                },
+                {
+                    "name": "--src",
+                    "description": "Use Python first src layout for mixed Rust/Python project"
+                },
+                {
+                    "name": [
+                        "-v",
+                        "--verbose"
+                    ],
+                    "description": "Use verbose output",
+                    "isRepeatable": true
+                }
+            ]
+        },
+        {
+            "name": "list-python",
+            "description": "Search and list the available python installations",
+            "options": [
+                {
+                    "name": "--target",
+                    "description": "Target triple to list interpreters for",
+                    "args": {
+                        "name": "target"
+                    }
+                },
+                {
+                    "name": [
+                        "-v",
+                        "--verbose"
+                    ],
+                    "description": "Use verbose output",
+                    "isRepeatable": true
+                }
+            ]
+        },
+        {
+            "name": "new",
+            "description": "Create a new cargo project",
+            "options": [
+                {
+                    "name": [
+                        "-b",
+                        "--bindings"
+                    ],
+                    "description": "Which kind of bindings to use",
+                    "args": {
+                        "name": "bindings"
+                    }
+                },
+                {
+                    "name": "--mixed",
+                    "description": "Use mixed Rust/Python project layout"
+                },
+                {
+                    "name": "--name",
+                    "description": "Set the resulting package name, defaults to the directory name",
+                    "args": {
+                        "name": "name",
+                        "template": "folders"
+                    }
+                },
+                {
+                    "name": "--src",
+                    "description": "Use Python first src layout for mixed Rust/Python project"
+                },
+                {
+                    "name": [
+                        "-v",
+                        "--verbose"
+                    ],
+                    "description": "Use verbose output",
+                    "isRepeatable": true
+                }
+            ]
+        },
+        {
+            "name": "publish",
+            "description": "Build and publish the crate as python packages to pypi",
+            "options": [
+                {
+                    "name": "-Z",
+                    "description": "Unstable (nightly-only) flags to Cargo",
+                    "args": {
+                        "name": "Z"
+                    }
+                },
+                {
+                    "name": "--all-features",
+                    "description": "Activate all available features"
+                },
+                {
+                    "name": "--auditwheel",
+                    "description": "Audit wheel for manylinux compliance",
+                    "args": {
+                        "name": "auditwheel"
+                    }
+                },
+                {
+                    "name": [
+                        "-b",
+                        "--bindings"
+                    ],
+                    "description": "Which kind of bindings to use",
+                    "args": {
+                        "name": "bindings"
+                    }
+                },
+                {
+                    "name": "--color",
+                    "description": "Coloring: auto, always, never",
+                    "args": {
+                        "name": "color"
+                    }
+                },
+                {
+                    "name": "--compatibility",
+                    "description": "Control the platform tag and PyPI compatibility",
+                    "args": {
+                        "name": "compatibility"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--compression-enable-large-file-support",
+                    "description": "Whether to use large file support for ZIP files"
+                },
+                {
+                    "name": "--compression-level",
+                    "description": "Zip compression level. Defaults to method default",
+                    "args": {
+                        "name": "compression-level"
+                    }
+                },
+                {
+                    "name": "--compression-method",
+                    "description": "Zip compression method",
+                    "args": {
+                        "name": "compression-method"
+                    }
+                },
+                {
+                    "name": "--config",
+                    "description": "Override a configuration value (unstable)",
+                    "args": {
+                        "name": "config"
+                    }
+                },
+                {
+                    "name": "--debug",
+                    "description": "Do not pass --release to cargo"
+                },
+                {
+                    "name": [
+                        "-F",
+                        "--features"
+                    ],
+                    "description": "Space or comma separated list of features to activate",
+                    "args": {
+                        "name": "features"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-f",
+                        "--find-interpreter"
+                    ],
+                    "description": "Find interpreters from the host machine"
+                },
+                {
+                    "name": "--frozen",
+                    "description": "Require Cargo.lock and cache are up to date"
+                },
+                {
+                    "name": "--future-incompat-report",
+                    "description": "Outputs a future incompatibility report at the end of the build (unstable)"
+                },
+                {
+                    "name": "--generate-stubs",
+                    "description": "Auto generate Python type stubs by introspecting the binary"
+                },
+                {
+                    "name": "--ignore-rust-version",
+                    "description": "Ignore `rust-version` specification in packages"
+                },
+                {
+                    "name": "--include-debuginfo",
+                    "description": "Include debug info files in the wheel"
+                },
+                {
+                    "name": [
+                        "-i",
+                        "--interpreter"
+                    ],
+                    "description": "The python versions to build wheels for, given as the executables of interpreters",
+                    "args": {
+                        "name": "interpreter"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-j",
+                        "--jobs"
+                    ],
+                    "description": "Number of parallel jobs, defaults to # of CPUs",
+                    "args": {
+                        "name": "jobs"
+                    }
+                },
+                {
+                    "name": "--locked",
+                    "description": "Require Cargo.lock is up to date"
+                },
+                {
+                    "name": [
+                        "-m",
+                        "--manifest-path"
+                    ],
+                    "description": "Path to Cargo.toml",
+                    "args": {
+                        "name": "manifest-path",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--no-default-features",
+                    "description": "Do not activate the `default` feature"
+                },
+                {
+                    "name": "--no-sdist",
+                    "description": "Don't build a source distribution"
+                },
+                {
+                    "name": "--no-strip",
+                    "description": "Do not strip the library for minimum file size"
+                },
+                {
+                    "name": "--non-interactive",
+                    "description": "Do not interactively prompt for username/password if the required credentials are missing"
+                },
+                {
+                    "name": "--offline",
+                    "description": "Run without accessing the network"
+                },
+                {
+                    "name": [
+                        "-o",
+                        "--out"
+                    ],
+                    "description": "The directory to store the built wheels in",
+                    "args": {
+                        "name": "out",
+                        "template": "folders"
+                    }
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--password"
+                    ],
+                    "description": "Password for pypi or your custom registry",
+                    "args": {
+                        "name": "password"
+                    }
+                },
+                {
+                    "name": "--pgo",
+                    "description": "Build with Profile-Guided Optimization (PGO)"
+                },
+                {
+                    "name": "--profile",
+                    "description": "Build artifacts with the specified Cargo profile",
+                    "args": {
+                        "name": "profile"
+                    }
+                },
+                {
+                    "name": [
+                        "-q",
+                        "--quiet"
+                    ],
+                    "description": "Do not print cargo log messages"
+                },
+                {
+                    "name": [
+                        "-r",
+                        "--repository"
+                    ],
+                    "description": "The repository (package index) to upload the package to",
+                    "args": {
+                        "name": "repository"
+                    }
+                },
+                {
+                    "name": "--repository-url",
+                    "description": "The URL of the registry where the wheels are uploaded to",
+                    "args": {
+                        "name": "repository-url"
+                    }
+                },
+                {
+                    "name": "--sbom-include",
+                    "description": "Additional SBOM files to include in the `.dist-info/sboms` directory",
+                    "args": {
+                        "name": "sbom-include",
+                        "template": "folders"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--skip-existing",
+                    "description": "Continue uploading files if one already exists"
+                },
+                {
+                    "name": "--target",
+                    "description": "Build for the target triple",
+                    "args": {
+                        "name": "target"
+                    }
+                },
+                {
+                    "name": "--target-dir",
+                    "description": "Directory for all generated artifacts",
+                    "args": {
+                        "name": "target-dir",
+                        "template": "folders"
+                    }
+                },
+                {
+                    "name": "--timings",
+                    "description": "Timing output formats (unstable) (comma separated): html, json",
+                    "args": {
+                        "name": "timings"
+                    }
+                },
+                {
+                    "name": [
+                        "-u",
+                        "--username"
+                    ],
+                    "description": "Username for pypi or your custom registry",
+                    "args": {
+                        "name": "username"
+                    }
+                },
+                {
+                    "name": [
+                        "-v",
+                        "--verbose"
+                    ],
+                    "description": "Use verbose output (-vv very verbose/build.rs output)",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--zig",
+                    "description": "For manylinux targets, use zig to ensure compliance for the chosen manylinux version"
+                }
+            ]
+        },
+        {
+            "name": "sdist",
+            "description": "Build only a source distribution (sdist) without compiling",
+            "options": [
+                {
+                    "name": [
+                        "-m",
+                        "--manifest-path"
+                    ],
+                    "description": "The path to the Cargo.toml",
+                    "args": {
+                        "name": "manifest-path",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-o",
+                        "--out"
+                    ],
+                    "description": "The directory to store the built wheels in",
+                    "args": {
+                        "name": "out",
+                        "template": "folders"
+                    }
+                },
+                {
+                    "name": [
+                        "-v",
+                        "--verbose"
+                    ],
+                    "description": "Use verbose output",
+                    "isRepeatable": true
+                }
+            ]
+        },
+        {
+            "name": "upload",
+            "description": "Upload python packages to pypi",
+            "options": [
+                {
+                    "name": "--non-interactive",
+                    "description": "Do not interactively prompt for username/password if the required credentials are missing"
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--password"
+                    ],
+                    "description": "Password for pypi or your custom registry",
+                    "args": {
+                        "name": "password"
+                    }
+                },
+                {
+                    "name": [
+                        "-r",
+                        "--repository"
+                    ],
+                    "description": "The repository (package index) to upload the package to",
+                    "args": {
+                        "name": "repository"
+                    }
+                },
+                {
+                    "name": "--repository-url",
+                    "description": "The URL of the registry where the wheels are uploaded to",
+                    "args": {
+                        "name": "repository-url"
+                    }
+                },
+                {
+                    "name": "--skip-existing",
+                    "description": "Continue uploading files if one already exists"
+                },
+                {
+                    "name": [
+                        "-u",
+                        "--username"
+                    ],
+                    "description": "Username for pypi or your custom registry",
+                    "args": {
+                        "name": "username"
+                    }
+                },
+                {
+                    "name": [
+                        "-v",
+                        "--verbose"
+                    ],
+                    "description": "Use verbose output",
+                    "isRepeatable": true
+                }
+            ]
+        }
+    ],
+    "options": [
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Print help (see a summary with '-h')"
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "Use verbose output",
+            "isRepeatable": true
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "Print version"
+        }
+    ]
+}

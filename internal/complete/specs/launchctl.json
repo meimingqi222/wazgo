@@ -1,0 +1,186 @@
+{
+    "name": "launchctl",
+    "description": "control service instances",
+    "subcommands": [
+        {
+            "name": "bootout",
+            "description": "Unbootstrap a service from the specified domain"
+        },
+        {
+            "name": "bootstrap",
+            "description": "Bootstrap a service into the specified domain"
+        },
+        {
+            "name": "disable",
+            "description": "Disable a service in the specified domain"
+        },
+        {
+            "name": "enable",
+            "description": "Enable a service in the specified domain"
+        },
+        {
+            "name": "hostinfo",
+            "description": "Print host information"
+        },
+        {
+            "name": "kickstart",
+            "description": "Force a service to start in the specified domain",
+            "options": [
+                {
+                    "name": [
+                        "-k",
+                        "--kill"
+                    ],
+                    "description": "Kill the running service before starting"
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--terminate"
+                    ],
+                    "description": "Terminate the service by sending SIGTERM"
+                }
+            ]
+        },
+        {
+            "name": "kill",
+            "description": "Send a signal to the service",
+            "options": [
+                {
+                    "name": [
+                        "-s",
+                        "--signal"
+                    ],
+                    "description": "Signal to send to the service",
+                    "args": {
+                        "name": "signal"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "limit",
+            "description": "Set or get resource limits"
+        },
+        {
+            "name": "list",
+            "description": "List information about services"
+        },
+        {
+            "name": "load",
+            "description": "Load a service for execution (deprecated, use bootstrap)",
+            "options": [
+                {
+                    "name": [
+                        "-a",
+                        "--all"
+                    ],
+                    "description": "Load all services in the directory"
+                },
+                {
+                    "name": [
+                        "-w",
+                        "--write"
+                    ],
+                    "description": "Override the Disabled key and persist the change"
+                }
+            ]
+        },
+        {
+            "name": "plist",
+            "description": "Print the property list for a service"
+        },
+        {
+            "name": "print",
+            "description": "Print information about a domain or service"
+        },
+        {
+            "name": "print-disabled",
+            "description": "Print the list of disabled services"
+        },
+        {
+            "name": "service",
+            "description": "Look up a service name"
+        },
+        {
+            "name": "setenv",
+            "description": "Set an environment variable in the specified domain"
+        },
+        {
+            "name": "start",
+            "description": "Start a service (deprecated, use kickstart)"
+        },
+        {
+            "name": "stop",
+            "description": "Stop a service (deprecated, use bootout)"
+        },
+        {
+            "name": "unload",
+            "description": "Unload a service (deprecated, use bootout)",
+            "options": [
+                {
+                    "name": [
+                        "-a",
+                        "--all"
+                    ],
+                    "description": "Unload all services in the directory"
+                },
+                {
+                    "name": [
+                        "-w",
+                        "--write"
+                    ],
+                    "description": "Override the Disabled key and persist the change"
+                }
+            ]
+        },
+        {
+            "name": "unsetenv",
+            "description": "Unset an environment variable in the specified domain"
+        },
+        {
+            "name": "userinfo",
+            "description": "Print user information"
+        }
+    ],
+    "options": [
+        {
+            "name": [
+                "-D",
+                "--domain"
+            ],
+            "description": "Apply the command to the specified domain",
+            "args": {
+                "name": "domain"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Display a brief usage message and exit"
+        },
+        {
+            "name": [
+                "-q",
+                "--quiet"
+            ],
+            "description": "Suppress informational output"
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "Increase the verbosity of informational output"
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "Print the version of launchctl and exit"
+        }
+    ]
+}

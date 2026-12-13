@@ -1,0 +1,49 @@
+{
+    "name": "clamconf",
+    "description": "Clam AntiVirus configuration utility",
+    "options": [
+        {
+            "name": [
+                "-c",
+                "--config-dir"
+            ],
+            "description": "Read configuration files from DIR",
+            "args": {
+                "name": "config-dir",
+                "template": "folders"
+            }
+        },
+        {
+            "name": [
+                "-g",
+                "--generate-config"
+            ],
+            "description": "Generate example config file",
+            "args": {
+                "name": "generate-config",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Show this help"
+        },
+        {
+            "name": [
+                "-n",
+                "--non-default"
+            ],
+            "description": "Only display non-default settings"
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "Show version"
+        }
+    ]
+}

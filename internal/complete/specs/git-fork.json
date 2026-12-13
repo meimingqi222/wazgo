@@ -1,0 +1,10 @@
+{
+    "name": "git-fork",
+    "description": "Fork a repo on github",
+    "options": [
+        {
+            "name": "--help",
+            "description": "show help"
+        }
+    ]
+}

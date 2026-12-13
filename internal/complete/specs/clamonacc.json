@@ -1,0 +1,127 @@
+{
+    "name": "clamonacc",
+    "description": "an anti-virus on-access scanning daemon and clamd client",
+    "options": [
+        {
+            "name": [
+                "-z",
+                "--allmatch"
+            ],
+            "description": "Continue scanning within file after finding a match."
+        },
+        {
+            "name": [
+                "-c",
+                "--config-file"
+            ],
+            "description": "Read configuration from FILE",
+            "args": {
+                "name": "config-file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--copy",
+            "description": "Copy infected files into DIRECTORY",
+            "args": {
+                "name": "copy",
+                "template": "folders"
+            }
+        },
+        {
+            "name": [
+                "-e",
+                "--exclude-list"
+            ],
+            "description": "Exclude directories from FILE",
+            "args": {
+                "name": "exclude-list",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--fdpass",
+            "description": "Pass filedescriptor to clamd (useful if clamd is running as a different user)"
+        },
+        {
+            "name": [
+                "-F",
+                "--foreground"
+            ],
+            "description": "Output to foreground and do not daemonize"
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Show this help"
+        },
+        {
+            "name": [
+                "-l",
+                "--log"
+            ],
+            "description": "Save scanning output to FILE",
+            "args": {
+                "name": "log",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--move",
+            "description": "Move infected files into DIRECTORY",
+            "args": {
+                "name": "move",
+                "template": "folders"
+            }
+        },
+        {
+            "name": [
+                "-p",
+                "--ping"
+            ],
+            "description": "]    Ping clamd up to [A] times at optional interval [I] until it responds."
+        },
+        {
+            "name": "--remove",
+            "description": "Remove infected files. Be careful!"
+        },
+        {
+            "name": "--stream",
+            "description": "Force streaming files to clamd (for debugging and unit testing)"
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "Be verbose"
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "Print version number and exit"
+        },
+        {
+            "name": [
+                "-w",
+                "--wait"
+            ],
+            "description": "Wait up to 30 seconds for clamd to start. Optionally use alongside --ping to set attempts [A] and interval [I] to check clamd."
+        },
+        {
+            "name": [
+                "-W",
+                "--watch-list"
+            ],
+            "description": "Watch directories from FILE",
+            "args": {
+                "name": "watch-list",
+                "template": "filepaths"
+            }
+        }
+    ]
+}

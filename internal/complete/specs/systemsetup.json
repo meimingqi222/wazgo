@@ -1,0 +1,235 @@
+{
+    "name": "systemsetup",
+    "description": "configuration tool for system settings",
+    "options": [
+        {
+            "name": "--getallowpowerbuttontosleep",
+            "description": "Get power button sleep status"
+        },
+        {
+            "name": "--getcomputername",
+            "description": "Get computer name"
+        },
+        {
+            "name": "--getcomputersleep",
+            "description": "Get computer sleep timer"
+        },
+        {
+            "name": "--getdate",
+            "description": "Get the current date"
+        },
+        {
+            "name": "--getdisplaysleep",
+            "description": "Get display sleep timer"
+        },
+        {
+            "name": "--getharddisksleep",
+            "description": "Get hard disk sleep timer"
+        },
+        {
+            "name": "--getlocalsubnetname",
+            "description": "Get local subnet name"
+        },
+        {
+            "name": "--getnetworktimeserver",
+            "description": "Get network time server"
+        },
+        {
+            "name": "--getremoteappleevents",
+            "description": "Get remote Apple events status"
+        },
+        {
+            "name": "--getremotelogin",
+            "description": "Get remote login status"
+        },
+        {
+            "name": "--getremotemanagement",
+            "description": "Get remote management status"
+        },
+        {
+            "name": "--getrestartfreeze",
+            "description": "Get restart on freeze status"
+        },
+        {
+            "name": "--getrestartpowerfailure",
+            "description": "Get restart on power failure status"
+        },
+        {
+            "name": "--getsleep",
+            "description": "Get sleep settings"
+        },
+        {
+            "name": "--getstartupdisk",
+            "description": "Get startup disk"
+        },
+        {
+            "name": "--gettime",
+            "description": "Get the current time"
+        },
+        {
+            "name": "--gettimezone",
+            "description": "Get the current time zone"
+        },
+        {
+            "name": "--getusingnetworktime",
+            "description": "Get network time status"
+        },
+        {
+            "name": "--getwakeonmodem",
+            "description": "Get wake on modem status"
+        },
+        {
+            "name": "--getwakeonnetworkaccess",
+            "description": "Get wake on network access status"
+        },
+        {
+            "name": "--liststartupdisks",
+            "description": "List available startup disks"
+        },
+        {
+            "name": "--listtimezones",
+            "description": "List available time zones"
+        },
+        {
+            "name": "--setallowpowerbuttontosleep",
+            "description": "Enable/disable power button sleep (on/off)",
+            "args": {
+                "name": "setallowpowerbuttontosleep"
+            }
+        },
+        {
+            "name": "--setcomputername",
+            "description": "Set computer name",
+            "args": {
+                "name": "setcomputername"
+            }
+        },
+        {
+            "name": "--setcomputersleep",
+            "description": "Set computer sleep timer (minutes or Never)",
+            "args": {
+                "name": "setcomputersleep"
+            }
+        },
+        {
+            "name": "--setdate",
+            "description": "Set the date (mm:dd:yy)",
+            "args": {
+                "name": "setdate"
+            }
+        },
+        {
+            "name": "--setdisplaysleep",
+            "description": "Set display sleep timer (minutes or Never)",
+            "args": {
+                "name": "setdisplaysleep"
+            }
+        },
+        {
+            "name": "--setharddisksleep",
+            "description": "Set hard disk sleep timer (minutes or Never)",
+            "args": {
+                "name": "setharddisksleep"
+            }
+        },
+        {
+            "name": "--setlocalsubnetname",
+            "description": "Set local subnet name",
+            "args": {
+                "name": "setlocalsubnetname"
+            }
+        },
+        {
+            "name": "--setnetworktimeserver",
+            "description": "Set network time server",
+            "args": {
+                "name": "setnetworktimeserver"
+            }
+        },
+        {
+            "name": "--setremoteappleevents",
+            "description": "Enable/disable remote Apple events (on/off)",
+            "args": {
+                "name": "setremoteappleevents"
+            }
+        },
+        {
+            "name": "--setremotelogin",
+            "description": "Enable/disable remote login (on/off)",
+            "args": {
+                "name": "setremotelogin"
+            }
+        },
+        {
+            "name": "--setremotemanagement",
+            "description": "Enable/disable remote management (on/off)",
+            "args": {
+                "name": "setremotemanagement"
+            }
+        },
+        {
+            "name": "--setrestartfreeze",
+            "description": "Enable/disable restart on freeze (on/off)",
+            "args": {
+                "name": "setrestartfreeze"
+            }
+        },
+        {
+            "name": "--setrestartpowerfailure",
+            "description": "Enable/disable restart on power failure (on/off)",
+            "args": {
+                "name": "setrestartpowerfailure"
+            }
+        },
+        {
+            "name": "--setsleep",
+            "description": "Set sleep timer (minutes or Never)",
+            "args": {
+                "name": "setsleep"
+            }
+        },
+        {
+            "name": "--setstartupdisk",
+            "description": "Set startup disk path",
+            "args": {
+                "name": "setstartupdisk",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--settime",
+            "description": "Set the time (hh:mm:ss)",
+            "args": {
+                "name": "settime"
+            }
+        },
+        {
+            "name": "--settimezone",
+            "description": "Set the time zone",
+            "args": {
+                "name": "settimezone"
+            }
+        },
+        {
+            "name": "--setusingnetworktime",
+            "description": "Enable/disable network time (on/off)",
+            "args": {
+                "name": "setusingnetworktime"
+            }
+        },
+        {
+            "name": "--setwakeonmodem",
+            "description": "Enable/disable wake on modem (on/off)",
+            "args": {
+                "name": "setwakeonmodem"
+            }
+        },
+        {
+            "name": "--setwakeonnetworkaccess",
+            "description": "Enable/disable wake on network access (on/off)",
+            "args": {
+                "name": "setwakeonnetworkaccess"
+            }
+        }
+    ]
+}

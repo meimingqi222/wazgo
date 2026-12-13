@@ -1,0 +1,180 @@
+{
+    "name": "go-tool-dist",
+    "description": "Dist helps bootstrap, build, and test the Go distribution",
+    "subcommands": [
+        {
+            "name": "banner",
+            "description": "print installation banner",
+            "options": [
+                {
+                    "name": "-v",
+                    "description": "verbosity"
+                }
+            ]
+        },
+        {
+            "name": "bootstrap",
+            "description": "rebuild everything",
+            "options": [
+                {
+                    "name": "-a",
+                    "description": "rebuild all"
+                },
+                {
+                    "name": "-d",
+                    "description": "enable debugging of bootstrap process"
+                },
+                {
+                    "name": "-distpack",
+                    "description": "write distribution files to pkg/distpack"
+                },
+                {
+                    "name": "-force",
+                    "description": "build even if the port is marked as broken"
+                },
+                {
+                    "name": "-no-banner",
+                    "description": "do not print banner"
+                },
+                {
+                    "name": "-no-clean",
+                    "description": "print deprecation warning"
+                },
+                {
+                    "name": "-v",
+                    "description": "verbosity"
+                }
+            ]
+        },
+        {
+            "name": "clean",
+            "description": "deletes all built files",
+            "options": [
+                {
+                    "name": "-v",
+                    "description": "verbosity"
+                }
+            ]
+        },
+        {
+            "name": "env",
+            "description": "print environment",
+            "options": [
+                {
+                    "name": "-9",
+                    "description": "emit plan 9 syntax"
+                },
+                {
+                    "name": "-p",
+                    "description": "emit updated $PATH"
+                },
+                {
+                    "name": "-v",
+                    "description": "verbosity"
+                },
+                {
+                    "name": "-w",
+                    "description": "emit windows syntax"
+                }
+            ]
+        },
+        {
+            "name": "install",
+            "description": "install individual directory",
+            "options": [
+                {
+                    "name": "-v",
+                    "description": "verbosity"
+                }
+            ]
+        },
+        {
+            "name": "list",
+            "description": "list all supported platforms",
+            "options": [
+                {
+                    "name": "-broken",
+                    "description": "include broken ports"
+                },
+                {
+                    "name": "-json",
+                    "description": "produce JSON output"
+                },
+                {
+                    "name": "-v",
+                    "description": "verbosity"
+                }
+            ]
+        },
+        {
+            "name": "test",
+            "description": "run Go test(s)",
+            "options": [
+                {
+                    "name": "-asan",
+                    "description": "run in address sanitizer builder mode"
+                },
+                {
+                    "name": "-banner",
+                    "description": "banner prefix",
+                    "args": {
+                        "name": "banner"
+                    }
+                },
+                {
+                    "name": "-compile-only",
+                    "description": "compile tests, but don't run them"
+                },
+                {
+                    "name": "-json",
+                    "description": "report test results in JSON"
+                },
+                {
+                    "name": "-k",
+                    "description": "keep going even when error occurred"
+                },
+                {
+                    "name": "-list",
+                    "description": "list available tests"
+                },
+                {
+                    "name": "-msan",
+                    "description": "run in memory sanitizer builder mode"
+                },
+                {
+                    "name": "-no-rebuild",
+                    "description": "overrides -rebuild (historical dreg)"
+                },
+                {
+                    "name": "-race",
+                    "description": "run in race builder mode (different set of tests)"
+                },
+                {
+                    "name": "-rebuild",
+                    "description": "rebuild everything first"
+                },
+                {
+                    "name": "-run",
+                    "description": "run only those tests matching the regular expression",
+                    "args": {
+                        "name": "run"
+                    }
+                },
+                {
+                    "name": "-v",
+                    "description": "verbosity"
+                }
+            ]
+        },
+        {
+            "name": "version",
+            "description": "print Go version"
+        }
+    ],
+    "options": [
+        {
+            "name": "-v",
+            "description": "verbosity"
+        }
+    ]
+}

@@ -1,0 +1,37 @@
+{
+    "name": "chsh",
+    "description": "Change your login shell",
+    "options": [
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "display this help"
+        },
+        {
+            "name": [
+                "-l",
+                "--list-shells"
+            ],
+            "description": "print list of shells and exit"
+        },
+        {
+            "name": [
+                "-s",
+                "--shell"
+            ],
+            "description": "specify login shell",
+            "args": {
+                "name": "shell"
+            }
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "display version"
+        }
+    ]
+}

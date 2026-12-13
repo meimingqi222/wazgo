@@ -1,0 +1,73 @@
+{
+    "name": "goimports",
+    "description": "updates your Go import lines",
+    "options": [
+        {
+            "name": "-cpuprofile",
+            "description": "CPU profile output",
+            "args": {
+                "name": "cpuprofile"
+            }
+        },
+        {
+            "name": "-d",
+            "description": "display diffs instead of rewriting files"
+        },
+        {
+            "name": "-e",
+            "description": "report all errors"
+        },
+        {
+            "name": "-format-only",
+            "description": "don't fix imports and only format"
+        },
+        {
+            "name": "-l",
+            "description": "list files whose formatting differs from goimport's"
+        },
+        {
+            "name": "-local",
+            "description": "put imports beginning with this string after 3rd-party packages",
+            "args": {
+                "name": "local"
+            }
+        },
+        {
+            "name": "-memprofile",
+            "description": "memory profile output",
+            "args": {
+                "name": "memprofile"
+            }
+        },
+        {
+            "name": "-memrate",
+            "description": "if > 0, sets runtime.MemProfileRate",
+            "args": {
+                "name": "memrate"
+            }
+        },
+        {
+            "name": "-srcdir",
+            "description": "choose imports as if source code is from dir",
+            "args": {
+                "name": "srcdir",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "-trace",
+            "description": "trace profile output",
+            "args": {
+                "name": "trace"
+            }
+        },
+        {
+            "name": "-v",
+            "description": "verbose logging"
+        },
+        {
+            "name": "-w",
+            "description": "write result to (source) file instead of stdout"
+        }
+    ]
+}

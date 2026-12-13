@@ -1,0 +1,339 @@
+{
+    "name": "rust-analyzer",
+    "description": "LSP server for the Rust programming language",
+    "subcommands": [
+        {
+            "name": "analysis-stats",
+            "description": "Batch typecheck project and print summary statistics",
+            "options": [
+                {
+                    "name": "--disable-build-scripts",
+                    "description": "Don't run build scripts or load `OUT_DIR` values by running `cargo check` before analysis"
+                },
+                {
+                    "name": "--disable-proc-macros",
+                    "description": "Don't use expand proc macros"
+                },
+                {
+                    "name": "--memory-usage",
+                    "description": "Collect memory usage statistics"
+                },
+                {
+                    "name": "--no-sysroot",
+                    "description": "Don't load sysroot crates (`std`, `core` & friends)"
+                },
+                {
+                    "name": "--no-test",
+                    "description": "Don't set #[cfg(test)]"
+                },
+                {
+                    "name": [
+                        "-o",
+                        "--only"
+                    ],
+                    "description": "Only analyze items matching this path",
+                    "args": {
+                        "name": "only",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--output",
+                    "args": {
+                        "name": "output"
+                    }
+                },
+                {
+                    "name": "--parallel",
+                    "description": "Run type inference in parallel"
+                },
+                {
+                    "name": "--proc-macro-srv",
+                    "description": "Run the proc-macro-srv binary at the specified path",
+                    "args": {
+                        "name": "proc-macro-srv",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--randomize",
+                    "description": "Randomize order in which crates, modules, and items are processed"
+                },
+                {
+                    "name": "--run-all-ide-things",
+                    "description": "Runs several IDE features after analysis"
+                },
+                {
+                    "name": "--run-term-search",
+                    "description": "Run term search on all the tail expressions"
+                },
+                {
+                    "name": "--skip-const-eval",
+                    "description": "Skip const evaluation"
+                },
+                {
+                    "name": "--skip-data-layout",
+                    "description": "Skip data layout calculation"
+                },
+                {
+                    "name": "--skip-inference",
+                    "description": "Only resolve names, don't run type inference"
+                },
+                {
+                    "name": "--skip-lang-items",
+                    "description": "Skip lang items fetching"
+                },
+                {
+                    "name": "--skip-lowering",
+                    "description": "Skip body lowering"
+                },
+                {
+                    "name": "--skip-mir-stats",
+                    "description": "Skip lowering to mir"
+                },
+                {
+                    "name": "--source-stats",
+                    "description": "Print the total length of all source and macro files (whitespace is not counted)"
+                },
+                {
+                    "name": "--validate-term-search",
+                    "description": "Validate term search by running `cargo check` on every response"
+                },
+                {
+                    "name": "--with-deps",
+                    "description": "Also analyze all dependencies"
+                }
+            ]
+        },
+        {
+            "name": "diagnostics",
+            "options": [
+                {
+                    "name": "--disable-build-scripts",
+                    "description": "Don't run build scripts or load `OUT_DIR` values by running `cargo check` before analysis."
+                },
+                {
+                    "name": "--disable-proc-macros",
+                    "description": "Don't use expand proc macros."
+                },
+                {
+                    "name": "--proc-macro-srv",
+                    "description": "Run the proc-macro-srv binary at the specified path.",
+                    "args": {
+                        "name": "proc-macro-srv",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--severity",
+                    "description": "The minimum severity.",
+                    "args": {
+                        "name": "severity"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "highlight",
+            "description": "Highlight stdin as html",
+            "options": [
+                {
+                    "name": "--rainbow",
+                    "description": "Enable rainbow highlighting of identifiers"
+                }
+            ]
+        },
+        {
+            "name": "lsif",
+            "options": [
+                {
+                    "name": "--exclude-vendored-libraries",
+                    "description": "Exclude code from vendored libraries from the resulting index."
+                }
+            ]
+        },
+        {
+            "name": "parse",
+            "description": "Parse stdin",
+            "options": [
+                {
+                    "name": "--json",
+                    "description": "Output as JSON"
+                },
+                {
+                    "name": "--no-dump",
+                    "description": "Suppress printing"
+                }
+            ]
+        },
+        {
+            "name": "prime-caches",
+            "description": "Prime caches, as rust-analyzer does typically at startup in interactive sessions",
+            "options": [
+                {
+                    "name": "--disable-build-scripts",
+                    "description": "Don't run build scripts or load `OUT_DIR` values by running `cargo check` before analysis."
+                },
+                {
+                    "name": "--disable-proc-macros",
+                    "description": "Don't use expand proc macros."
+                },
+                {
+                    "name": "--num-threads",
+                    "description": "The number of threads to use. Defaults to the number of physical cores.",
+                    "args": {
+                        "name": "num-threads"
+                    }
+                },
+                {
+                    "name": "--proc-macro-srv",
+                    "description": "Run the proc-macro-srv binary at the specified path.",
+                    "args": {
+                        "name": "proc-macro-srv",
+                        "template": "filepaths"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "proc-macro"
+        },
+        {
+            "name": "run-tests",
+            "description": "Run unit tests of the project using mir interpreter"
+        },
+        {
+            "name": "rustc-tests",
+            "options": [
+                {
+                    "name": "--filter",
+                    "description": "Only run tests with filter as substring",
+                    "args": {
+                        "name": "filter"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "scip",
+            "options": [
+                {
+                    "name": "--config-path",
+                    "description": "A path to an json configuration file that can be used to customize cargo behavior.",
+                    "args": {
+                        "name": "config-path",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--exclude-vendored-libraries",
+                    "description": "Exclude code from vendored libraries from the resulting index."
+                },
+                {
+                    "name": "--num-threads",
+                    "description": "The number of worker threads for cache priming. Defaults to the number of physical cores.",
+                    "args": {
+                        "name": "num-threads"
+                    }
+                },
+                {
+                    "name": "--output",
+                    "description": "The output path where the SCIP file will be written to. Defaults to `index.scip`.",
+                    "args": {
+                        "name": "output",
+                        "template": "filepaths"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "search",
+            "options": [
+                {
+                    "name": "--debug",
+                    "description": "Prints debug information for any nodes with source exactly equal to snippet.",
+                    "args": {
+                        "name": "debug"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "ssr"
+        },
+        {
+            "name": "symbols",
+            "description": "Parse stdin and print the list of symbols"
+        },
+        {
+            "name": "unresolved-references",
+            "description": "Report unresolved references",
+            "options": [
+                {
+                    "name": "--disable-build-scripts",
+                    "description": "Don't run build scripts or load `OUT_DIR` values by running `cargo check` before analysis."
+                },
+                {
+                    "name": "--disable-proc-macros",
+                    "description": "Don't use expand proc macros."
+                },
+                {
+                    "name": "--proc-macro-srv",
+                    "description": "Run the proc-macro-srv binary at the specified path.",
+                    "args": {
+                        "name": "proc-macro-srv",
+                        "template": "filepaths"
+                    }
+                }
+            ]
+        }
+    ],
+    "options": [
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Print help"
+        },
+        {
+            "name": "--log-file",
+            "description": "Log to the specified file instead of stderr",
+            "args": {
+                "name": "log-file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--no-log-buffering",
+            "description": "Flush log records to the file immediately"
+        },
+        {
+            "name": "--print-config-schema",
+            "description": "Dump a LSP config JSON schema"
+        },
+        {
+            "name": [
+                "-q",
+                "--quiet"
+            ],
+            "description": "Verbosity level"
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "Verbosity level, can be repeated multiple times",
+            "isRepeatable": true
+        },
+        {
+            "name": "--version",
+            "description": "Print version"
+        },
+        {
+            "name": "--wait-dbg",
+            "description": "Wait until a debugger is attached to (requires debug build)"
+        }
+    ]
+}

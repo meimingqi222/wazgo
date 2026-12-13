@@ -1,0 +1,141 @@
+{
+    "name": "xar",
+    "description": "eXtensible ARchiver",
+    "options": [
+        {
+            "name": "--C",
+            "description": "Extract to the specified path",
+            "args": {
+                "name": "C",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--P",
+            "description": "Set ownership based on uid/gid"
+        },
+        {
+            "name": "--a",
+            "description": "Synonym for --compression=lzma"
+        },
+        {
+            "name": "--compression",
+            "description": "Specify compression type",
+            "args": {
+                "name": "compression"
+            }
+        },
+        {
+            "name": "--compression-args",
+            "description": "Specify arguments to the compression engine",
+            "args": {
+                "name": "compression-args"
+            }
+        },
+        {
+            "name": [
+                "-c",
+                "--create"
+            ],
+            "description": "Create an archive"
+        },
+        {
+            "name": "--dump-header",
+            "description": "Print the xar binary header information"
+        },
+        {
+            "name": "--dump-toc",
+            "description": "Dump the XML header into the specified file",
+            "args": {
+                "name": "dump-toc",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--dump-toc-cksum",
+            "description": "Dump the ToC checksum to stdout"
+        },
+        {
+            "name": [
+                "-x",
+                "--extract"
+            ],
+            "description": "Extract an archive"
+        },
+        {
+            "name": "--extract-subdoc",
+            "description": "Extract the specified subdocument",
+            "args": {
+                "name": "extract-subdoc"
+            }
+        },
+        {
+            "name": [
+                "-f",
+                "--file"
+            ],
+            "description": "Filename to use for creation, listing or extraction",
+            "args": {
+                "name": "file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--file-cksum",
+            "description": "Specify the hashing algorithm for file content verification",
+            "args": {
+                "name": "file-cksum",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--j",
+            "description": "Synonym for --compression=bzip2"
+        },
+        {
+            "name": "--l",
+            "description": "Stay on the local device"
+        },
+        {
+            "name": [
+                "-t",
+                "--list"
+            ],
+            "description": "List the contents of an archive"
+        },
+        {
+            "name": "--list-subdocs",
+            "description": "List the subdocuments in the XML header"
+        },
+        {
+            "name": "--p",
+            "description": "Set ownership based on symbolic names"
+        },
+        {
+            "name": "--s",
+            "description": "Specify the file to extract subdocuments to",
+            "args": {
+                "name": "s",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--toc-cksum",
+            "description": "Specify the hashing algorithm for ToC verification",
+            "args": {
+                "name": "toc-cksum"
+            }
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "Verbose output"
+        },
+        {
+            "name": "--z",
+            "description": "Synonym for --compression=gzip"
+        }
+    ]
+}

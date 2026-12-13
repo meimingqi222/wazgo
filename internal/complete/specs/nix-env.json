@@ -1,0 +1,411 @@
+{
+    "name": "nix-env",
+    "description": "manage user environments",
+    "options": [
+        {
+            "name": "--always",
+            "description": "Always upgrade a package, even if the version does not change"
+        },
+        {
+            "name": "--arg",
+            "description": "Pass [name] [expr] to Nix functions",
+            "args": {
+                "name": "arg"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--arg-from-file",
+            "description": "Pass the contents of file as the argument name to Nix functions",
+            "args": {
+                "name": "arg-from-file",
+                "template": "filepaths"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--arg-from-stdin",
+            "description": "Pass the contents of stdin as the argument name to Nix functions",
+            "args": {
+                "name": "arg-from-stdin"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--argstr",
+            "description": "Pass [name] [string] to Nix functions",
+            "args": {
+                "name": "argstr"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": [
+                "-A",
+                "--attr"
+            ],
+            "description": "Interpret args as attribute paths",
+            "args": {
+                "name": "attr"
+            }
+        },
+        {
+            "name": "--attr-path",
+            "description": "Print attribute path"
+        },
+        {
+            "name": [
+                "-a",
+                "--available"
+            ],
+            "description": "Query available packages"
+        },
+        {
+            "name": [
+                "-c",
+                "--compare-versions"
+            ],
+            "description": "Compare installed vs available versions"
+        },
+        {
+            "name": "--cores",
+            "description": "Maximum number of CPU cores to use inside a build",
+            "args": {
+                "name": "cores"
+            }
+        },
+        {
+            "name": "--debug",
+            "description": "Set the logging verbosity level to 'debug'"
+        },
+        {
+            "name": "--delete-generations",
+            "description": "Delete profile generations"
+        },
+        {
+            "name": "--description",
+            "description": "Print one-line description"
+        },
+        {
+            "name": "--drv-path",
+            "description": "Print store derivation path"
+        },
+        {
+            "name": "--dry-run",
+            "description": "Print what would be done without doing it"
+        },
+        {
+            "name": "--eq",
+            "description": "Upgrade only if the version is equal"
+        },
+        {
+            "name": "--eval-store",
+            "description": "The Nix store to use for evaluation",
+            "args": {
+                "name": "eval-store"
+            }
+        },
+        {
+            "name": "--fallback",
+            "description": "Build from source if substitution fails"
+        },
+        {
+            "name": [
+                "-f",
+                "--file"
+            ],
+            "description": "Path to Nix expression",
+            "args": {
+                "name": "file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--force-name",
+            "description": "Force the name of the derivation",
+            "args": {
+                "name": "force-name"
+            }
+        },
+        {
+            "name": [
+                "-E",
+                "--from-expression"
+            ],
+            "description": "Interpret args as Nix expressions"
+        },
+        {
+            "name": "--from-profile",
+            "description": "Copy from another profile",
+            "args": {
+                "name": "from-profile"
+            }
+        },
+        {
+            "name": "--help",
+            "description": "Show usage information"
+        },
+        {
+            "name": "--impure",
+            "description": "Allow access to mutable paths and repositories"
+        },
+        {
+            "name": [
+                "-I",
+                "--include"
+            ],
+            "description": "Include paths",
+            "args": {
+                "name": "include"
+            }
+        },
+        {
+            "name": [
+                "-i",
+                "--install"
+            ],
+            "description": "Add packages to user environment"
+        },
+        {
+            "name": "--installed",
+            "description": "Operate on installed packages (default)"
+        },
+        {
+            "name": "--json",
+            "description": "JSON output"
+        },
+        {
+            "name": [
+                "-K",
+                "--keep-failed"
+            ],
+            "description": "Keep temporary directories of failed builds"
+        },
+        {
+            "name": [
+                "-k",
+                "--keep-going"
+            ],
+            "description": "Keep going after a build fails"
+        },
+        {
+            "name": "--leq",
+            "description": "Upgrade only if the version is less than or equal"
+        },
+        {
+            "name": "--list-generations",
+            "description": "List profile generations"
+        },
+        {
+            "name": "--log-format",
+            "description": "Set the format of log output",
+            "args": {
+                "name": "log-format"
+            }
+        },
+        {
+            "name": "--lt",
+            "description": "Upgrade only if the version is less than"
+        },
+        {
+            "name": [
+                "-j",
+                "--max-jobs"
+            ],
+            "description": "Maximum number of parallel builds",
+            "args": {
+                "name": "max-jobs"
+            }
+        },
+        {
+            "name": "--max-silent-time",
+            "description": "Number of seconds of silence before a build is killed",
+            "args": {
+                "name": "max-silent-time"
+            }
+        },
+        {
+            "name": "--meta",
+            "description": "Print all meta-attributes"
+        },
+        {
+            "name": [
+                "-Q",
+                "--no-build-output"
+            ],
+            "description": "Do not show build output"
+        },
+        {
+            "name": "--no-gc-warning",
+            "description": "Disable warnings about not using --add-root"
+        },
+        {
+            "name": "--no-name",
+            "description": "Suppress printing of name attribute"
+        },
+        {
+            "name": "--option",
+            "description": "Set the Nix configuration setting name to value",
+            "args": {
+                "name": "option"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--out-path",
+            "description": "Print output path"
+        },
+        {
+            "name": "--override-flake",
+            "description": "Override the flake registries, redirecting original-ref to resolved-ref",
+            "args": {
+                "name": "override-flake"
+            }
+        },
+        {
+            "name": [
+                "-b",
+                "--prebuilt-only"
+            ],
+            "description": "Only use derivations with pre-built binaries"
+        },
+        {
+            "name": [
+                "-P",
+                "--preserve-installed"
+            ],
+            "description": "Don't remove derivations with matching names"
+        },
+        {
+            "name": "--priority",
+            "description": "Set priority of derivations being installed",
+            "args": {
+                "name": "priority"
+            }
+        },
+        {
+            "name": [
+                "-p",
+                "--profile"
+            ],
+            "description": "Path to profile",
+            "args": {
+                "name": "profile",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-q",
+                "--query"
+            ],
+            "description": "Display information about packages"
+        },
+        {
+            "name": "--quiet",
+            "description": "Decrease the logging verbosity level"
+        },
+        {
+            "name": "--readonly-mode",
+            "description": "Do not write to the Nix store"
+        },
+        {
+            "name": [
+                "-r",
+                "--remove-all"
+            ],
+            "description": "Remove all previously installed packages first"
+        },
+        {
+            "name": "--repair",
+            "description": "During evaluation, rewrite missing or corrupted files in the Nix store"
+        },
+        {
+            "name": "--rollback",
+            "description": "Switch to previous generation"
+        },
+        {
+            "name": "--set",
+            "description": "Set profile to contain exactly one derivation"
+        },
+        {
+            "name": "--set-flag",
+            "description": "Modify meta attributes of installed packages"
+        },
+        {
+            "name": [
+                "-s",
+                "--status"
+            ],
+            "description": "Print status"
+        },
+        {
+            "name": "--store",
+            "description": "The URL of the Nix store to use",
+            "args": {
+                "name": "store"
+            }
+        },
+        {
+            "name": [
+                "-G",
+                "--switch-generation"
+            ],
+            "description": "Switch to a specific generation"
+        },
+        {
+            "name": [
+                "-S",
+                "--switch-profile"
+            ],
+            "description": "Set user environment to given profile"
+        },
+        {
+            "name": "--system",
+            "description": "Print system attribute"
+        },
+        {
+            "name": "--system-filter",
+            "description": "Filter derivations by platform",
+            "args": {
+                "name": "system-filter"
+            }
+        },
+        {
+            "name": "--timeout",
+            "description": "Number of seconds before a build is killed",
+            "args": {
+                "name": "timeout"
+            }
+        },
+        {
+            "name": [
+                "-e",
+                "--uninstall"
+            ],
+            "description": "Remove packages from user environment"
+        },
+        {
+            "name": [
+                "-u",
+                "--upgrade"
+            ],
+            "description": "Upgrade packages in user environment"
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "Increase the logging verbosity level"
+        },
+        {
+            "name": "--version",
+            "description": "Show version information"
+        },
+        {
+            "name": "--xml",
+            "description": "XML output"
+        }
+    ]
+}

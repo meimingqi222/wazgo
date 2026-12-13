@@ -1,0 +1,44 @@
+{
+    "name": "sulogin",
+    "description": "single-user login",
+    "options": [
+        {
+            "name": [
+                "-e",
+                "--force"
+            ],
+            "description": "examine password files directly if getpwnam(3) fails"
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "display this help"
+        },
+        {
+            "name": [
+                "-p",
+                "--login-shell"
+            ],
+            "description": "start a login shell"
+        },
+        {
+            "name": [
+                "-t",
+                "--timeout"
+            ],
+            "description": "max time to wait for a password (default: no limit)",
+            "args": {
+                "name": "timeout"
+            }
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "display version"
+        }
+    ]
+}

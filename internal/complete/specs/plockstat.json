@@ -1,0 +1,61 @@
+{
+    "name": "plockstat",
+    "description": "print statistics about POSIX mutexes and read/write locks",
+    "options": [
+        {
+            "name": "-A",
+            "description": "Trace contention and hold events"
+        },
+        {
+            "name": "-C",
+            "description": "Trace contention events for mutexes and rwlocks"
+        },
+        {
+            "name": "-H",
+            "description": "Trace hold events for mutexes and rwlocks"
+        },
+        {
+            "name": "-V",
+            "description": "Print the dtrace script to run"
+        },
+        {
+            "name": "-e",
+            "description": "Exit after specified seconds",
+            "args": {
+                "name": "e"
+            }
+        },
+        {
+            "name": "-n",
+            "description": "Display only count entries for each event type",
+            "args": {
+                "name": "n"
+            }
+        },
+        {
+            "name": "-p",
+            "description": "Attach and trace the specified process id",
+            "args": {
+                "name": "p"
+            }
+        },
+        {
+            "name": "-s",
+            "description": "Show stack trace up to depth entries",
+            "args": {
+                "name": "s"
+            }
+        },
+        {
+            "name": "-v",
+            "description": "Print a message when tracing starts"
+        },
+        {
+            "name": "-x",
+            "description": "Enable a DTrace runtime option",
+            "args": {
+                "name": "x"
+            }
+        }
+    ]
+}

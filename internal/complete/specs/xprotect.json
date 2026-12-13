@@ -1,0 +1,54 @@
+{
+    "name": "xprotect",
+    "description": "utility for interacting with XProtect",
+    "subcommands": [
+        {
+            "name": "check",
+            "description": "print the currently online available update version",
+            "options": [
+                {
+                    "name": "--json",
+                    "description": "Output in JSON format"
+                }
+            ]
+        },
+        {
+            "name": "help",
+            "description": "print help for a particular subcommand"
+        },
+        {
+            "name": "logs",
+            "description": "display XProtect logs"
+        },
+        {
+            "name": "status",
+            "description": "print the current status of XProtect",
+            "options": [
+                {
+                    "name": "--json",
+                    "description": "Output in JSON format"
+                }
+            ]
+        },
+        {
+            "name": "update",
+            "description": "perform an update of XProtect assets",
+            "options": [
+                {
+                    "name": "--prerelease",
+                    "description": "Attempt to use a prerelease update"
+                }
+            ]
+        },
+        {
+            "name": "version",
+            "description": "print the version of the currently installed XProtect assets",
+            "options": [
+                {
+                    "name": "--json",
+                    "description": "Output in JSON format"
+                }
+            ]
+        }
+    ]
+}

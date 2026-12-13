@@ -1,0 +1,72 @@
+{
+    "name": "git-standup",
+    "description": "Recall the commit history",
+    "options": [
+        {
+            "name": "-B",
+            "description": "Display the commits in branch groups"
+        },
+        {
+            "name": "-D",
+            "description": "The date format displayed in commit history",
+            "args": {
+                "name": "D"
+            }
+        },
+        {
+            "name": "-F",
+            "description": "Show if commit is GPG signed (G) or not (N), or print author date (authordate)",
+            "args": {
+                "name": "F"
+            }
+        },
+        {
+            "name": "-L",
+            "description": "Enable the inclusion of symbolic links in recursive directory search"
+        },
+        {
+            "name": "-a",
+            "description": "The author of commits",
+            "args": {
+                "name": "a"
+            }
+        },
+        {
+            "name": "-d",
+            "description": "The start of commit history",
+            "args": {
+                "name": "d"
+            }
+        },
+        {
+            "name": "-f",
+            "description": "Fetch the latest commits before showing commit history"
+        },
+        {
+            "name": "-h",
+            "description": "Display help message"
+        },
+        {
+            "name": "-m",
+            "description": "The depth of recursive directory search",
+            "args": {
+                "name": "m",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "-n",
+            "description": "Limit the number of commits displayed per group",
+            "args": {
+                "name": "n"
+            }
+        },
+        {
+            "name": "-w",
+            "description": "Specify weekday range to limit search to",
+            "args": {
+                "name": "w"
+            }
+        }
+    ]
+}

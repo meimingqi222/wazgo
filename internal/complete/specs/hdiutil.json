@@ -1,0 +1,225 @@
+{
+    "name": "hdiutil",
+    "description": "manipulate disk images",
+    "subcommands": [
+        {
+            "name": "attach",
+            "description": "Attach a disk image",
+            "options": [
+                {
+                    "name": "--autoopen",
+                    "description": "Auto-open volumes in the Finder"
+                },
+                {
+                    "name": "--autoopenro",
+                    "description": "Auto-open read-only volumes in the Finder"
+                },
+                {
+                    "name": "--autoopenrw",
+                    "description": "Auto-open read/write volumes in the Finder"
+                },
+                {
+                    "name": "--debug",
+                    "description": "Be very verbose"
+                },
+                {
+                    "name": "--drivekey",
+                    "description": "Specify a drive key=value pair",
+                    "args": {
+                        "name": "drivekey"
+                    }
+                },
+                {
+                    "name": "--encryption",
+                    "description": "Specify encryption: AES-128 or AES-256",
+                    "args": {
+                        "name": "encryption"
+                    }
+                },
+                {
+                    "name": "--ignorebadchecksums",
+                    "description": "Ignore bad checksums"
+                },
+                {
+                    "name": "--insecurehttp",
+                    "description": "Ignore SSL host validation failures"
+                },
+                {
+                    "name": "--kernel",
+                    "description": "Attach without a helper process"
+                },
+                {
+                    "name": "--mount",
+                    "description": "Mount behavior: required, optional, or suppressed",
+                    "args": {
+                        "name": "mount"
+                    }
+                },
+                {
+                    "name": "--mountpoint",
+                    "description": "Mount the volume at the given path",
+                    "args": {
+                        "name": "mountpoint",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--noautoopen",
+                    "description": "Do not auto-open volumes"
+                },
+                {
+                    "name": "--nobrowse",
+                    "description": "Render volumes invisible in Finder"
+                },
+                {
+                    "name": "--nokernel",
+                    "description": "Attach with a helper process"
+                },
+                {
+                    "name": "--notremovable",
+                    "description": "Prevent the image from being detached"
+                },
+                {
+                    "name": "--noverify",
+                    "description": "Do not verify the image"
+                },
+                {
+                    "name": "--owners",
+                    "description": "Specify owners on filesystems: on or off",
+                    "args": {
+                        "name": "owners"
+                    }
+                },
+                {
+                    "name": "--plist",
+                    "description": "Provide result output in plist format"
+                },
+                {
+                    "name": "--quiet",
+                    "description": "Close stdout and stderr"
+                },
+                {
+                    "name": "--readonly",
+                    "description": "Force the resulting device to be read-only"
+                },
+                {
+                    "name": "--readwrite",
+                    "description": "Attempt to override read-only flag"
+                },
+                {
+                    "name": "--shadow",
+                    "description": "Use a shadow file for read-write access",
+                    "args": {
+                        "name": "shadow",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--verbose",
+                    "description": "Produce extra progress output"
+                },
+                {
+                    "name": "--verify",
+                    "description": "Verify the image before attaching"
+                }
+            ]
+        },
+        {
+            "name": "convert",
+            "description": "Convert a disk image from one format to another",
+            "options": [
+                {
+                    "name": "--format",
+                    "description": "Target format: UDZO, UDCO, UDRO, UDRW, UDSP, UDBZ, UDIF",
+                    "args": {
+                        "name": "format"
+                    }
+                },
+                {
+                    "name": [
+                        "-o",
+                        "--output"
+                    ],
+                    "description": "Output file path",
+                    "args": {
+                        "name": "output",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--plist",
+                    "description": "Provide result output in plist format"
+                },
+                {
+                    "name": "--quiet",
+                    "description": "Close stdout and stderr"
+                },
+                {
+                    "name": "--verbose",
+                    "description": "Produce extra progress output"
+                }
+            ]
+        },
+        {
+            "name": "create",
+            "description": "Create a disk image",
+            "options": [
+                {
+                    "name": "--encryption",
+                    "description": "Specify encryption: AES-128 or AES-256",
+                    "args": {
+                        "name": "encryption"
+                    }
+                },
+                {
+                    "name": "--filesystem",
+                    "description": "Filesystem type: HFS+, JHFS+, APFS, UFS, MS-DOS",
+                    "args": {
+                        "name": "filesystem"
+                    }
+                },
+                {
+                    "name": "--format",
+                    "description": "Image format: UDZO, UDCO, UDRO, UDRW, UDSP, UDBZ",
+                    "args": {
+                        "name": "format"
+                    }
+                },
+                {
+                    "name": "--plist",
+                    "description": "Provide result output in plist format"
+                },
+                {
+                    "name": "--quiet",
+                    "description": "Close stdout and stderr"
+                },
+                {
+                    "name": "--size",
+                    "description": "Specify the size of the image",
+                    "args": {
+                        "name": "size"
+                    }
+                },
+                {
+                    "name": "--srcfolder",
+                    "description": "Source folder to create the image from",
+                    "args": {
+                        "name": "srcfolder",
+                        "template": "folders"
+                    }
+                },
+                {
+                    "name": "--verbose",
+                    "description": "Produce extra progress output"
+                },
+                {
+                    "name": "--volname",
+                    "description": "Volume name",
+                    "args": {
+                        "name": "volname"
+                    }
+                }
+            ]
+        }
+    ]
+}

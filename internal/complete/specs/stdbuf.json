@@ -1,0 +1,27 @@
+{
+    "name": "stdbuf",
+    "description": "change standard streams initial buffering",
+    "options": [
+        {
+            "name": "-e",
+            "description": "Set initial buffering of standard error",
+            "args": {
+                "name": "e"
+            }
+        },
+        {
+            "name": "-i",
+            "description": "Set initial buffering of standard input",
+            "args": {
+                "name": "i"
+            }
+        },
+        {
+            "name": "-o",
+            "description": "Set initial buffering of standard output",
+            "args": {
+                "name": "o"
+            }
+        }
+    ]
+}

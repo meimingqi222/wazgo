@@ -1,0 +1,111 @@
+{
+    "name": "scutil",
+    "description": "communicate with the configd daemon",
+    "options": [
+        {
+            "name": "--allow-new-interfaces",
+            "description": "Manage new interface creation with screen locked"
+        },
+        {
+            "name": [
+                "-d",
+                "--dns"
+            ],
+            "description": "Display DNS configuration"
+        },
+        {
+            "name": "--error",
+            "description": "Display a descriptive message for the given error code",
+            "args": {
+                "name": "error"
+            }
+        },
+        {
+            "name": "--get",
+            "description": "Get the specified preference (ComputerName, LocalHostName, HostName)",
+            "args": {
+                "name": "get"
+            }
+        },
+        {
+            "name": [
+                "-H",
+                "--help"
+            ],
+            "description": "Display usage information"
+        },
+        {
+            "name": [
+                "-n",
+                "--nc"
+            ],
+            "description": "Show VPN network configuration information"
+        },
+        {
+            "name": "--nwi",
+            "description": "Show network information"
+        },
+        {
+            "name": [
+                "-P",
+                "--prefs"
+            ],
+            "description": "Interactive access to stored preferences"
+        },
+        {
+            "name": [
+                "-p",
+                "--proxy"
+            ],
+            "description": "Display proxy configuration"
+        },
+        {
+            "name": [
+                "-r",
+                "--reach"
+            ],
+            "description": "Check reachability of node, address, or address pair",
+            "args": {
+                "name": "reach"
+            }
+        },
+        {
+            "name": "--renew",
+            "description": "Re-evaluate network configuration on the interface",
+            "args": {
+                "name": "renew"
+            }
+        },
+        {
+            "name": "--set",
+            "description": "Set the specified preference (ComputerName, LocalHostName, HostName)",
+            "args": {
+                "name": "set"
+            }
+        },
+        {
+            "name": [
+                "-t",
+                "--timeout"
+            ],
+            "description": "Time to wait for key",
+            "args": {
+                "name": "timeout"
+            }
+        },
+        {
+            "name": [
+                "-w",
+                "--wait"
+            ],
+            "description": "Wait for presence of dynamic store key",
+            "args": {
+                "name": "wait"
+            }
+        },
+        {
+            "name": "--watch",
+            "description": "Watch reachability changes"
+        }
+    ]
+}

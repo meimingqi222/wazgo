@@ -1,0 +1,32 @@
+{
+    "name": "xip",
+    "description": "create or expand a secure archive",
+    "options": [
+        {
+            "name": "--expand",
+            "description": "Expand the archive into the current working directory",
+            "args": {
+                "name": "expand",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "--keychain",
+            "description": "Specify a specific keychain to search for the signing identity",
+            "args": {
+                "name": "keychain"
+            }
+        },
+        {
+            "name": "--sign",
+            "description": "The name of the identity to use for signing",
+            "args": {
+                "name": "sign"
+            }
+        },
+        {
+            "name": "--timestamp",
+            "description": "Include a trusted timestamp with the signature"
+        }
+    ]
+}

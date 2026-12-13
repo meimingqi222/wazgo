@@ -36,7 +36,7 @@ Installer options:
 - **Multi-tier local prediction (offline-first)**: `sequence` → `workflow` → `retry` (after non-zero exit) → `cwd_history` → `global_history` → `completer` fallback → optional LLM tier (`OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`, `DEEPSEEK_API_KEY`, `WAZGO_OLLAMA=1`, or `WAZGO_LLM_*`).
 - **Stale suggestion filtering & privacy**: validates file/directory arguments locally before suggesting old commands, filters sensitive commands and redacts secret environment values during variable completion, and supports persistent ignore rules via `wazgo ignore`.
 - **Rich completion engine**:
-  - **1,205 embedded specs** packed in compressed `specs.zip` with lazy loading (including modern CLIs such as `devin`, `agy`, `claude`, `codex`, `gemini`, `ollama`, `aider`, `cursor`, `windsurf`, `opencode`, `jj`, `k9s`, `lazygit`, `zellij`, `podman`, `tofu`, `nix`, `supabase`, `biome`, `vitest`, `zig`, `zed`, `starship`, `atuin`, `delta`, `hyperfine`, `kind`, `argocd`, `redis-cli`, `duckdb`, `k6`, `sops`, `wazgo`, plus PowerShell cmdlets and Windows CLIs).
+  - **1,909 embedded specs** packed in compressed `specs.zip` with lazy loading (including modern CLIs such as `devin`, `agy`, `claude`, `codex`, `gemini`, `ollama`, `aider`, `cursor`, `windsurf`, `opencode`, `jj`, `k9s`, `lazygit`, `zellij`, `podman`, `tofu`, `nix`, `supabase`, `biome`, `vitest`, `zig`, `zed`, `starship`, `atuin`, `delta`, `hyperfine`, `kind`, `argocd`, `redis-cli`, `duckdb`, `k6`, `sops`, `wazgo`, plus PowerShell cmdlets and Windows CLIs).
   - Compound command parsing (`|`, `&&`, `||`, `;`, leading `KEY=VAL ` env assignments), recursive alias expansion (up to 5 levels, cycle-safe, auto-registered for Tab), short-flag cluster completion (`rm -r` → `-rf`), environment variable completion (`$VAR` / `${VAR}` / `$env:VAR`), symlink-aware path completion, and Fig spec `priority` / `exclusiveOn` / `isRepeatable` / `isPersistent` semantics.
   - Persistent zero-fork `complete-server` (used by PowerShell and zsh) with tiered LRU+TTL generator caching, in-flight request coalescing, and short-TTL directory caching (~0.05–0.3ms warm round trips, ~22 MB RSS).
   - Automatic Cobra `__complete` delegation fallback for supported Go CLIs (`kubectl`, `helm`, `gh`, `argocd`, `kind`, `podman`, `ollama`, etc.) when static specs and built-in Go generators yield no argument values (`WAZGO_COBRA_COMPLETE=0` to disable).
@@ -61,7 +61,7 @@ In the PowerShell popup, `Up`/`Down`/`Tab` navigate, `Enter` inserts and closes,
 wazgo doctor                           # inspect binary, DB, specs, aliases, LLM, and shell hooks
 wazgo describe -- "git rebase -i"      # explain the command, subcommand, option, or arg under cursor
 wazgo specs validate [file-or-dir]     # validate custom JSON specs in ~/.config/wazgo/specs/
-wazgo specs list                       # list all 1,205+ available command specs
+wazgo specs list                       # list all 1,909+ available command specs
 wazgo aliases list                     # show active aliases (aliases.json + WAZGO_ALIASES)
 wazgo aliases sync [--shell pwsh|zsh|bash|fish]  # import shell aliases into aliases.json
 wazgo ignore "<command>"               # hide a command from future autosuggestions
@@ -76,4 +76,4 @@ Custom specs can be placed as `*.json` files in `~/.config/wazgo/specs/` (`%APPD
 
 Dynamic generators are written in Go (`internal/complete/generators_*.go`) rather than embedding a JavaScript runtime, keeping the binary small (~14 MB), fast to start, and dependency-free. Generators cover git refs, Docker/Podman objects, kubectl/Helm resources, package managers, Terraform/Tofu workspaces, Node/Turbo/Make/Cargo/Go targets, WSL distros, tmux sessions, Claude/Codex MCP servers, and more, complemented by bounded Cobra `__complete` delegation and in-memory LRU+TTL caching (plus optional disk cache under the OS cache dir, configurable via `WAZGO_CACHE_DIR` and `WAZGO_COMPLETION_CACHE=0`).
 
-Upstream provenance and license attribution are in `internal/complete/specs/UPSTREAM.txt` and `internal/complete/specs/LICENSE-warp-command-signatures`.
+Upstream provenance and license attribution are in `internal/complete/specs/UPSTREAM.txt`, `internal/complete/specs/LICENSE-warp-command-signatures`, and `internal/complete/specs/LICENSE-carapace-bin`. Commands that only [carapace-bin](https://github.com/carapace-sh/carapace-bin) covered are imported with `cd internal/complete && go run importcarapace.go && go generate .` (requires `carapace` on `PATH`; existing specs are never overwritten).

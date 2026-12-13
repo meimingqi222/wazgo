@@ -1,0 +1,100 @@
+{
+    "name": "melt",
+    "description": "melt generates a seed phrase from an SSH key",
+    "subcommands": [
+        {
+            "name": "completion",
+            "description": "Generate the autocompletion script for the specified shell",
+            "subcommands": [
+                {
+                    "name": "bash",
+                    "description": "Generate the autocompletion script for bash",
+                    "options": [
+                        {
+                            "name": "--no-descriptions",
+                            "description": "disable completion descriptions"
+                        }
+                    ]
+                },
+                {
+                    "name": "fish",
+                    "description": "Generate the autocompletion script for fish",
+                    "options": [
+                        {
+                            "name": "--no-descriptions",
+                            "description": "disable completion descriptions"
+                        }
+                    ]
+                },
+                {
+                    "name": "powershell",
+                    "description": "Generate the autocompletion script for powershell",
+                    "options": [
+                        {
+                            "name": "--no-descriptions",
+                            "description": "disable completion descriptions"
+                        }
+                    ]
+                },
+                {
+                    "name": "zsh",
+                    "description": "Generate the autocompletion script for zsh",
+                    "options": [
+                        {
+                            "name": "--no-descriptions",
+                            "description": "disable completion descriptions"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "help",
+            "description": "Help about any command"
+        },
+        {
+            "name": "restore",
+            "description": "Recreate a key using the given seed phrase",
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "help for restore"
+                },
+                {
+                    "name": [
+                        "-s",
+                        "--seed"
+                    ],
+                    "description": "Seed phrase (default \"-\")",
+                    "args": {
+                        "name": "seed"
+                    }
+                }
+            ]
+        }
+    ],
+    "options": [
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "help for melt",
+            "isPersistent": true
+        },
+        {
+            "name": [
+                "-l",
+                "--language"
+            ],
+            "description": "Language (default \"en\")",
+            "args": {
+                "name": "language"
+            },
+            "isPersistent": true
+        }
+    ]
+}

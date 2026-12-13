@@ -1,0 +1,166 @@
+{
+    "name": "idf_size.py",
+    "description": "Display firmware size information for ESP-IDF projects",
+    "options": [
+        {
+            "name": "--archive-dependencies",
+            "description": "Display dependencies for all archives"
+        },
+        {
+            "name": "--archive-deps",
+            "description": "Display dependencies for all archives"
+        },
+        {
+            "name": "--archive-details",
+            "description": "Print detailed symbols per archive",
+            "args": {
+                "name": "archive-details"
+            }
+        },
+        {
+            "name": "--archive_details",
+            "description": "Print detailed symbols per archive",
+            "args": {
+                "name": "archive_details"
+            }
+        },
+        {
+            "name": "--archives",
+            "description": "Print per-archive sizes"
+        },
+        {
+            "name": [
+                "-d",
+                "--debug"
+            ],
+            "description": "Print debug information"
+        },
+        {
+            "name": "--dep-rev",
+            "description": "Use reverse dependencies for --archive-dependencies"
+        },
+        {
+            "name": "--dep-reverse",
+            "description": "Use reverse dependencies for --archive-dependencies"
+        },
+        {
+            "name": "--dep-sym",
+            "description": "Include dependency symbols for --archive-dependencies"
+        },
+        {
+            "name": "--dep-symbols",
+            "description": "Include dependency symbols for --archive-dependencies"
+        },
+        {
+            "name": "--dep-syms",
+            "description": "Include dependency symbols for --archive-dependencies"
+        },
+        {
+            "name": "--diff",
+            "description": "Compare sizes with another map file",
+            "args": {
+                "name": "diff",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--doc",
+            "description": "Display more comprehensive documentation"
+        },
+        {
+            "name": "--files",
+            "description": "Print per-file sizes"
+        },
+        {
+            "name": [
+                "-F",
+                "--filter"
+            ],
+            "description": "Filter archives, object files, or symbols by pattern",
+            "args": {
+                "name": "filter",
+                "template": "filepaths"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--force-terminal",
+            "description": "Enable terminal control codes even if output is not a terminal"
+        },
+        {
+            "name": "--format",
+            "description": "Specify output format",
+            "args": {
+                "name": "format"
+            }
+        },
+        {
+            "name": "--lto",
+            "description": "Enable usage of DWARF information to identify archives for LTO object files"
+        },
+        {
+            "name": "--no-abbrev",
+            "description": "Do not abbreviate section and file names"
+        },
+        {
+            "name": "--no-color",
+            "description": "Disable ANSI color escape sequences"
+        },
+        {
+            "name": "--no-lto",
+            "description": "Disable usage of DWARF information to identify archives for LTO object files"
+        },
+        {
+            "name": [
+                "-o",
+                "--output-file"
+            ],
+            "description": "Print output to the specified file",
+            "args": {
+                "name": "output-file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-q",
+                "--quiet"
+            ],
+            "description": "Suppress all output"
+        },
+        {
+            "name": "--show-unchanged",
+            "description": "Show unchanged items for --diff operation"
+        },
+        {
+            "name": "--show-unused",
+            "description": "Show unused memory types and sections"
+        },
+        {
+            "name": [
+                "-s",
+                "--sort"
+            ],
+            "description": "Sort table rows based on specified column",
+            "args": {
+                "name": "sort"
+            }
+        },
+        {
+            "name": "--sort-diff",
+            "description": "Sort entries based on diff value instead of size"
+        },
+        {
+            "name": "--sort-reverse",
+            "description": "Sort entries in reversed order"
+        },
+        {
+            "name": "--unify",
+            "description": "Use abbreviated names with aggregated size information"
+        },
+        {
+            "name": "--use-flash-size",
+            "description": "Show the total flash size as defined in the link map file"
+        }
+    ]
+}

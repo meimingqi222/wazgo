@@ -1,0 +1,32 @@
+{
+    "name": "system_profiler",
+    "description": "reports system hardware and software configuration",
+    "options": [
+        {
+            "name": "--detailLevel",
+            "description": "Set the detail level: mini, basic, or full",
+            "args": {
+                "name": "detailLevel"
+            }
+        },
+        {
+            "name": "--json",
+            "description": "Output as JSON"
+        },
+        {
+            "name": "--listDataTypes",
+            "description": "List available data types"
+        },
+        {
+            "name": "--timeout",
+            "description": "Set the timeout in seconds",
+            "args": {
+                "name": "timeout"
+            }
+        },
+        {
+            "name": "--xml",
+            "description": "Output as XML plist"
+        }
+    ]
+}

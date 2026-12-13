@@ -1,0 +1,725 @@
+{
+    "name": "feh",
+    "description": "a fast and light image viewer",
+    "options": [
+        {
+            "name": [
+                "-A",
+                "--action"
+            ],
+            "description": "Specify action to perform when pressing <return>",
+            "args": {
+                "name": "action"
+            }
+        },
+        {
+            "name": "--action1",
+            "description": "Extra action triggered with number key 1",
+            "args": {
+                "name": "action1"
+            }
+        },
+        {
+            "name": "--action2",
+            "description": "Extra action triggered with number key 2",
+            "args": {
+                "name": "action2"
+            }
+        },
+        {
+            "name": "--action3",
+            "description": "Extra action triggered with number key 3",
+            "args": {
+                "name": "action3"
+            }
+        },
+        {
+            "name": "--action4",
+            "description": "Extra action triggered with number key 4",
+            "args": {
+                "name": "action4"
+            }
+        },
+        {
+            "name": "--action5",
+            "description": "Extra action triggered with number key 5",
+            "args": {
+                "name": "action5"
+            }
+        },
+        {
+            "name": "--action6",
+            "description": "Extra action triggered with number key 6",
+            "args": {
+                "name": "action6"
+            }
+        },
+        {
+            "name": "--action7",
+            "description": "Extra action triggered with number key 7",
+            "args": {
+                "name": "action7"
+            }
+        },
+        {
+            "name": "--action8",
+            "description": "Extra action triggered with number key 8",
+            "args": {
+                "name": "action8"
+            }
+        },
+        {
+            "name": "--action9",
+            "description": "Extra action triggered with number key 9",
+            "args": {
+                "name": "action9"
+            }
+        },
+        {
+            "name": [
+                "-a",
+                "--alpha"
+            ],
+            "description": "Set thumbnail transparency level (0 .. 255)",
+            "args": {
+                "name": "alpha"
+            }
+        },
+        {
+            "name": "--auto-reload",
+            "description": "automatically reload shown image if file was changed"
+        },
+        {
+            "name": "--auto-rotate",
+            "description": "Rotate images according to Exif info (if compiled with exif=1)"
+        },
+        {
+            "name": [
+                "-Z",
+                "--auto-zoom"
+            ],
+            "description": "Zoom picture to screen size in fullscreen/geom mode"
+        },
+        {
+            "name": [
+                "-b",
+                "--bg"
+            ],
+            "description": "Set montage background",
+            "args": {
+                "name": "bg"
+            }
+        },
+        {
+            "name": "--bg-center",
+            "description": "Set FILE as centered desktop background",
+            "args": {
+                "name": "bg-center",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--bg-fill",
+            "description": "Like --bg-scale, but preserves aspect ratio by zooming the image until it fits. May cut off corners",
+            "args": {
+                "name": "bg-fill"
+            }
+        },
+        {
+            "name": "--bg-max",
+            "description": "Like --bg-fill, but scale the image to the maximum size that fits the screen with black borders on one side",
+            "args": {
+                "name": "bg-max"
+            }
+        },
+        {
+            "name": "--bg-scale",
+            "description": "Set FILE as scaled desktop background. This will fill the whole background, but the images' aspect ratio may not be preserved",
+            "args": {
+                "name": "bg-scale",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--bg-tile",
+            "description": "Set FILE as tiled desktop background",
+            "args": {
+                "name": "bg-tile",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-x",
+                "--borderless"
+            ],
+            "description": "Create borderless windows"
+        },
+        {
+            "name": "--cache-size",
+            "description": "imlib cache size in mebibytes (0 .. 2048)",
+            "args": {
+                "name": "cache-size"
+            }
+        },
+        {
+            "name": [
+                "-P",
+                "--cache-thumbnails"
+            ],
+            "description": "Enable thumbnail caching for thumbnail mode. Only works with thumbnails <= 256x256 pixels"
+        },
+        {
+            "name": [
+                "-K",
+                "--caption-path"
+            ],
+            "description": "Path to caption directory, enables caption display",
+            "args": {
+                "name": "caption-path",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "--class",
+            "description": "Set the X11 class hint to class",
+            "args": {
+                "name": "class"
+            }
+        },
+        {
+            "name": "--conversion-timeout",
+            "description": "INT  Load unknown files with dcraw or ImageMagick, timeout after INT seconds (0: no timeout)"
+        },
+        {
+            "name": [
+                "-L",
+                "--customlist"
+            ],
+            "description": "list mode with custom output, see FORMAT SPECIFIERS",
+            "args": {
+                "name": "customlist"
+            }
+        },
+        {
+            "name": [
+                "-G",
+                "--draw-actions"
+            ],
+            "description": "Show the defined actions in the image window"
+        },
+        {
+            "name": "--draw-exif",
+            "description": "Show some Exif information (if compiled with exif=1)"
+        },
+        {
+            "name": [
+                "-d",
+                "--draw-filename"
+            ],
+            "description": "Show the filename in the image window"
+        },
+        {
+            "name": "--draw-tinted",
+            "description": "Show overlay texts on semi-transparent background"
+        },
+        {
+            "name": "--edit",
+            "description": "Make flip/rotation keys flip/rotate the underlying file"
+        },
+        {
+            "name": [
+                "-f",
+                "--filelist"
+            ],
+            "description": "Load/save images from/to the FILE filelist",
+            "args": {
+                "name": "filelist",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-e",
+                "--font"
+            ],
+            "description": "Set font for thumbnail information, in the form fontname/pointsize",
+            "args": {
+                "name": "font"
+            }
+        },
+        {
+            "name": [
+                "-C",
+                "--fontpath"
+            ],
+            "description": "Specify an extra directory to look in for fonts, can be used multiple times to add multiple paths.",
+            "args": {
+                "name": "fontpath",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "--force-aliasing",
+            "description": "Disable antialiasing"
+        },
+        {
+            "name": [
+                "-I",
+                "--fullindex"
+            ],
+            "description": "Index mode with additional image information"
+        },
+        {
+            "name": [
+                "-F",
+                "--fullscreen"
+            ],
+            "description": "Make the window full screen"
+        },
+        {
+            "name": [
+                "-g",
+                "--geometry"
+            ],
+            "description": "Limit the window size to DIMENSION[+OFFSET]",
+            "args": {
+                "name": "geometry"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Show help and exit"
+        },
+        {
+            "name": [
+                "-Y",
+                "--hide-pointer"
+            ],
+            "description": "Hide the pointer"
+        },
+        {
+            "name": [
+                "-X",
+                "--ignore-aspect"
+            ],
+            "description": "Set thumbnail to specified width/height without retaining aspect ratio"
+        },
+        {
+            "name": [
+                "-B",
+                "--image-bg"
+            ],
+            "description": "Set background for transparent images and the like. Accepted values: default, checks, or a XColor (eg. #428bdd)",
+            "args": {
+                "name": "image-bg"
+            }
+        },
+        {
+            "name": [
+                "-i",
+                "--index"
+            ],
+            "description": "Create an index print of all images"
+        },
+        {
+            "name": "--index-info",
+            "description": "Show FORMAT below images in index/thumbnail mode",
+            "args": {
+                "name": "index-info"
+            }
+        },
+        {
+            "name": "--info",
+            "description": "Run CMD and show its output in the image window",
+            "args": {
+                "name": "info"
+            }
+        },
+        {
+            "name": "--insecure",
+            "description": "Disable peer/host verification when using HTTPS."
+        },
+        {
+            "name": [
+                "-k",
+                "--keep-http"
+            ],
+            "description": "Keep local copies when viewing HTTP/FTP files"
+        },
+        {
+            "name": "--keep-zoom-vp",
+            "description": "Keep viewport zoom and settings while changing images"
+        },
+        {
+            "name": [
+                "-H",
+                "--limit-height"
+            ],
+            "description": "Limit the height of the montage in pixels (at least one of these two must be specified)",
+            "args": {
+                "name": "limit-height"
+            }
+        },
+        {
+            "name": [
+                "-W",
+                "--limit-width"
+            ],
+            "description": "Limit the width of the montage in pixels",
+            "args": {
+                "name": "limit-width"
+            }
+        },
+        {
+            "name": [
+                "-l",
+                "--list"
+            ],
+            "description": "list mode: ls-style output with image information"
+        },
+        {
+            "name": [
+                "-U",
+                "--loadable"
+            ],
+            "description": "List all loadable files. No image display"
+        },
+        {
+            "name": "--max-dimension",
+            "description": "Only show images with width <= W and height <= H",
+            "args": {
+                "name": "max-dimension"
+            }
+        },
+        {
+            "name": [
+                "-M",
+                "--menu-font"
+            ],
+            "description": "Use FONT for the font in menus.",
+            "args": {
+                "name": "menu-font"
+            }
+        },
+        {
+            "name": "--min-dimension",
+            "description": "Only show images with width >= W and height >= H",
+            "args": {
+                "name": "min-dimension"
+            }
+        },
+        {
+            "name": [
+                "-m",
+                "--montage"
+            ],
+            "description": "Enable montage mode"
+        },
+        {
+            "name": [
+                "-w",
+                "--multiwindow"
+            ],
+            "description": "Open all files at once, one window per image"
+        },
+        {
+            "name": "--no-fehbg",
+            "description": "Do not write a ~/.fehbg file"
+        },
+        {
+            "name": "--no-jump-on-resort",
+            "description": "Don't jump to the first image when the filelist is resorted"
+        },
+        {
+            "name": [
+                "-N",
+                "--no-menus"
+            ],
+            "description": "Don't load or show any menus."
+        },
+        {
+            "name": "--no-recursive",
+            "description": "Do not recursively expand directories (this is the default)"
+        },
+        {
+            "name": "--no-screen-clip",
+            "description": "Do not limit window size to screen size"
+        },
+        {
+            "name": "--no-xinerama",
+            "description": "Disable Xinerama support"
+        },
+        {
+            "name": "--on-last-slide",
+            "description": "Exit after one loop through the slide show (old --cycle-once)",
+            "args": {
+                "name": "on-last-slide"
+            }
+        },
+        {
+            "name": [
+                "-o",
+                "--output"
+            ],
+            "description": "Save the created montage to FILE",
+            "args": {
+                "name": "output",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-j",
+                "--output-dir"
+            ],
+            "description": "With -k: Output directory for saved files"
+        },
+        {
+            "name": [
+                "-O",
+                "--output-only"
+            ],
+            "description": "Just save the created montage to FILE WITHOUT displaying it",
+            "args": {
+                "name": "output-only",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-p",
+                "--preload"
+            ],
+            "description": "Remove unloadable files from the internal filelist before attempting to display anything"
+        },
+        {
+            "name": [
+                "-q",
+                "--quiet"
+            ],
+            "description": "Hide non-fatal errors. May be used with --verbose"
+        },
+        {
+            "name": [
+                "-z",
+                "--randomize"
+            ],
+            "description": "Randomize the filelist"
+        },
+        {
+            "name": [
+                "-r",
+                "--recursive"
+            ],
+            "description": "Recursively expand any directories in FILE to the content of those directories"
+        },
+        {
+            "name": [
+                "-R",
+                "--reload"
+            ],
+            "description": "Reload images after NUM seconds",
+            "args": {
+                "name": "reload"
+            }
+        },
+        {
+            "name": [
+                "-n",
+                "--reverse"
+            ],
+            "description": "Reverse sort order"
+        },
+        {
+            "name": [
+                "-.",
+                "--scale-down"
+            ],
+            "description": "Automatically scale down images to fit screen size"
+        },
+        {
+            "name": "--scroll-step",
+            "description": "scroll COUNT pixels when movement key is pressed",
+            "args": {
+                "name": "scroll-step"
+            }
+        },
+        {
+            "name": [
+                "-D",
+                "--slideshow-delay"
+            ],
+            "description": "Set delay between automatically changing slides",
+            "args": {
+                "name": "slideshow-delay"
+            }
+        },
+        {
+            "name": [
+                "-S",
+                "--sort"
+            ],
+            "description": "Sort files by:",
+            "args": {
+                "name": "sort",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-|",
+                "--start-at"
+            ],
+            "description": "Start at FILENAME in the filelist",
+            "args": {
+                "name": "start-at",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-s",
+                "--stretch"
+            ],
+            "description": "Scale up images if they are smaller than the specified thumbnail size"
+        },
+        {
+            "name": "--tap-zones",
+            "description": "Enable tap zones for previous/next file in slide show mode"
+        },
+        {
+            "name": [
+                "-T",
+                "--theme"
+            ],
+            "description": "Load options with name THEME",
+            "args": {
+                "name": "theme"
+            }
+        },
+        {
+            "name": [
+                "-E",
+                "--thumb-height"
+            ],
+            "description": "Set thumbnail height in pixels",
+            "args": {
+                "name": "thumb-height"
+            }
+        },
+        {
+            "name": [
+                "-J",
+                "--thumb-redraw"
+            ],
+            "description": "Redraw thumbnail window every N images",
+            "args": {
+                "name": "thumb-redraw"
+            }
+        },
+        {
+            "name": [
+                "-~",
+                "--thumb-title"
+            ],
+            "description": "Title for windows opened from thumbnail mode",
+            "args": {
+                "name": "thumb-title"
+            }
+        },
+        {
+            "name": [
+                "-y",
+                "--thumb-width"
+            ],
+            "description": "Set thumbnail width in pixels",
+            "args": {
+                "name": "thumb-width"
+            }
+        },
+        {
+            "name": [
+                "-t",
+                "--thumbnails"
+            ],
+            "description": "Show images as clickable thumbnails"
+        },
+        {
+            "name": [
+                "-^",
+                "--title"
+            ],
+            "description": "Set window title (see FORMAT SPECIFIERS)",
+            "args": {
+                "name": "title"
+            }
+        },
+        {
+            "name": [
+                "-@",
+                "--title-font"
+            ],
+            "description": "Use FONT to print a title on the index, if no font is specified, a title will not be printed",
+            "args": {
+                "name": "title-font"
+            }
+        },
+        {
+            "name": [
+                "-u",
+                "--unloadable"
+            ],
+            "description": "List all unloadable files. No image display"
+        },
+        {
+            "name": [
+                "-V",
+                "--verbose"
+            ],
+            "description": "Show progress bars and other extra information"
+        },
+        {
+            "name": [
+                "-v",
+                "--version"
+            ],
+            "description": "Show version information and exit"
+        },
+        {
+            "name": "--version-sort",
+            "description": "Natural sort of (version) numbers within text"
+        },
+        {
+            "name": "--window-id",
+            "description": "Draw to an existing X11 window by its ID",
+            "args": {
+                "name": "window-id"
+            }
+        },
+        {
+            "name": "--xinerama-index",
+            "description": "Assumee that I is the active xinerama screen",
+            "args": {
+                "name": "xinerama-index"
+            }
+        },
+        {
+            "name": "--zoom",
+            "description": "Zooms images by a PERCENT, when in full screen mode or when window geometry is fixed. If combined with --auto-zoom, zooming will be limited to the the size. Also support \"max\" and \"fill\"",
+            "args": {
+                "name": "zoom"
+            }
+        },
+        {
+            "name": "--zoom-step",
+            "description": "Zoom images in and out by PERCENT (default: 25) when using the zoom keys / buttons",
+            "args": {
+                "name": "zoom-step"
+            }
+        }
+    ]
+}

@@ -1,0 +1,72 @@
+{
+    "name": "mdutil",
+    "description": "manage Spotlight indexing",
+    "options": [
+        {
+            "name": [
+                "-a",
+                "--all"
+            ],
+            "description": "Apply command to all stores on all volumes"
+        },
+        {
+            "name": [
+                "-d",
+                "--disable"
+            ],
+            "description": "Disable Spotlight activity for volume"
+        },
+        {
+            "name": [
+                "-E",
+                "--erase"
+            ],
+            "description": "Erase the Spotlight index on the volume"
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Display usage information"
+        },
+        {
+            "name": [
+                "-i",
+                "--index"
+            ],
+            "description": "Turn on/off indexing on the volume",
+            "args": {
+                "name": "index"
+            }
+        },
+        {
+            "name": [
+                "-p",
+                "--publish"
+            ],
+            "description": "Publish metadata"
+        },
+        {
+            "name": [
+                "-t",
+                "--resolve"
+            ],
+            "description": "Resolve files from file id with an optional volume path"
+        },
+        {
+            "name": [
+                "-s",
+                "--status"
+            ],
+            "description": "Print indexing status of the volume"
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "Verbose mode"
+        }
+    ]
+}

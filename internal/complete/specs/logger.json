@@ -1,0 +1,36 @@
+{
+    "name": "logger",
+    "description": "make entries in the system log",
+    "options": [
+        {
+            "name": "-f",
+            "description": "Read the contents of the specified file into syslog",
+            "args": {
+                "name": "f",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-i",
+            "description": "Log the process id"
+        },
+        {
+            "name": "-p",
+            "description": "Enter the message with the specified priority",
+            "args": {
+                "name": "p"
+            }
+        },
+        {
+            "name": "-s",
+            "description": "Log to standard error as well"
+        },
+        {
+            "name": "-t",
+            "description": "Mark every line with the specified tag",
+            "args": {
+                "name": "t"
+            }
+        }
+    ]
+}

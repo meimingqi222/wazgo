@@ -1,0 +1,80 @@
+{
+    "name": "mcomix",
+    "description": "GTK Comic Book Viewer",
+    "options": [
+        {
+            "name": "-W",
+            "description": "Sets the desired output log level.",
+            "args": {
+                "name": "W"
+            }
+        },
+        {
+            "name": [
+                "-d",
+                "--double-page"
+            ],
+            "description": "Start the application in double page mode."
+        },
+        {
+            "name": [
+                "-f",
+                "--fullscreen"
+            ],
+            "description": "Start the application in fullscreen mode."
+        },
+        {
+            "name": "--help",
+            "description": "Show this help and exit."
+        },
+        {
+            "name": [
+                "-l",
+                "--library"
+            ],
+            "description": "Show the library on startup."
+        },
+        {
+            "name": [
+                "-m",
+                "--manga"
+            ],
+            "description": "Start the application in manga mode."
+        },
+        {
+            "name": [
+                "-s",
+                "--slideshow"
+            ],
+            "description": "Start the application in slideshow mode."
+        },
+        {
+            "name": [
+                "-v",
+                "--version"
+            ],
+            "description": "Show the version number and exit."
+        },
+        {
+            "name": [
+                "-b",
+                "--zoom-best"
+            ],
+            "description": "Start the application with zoom set to best fit mode."
+        },
+        {
+            "name": [
+                "-h",
+                "--zoom-height"
+            ],
+            "description": "Start the application with zoom set to fit height."
+        },
+        {
+            "name": [
+                "-w",
+                "--zoom-width"
+            ],
+            "description": "Start the application with zoom set to fit width."
+        }
+    ]
+}

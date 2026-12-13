@@ -1,0 +1,152 @@
+{
+    "name": "diffstat",
+    "description": "make histogram from diff output",
+    "options": [
+        {
+            "name": "-C",
+            "description": "Add SGR color"
+        },
+        {
+            "name": "-D",
+            "description": "Destination directory",
+            "args": {
+                "name": "D",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "-E",
+            "description": "Strip ANSI escapes"
+        },
+        {
+            "name": "-K",
+            "description": "Improve annotation of only files"
+        },
+        {
+            "name": "-N",
+            "description": "Maximum width",
+            "args": {
+                "name": "N"
+            }
+        },
+        {
+            "name": "-R",
+            "description": "Assume swapped"
+        },
+        {
+            "name": "-S",
+            "description": "Source",
+            "args": {
+                "name": "S"
+            }
+        },
+        {
+            "name": "-T",
+            "description": "Print numbers"
+        },
+        {
+            "name": "-V",
+            "description": "Version"
+        },
+        {
+            "name": "-b",
+            "description": "Ignore binary files"
+        },
+        {
+            "name": "-c",
+            "description": "Prefix with #"
+        },
+        {
+            "name": "-d",
+            "description": "Debug"
+        },
+        {
+            "name": "-e",
+            "description": "Redirect stderr to file",
+            "args": {
+                "name": "e",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-f",
+            "description": "Format",
+            "args": {
+                "name": "f"
+            }
+        },
+        {
+            "name": "-h",
+            "description": "Help"
+        },
+        {
+            "name": "-k",
+            "description": "Suppress filename merging"
+        },
+        {
+            "name": "-l",
+            "description": "List filenames only"
+        },
+        {
+            "name": "-m",
+            "description": "Merge insert/delete counts"
+        },
+        {
+            "name": "-n",
+            "description": "Minimum width",
+            "args": {
+                "name": "n"
+            }
+        },
+        {
+            "name": "-o",
+            "description": "Output file",
+            "args": {
+                "name": "o",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-p",
+            "description": "Strip path prefix",
+            "args": {
+                "name": "p",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-q",
+            "description": "Suppress 0 files changed"
+        },
+        {
+            "name": "-r",
+            "description": "Code",
+            "args": {
+                "name": "r"
+            }
+        },
+        {
+            "name": "-s",
+            "description": "Summary only"
+        },
+        {
+            "name": "-t",
+            "description": "CSV output"
+        },
+        {
+            "name": "-u",
+            "description": "Suppress filename sorting"
+        },
+        {
+            "name": "-v",
+            "description": "Verbose"
+        },
+        {
+            "name": "-w",
+            "description": "Width",
+            "args": {
+                "name": "w"
+            }
+        }
+    ]
+}

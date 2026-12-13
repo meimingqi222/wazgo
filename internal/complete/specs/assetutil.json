@@ -1,0 +1,88 @@
+{
+    "name": "assetutil",
+    "description": "process asset catalog .car files",
+    "options": [
+        {
+            "name": "-I",
+            "description": "JSON description of asset catalog object"
+        },
+        {
+            "name": "-M",
+            "description": "Keep assets with memory class"
+        },
+        {
+            "name": "-T",
+            "description": "Compare thinning attributes"
+        },
+        {
+            "name": "-V",
+            "description": "Version"
+        },
+        {
+            "name": "-Z",
+            "description": "Integrity check"
+        },
+        {
+            "name": "-c",
+            "description": "Main Assets.car file",
+            "args": {
+                "name": "c",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-g",
+            "description": "Graphics class",
+            "args": {
+                "name": "g"
+            }
+        },
+        {
+            "name": "-h",
+            "description": "Process hosted idioms list"
+        },
+        {
+            "name": "-i",
+            "description": "Idiom to keep",
+            "args": {
+                "name": "i"
+            }
+        },
+        {
+            "name": "-n",
+            "description": "Names to remove",
+            "args": {
+                "name": "n"
+            }
+        },
+        {
+            "name": "-o",
+            "description": "Output file name",
+            "args": {
+                "name": "o",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-p",
+            "description": "Display gamut",
+            "args": {
+                "name": "p"
+            }
+        },
+        {
+            "name": "-s",
+            "description": "Scale factor",
+            "args": {
+                "name": "s"
+            }
+        },
+        {
+            "name": "-t",
+            "description": "Subtype",
+            "args": {
+                "name": "t"
+            }
+        }
+    ]
+}

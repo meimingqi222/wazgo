@@ -1,0 +1,14 @@
+{
+    "name": "tiffutil",
+    "description": "manipulates tiff files",
+    "options": [
+        {
+            "name": "-out",
+            "description": "Output file",
+            "args": {
+                "name": "out",
+                "template": "filepaths"
+            }
+        }
+    ]
+}

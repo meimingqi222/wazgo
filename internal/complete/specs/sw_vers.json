@@ -1,0 +1,38 @@
+{
+    "name": "sw_vers",
+    "description": "print operating system version information",
+    "options": [
+        {
+            "name": "--buildVersion",
+            "description": "Print the build version"
+        },
+        {
+            "name": "--buildversion",
+            "description": "Print the build version (lowercase)"
+        },
+        {
+            "name": "--productName",
+            "description": "Print the product name"
+        },
+        {
+            "name": "--productVersion",
+            "description": "Print the product version"
+        },
+        {
+            "name": "--productVersionExtra",
+            "description": "Print the product version extra"
+        },
+        {
+            "name": "--productname",
+            "description": "Print the product name (lowercase)"
+        },
+        {
+            "name": "--productversion",
+            "description": "Print the product version (lowercase)"
+        },
+        {
+            "name": "--productversionextra",
+            "description": "Print the product version extra (lowercase)"
+        }
+    ]
+}

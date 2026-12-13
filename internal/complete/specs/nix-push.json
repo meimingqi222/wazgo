@@ -1,0 +1,71 @@
+{
+    "name": "nix-push",
+    "description": "push store paths to a binary cache",
+    "options": [
+        {
+            "name": "--bzip2",
+            "description": "Compress NARs using bzip2 instead of xz -9"
+        },
+        {
+            "name": "--dest",
+            "description": "Destination directory",
+            "args": {
+                "name": "dest",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "--force",
+            "description": "Overwrite .narinfo files if they already exist"
+        },
+        {
+            "name": "--help",
+            "description": "Show usage information"
+        },
+        {
+            "name": "--key-file",
+            "description": "Secret key file used to sign the .narinfo files",
+            "args": {
+                "name": "key-file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--link",
+            "description": "Hard link files into the destination directory rather than copying"
+        },
+        {
+            "name": "--manifest",
+            "description": "Force the generation of a manifest suitable for use by nix-pull"
+        },
+        {
+            "name": "--manifest-path",
+            "description": "Like --manifest, but specify the manifest filename",
+            "args": {
+                "name": "manifest-path",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-j",
+                "--max-jobs"
+            ],
+            "description": "Maximum number of parallel builds",
+            "args": {
+                "name": "max-jobs"
+            }
+        },
+        {
+            "name": "--none",
+            "description": "Do not compress"
+        },
+        {
+            "name": "--url-prefix",
+            "description": "Specify the prefix URL used in the Manifest",
+            "args": {
+                "name": "url-prefix"
+            }
+        }
+    ]
+}

@@ -1,0 +1,156 @@
+{
+    "name": "zathura",
+    "description": "a document viewer",
+    "options": [
+        {
+            "name": [
+                "-b",
+                "--bookmark"
+            ],
+            "description": "Bookmark to go to",
+            "args": {
+                "name": "bookmark"
+            }
+        },
+        {
+            "name": "--cache-dir",
+            "description": "Path to the cache directory",
+            "args": {
+                "name": "cache-dir",
+                "template": "folders"
+            }
+        },
+        {
+            "name": [
+                "-c",
+                "--config-dir"
+            ],
+            "description": "Path to the config directory",
+            "args": {
+                "name": "config-dir",
+                "template": "folders"
+            }
+        },
+        {
+            "name": [
+                "-d",
+                "--data-dir"
+            ],
+            "description": "Path to the data directory",
+            "args": {
+                "name": "data-dir",
+                "template": "folders"
+            }
+        },
+        {
+            "name": [
+                "-f",
+                "--find"
+            ],
+            "description": "Search for the given phrase and display results",
+            "args": {
+                "name": "find"
+            }
+        },
+        {
+            "name": "--fork",
+            "description": "Fork into the background"
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Show help options"
+        },
+        {
+            "name": [
+                "-l",
+                "--log-level"
+            ],
+            "description": "Log level (debug, info, warning, error)",
+            "args": {
+                "name": "log-level"
+            }
+        },
+        {
+            "name": "--mode",
+            "description": "Start in a non-default mode",
+            "args": {
+                "name": "mode"
+            }
+        },
+        {
+            "name": [
+                "-P",
+                "--page"
+            ],
+            "description": "Page number to go to",
+            "args": {
+                "name": "page"
+            }
+        },
+        {
+            "name": [
+                "-w",
+                "--password"
+            ],
+            "description": "Document password",
+            "args": {
+                "name": "password"
+            }
+        },
+        {
+            "name": [
+                "-p",
+                "--plugins-dir"
+            ],
+            "description": "Path to the directories containing plugins",
+            "args": {
+                "name": "plugins-dir",
+                "template": "folders"
+            }
+        },
+        {
+            "name": [
+                "-e",
+                "--reparent"
+            ],
+            "description": "Reparents to window specified by xid (X11)",
+            "args": {
+                "name": "reparent"
+            }
+        },
+        {
+            "name": [
+                "-x",
+                "--synctex-editor-command"
+            ],
+            "description": "Synctex editor (forwarded to the synctex command)",
+            "args": {
+                "name": "synctex-editor-command"
+            }
+        },
+        {
+            "name": "--synctex-forward",
+            "description": "Move to given synctex position",
+            "args": {
+                "name": "synctex-forward"
+            }
+        },
+        {
+            "name": "--synctex-pid",
+            "description": "Highlight given position in the given process",
+            "args": {
+                "name": "synctex-pid"
+            }
+        },
+        {
+            "name": [
+                "-v",
+                "--version"
+            ],
+            "description": "Print version information"
+        }
+    ]
+}

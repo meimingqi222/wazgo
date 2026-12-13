@@ -1,0 +1,538 @@
+{
+    "name": "git-meta",
+    "description": "Structured metadata for Git data",
+    "subcommands": [
+        {
+            "name": "blame",
+            "description": "Show file blame grouped by pull request metadata",
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help"
+                },
+                {
+                    "name": "--json",
+                    "description": "Output compact JSON with line ranges and PR metadata"
+                },
+                {
+                    "name": "--porcelain",
+                    "description": "Output machine-readable JSON"
+                },
+                {
+                    "name": "--rev",
+                    "description": "Revision to blame from (default: HEAD)",
+                    "args": {
+                        "name": "rev"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "clear",
+            "description": "Remove all local metadata keys matching a key or namespace",
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help"
+                }
+            ]
+        },
+        {
+            "name": "config",
+            "description": "Get or set project configuration (meta:* keys)",
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help"
+                },
+                {
+                    "name": "--list",
+                    "description": "List all config values"
+                },
+                {
+                    "name": "--unset",
+                    "description": "Remove a config key"
+                }
+            ]
+        },
+        {
+            "name": "get",
+            "description": "Get string metadata value(s)",
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help"
+                },
+                {
+                    "name": "--json",
+                    "description": "Output as JSON"
+                },
+                {
+                    "name": "--with-authorship",
+                    "description": "Include authorship info (requires --json)"
+                }
+            ]
+        },
+        {
+            "name": "inspect",
+            "description": "Browse metadata keys and values",
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help"
+                },
+                {
+                    "name": "--promisor",
+                    "description": "List only promisor (not-yet-fetched) keys"
+                },
+                {
+                    "name": "--timeline",
+                    "description": "Show a weekly timeline graph of entries"
+                }
+            ]
+        },
+        {
+            "name": "list:pop",
+            "description": "Pop a value from a list",
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help"
+                }
+            ]
+        },
+        {
+            "name": "list:push",
+            "description": "Push a value onto a list",
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help"
+                }
+            ]
+        },
+        {
+            "name": "list:rm",
+            "description": "Show list entries with IDs, or remove one by index",
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help"
+                }
+            ]
+        },
+        {
+            "name": "log",
+            "description": "Walk commit log and show metadata for each commit",
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help"
+                },
+                {
+                    "name": "--mo",
+                    "description": "Only show commits that have metadata"
+                },
+                {
+                    "name": "-n",
+                    "description": "Number of commits to show (default: 20)",
+                    "args": {
+                        "name": "n"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "materialize",
+            "description": "Materialize remote metadata into local SQLite",
+            "options": [
+                {
+                    "name": "--dry-run",
+                    "description": "Show what would be changed without updating SQLite or refs"
+                },
+                {
+                    "name": "--force-full",
+                    "description": "Reindex promisor keys from the full remote metadata history"
+                },
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help"
+                },
+                {
+                    "name": [
+                        "-v",
+                        "--verbose"
+                    ],
+                    "description": "Show detailed information about merge decisions and tree parsing"
+                }
+            ]
+        },
+        {
+            "name": "pull",
+            "description": "Pull remote metadata and merge into local database",
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help"
+                },
+                {
+                    "name": [
+                        "-v",
+                        "--verbose"
+                    ],
+                    "description": "Show detailed information about pull decisions"
+                }
+            ]
+        },
+        {
+            "name": "push",
+            "description": "Push local metadata to a remote",
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help"
+                },
+                {
+                    "name": "--readme",
+                    "description": "Push a README to refs/heads/main on the meta remote (only if it doesn't already exist)"
+                },
+                {
+                    "name": [
+                        "-v",
+                        "--verbose"
+                    ],
+                    "description": "Show detailed information about push decisions"
+                }
+            ]
+        },
+        {
+            "name": "remote",
+            "description": "Manage metadata remote sources",
+            "subcommands": [
+                {
+                    "name": "add",
+                    "description": "Add a metadata remote source",
+                    "options": [
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help (see more with '--help')"
+                        },
+                        {
+                            "name": "--init",
+                            "description": "Initialize the remote with a README commit on `refs/{namespace}/main` when no metadata refs exist there yet"
+                        },
+                        {
+                            "name": "--name",
+                            "description": "Remote name (default: meta)",
+                            "args": {
+                                "name": "name"
+                            }
+                        },
+                        {
+                            "name": "--namespace",
+                            "description": "Metadata namespace to use (default: from git config or \"meta\")",
+                            "args": {
+                                "name": "namespace"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "list",
+                    "description": "List configured metadata remotes",
+                    "options": [
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help"
+                        }
+                    ]
+                },
+                {
+                    "name": "remove",
+                    "description": "Remove a metadata remote source",
+                    "options": [
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help"
+                        }
+                    ]
+                }
+            ],
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help"
+                }
+            ]
+        },
+        {
+            "name": "rm",
+            "description": "Remove a string metadata key",
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help"
+                }
+            ]
+        },
+        {
+            "name": "serialize",
+            "description": "Serialize metadata to Git ref",
+            "options": [
+                {
+                    "name": "--force-full",
+                    "description": "Rebuild serialized refs from the full SQLite state"
+                },
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help"
+                },
+                {
+                    "name": [
+                        "-v",
+                        "--verbose"
+                    ],
+                    "description": "Show detailed information about serialization decisions"
+                }
+            ]
+        },
+        {
+            "name": "set",
+            "description": "Set a string metadata value",
+            "options": [
+                {
+                    "name": [
+                        "-F",
+                        "--file"
+                    ],
+                    "description": "Read value from file",
+                    "args": {
+                        "name": "file",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help"
+                },
+                {
+                    "name": "--json",
+                    "description": "Output as JSON"
+                },
+                {
+                    "name": "--timestamp",
+                    "description": "Override timestamp (milliseconds since epoch, for imports)",
+                    "args": {
+                        "name": "timestamp"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "set:add",
+            "description": "Add a member to a set",
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help"
+                },
+                {
+                    "name": "--json",
+                    "description": "Output as JSON"
+                },
+                {
+                    "name": "--timestamp",
+                    "description": "Override timestamp (milliseconds since epoch, for imports)",
+                    "args": {
+                        "name": "timestamp"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "set:rm",
+            "description": "Remove a member from a set",
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help"
+                },
+                {
+                    "name": "--json",
+                    "description": "Output as JSON"
+                },
+                {
+                    "name": "--timestamp",
+                    "description": "Override timestamp (milliseconds since epoch, for imports)",
+                    "args": {
+                        "name": "timestamp"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "setup",
+            "description": "Initialize a metadata remote from a project-local `.git-meta` file",
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help (see more with '--help')"
+                }
+            ]
+        },
+        {
+            "name": "show",
+            "description": "Show commit details and associated metadata",
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help"
+                }
+            ]
+        },
+        {
+            "name": "stats",
+            "description": "Show metadata statistics",
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help"
+                }
+            ]
+        },
+        {
+            "name": "sync",
+            "description": "Pull, merge, rewrite if needed, and push metadata",
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help"
+                },
+                {
+                    "name": [
+                        "-v",
+                        "--verbose"
+                    ],
+                    "description": "Show detailed information about sync decisions"
+                }
+            ]
+        },
+        {
+            "name": "teardown",
+            "description": "Remove the git meta database and all meta refs",
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help"
+                }
+            ]
+        },
+        {
+            "name": "tui",
+            "description": "Browse metadata interactively in a full-screen terminal UI",
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help"
+                }
+            ]
+        }
+    ],
+    "options": [
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Print help"
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "Print version"
+        }
+    ]
+}

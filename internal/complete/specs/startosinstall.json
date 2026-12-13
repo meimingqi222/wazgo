@@ -1,0 +1,78 @@
+{
+    "name": "startosinstall",
+    "description": "Start macOS OS installation",
+    "options": [
+        {
+            "name": "--agreetolicense",
+            "description": "agree to the license agreement"
+        },
+        {
+            "name": "--allowremoval",
+            "description": "force removal of files on the root of the system disk"
+        },
+        {
+            "name": "--bridgeos-pkg",
+            "description": "supply a custom BridgeOS package",
+            "args": {
+                "name": "bridgeos-pkg"
+            }
+        },
+        {
+            "name": "--converttoapfs",
+            "description": "convert the existing filesystem to APFS (deprecated)"
+        },
+        {
+            "name": "--eraseinstall",
+            "description": "erase all volumes in the APFS container and install to a new volume"
+        },
+        {
+            "name": "--forcequitapps",
+            "description": "forcefully quit applications on restart"
+        },
+        {
+            "name": "--installpackage",
+            "description": "path to a package to install after the OS installation",
+            "args": {
+                "name": "installpackage",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--license",
+            "description": "print the user license agreement only"
+        },
+        {
+            "name": "--newvolumename",
+            "description": "name of the volume to be created with --eraseinstall",
+            "args": {
+                "name": "newvolumename"
+            }
+        },
+        {
+            "name": "--nointeraction",
+            "description": "run without prompts"
+        },
+        {
+            "name": "--pidtosignal",
+            "description": "send SIGUSR1 to this PID upon completion of the prepare phase",
+            "args": {
+                "name": "pidtosignal"
+            }
+        },
+        {
+            "name": "--preservecontainer",
+            "description": "preserve other volumes in the APFS container when using --eraseinstall"
+        },
+        {
+            "name": "--rebootdelay",
+            "description": "delay the reboot after preparation completes, in seconds (max: 300)",
+            "args": {
+                "name": "rebootdelay"
+            }
+        },
+        {
+            "name": "--usage",
+            "description": "display all parameters available"
+        }
+    ]
+}

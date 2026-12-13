@@ -1,0 +1,26 @@
+{
+    "name": "createinstallmedia",
+    "description": "Create a bootable installer for macOS",
+    "options": [
+        {
+            "name": "--applicationpath",
+            "description": "path to the installer app (deprecated in macOS 10.14+)",
+            "args": {
+                "name": "applicationpath",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--nointeraction",
+            "description": "erase the disk and create the installer without prompting"
+        },
+        {
+            "name": "--volume",
+            "description": "path to the target volume to erase and make bootable",
+            "args": {
+                "name": "volume",
+                "template": "filepaths"
+            }
+        }
+    ]
+}

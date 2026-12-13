@@ -1,0 +1,182 @@
+{
+    "name": "jar",
+    "description": "create an archive for classes and resources",
+    "options": [
+        {
+            "name": "-?",
+            "description": "Show help"
+        },
+        {
+            "name": "-C",
+            "description": "Change to the specified directory and include the following file",
+            "args": {
+                "name": "C",
+                "template": "folders"
+            }
+        },
+        {
+            "name": [
+                "-c",
+                "--create"
+            ],
+            "description": "Create the archive"
+        },
+        {
+            "name": "--date",
+            "description": "The timestamp in ISO-8601 extended offset date-time with optional time-zone format",
+            "args": {
+                "name": "date"
+            }
+        },
+        {
+            "name": [
+                "-d",
+                "--describe-module"
+            ],
+            "description": "Print the module descriptor, or automatic module name"
+        },
+        {
+            "name": [
+                "-x",
+                "--extract"
+            ],
+            "description": "Extract named (or all) files from the archive"
+        },
+        {
+            "name": [
+                "-f",
+                "--file"
+            ],
+            "description": "The archive file name",
+            "args": {
+                "name": "file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-i",
+                "--generate-index"
+            ],
+            "description": "Generate index information for the specified jar archives",
+            "args": {
+                "name": "generate-index"
+            }
+        },
+        {
+            "name": "--hash-modules",
+            "description": "Compute and record the hashes of modules matched by the given pattern",
+            "args": {
+                "name": "hash-modules"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Show help "
+        },
+        {
+            "name": "--help-extra",
+            "description": "Give help on extra options"
+        },
+        {
+            "name": "--help:compat",
+            "description": "Show compat help "
+        },
+        {
+            "name": [
+                "-k",
+                "--keep-old-files"
+            ],
+            "description": "Do not overwrite existing files"
+        },
+        {
+            "name": [
+                "-t",
+                "--list"
+            ],
+            "description": "List the table of contents for the archive"
+        },
+        {
+            "name": [
+                "-e",
+                "--main-class"
+            ],
+            "description": "The application entry point for stand-alone applications",
+            "args": {
+                "name": "main-class"
+            }
+        },
+        {
+            "name": [
+                "-m",
+                "--manifest"
+            ],
+            "description": "Include the manifest information from the given manifest file",
+            "args": {
+                "name": "manifest",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-p",
+                "--module-path"
+            ],
+            "description": "Location of module dependence for generating the hash"
+        },
+        {
+            "name": "--module-version",
+            "description": "The module version",
+            "args": {
+                "name": "module-version"
+            }
+        },
+        {
+            "name": [
+                "-0",
+                "--no-compress"
+            ],
+            "description": "Store only; use no ZIP compression"
+        },
+        {
+            "name": [
+                "-M",
+                "--no-manifest"
+            ],
+            "description": "Do not create a manifest file for the entries"
+        },
+        {
+            "name": "--release",
+            "description": "Places all following files in a versioned directory of the jar",
+            "args": {
+                "name": "release",
+                "template": "folders"
+            }
+        },
+        {
+            "name": [
+                "-u",
+                "--update"
+            ],
+            "description": "Update an existing jar archive"
+        },
+        {
+            "name": "--validate",
+            "description": "Validate the contents of the jar archive"
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "Generate verbose output on standard output"
+        },
+        {
+            "name": "--version",
+            "description": "Print program version"
+        }
+    ]
+}

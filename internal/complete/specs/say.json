@@ -1,0 +1,68 @@
+{
+    "name": "say",
+    "description": "convert text to audible speech",
+    "options": [
+        {
+            "name": [
+                "-a",
+                "--audio-device"
+            ],
+            "description": "Specify the audio device to use",
+            "args": {
+                "name": "audio-device"
+            }
+        },
+        {
+            "name": [
+                "-f",
+                "--input"
+            ],
+            "description": "Convert the text file content to speech",
+            "args": {
+                "name": "input",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-n",
+                "--network-send"
+            ],
+            "description": "Send to a network instance (name:port)",
+            "args": {
+                "name": "network-send"
+            }
+        },
+        {
+            "name": [
+                "-o",
+                "--output"
+            ],
+            "description": "Specify the path for an audio file to be written",
+            "args": {
+                "name": "output",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-r",
+                "--rate"
+            ],
+            "description": "Set the speech rate in words per minute",
+            "args": {
+                "name": "rate"
+            }
+        },
+        {
+            "name": [
+                "-v",
+                "--voice"
+            ],
+            "description": "Specify the voice to be used",
+            "args": {
+                "name": "voice"
+            }
+        }
+    ]
+}

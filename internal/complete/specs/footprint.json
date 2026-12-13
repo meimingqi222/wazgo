@@ -1,0 +1,84 @@
+{
+    "name": "footprint",
+    "description": "gather memory information about one or more processes",
+    "options": [
+        {
+            "name": "-a",
+            "description": "Target all processes"
+        },
+        {
+            "name": "-f",
+            "description": "Format",
+            "args": {
+                "name": "f"
+            }
+        },
+        {
+            "name": "-h",
+            "description": "Help"
+        },
+        {
+            "name": "-j",
+            "description": "JSON output path",
+            "args": {
+                "name": "j",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-p",
+            "description": "Process name or PID",
+            "args": {
+                "name": "p"
+            }
+        },
+        {
+            "name": "-s",
+            "description": "Sort"
+        },
+        {
+            "name": "--sort",
+            "description": "Sort column",
+            "args": {
+                "name": "sort"
+            }
+        },
+        {
+            "name": "--swapped",
+            "description": "Swapped memory",
+            "args": {
+                "name": "swapped"
+            }
+        },
+        {
+            "name": "-t",
+            "description": "Track"
+        },
+        {
+            "name": "-v",
+            "description": "Verbose"
+        },
+        {
+            "name": "-w",
+            "description": "Wired"
+        },
+        {
+            "name": "--wired",
+            "description": "Wired memory",
+            "args": {
+                "name": "wired"
+            }
+        },
+        {
+            "name": "-x",
+            "description": "Exclude process name or PID",
+            "args": {
+                "name": "x"
+            }
+        },
+        {
+            "name": "-y",
+            "description": "Swapped"
+        }
+    ]
+}

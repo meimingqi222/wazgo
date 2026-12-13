@@ -1,0 +1,391 @@
+{
+    "name": "syft",
+    "description": "Generate a package SBOM",
+    "subcommands": [
+        {
+            "name": "attest",
+            "description": "Generate an SBOM as an attestation for the given [SOURCE] container image",
+            "options": [
+                {
+                    "name": "--catalogers",
+                    "description": "enable one or more package catalogers",
+                    "args": {
+                        "name": "catalogers"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--exclude",
+                    "description": "exclude paths from being scanned using a glob expression",
+                    "args": {
+                        "name": "exclude"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--file",
+                    "description": "file to write the default report output to (default is STDOUT)",
+                    "args": {
+                        "name": "file",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-k",
+                        "--key"
+                    ],
+                    "description": "the key to use for the attestation",
+                    "args": {
+                        "name": "key"
+                    }
+                },
+                {
+                    "name": "--name",
+                    "description": "set the name of the target being analyzed",
+                    "args": {
+                        "name": "name"
+                    }
+                },
+                {
+                    "name": [
+                        "-o",
+                        "--output"
+                    ],
+                    "description": "report output format, options=[syft-json cyclonedx-xml cyclonedx-json github-json spdx-tag-value spdx-json syft-table syft-text template]",
+                    "args": {
+                        "name": "output"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--platform",
+                    "description": "an optional platform specifier for container image sources (e.g. 'linux/arm64', 'linux/arm64/v8', 'arm64', 'linux')",
+                    "args": {
+                        "name": "platform"
+                    }
+                },
+                {
+                    "name": [
+                        "-s",
+                        "--scope"
+                    ],
+                    "description": "selection of layers to catalog, options=[Squashed AllLayers]",
+                    "args": {
+                        "name": "scope"
+                    }
+                },
+                {
+                    "name": [
+                        "-t",
+                        "--template"
+                    ],
+                    "description": "specify the path to a Go template file",
+                    "args": {
+                        "name": "template",
+                        "template": "filepaths"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "convert",
+            "description": "Convert between SBOM formats",
+            "options": [
+                {
+                    "name": "--catalogers",
+                    "description": "enable one or more package catalogers",
+                    "args": {
+                        "name": "catalogers"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--exclude",
+                    "description": "exclude paths from being scanned using a glob expression",
+                    "args": {
+                        "name": "exclude"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--file",
+                    "description": "file to write the default report output to (default is STDOUT)",
+                    "args": {
+                        "name": "file",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--name",
+                    "description": "set the name of the target being analyzed",
+                    "args": {
+                        "name": "name"
+                    }
+                },
+                {
+                    "name": [
+                        "-o",
+                        "--output"
+                    ],
+                    "description": "report output format, options=[syft-json cyclonedx-xml cyclonedx-json github-json spdx-tag-value spdx-json syft-table syft-text template]",
+                    "args": {
+                        "name": "output"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--platform",
+                    "description": "an optional platform specifier for container image sources (e.g. 'linux/arm64', 'linux/arm64/v8', 'arm64', 'linux')",
+                    "args": {
+                        "name": "platform"
+                    }
+                },
+                {
+                    "name": [
+                        "-s",
+                        "--scope"
+                    ],
+                    "description": "selection of layers to catalog, options=[Squashed AllLayers]",
+                    "args": {
+                        "name": "scope"
+                    }
+                },
+                {
+                    "name": [
+                        "-t",
+                        "--template"
+                    ],
+                    "description": "specify the path to a Go template file",
+                    "args": {
+                        "name": "template",
+                        "template": "filepaths"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "login",
+            "description": "Log in to a registry",
+            "options": [
+                {
+                    "name": [
+                        "-p",
+                        "--password"
+                    ],
+                    "description": "Password",
+                    "args": {
+                        "name": "password"
+                    }
+                },
+                {
+                    "name": "--password-stdin",
+                    "description": "Take the password from stdin"
+                },
+                {
+                    "name": [
+                        "-u",
+                        "--username"
+                    ],
+                    "description": "Username",
+                    "args": {
+                        "name": "username"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "packages",
+            "description": "Generate a package SBOM",
+            "options": [
+                {
+                    "name": "--catalogers",
+                    "description": "enable one or more package catalogers",
+                    "args": {
+                        "name": "catalogers"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--exclude",
+                    "description": "exclude paths from being scanned using a glob expression",
+                    "args": {
+                        "name": "exclude"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--file",
+                    "description": "file to write the default report output to (default is STDOUT)",
+                    "args": {
+                        "name": "file",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--name",
+                    "description": "set the name of the target being analyzed",
+                    "args": {
+                        "name": "name"
+                    }
+                },
+                {
+                    "name": [
+                        "-o",
+                        "--output"
+                    ],
+                    "description": "report output format, options=[syft-json cyclonedx-xml cyclonedx-json github-json spdx-tag-value spdx-json syft-table syft-text template]",
+                    "args": {
+                        "name": "output"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--platform",
+                    "description": "an optional platform specifier for container image sources (e.g. 'linux/arm64', 'linux/arm64/v8', 'arm64', 'linux')",
+                    "args": {
+                        "name": "platform"
+                    }
+                },
+                {
+                    "name": [
+                        "-s",
+                        "--scope"
+                    ],
+                    "description": "selection of layers to catalog, options=[Squashed AllLayers]",
+                    "args": {
+                        "name": "scope"
+                    }
+                },
+                {
+                    "name": [
+                        "-t",
+                        "--template"
+                    ],
+                    "description": "specify the path to a Go template file",
+                    "args": {
+                        "name": "template",
+                        "template": "filepaths"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "version",
+            "description": "show the version",
+            "options": [
+                {
+                    "name": [
+                        "-o",
+                        "--output"
+                    ],
+                    "description": "format to show version information",
+                    "args": {
+                        "name": "output"
+                    }
+                }
+            ]
+        }
+    ],
+    "options": [
+        {
+            "name": [
+                "-c",
+                "--config"
+            ],
+            "description": "application config file",
+            "args": {
+                "name": "config",
+                "template": "filepaths"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": [
+                "-q",
+                "--quiet"
+            ],
+            "description": "suppress all logging output",
+            "isPersistent": true
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "increase verbosity (-v = info, -vv = debug)",
+            "isPersistent": true,
+            "isRepeatable": true
+        },
+        {
+            "name": "--catalogers",
+            "description": "enable one or more package catalogers",
+            "args": {
+                "name": "catalogers"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--exclude",
+            "description": "exclude paths from being scanned using a glob expression",
+            "args": {
+                "name": "exclude"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--file",
+            "description": "file to write the default report output to (default is STDOUT)",
+            "args": {
+                "name": "file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--name",
+            "description": "set the name of the target being analyzed",
+            "args": {
+                "name": "name"
+            }
+        },
+        {
+            "name": [
+                "-o",
+                "--output"
+            ],
+            "description": "report output format, options=[syft-json cyclonedx-xml cyclonedx-json github-json spdx-tag-value spdx-json syft-table syft-text template]",
+            "args": {
+                "name": "output"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--platform",
+            "description": "an optional platform specifier for container image sources (e.g. 'linux/arm64', 'linux/arm64/v8', 'arm64', 'linux')",
+            "args": {
+                "name": "platform"
+            }
+        },
+        {
+            "name": [
+                "-s",
+                "--scope"
+            ],
+            "description": "selection of layers to catalog, options=[Squashed AllLayers]",
+            "args": {
+                "name": "scope"
+            }
+        },
+        {
+            "name": [
+                "-t",
+                "--template"
+            ],
+            "description": "specify the path to a Go template file",
+            "args": {
+                "name": "template",
+                "template": "filepaths"
+            }
+        }
+    ]
+}

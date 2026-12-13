@@ -1,0 +1,142 @@
+{
+    "name": "dseditgroup",
+    "description": "group record manipulation tool",
+    "options": [
+        {
+            "name": "-L",
+            "description": "Maintain ComputerLists in parallel with ComputerGroups"
+        },
+        {
+            "name": "-P",
+            "description": "Authentication password",
+            "args": {
+                "name": "P"
+            }
+        },
+        {
+            "name": "-S",
+            "description": "SID to add/replace",
+            "args": {
+                "name": "S"
+            }
+        },
+        {
+            "name": "-T",
+            "description": "Group type",
+            "args": {
+                "name": "T"
+            }
+        },
+        {
+            "name": "-a",
+            "description": "Record name to add",
+            "args": {
+                "name": "a"
+            }
+        },
+        {
+            "name": "-c",
+            "description": "Comment",
+            "args": {
+                "name": "c"
+            }
+        },
+        {
+            "name": "-d",
+            "description": "Record name to delete",
+            "args": {
+                "name": "d"
+            }
+        },
+        {
+            "name": "-f",
+            "description": "Change group format",
+            "args": {
+                "name": "f"
+            }
+        },
+        {
+            "name": "-g",
+            "description": "GUID to add/replace",
+            "args": {
+                "name": "g"
+            }
+        },
+        {
+            "name": "-i",
+            "description": "GID to add/replace",
+            "args": {
+                "name": "i"
+            }
+        },
+        {
+            "name": "-k",
+            "description": "Keyword",
+            "args": {
+                "name": "k"
+            }
+        },
+        {
+            "name": "-m",
+            "description": "Username for checkmember",
+            "args": {
+                "name": "m"
+            }
+        },
+        {
+            "name": "-n",
+            "description": "Directory node location",
+            "args": {
+                "name": "n",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "-o",
+            "description": "Operation",
+            "args": {
+                "name": "o"
+            }
+        },
+        {
+            "name": "-p",
+            "description": "Prompt for authentication password"
+        },
+        {
+            "name": "-q",
+            "description": "Disables interactive verification"
+        },
+        {
+            "name": "-r",
+            "description": "Realname",
+            "args": {
+                "name": "r"
+            }
+        },
+        {
+            "name": "-s",
+            "description": "Seconds to live",
+            "args": {
+                "name": "s"
+            }
+        },
+        {
+            "name": "-t",
+            "description": "Record type",
+            "args": {
+                "name": "t"
+            }
+        },
+        {
+            "name": "-u",
+            "description": "Admin username",
+            "args": {
+                "name": "u"
+            }
+        },
+        {
+            "name": "-v",
+            "description": "Verbose logging"
+        }
+    ]
+}

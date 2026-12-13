@@ -1,0 +1,140 @@
+{
+    "name": "idea",
+    "description": "IntelliJ IDEA CLI",
+    "subcommands": [
+        {
+            "name": "diff",
+            "description": "Open the diff viewer to see the differences between two specified files"
+        },
+        {
+            "name": "format",
+            "description": "Apply code style formatting to the specified files",
+            "options": [
+                {
+                    "name": [
+                        "-r",
+                        "--R"
+                    ],
+                    "description": "Process specified directories recursively"
+                },
+                {
+                    "name": "-allowDefaults",
+                    "description": "Use the default code style settings when the code style is not defined for a file"
+                },
+                {
+                    "name": "-charset",
+                    "description": "Preserve encoding and enforce the charset for reading and writing source files",
+                    "args": {
+                        "name": "charset",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-d",
+                        "--dry"
+                    ],
+                    "description": "Run the formatter in the validation mode"
+                },
+                {
+                    "name": "-h",
+                    "description": "Show help for format command"
+                },
+                {
+                    "name": [
+                        "-m",
+                        "--mask"
+                    ],
+                    "description": "Specify a comma-separated list of file masks that define the files to be processed",
+                    "args": {
+                        "name": "mask",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-s",
+                        "--settings"
+                    ],
+                    "description": "Specify the code style settings file to use for formatting",
+                    "args": {
+                        "name": "settings",
+                        "template": "filepaths"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "inspect",
+            "description": "Perform code inspection on the specified project",
+            "options": [
+                {
+                    "name": "-changes",
+                    "description": "Run inspections only on local uncommitted changes"
+                },
+                {
+                    "name": "-d",
+                    "description": "Specify the full path to the subdirectory if you don't want to inspect the whole project",
+                    "args": {
+                        "name": "d",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "-format",
+                    "description": "Specify the format of the output file with inspection results",
+                    "args": {
+                        "name": "format",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "-v0",
+                    "description": "Set the verbosity level of the output"
+                },
+                {
+                    "name": "-v1",
+                    "description": "Set the verbosity level of the output"
+                },
+                {
+                    "name": "-v2",
+                    "description": "Set the verbosity level of the output"
+                }
+            ]
+        },
+        {
+            "name": "installPlugins",
+            "description": "Install plugins by plugin ID from JetBrains Marketplace or a custom plugin repository"
+        },
+        {
+            "name": "merge",
+            "description": "Open the Merge dialog to merge the specified files"
+        }
+    ],
+    "options": [
+        {
+            "name": "--column",
+            "description": "Move the cursor to the specified column in the opened file",
+            "args": {
+                "name": "column",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--line",
+            "description": "Move the cursor to the specified line in the opened file",
+            "args": {
+                "name": "line",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--temp-project",
+            "description": "Create a temporary project for the file(s) being opened"
+        },
+        {
+            "name": "--wait",
+            "description": "Wait for the files to be closed before returning to the command prompt"
+        }
+    ]
+}

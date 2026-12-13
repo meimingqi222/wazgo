@@ -1,0 +1,133 @@
+{
+    "name": "dyld_info",
+    "description": "Display information used by dyld in programs and dylibs",
+    "options": [
+        {
+            "name": "--all_dir",
+            "description": "start at specified directory, recurse to find all mach-o files",
+            "args": {
+                "name": "all_dir",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "--all_dyld_cache",
+            "description": "show info about all dylibs in the dyld cache"
+        },
+        {
+            "name": "--all_sections",
+            "description": "print content of all sections, formatted by section type"
+        },
+        {
+            "name": "--all_sections_bytes",
+            "description": "print content of all sections as raw hex bytes"
+        },
+        {
+            "name": "--arch",
+            "description": "limit to specified architecture(s)",
+            "args": {
+                "name": "arch"
+            }
+        },
+        {
+            "name": "--disassemble",
+            "description": "print all code sections using disassembler"
+        },
+        {
+            "name": "--exports",
+            "description": "print all exported symbols"
+        },
+        {
+            "name": "--fixup_chain_details",
+            "description": "print detailed info about every fixup in chain"
+        },
+        {
+            "name": "--fixup_chain_header",
+            "description": "print detailed info about the fixup chains header"
+        },
+        {
+            "name": "--fixup_chains",
+            "description": "print info about chain format and starts"
+        },
+        {
+            "name": "--fixups",
+            "description": "print locations dyld will rebase/bind"
+        },
+        {
+            "name": "--function_starts",
+            "description": "print function starts information"
+        },
+        {
+            "name": "--function_variants",
+            "description": "print info on function variants in binary"
+        },
+        {
+            "name": "--imports",
+            "description": "print all symbols needed from other dylibs"
+        },
+        {
+            "name": "--inits",
+            "description": "print initializers"
+        },
+        {
+            "name": "--linked_dylibs",
+            "description": "print all dylibs this image links against"
+        },
+        {
+            "name": "--load_commands",
+            "description": "print load commands"
+        },
+        {
+            "name": "--no_validate",
+            "description": "don't check for malformedness about file(s)"
+        },
+        {
+            "name": "--objc",
+            "description": "print objc classes, categories, etc"
+        },
+        {
+            "name": "--opcodes",
+            "description": "print opcodes information"
+        },
+        {
+            "name": "--platform",
+            "description": "print platform"
+        },
+        {
+            "name": "--section",
+            "description": "print content of section (segment section)",
+            "args": {
+                "name": "section"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--section_bytes",
+            "description": "print content of section as raw hex bytes (segment section)",
+            "args": {
+                "name": "section_bytes"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--segments",
+            "description": "print segments"
+        },
+        {
+            "name": "--shared_region",
+            "description": "print shared cache (split seg) info"
+        },
+        {
+            "name": "--symbolic_fixups",
+            "description": "print ranges of each atom of DATA with symbol name and fixups"
+        },
+        {
+            "name": "--uuid",
+            "description": "print UUID of binary"
+        },
+        {
+            "name": "--validate_only",
+            "description": "only print malformedness about file(s)"
+        }
+    ]
+}

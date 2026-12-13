@@ -1,0 +1,204 @@
+{
+    "name": "brotli",
+    "description": "compress or decompress files",
+    "options": [
+        {
+            "name": "-0",
+            "description": "compression level"
+        },
+        {
+            "name": "-1",
+            "description": "compression level"
+        },
+        {
+            "name": "-2",
+            "description": "compression level"
+        },
+        {
+            "name": "-3",
+            "description": "compression level"
+        },
+        {
+            "name": "-4",
+            "description": "compression level"
+        },
+        {
+            "name": "-5",
+            "description": "compression level"
+        },
+        {
+            "name": "-6",
+            "description": "compression level"
+        },
+        {
+            "name": "-7",
+            "description": "compression level"
+        },
+        {
+            "name": "-8",
+            "description": "compression level"
+        },
+        {
+            "name": "-9",
+            "description": "compression level"
+        },
+        {
+            "name": [
+                "-Z",
+                "--best"
+            ],
+            "description": "use best compression level (11) (default)"
+        },
+        {
+            "name": [
+                "-C",
+                "--comment"
+            ],
+            "description": "set comment; argument is base64-decoded first",
+            "args": {
+                "name": "comment"
+            }
+        },
+        {
+            "name": "--concatenated",
+            "description": "allows concatenated brotli streams as input"
+        },
+        {
+            "name": [
+                "-d",
+                "--decompress"
+            ],
+            "description": "decompress"
+        },
+        {
+            "name": [
+                "-D",
+                "--dictionary"
+            ],
+            "description": "use FILE as raw (LZ77) dictionary",
+            "args": {
+                "name": "dictionary",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-f",
+                "--force"
+            ],
+            "description": "force output file overwrite"
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "display this help and exit"
+        },
+        {
+            "name": [
+                "-k",
+                "--keep"
+            ],
+            "description": "keep source file(s) (default)"
+        },
+        {
+            "name": "--large_window",
+            "description": "use incompatible large-window brotli",
+            "args": {
+                "name": "large_window"
+            }
+        },
+        {
+            "name": [
+                "-w",
+                "--lgwin"
+            ],
+            "description": "set LZ77 window size",
+            "args": {
+                "name": "lgwin"
+            }
+        },
+        {
+            "name": [
+                "-n",
+                "--no-copy-stat"
+            ],
+            "description": "do not copy source file(s) attributes"
+        },
+        {
+            "name": [
+                "-o",
+                "--output"
+            ],
+            "description": "output file (only if 1 input file)",
+            "args": {
+                "name": "output",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-q",
+                "--quality"
+            ],
+            "description": "compression level (0-11)",
+            "args": {
+                "name": "quality"
+            }
+        },
+        {
+            "name": [
+                "-j",
+                "--rm"
+            ],
+            "description": "remove source file(s)"
+        },
+        {
+            "name": [
+                "-s",
+                "--squash"
+            ],
+            "description": "remove destination file if larger than source"
+        },
+        {
+            "name": [
+                "-c",
+                "--stdout"
+            ],
+            "description": "write on standard output"
+        },
+        {
+            "name": [
+                "-S",
+                "--suffix"
+            ],
+            "description": "output file suffix (default:'.br')",
+            "args": {
+                "name": "suffix",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-t",
+                "--test"
+            ],
+            "description": "test compressed file integrity"
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "verbose mode"
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "display version and exit"
+        }
+    ]
+}

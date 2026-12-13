@@ -1,0 +1,10 @@
+{
+    "name": "git-delete-tag",
+    "description": "Delete local and remote tag",
+    "options": [
+        {
+            "name": "--help",
+            "description": "show help"
+        }
+    ]
+}

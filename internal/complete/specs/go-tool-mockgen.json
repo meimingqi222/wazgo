@@ -1,0 +1,135 @@
+{
+    "name": "go-tool-mockgen",
+    "description": "mock interfaces",
+    "options": [
+        {
+            "name": "-aux_files",
+            "description": "Comma-separated pkg=path pairs of auxiliary Go source files",
+            "args": {
+                "name": "aux_files",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-build_constraint",
+            "description": "If non-empty, added as //go:build <constraint>",
+            "args": {
+                "name": "build_constraint"
+            }
+        },
+        {
+            "name": "-build_flags",
+            "description": "Additional flags for go build",
+            "args": {
+                "name": "build_flags"
+            }
+        },
+        {
+            "name": "-copyright_file",
+            "description": "Copyright file used to add copyright header",
+            "args": {
+                "name": "copyright_file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-debug_parser",
+            "description": "Print out parser results only."
+        },
+        {
+            "name": "-destination",
+            "description": "Output file",
+            "args": {
+                "name": "destination",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-exclude_interfaces",
+            "description": "Comma-separated names of interfaces to be exclude",
+            "args": {
+                "name": "exclude_interfaces"
+            }
+        },
+        {
+            "name": "-exec_only",
+            "description": "DEPRECATED  If set, execute this reflection program",
+            "args": {
+                "name": "exec_only"
+            }
+        },
+        {
+            "name": "-imports",
+            "description": "Comma-separated name=path pairs of explicit imports to use",
+            "args": {
+                "name": "imports",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-mock_names",
+            "description": "Comma-separated interfaceName=mockName pairs of explicit mock names to use",
+            "args": {
+                "name": "mock_names"
+            }
+        },
+        {
+            "name": "-model_gob",
+            "description": "Skip package/source loading entirely and use the gob encoded model.Package at the given path",
+            "args": {
+                "name": "model_gob",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-package",
+            "description": "Package of the generated code",
+            "args": {
+                "name": "package"
+            }
+        },
+        {
+            "name": "-prog_only",
+            "description": "DEPRECATED  Only generate the reflection progra"
+        },
+        {
+            "name": "-self_package",
+            "description": "The full package import path for the generated code",
+            "args": {
+                "name": "self_package",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-source",
+            "description": "Input Go source fil",
+            "args": {
+                "name": "source"
+            }
+        },
+        {
+            "name": "-typed",
+            "description": "Generate Type-safe 'Return', 'Do', 'DoAndReturn' function"
+        },
+        {
+            "name": "-version",
+            "description": "Print version"
+        },
+        {
+            "name": "-write_command_comment",
+            "description": "Writes the command used as a comment if true"
+        },
+        {
+            "name": "-write_generate_directive",
+            "description": "Add //go:generate directive to regenerate the mock"
+        },
+        {
+            "name": "-write_package_comment",
+            "description": "Writes package documentation comment  if true"
+        },
+        {
+            "name": "-write_source_comment",
+            "description": "Writes original file  or interface names  comment if true"
+        }
+    ]
+}

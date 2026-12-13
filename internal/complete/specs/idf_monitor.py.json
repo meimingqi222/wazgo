@@ -1,0 +1,148 @@
+{
+    "name": "idf_monitor.py",
+    "description": "Serial output monitor for ESP-IDF",
+    "options": [
+        {
+            "name": [
+                "-b",
+                "--baud"
+            ],
+            "description": "Serial port baud rate",
+            "args": {
+                "name": "baud"
+            }
+        },
+        {
+            "name": "--decode-coredumps",
+            "description": "Handling of core dumps found in serial output",
+            "args": {
+                "name": "decode-coredumps"
+            }
+        },
+        {
+            "name": "--decode-panic",
+            "description": "Handling of panic handler info found in serial output",
+            "args": {
+                "name": "decode-panic"
+            }
+        },
+        {
+            "name": [
+                "-d",
+                "--disable-address-decoding"
+            ],
+            "description": "Don't print decoded addresses from the ELF file"
+        },
+        {
+            "name": "--disable-auto-color",
+            "description": "Disable automatic color addition to monitor output"
+        },
+        {
+            "name": "--encrypted",
+            "description": "Use encrypted targets while running make"
+        },
+        {
+            "name": "--eol",
+            "description": "End of line to use when sending to the serial port",
+            "args": {
+                "name": "eol"
+            }
+        },
+        {
+            "name": "--force-color",
+            "description": "Always colored monitor output"
+        },
+        {
+            "name": [
+                "-m",
+                "--make"
+            ],
+            "description": "Command to run make",
+            "args": {
+                "name": "make"
+            }
+        },
+        {
+            "name": "--no-reset",
+            "description": "Do not reset the chip on monitor startup"
+        },
+        {
+            "name": "--open-port-attempts",
+            "description": "Number of attempts to wait for the port to appear",
+            "args": {
+                "name": "open-port-attempts"
+            }
+        },
+        {
+            "name": [
+                "-p",
+                "--port"
+            ],
+            "description": "Serial port device",
+            "args": {
+                "name": "port"
+            }
+        },
+        {
+            "name": "--print_filter",
+            "description": "Filtering string",
+            "args": {
+                "name": "print_filter"
+            }
+        },
+        {
+            "name": "--revision",
+            "description": "Revision of the target",
+            "args": {
+                "name": "revision"
+            }
+        },
+        {
+            "name": "--rom-elf-file",
+            "description": "ELF file of target ROM for address decoding",
+            "args": {
+                "name": "rom-elf-file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-s",
+                "--save-log"
+            ],
+            "description": "Save log of monitor"
+        },
+        {
+            "name": "--target",
+            "description": "Target name (used when stack dump decoding is enabled)",
+            "args": {
+                "name": "target"
+            }
+        },
+        {
+            "name": "--timestamp-format",
+            "description": "Set a strftime()-compatible timestamp format",
+            "args": {
+                "name": "timestamp-format"
+            }
+        },
+        {
+            "name": "--timestamps",
+            "description": "Add timestamp for each line"
+        },
+        {
+            "name": "--toolchain-prefix",
+            "description": "Triplet prefix to add before cross-toolchain names",
+            "args": {
+                "name": "toolchain-prefix"
+            }
+        },
+        {
+            "name": "--ws",
+            "description": "WebSocket URL for communicating with IDE tools",
+            "args": {
+                "name": "ws"
+            }
+        }
+    ]
+}

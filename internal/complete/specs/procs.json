@@ -1,0 +1,216 @@
+{
+    "name": "procs",
+    "description": "a replacement for `ps` written in Rust",
+    "options": [
+        {
+            "name": [
+                "-a",
+                "--and"
+            ],
+            "description": "AND  logic for multi-keyword"
+        },
+        {
+            "name": [
+                "-c",
+                "--color"
+            ],
+            "description": "Color mode",
+            "args": {
+                "name": "color"
+            }
+        },
+        {
+            "name": "--debug",
+            "description": "Show debug message"
+        },
+        {
+            "name": "--gen-completion",
+            "description": "Generate shell completion file",
+            "args": {
+                "name": "gen-completion",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--gen-completion-out",
+            "description": "Generate shell completion file and write to stdout",
+            "args": {
+                "name": "gen-completion-out",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--gen-config",
+            "description": "Generate configuration sample file"
+        },
+        {
+            "name": "--gen-man-page",
+            "description": "Generate man page and write to stdout"
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Print help"
+        },
+        {
+            "name": [
+                "-i",
+                "--insert"
+            ],
+            "description": "Insert column to slot",
+            "args": {
+                "name": "insert"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--interval",
+            "description": "Interval to calculate throughput",
+            "args": {
+                "name": "interval"
+            }
+        },
+        {
+            "name": "--json",
+            "description": "JSON output"
+        },
+        {
+            "name": [
+                "-l",
+                "--list"
+            ],
+            "description": "Show list of kind"
+        },
+        {
+            "name": "--load-config",
+            "description": "Load configuration from file",
+            "args": {
+                "name": "load-config",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-d",
+                "--nand"
+            ],
+            "description": "NAND logic for multi-keyword"
+        },
+        {
+            "name": "--no-header",
+            "description": "Suppress header"
+        },
+        {
+            "name": [
+                "-r",
+                "--nor"
+            ],
+            "description": "NOR  logic for multi-keyword"
+        },
+        {
+            "name": "--only",
+            "description": "Specified column only",
+            "args": {
+                "name": "only"
+            }
+        },
+        {
+            "name": [
+                "-o",
+                "--or"
+            ],
+            "description": "OR   logic for multi-keyword"
+        },
+        {
+            "name": [
+                "-p",
+                "--pager"
+            ],
+            "description": "Pager mode",
+            "args": {
+                "name": "pager"
+            }
+        },
+        {
+            "name": "--procfs",
+            "description": "Path to procfs"
+        },
+        {
+            "name": "--regex",
+            "description": "Use regex search mode (single PATTERN)"
+        },
+        {
+            "name": "--smart",
+            "description": "Use smart mode (auto-detect regex syntax)"
+        },
+        {
+            "name": "--sorta",
+            "description": "Sort column by ascending",
+            "args": {
+                "name": "sorta"
+            }
+        },
+        {
+            "name": "--sortd",
+            "description": "Sort column by descending",
+            "args": {
+                "name": "sortd"
+            }
+        },
+        {
+            "name": "--text",
+            "description": "Use plain text search mode (default)"
+        },
+        {
+            "name": "--theme",
+            "description": "Theme mode",
+            "args": {
+                "name": "theme"
+            }
+        },
+        {
+            "name": "--thread",
+            "description": "Show thread"
+        },
+        {
+            "name": [
+                "-t",
+                "--tree"
+            ],
+            "description": "Tree view"
+        },
+        {
+            "name": "--use-config",
+            "description": "Use built-in configuration",
+            "args": {
+                "name": "use-config"
+            }
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "Print version"
+        },
+        {
+            "name": [
+                "-w",
+                "--watch"
+            ],
+            "description": "Watch mode with default interval (1s)"
+        },
+        {
+            "name": [
+                "-W",
+                "--watch-interval"
+            ],
+            "description": "Watch mode with custom interval",
+            "args": {
+                "name": "watch-interval"
+            }
+        }
+    ]
+}

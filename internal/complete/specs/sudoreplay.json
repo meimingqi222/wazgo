@@ -1,0 +1,89 @@
+{
+    "name": "sudoreplay",
+    "description": "replay sudo session logs",
+    "options": [
+        {
+            "name": [
+                "-d",
+                "--directory"
+            ],
+            "description": "specify directory for session logs",
+            "args": {
+                "name": "directory",
+                "template": "folders"
+            }
+        },
+        {
+            "name": [
+                "-f",
+                "--filter"
+            ],
+            "description": "specify which I/O type(s) to display",
+            "args": {
+                "name": "filter"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "display help message and exit"
+        },
+        {
+            "name": [
+                "-l",
+                "--list"
+            ],
+            "description": "list available session IDs, with optional expression"
+        },
+        {
+            "name": [
+                "-m",
+                "--max-wait"
+            ],
+            "description": "max number of seconds to wait between events",
+            "args": {
+                "name": "max-wait"
+            }
+        },
+        {
+            "name": [
+                "-R",
+                "--no-resize"
+            ],
+            "description": "do not attempt to re-size the terminal"
+        },
+        {
+            "name": [
+                "-n",
+                "--non-interactive"
+            ],
+            "description": "no prompts, session is sent to the standard output"
+        },
+        {
+            "name": [
+                "-s",
+                "--speed"
+            ],
+            "description": "speed up or slow down output",
+            "args": {
+                "name": "speed"
+            }
+        },
+        {
+            "name": [
+                "-S",
+                "--suspend-wait"
+            ],
+            "description": "wait while the command was suspended"
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "display version information and exit"
+        }
+    ]
+}

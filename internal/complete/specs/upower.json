@@ -1,0 +1,63 @@
+{
+    "name": "upower",
+    "description": "UPower command line tool",
+    "options": [
+        {
+            "name": [
+                "-b",
+                "--battery"
+            ],
+            "description": "Dump all parameters for battery objects"
+        },
+        {
+            "name": [
+                "-d",
+                "--dump"
+            ],
+            "description": "Dump all parameters for all objects"
+        },
+        {
+            "name": [
+                "-e",
+                "--enumerate"
+            ],
+            "description": "Enumerate objects paths for devices"
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Show help options"
+        },
+        {
+            "name": [
+                "-m",
+                "--monitor"
+            ],
+            "description": "Monitor activity from the power daemon"
+        },
+        {
+            "name": "--monitor-detail",
+            "description": "Monitor with detail"
+        },
+        {
+            "name": [
+                "-i",
+                "--show-info"
+            ],
+            "description": "Show information about object path",
+            "args": {
+                "name": "show-info",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-v",
+                "--version"
+            ],
+            "description": "Print version of client and daemon"
+        }
+    ]
+}

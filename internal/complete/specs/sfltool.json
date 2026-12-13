@@ -1,0 +1,10 @@
+{
+    "name": "sfltool",
+    "description": "tool for testing and debugging SharedFileList",
+    "options": [
+        {
+            "name": "-z",
+            "description": "Archive the directory"
+        }
+    ]
+}

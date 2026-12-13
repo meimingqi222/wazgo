@@ -1,0 +1,117 @@
+{
+    "name": "ncdu",
+    "description": "NCurses Disk Usage",
+    "options": [
+        {
+            "name": "-0",
+            "description": "UI to use when scanning"
+        },
+        {
+            "name": "-1",
+            "description": "UI to use when scanning"
+        },
+        {
+            "name": "-2",
+            "description": "UI to use when scanning"
+        },
+        {
+            "name": "-V",
+            "description": "Print version"
+        },
+        {
+            "name": "--color",
+            "description": "Set color scheme",
+            "args": {
+                "name": "color"
+            }
+        },
+        {
+            "name": "--confirm-quit",
+            "description": "Confirm quitting ncdu"
+        },
+        {
+            "name": "-e",
+            "description": "Enable extended information"
+        },
+        {
+            "name": "--exclude",
+            "description": "Exclude files that match PATTERN",
+            "args": {
+                "name": "exclude",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--exclude-caches",
+            "description": "Exclude directories containing CACHEDIR.TAG"
+        },
+        {
+            "name": [
+                "-X",
+                "--exclude-from"
+            ],
+            "description": "Exclude files that match any pattern in FILE",
+            "args": {
+                "name": "exclude-from",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--exclude-kernfs",
+            "description": "Exclude Linux pseudo filesystems"
+        },
+        {
+            "name": "-f",
+            "description": "Import scanned directory from FILE",
+            "args": {
+                "name": "f",
+                "template": "folders"
+            }
+        },
+        {
+            "name": [
+                "-L",
+                "--follow-symlinks"
+            ],
+            "description": "Follow symbolic links"
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "This help message"
+        },
+        {
+            "name": "-o",
+            "description": "Export scanned directory to FILE",
+            "args": {
+                "name": "o",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "-q",
+            "description": "Quiet mode, refresh interval 2 seconds"
+        },
+        {
+            "name": "-r",
+            "description": "Read only"
+        },
+        {
+            "name": "--si",
+            "description": "Use base 10 (SI) prefixes instead of base 2"
+        },
+        {
+            "name": [
+                "-v",
+                "--version"
+            ],
+            "description": "Print version"
+        },
+        {
+            "name": "-x",
+            "description": "Same filesystem"
+        }
+    ]
+}

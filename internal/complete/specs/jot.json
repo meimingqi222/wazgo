@@ -1,0 +1,46 @@
+{
+    "name": "jot",
+    "description": "print sequential or random data",
+    "options": [
+        {
+            "name": "-b",
+            "description": "Word to print repetitively",
+            "args": {
+                "name": "b"
+            }
+        },
+        {
+            "name": "-c",
+            "description": "Character format"
+        },
+        {
+            "name": "-n",
+            "description": "Do not print final newline"
+        },
+        {
+            "name": "-p",
+            "description": "Precision",
+            "args": {
+                "name": "p"
+            }
+        },
+        {
+            "name": "-r",
+            "description": "Generate random data"
+        },
+        {
+            "name": "-s",
+            "description": "String separator",
+            "args": {
+                "name": "s"
+            }
+        },
+        {
+            "name": "-w",
+            "description": "Word with data appended",
+            "args": {
+                "name": "w"
+            }
+        }
+    ]
+}

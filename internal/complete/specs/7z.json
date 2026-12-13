@@ -1,0 +1,388 @@
+{
+    "name": "7z",
+    "description": "A file archiver with high compression ratio",
+    "subcommands": [
+        {
+            "name": "a",
+            "description": "Add files to archive"
+        },
+        {
+            "name": "b",
+            "description": "Benchmark"
+        },
+        {
+            "name": "d",
+            "description": "Delete files from archive"
+        },
+        {
+            "name": "e",
+            "description": "Extract files from archive (without using directory names)"
+        },
+        {
+            "name": "h",
+            "description": "Calculate hash values for files"
+        },
+        {
+            "name": "i",
+            "description": "Show information about supported formats"
+        },
+        {
+            "name": "l",
+            "description": "List contents of archive"
+        },
+        {
+            "name": "rn",
+            "description": "Rename files in archive"
+        },
+        {
+            "name": "t",
+            "description": "Test integrity of archive"
+        },
+        {
+            "name": "u",
+            "description": "Update files to archive"
+        },
+        {
+            "name": "x",
+            "description": "Extract files with full paths"
+        }
+    ],
+    "options": [
+        {
+            "name": "-ai",
+            "description": "include archive filenames",
+            "args": {
+                "name": "ai",
+                "isOptional": true
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "-an",
+            "description": "disable archive_name field",
+            "isPersistent": true
+        },
+        {
+            "name": "-ao",
+            "description": "set overwrite mode",
+            "args": {
+                "name": "ao",
+                "isOptional": true
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "-ax",
+            "description": "exclude archive filenames",
+            "args": {
+                "name": "ax",
+                "isOptional": true
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "-bb",
+            "description": "set output log level",
+            "args": {
+                "name": "bb",
+                "isOptional": true
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "-bd",
+            "description": "disable progress indicator",
+            "isPersistent": true
+        },
+        {
+            "name": "-bs",
+            "description": "set output stream for output/error/progress",
+            "args": {
+                "name": "bs",
+                "isOptional": true
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "-bt",
+            "description": "show execution time statistics",
+            "isPersistent": true
+        },
+        {
+            "name": "-i",
+            "description": "include filenames",
+            "args": {
+                "name": "i",
+                "isOptional": true
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "-m",
+            "description": "set compression method",
+            "args": {
+                "name": "m",
+                "isOptional": true
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "-o",
+            "description": "set output directory",
+            "args": {
+                "name": "o",
+                "isOptional": true,
+                "template": "folders"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "-p",
+            "description": "set password",
+            "args": {
+                "name": "p",
+                "isOptional": true
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "-r",
+            "description": "recurse subdirectories",
+            "args": {
+                "name": "r",
+                "isOptional": true
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "-sa",
+            "description": "set archive name mode",
+            "args": {
+                "name": "sa",
+                "isOptional": true
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "-scc",
+            "description": "set charset for console input/output",
+            "args": {
+                "name": "scc",
+                "isOptional": true
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "-scrc",
+            "description": "set hash function",
+            "args": {
+                "name": "scrc",
+                "isOptional": true
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "-scs",
+            "description": "set charset for list files",
+            "args": {
+                "name": "scs",
+                "isOptional": true,
+                "template": "filepaths"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "-sdel",
+            "description": "delete files after compression",
+            "isPersistent": true
+        },
+        {
+            "name": "-seml",
+            "description": "send archive by email",
+            "args": {
+                "name": "seml",
+                "isOptional": true
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "-sfx",
+            "description": "create SFX archive",
+            "args": {
+                "name": "sfx",
+                "isOptional": true
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "-si",
+            "description": "read data from stdin",
+            "args": {
+                "name": "si",
+                "isOptional": true
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "-slp",
+            "description": "set large pages mode",
+            "args": {
+                "name": "slp",
+                "isOptional": true
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "-slt",
+            "description": "show technical information for l command",
+            "isPersistent": true
+        },
+        {
+            "name": "-snh",
+            "description": "store hard links as links",
+            "isPersistent": true
+        },
+        {
+            "name": "-sni",
+            "description": "store NT security information",
+            "isPersistent": true
+        },
+        {
+            "name": "-snl",
+            "description": "store symbolic links as links",
+            "isPersistent": true
+        },
+        {
+            "name": "-sns",
+            "description": "store NTFS alternate streams",
+            "args": {
+                "name": "sns",
+                "isOptional": true
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "-so",
+            "description": "write data to stdout",
+            "isPersistent": true
+        },
+        {
+            "name": "-spd",
+            "description": "disable wildcard matching for file names",
+            "isPersistent": true
+        },
+        {
+            "name": "-spe",
+            "description": "eliminate duplication of root folder for extract command",
+            "isPersistent": true
+        },
+        {
+            "name": "-spf",
+            "description": "use fully qualified file paths",
+            "args": {
+                "name": "spf",
+                "isOptional": true,
+                "template": "filepaths"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "-ssc",
+            "description": "set sensitive case mode",
+            "args": {
+                "name": "ssc",
+                "isOptional": true
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "-sse",
+            "description": "stop archive creating if input file cannot be opened",
+            "isPersistent": true
+        },
+        {
+            "name": "-ssp",
+            "description": "do not change Last Access Time of source files",
+            "isPersistent": true
+        },
+        {
+            "name": "-ssw",
+            "description": "compress shared files",
+            "isPersistent": true
+        },
+        {
+            "name": "-stl",
+            "description": "set archive timestamp from the most recently modified file",
+            "isPersistent": true
+        },
+        {
+            "name": "-stm",
+            "description": "set CPU thread affinity mask",
+            "args": {
+                "name": "stm",
+                "isOptional": true
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "-stx",
+            "description": "exclude archive type",
+            "args": {
+                "name": "stx",
+                "isOptional": true
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "-t",
+            "description": "set type of archive",
+            "args": {
+                "name": "t",
+                "isOptional": true
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "-u",
+            "description": "update options",
+            "args": {
+                "name": "u",
+                "isOptional": true
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "-v",
+            "description": "create volumes",
+            "args": {
+                "name": "v",
+                "isOptional": true
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "-w",
+            "description": "set working directory",
+            "args": {
+                "name": "w",
+                "isOptional": true,
+                "template": "folders"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "-x",
+            "description": "exclude filenames",
+            "args": {
+                "name": "x",
+                "isOptional": true
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "-y",
+            "description": "assume Yes on all queries",
+            "isPersistent": true
+        }
+    ]
+}

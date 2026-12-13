@@ -1,0 +1,291 @@
+{
+    "name": "gdu",
+    "description": "Pretty fast disk usage analyzer written in Go",
+    "options": [
+        {
+            "name": "--archive-browsing",
+            "description": "Enable browsing of zip/jar/tar archives"
+        },
+        {
+            "name": "--collapse-path",
+            "description": "Collapse single-child directory chains"
+        },
+        {
+            "name": "--config-file",
+            "description": "Read config from file (default is $HOME/.gdu.yaml)",
+            "args": {
+                "name": "config-file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-g",
+                "--const-gc"
+            ],
+            "description": "Enable memory garbage collection during analysis with constant level set by GOGC"
+        },
+        {
+            "name": [
+                "-D",
+                "--db"
+            ],
+            "description": "Store analysis in database (*.sqlite for SQLite, *.badger for BadgerDB)",
+            "args": {
+                "name": "db"
+            }
+        },
+        {
+            "name": "--depth",
+            "description": "Show directory structure up to specified depth in non-interactive mode",
+            "args": {
+                "name": "depth",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "--enable-profiling",
+            "description": "Enable collection of profiling data and provide it on http://localhost:6060/debug/pprof/"
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "help for gdu"
+        },
+        {
+            "name": [
+                "-i",
+                "--ignore-dirs"
+            ],
+            "description": "Absolute paths to ignore (separated by comma)",
+            "args": {
+                "name": "ignore-dirs"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": [
+                "-I",
+                "--ignore-dirs-pattern"
+            ],
+            "description": "Absolute path patterns to ignore (separated by comma)",
+            "args": {
+                "name": "ignore-dirs-pattern",
+                "template": "filepaths"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": [
+                "-X",
+                "--ignore-from"
+            ],
+            "description": "Read absolute path patterns to ignore from file",
+            "args": {
+                "name": "ignore-from",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-f",
+                "--input-file"
+            ],
+            "description": "Import analysis from JSON file",
+            "args": {
+                "name": "input-file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--interactive",
+            "description": "Force interactive mode even when output is not a TTY"
+        },
+        {
+            "name": [
+                "-l",
+                "--log-file"
+            ],
+            "description": "Path to a logfile",
+            "args": {
+                "name": "log-file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--max-age",
+            "description": "Include files with mtime no older than DURATION (e.g., 7d, 2h30m, 1y2mo)",
+            "args": {
+                "name": "max-age",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-m",
+                "--max-cores"
+            ],
+            "description": "Set max cores that GDU will use. 4 cores available",
+            "args": {
+                "name": "max-cores"
+            }
+        },
+        {
+            "name": "--min-age",
+            "description": "Include files with mtime at least DURATION old (e.g., 30d, 1w)",
+            "args": {
+                "name": "min-age",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--mouse",
+            "description": "Use mouse"
+        },
+        {
+            "name": [
+                "-c",
+                "--no-color"
+            ],
+            "description": "Do not use colorized output"
+        },
+        {
+            "name": [
+                "-x",
+                "--no-cross"
+            ],
+            "description": "Do not cross filesystem boundaries"
+        },
+        {
+            "name": "--no-delete",
+            "description": "Do not allow deletions"
+        },
+        {
+            "name": [
+                "-H",
+                "--no-hidden"
+            ],
+            "description": "Ignore hidden directories (beginning with dot)"
+        },
+        {
+            "name": "--no-prefix",
+            "description": "Show sizes as raw numbers without any prefixes in non-interactive mode"
+        },
+        {
+            "name": [
+                "-p",
+                "--no-progress"
+            ],
+            "description": "Do not show progress in non-interactive mode"
+        },
+        {
+            "name": "--no-spawn-shell",
+            "description": "Do not allow spawning shell"
+        },
+        {
+            "name": [
+                "-u",
+                "--no-unicode"
+            ],
+            "description": "Do not use Unicode symbols (for size bar)"
+        },
+        {
+            "name": "--no-view-file",
+            "description": "Do not allow viewing file contents"
+        },
+        {
+            "name": [
+                "-n",
+                "--non-interactive"
+            ],
+            "description": "Do not run in interactive mode"
+        },
+        {
+            "name": [
+                "-o",
+                "--output-file"
+            ],
+            "description": "Export all info into file as JSON",
+            "args": {
+                "name": "output-file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--reverse-sort",
+            "description": "Reverse sorting order (smallest to largest) in non-interactive mode"
+        },
+        {
+            "name": "--sequential",
+            "description": "Use sequential scanning (intended for rotating HDDs)"
+        },
+        {
+            "name": [
+                "-A",
+                "--show-annexed-size"
+            ],
+            "description": "Use apparent size of git-annex'ed files"
+        },
+        {
+            "name": [
+                "-a",
+                "--show-apparent-size"
+            ],
+            "description": "Show apparent size"
+        },
+        {
+            "name": [
+                "-d",
+                "--show-disks"
+            ],
+            "description": "Show all mounted disks"
+        },
+        {
+            "name": [
+                "-B",
+                "--show-relative-size"
+            ],
+            "description": "Show relative size"
+        },
+        {
+            "name": "--si",
+            "description": "Show sizes with decimal SI prefixes (kB, MB, GB) instead of binary prefixes (KiB, MiB, GiB)"
+        },
+        {
+            "name": "--since",
+            "description": "Include files with mtime >= WHEN (RFC3339 timestamp or YYYY-MM-DD)",
+            "args": {
+                "name": "since",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-s",
+                "--summarize"
+            ],
+            "description": "Show only a total in non-interactive mode"
+        },
+        {
+            "name": "--until",
+            "description": "Include files with mtime <= WHEN (RFC3339 timestamp or YYYY-MM-DD)",
+            "args": {
+                "name": "until",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-v",
+                "--version"
+            ],
+            "description": "Print version"
+        },
+        {
+            "name": "--write-config",
+            "description": "Write current configuration to file (default is $HOME/.gdu.yaml)"
+        }
+    ]
+}

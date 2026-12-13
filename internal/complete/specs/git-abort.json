@@ -1,0 +1,10 @@
+{
+    "name": "git-abort",
+    "description": "Abort current rebase, merge or cherry-pick, without the need to find exact command in history",
+    "options": [
+        {
+            "name": "--help",
+            "description": "show help"
+        }
+    ]
+}

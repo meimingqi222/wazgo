@@ -1,0 +1,22 @@
+{
+    "name": "ts",
+    "description": "timestamp input",
+    "options": [
+        {
+            "name": "-i",
+            "description": "print incremental timestamps since ast timestamp"
+        },
+        {
+            "name": "-m",
+            "description": "use monotonic clock"
+        },
+        {
+            "name": "-r",
+            "description": "convert existing timestamps to relative times"
+        },
+        {
+            "name": "-s",
+            "description": "print incremental timestamps since start of program"
+        }
+    ]
+}

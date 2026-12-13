@@ -1,0 +1,87 @@
+{
+    "name": "cupsfilter",
+    "description": "convert files using CUPS filters",
+    "options": [
+        {
+            "name": "-D",
+            "description": "Delete temp files",
+            "args": {
+                "name": "D",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-I",
+            "description": "Input type",
+            "args": {
+                "name": "I"
+            }
+        },
+        {
+            "name": "-J",
+            "description": "Job ID",
+            "args": {
+                "name": "J"
+            }
+        },
+        {
+            "name": "-O",
+            "description": "Output type",
+            "args": {
+                "name": "O"
+            }
+        },
+        {
+            "name": "-U",
+            "description": "Username",
+            "args": {
+                "name": "U"
+            }
+        },
+        {
+            "name": "-h",
+            "description": "Print help"
+        },
+        {
+            "name": "-i",
+            "description": "Input file",
+            "args": {
+                "name": "i",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-j",
+            "description": "Job title",
+            "args": {
+                "name": "j"
+            }
+        },
+        {
+            "name": "-m",
+            "description": "MIME type",
+            "args": {
+                "name": "m"
+            }
+        },
+        {
+            "name": "-o",
+            "description": "Options",
+            "args": {
+                "name": "o"
+            }
+        },
+        {
+            "name": "-p",
+            "description": "PPD file",
+            "args": {
+                "name": "p",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-v",
+            "description": "Verbose"
+        }
+    ]
+}

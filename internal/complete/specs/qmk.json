@@ -1,0 +1,824 @@
+{
+    "name": "qmk",
+    "description": "CLI wrapper for running QMK commands",
+    "subcommands": [
+        {
+            "name": "c2json",
+            "description": "Creates a keymap.json from a keymap.c file",
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "show this help message and exit"
+                },
+                {
+                    "name": "--keyboard",
+                    "description": "The keyboard's name",
+                    "args": {
+                        "name": "keyboard"
+                    }
+                },
+                {
+                    "name": "--keymap",
+                    "description": "The keymap's name",
+                    "args": {
+                        "name": "keymap"
+                    }
+                },
+                {
+                    "name": "--no-cpp",
+                    "description": "Do not use 'cpp' on keymap.c"
+                },
+                {
+                    "name": [
+                        "-o",
+                        "--output"
+                    ],
+                    "description": "File to write to",
+                    "args": {
+                        "name": "output",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-q",
+                        "--quiet"
+                    ],
+                    "description": "Quiet mode, only output error messages"
+                }
+            ]
+        },
+        {
+            "name": "cd",
+            "description": "Go to QMK Home",
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "show this help message and exit"
+                }
+            ]
+        },
+        {
+            "name": "chibios-confmigrate",
+            "description": "Generates a migrated ChibiOS configuration file",
+            "options": [
+                {
+                    "name": [
+                        "-d",
+                        "--delete"
+                    ],
+                    "description": "migration will delete the input file"
+                },
+                {
+                    "name": [
+                        "-f",
+                        "--force"
+                    ],
+                    "description": "Re-migrates an already migrated file"
+                },
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "show this help message and exit"
+                },
+                {
+                    "name": [
+                        "-i",
+                        "--input"
+                    ],
+                    "description": "Specify input config file.",
+                    "args": {
+                        "name": "input",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-o",
+                        "--overwrite"
+                    ],
+                    "description": "Overwrites the input file during migration."
+                },
+                {
+                    "name": [
+                        "-r",
+                        "--reference"
+                    ],
+                    "description": "Specify the reference file to compare against",
+                    "args": {
+                        "name": "reference",
+                        "template": "filepaths"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "clean",
+            "description": "Clean the QMK firmware folder of build artifacts",
+            "options": [
+                {
+                    "name": [
+                        "-a",
+                        "--all"
+                    ],
+                    "description": "Remove *.hex and *.bin files in the QMK root as well."
+                },
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "show this help message and exit"
+                }
+            ]
+        },
+        {
+            "name": "clone",
+            "description": "Clone a qmk_firmware fork",
+            "options": [
+                {
+                    "name": "--baseurl",
+                    "description": "The URL all git operations start from",
+                    "args": {
+                        "name": "baseurl"
+                    }
+                },
+                {
+                    "name": [
+                        "-b",
+                        "--branch"
+                    ],
+                    "description": "The branch to clone",
+                    "args": {
+                        "name": "branch"
+                    }
+                },
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "show this help message and exit"
+                }
+            ]
+        },
+        {
+            "name": "compile",
+            "description": "Compile a QMK Firmware",
+            "options": [
+                {
+                    "name": [
+                        "-c",
+                        "--clean"
+                    ],
+                    "description": "Remove object files before compiling."
+                },
+                {
+                    "name": [
+                        "-n",
+                        "--dry-run"
+                    ],
+                    "description": "Don't actually build, just show the make command to be run."
+                },
+                {
+                    "name": [
+                        "-e",
+                        "--env"
+                    ],
+                    "description": "Set a variable to be passed to make.",
+                    "args": {
+                        "name": "env"
+                    }
+                },
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "show this help message and exit"
+                },
+                {
+                    "name": "--keyboard",
+                    "description": "The keyboard to build a firmware for.",
+                    "args": {
+                        "name": "keyboard"
+                    }
+                },
+                {
+                    "name": "--keymap",
+                    "description": "The keymap to build a firmware for.",
+                    "args": {
+                        "name": "keymap"
+                    }
+                },
+                {
+                    "name": [
+                        "-j",
+                        "--parallel"
+                    ],
+                    "description": "Set the number of parallel make jobs.",
+                    "args": {
+                        "name": "parallel"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "config",
+            "description": "Read and write configuration settings",
+            "options": [
+                {
+                    "name": [
+                        "-a",
+                        "--all"
+                    ],
+                    "description": "Show all configuration options."
+                },
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "show this help message and exit"
+                },
+                {
+                    "name": "--read-only",
+                    "description": "Operate in read-only mode."
+                }
+            ]
+        },
+        {
+            "name": "doctor",
+            "description": "Basic QMK environment checks",
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "show this help message and exit"
+                },
+                {
+                    "name": [
+                        "-n",
+                        "--no"
+                    ],
+                    "description": "Answer no to all questions."
+                },
+                {
+                    "name": [
+                        "-y",
+                        "--yes"
+                    ],
+                    "description": "Answer yes to all questions."
+                }
+            ]
+        },
+        {
+            "name": "env",
+            "description": "Prints environment information",
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "show this help message and exit"
+                }
+            ]
+        },
+        {
+            "name": "flash",
+            "description": "QMK Flash",
+            "options": [
+                {
+                    "name": "--bootloader",
+                    "description": "The flash command, corresponding to qmk's make options of bootloaders.",
+                    "args": {
+                        "name": "bootloader"
+                    }
+                },
+                {
+                    "name": [
+                        "-b",
+                        "--bootloaders"
+                    ],
+                    "description": "List the available bootloaders."
+                },
+                {
+                    "name": [
+                        "-c",
+                        "--clean"
+                    ],
+                    "description": "Remove object files before compiling."
+                },
+                {
+                    "name": [
+                        "-n",
+                        "--dry-run"
+                    ],
+                    "description": "Don't actually build"
+                },
+                {
+                    "name": [
+                        "-e",
+                        "--env"
+                    ],
+                    "description": "Set a variable to be passed to make.",
+                    "args": {
+                        "name": "env"
+                    }
+                },
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "show this help message and exit"
+                },
+                {
+                    "name": "--keyboard",
+                    "description": "The keyboard to build a firmware for",
+                    "args": {
+                        "name": "keyboard"
+                    }
+                },
+                {
+                    "name": "--keymap",
+                    "description": "The keymap to build a firmware for",
+                    "args": {
+                        "name": "keymap"
+                    }
+                },
+                {
+                    "name": [
+                        "-j",
+                        "--parallel"
+                    ],
+                    "description": "Set the number of parallel make jobs",
+                    "args": {
+                        "name": "parallel"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "generate-rgb-breathe-table",
+            "description": "Generates an RGB Light breathing table header",
+            "options": [
+                {
+                    "name": [
+                        "-c",
+                        "--center"
+                    ],
+                    "description": "The breathing center value",
+                    "args": {
+                        "name": "center"
+                    }
+                },
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "show this help message and exit"
+                },
+                {
+                    "name": [
+                        "-m",
+                        "--max"
+                    ],
+                    "description": "The breathing maximum value",
+                    "args": {
+                        "name": "max"
+                    }
+                },
+                {
+                    "name": [
+                        "-o",
+                        "--output"
+                    ],
+                    "description": "File to write to",
+                    "args": {
+                        "name": "output",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-q",
+                        "--quiet"
+                    ],
+                    "description": "Quiet mode, only output error messages"
+                }
+            ]
+        },
+        {
+            "name": "info",
+            "description": "Keyboard information",
+            "options": [
+                {
+                    "name": "--ascii",
+                    "description": "Render layout box drawings in ASCII only."
+                },
+                {
+                    "name": [
+                        "-f",
+                        "--format"
+                    ],
+                    "description": "Format to display the data in",
+                    "args": {
+                        "name": "format"
+                    }
+                },
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "show this help message and exit"
+                },
+                {
+                    "name": "--keyboard",
+                    "description": "Keyboard to show info for.",
+                    "args": {
+                        "name": "keyboard"
+                    }
+                },
+                {
+                    "name": "--keymap",
+                    "description": "Show the layers for a JSON keymap too.",
+                    "args": {
+                        "name": "keymap"
+                    }
+                },
+                {
+                    "name": [
+                        "-l",
+                        "--layouts"
+                    ],
+                    "description": "Render the layouts."
+                },
+                {
+                    "name": [
+                        "-m",
+                        "--matrix"
+                    ],
+                    "description": "Render the layouts with matrix information."
+                },
+                {
+                    "name": [
+                        "-r",
+                        "--rules-mk"
+                    ],
+                    "description": "Render the parsed values of the keyboard's rules.mk file."
+                }
+            ]
+        },
+        {
+            "name": "json2c",
+            "description": "Creates a keymap.c from a QMK Configurator export",
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "show this help message and exit"
+                },
+                {
+                    "name": [
+                        "-o",
+                        "--output"
+                    ],
+                    "description": "File to write to",
+                    "args": {
+                        "name": "output",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-q",
+                        "--quiet"
+                    ],
+                    "description": "Quiet mode, only output error messages"
+                }
+            ]
+        },
+        {
+            "name": "lint",
+            "description": "Check keyboard and keymap for common mistakes",
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "show this help message and exit"
+                },
+                {
+                    "name": "--keyboard",
+                    "description": "The keyboard to check.",
+                    "args": {
+                        "name": "keyboard"
+                    }
+                },
+                {
+                    "name": "--keymap",
+                    "description": "The keymap to check.",
+                    "args": {
+                        "name": "keymap"
+                    }
+                },
+                {
+                    "name": "--strict",
+                    "description": "Treat warnings as errors."
+                }
+            ]
+        },
+        {
+            "name": "list-keyboards",
+            "description": "List the keyboards currently defined within QMK",
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "show this help message and exit"
+                }
+            ]
+        },
+        {
+            "name": "list-keymaps",
+            "description": "List the keymaps for a specific keyboard",
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "show this help message and exit"
+                },
+                {
+                    "name": "--keyboard",
+                    "description": "Specify keyboard name.",
+                    "args": {
+                        "name": "keyboard"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "list-keymaps",
+            "description": "List the layouts for a specific keyboard",
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "show this help message and exit"
+                },
+                {
+                    "name": "--keyboard",
+                    "description": "Specify keyboard name.",
+                    "args": {
+                        "name": "keyboard"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "new-keyboard",
+            "description": "Creates a new keyboard directory",
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "show this help message and exit"
+                },
+                {
+                    "name": "--keyboard",
+                    "description": "Specify the name for the new keyboard directory",
+                    "args": {
+                        "name": "keyboard",
+                        "template": "folders"
+                    }
+                },
+                {
+                    "name": [
+                        "-n",
+                        "--realname"
+                    ],
+                    "description": "Specify your real name if you want to use that.",
+                    "args": {
+                        "name": "realname"
+                    }
+                },
+                {
+                    "name": [
+                        "-t",
+                        "--type"
+                    ],
+                    "description": "Specify the keyboard type",
+                    "args": {
+                        "name": "type"
+                    }
+                },
+                {
+                    "name": [
+                        "-u",
+                        "--username"
+                    ],
+                    "description": "Specify your username",
+                    "args": {
+                        "name": "username"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "new-keymap",
+            "description": "Creates a new keymap for the keyboard of your choosing",
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "show this help message and exit"
+                },
+                {
+                    "name": "--keyboard",
+                    "description": "Specify keyboard name.",
+                    "args": {
+                        "name": "keyboard"
+                    }
+                },
+                {
+                    "name": "--keymap",
+                    "description": "Specify the name for the new keymap directory",
+                    "args": {
+                        "name": "keymap",
+                        "template": "folders"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "setup",
+            "description": "Setup your computer for qmk_firmware",
+            "options": [
+                {
+                    "name": "--baseurl",
+                    "description": "The URL all git operations start from",
+                    "args": {
+                        "name": "baseurl"
+                    }
+                },
+                {
+                    "name": [
+                        "-b",
+                        "--branch"
+                    ],
+                    "description": "The branch to clone",
+                    "args": {
+                        "name": "branch"
+                    }
+                },
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "show this help message and exit"
+                },
+                {
+                    "name": [
+                        "-H",
+                        "--home"
+                    ],
+                    "description": "The location for QMK Firmware",
+                    "args": {
+                        "name": "home"
+                    }
+                },
+                {
+                    "name": [
+                        "-n",
+                        "--no"
+                    ],
+                    "description": "Answer no to all questions"
+                },
+                {
+                    "name": [
+                        "-y",
+                        "--yes"
+                    ],
+                    "description": "Answer yes to all questions"
+                }
+            ]
+        }
+    ],
+    "options": [
+        {
+            "name": "--color",
+            "description": "Enable color in output"
+        },
+        {
+            "name": "--config-file",
+            "description": "The location for the configuration file",
+            "args": {
+                "name": "config-file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--datetime-fmt",
+            "description": "Format string for datetimes",
+            "args": {
+                "name": "datetime-fmt"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "show this help message and exit"
+        },
+        {
+            "name": "--interactive",
+            "description": "Force interactive mode even when stdout is not a tty."
+        },
+        {
+            "name": "--log-file",
+            "description": "File to write log messages to",
+            "args": {
+                "name": "log-file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--log-file-fmt",
+            "description": "Format string for log file.",
+            "args": {
+                "name": "log-file-fmt",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--log-file-level",
+            "description": "Logging level for log file.",
+            "args": {
+                "name": "log-file-level",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--log-fmt",
+            "description": "Format string for printed log output",
+            "args": {
+                "name": "log-fmt"
+            }
+        },
+        {
+            "name": "--no-color",
+            "description": "Disable color in output"
+        },
+        {
+            "name": "--no-unicode",
+            "description": "Disable unicode loglevels"
+        },
+        {
+            "name": "--unicode",
+            "description": "Enable unicode loglevels"
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "Make the logging more verbose"
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "Display the version and exit"
+        }
+    ]
+}

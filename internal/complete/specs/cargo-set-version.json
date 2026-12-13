@@ -1,0 +1,74 @@
+{
+    "name": "cargo-set-version",
+    "description": "Change a package's version in the local manifest file",
+    "options": [
+        {
+            "name": "--all",
+            "description": "[deprecated in favor of `--workspace`]"
+        },
+        {
+            "name": "--bump",
+            "description": "Increment manifest version",
+            "args": {
+                "name": "bump"
+            }
+        },
+        {
+            "name": "--dry-run",
+            "description": "Print changes to be made without making them"
+        },
+        {
+            "name": "--exclude",
+            "description": "Crates to exclude and not modify",
+            "args": {
+                "name": "exclude"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Prints help information"
+        },
+        {
+            "name": "--manifest-path",
+            "description": "Path to the manifest to upgrade",
+            "args": {
+                "name": "manifest-path",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-m",
+                "--metadata"
+            ],
+            "description": "Specify the version metadata field (e.g. a wrapped libraries version)",
+            "args": {
+                "name": "metadata"
+            }
+        },
+        {
+            "name": [
+                "-p",
+                "--package"
+            ],
+            "description": "Package id of the crate to change the version of",
+            "args": {
+                "name": "package"
+            }
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "Prints version information"
+        },
+        {
+            "name": "--workspace",
+            "description": "Modify all packages in the workspace"
+        }
+    ]
+}

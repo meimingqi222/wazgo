@@ -1,0 +1,17 @@
+{
+    "name": "git-delete-squashed-branches",
+    "description": "Delete branches that have been squash-merged into a specified branch",
+    "options": [
+        {
+            "name": "--help",
+            "description": "show help"
+        },
+        {
+            "name": [
+                "-p",
+                "--proceed"
+            ],
+            "description": "Continue even if a branch can't be deleted"
+        }
+    ]
+}

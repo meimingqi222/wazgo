@@ -1,0 +1,178 @@
+{
+    "name": "chroma",
+    "description": "Chroma is a general purpose syntax highlighter",
+    "options": [
+        {
+            "name": "--check",
+            "description": "Do not format, check for tokenisation errors instead."
+        },
+        {
+            "name": "--fail",
+            "description": "Exit silently with status 1 if no specific lexer was found."
+        },
+        {
+            "name": "--filename",
+            "description": "Filename to use for selecting a lexer when reading from stdin.",
+            "args": {
+                "name": "filename",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-f",
+                "--formatter"
+            ],
+            "description": "Formatter to use.",
+            "args": {
+                "name": "formatter"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Show context-sensitive help."
+        },
+        {
+            "name": "--html",
+            "description": "Convenience flag to use HTML formatter."
+        },
+        {
+            "name": "--html-all-styles",
+            "description": "Output all HTML CSS styles, including redundant ones."
+        },
+        {
+            "name": "--html-base-line",
+            "description": "Base line number.",
+            "args": {
+                "name": "html-base-line"
+            }
+        },
+        {
+            "name": "--html-highlight",
+            "description": "Highlight these lines.",
+            "args": {
+                "name": "html-highlight"
+            }
+        },
+        {
+            "name": "--html-highlight-style",
+            "description": "Style used for highlighting lines.",
+            "args": {
+                "name": "html-highlight-style"
+            }
+        },
+        {
+            "name": "--html-inline-styles",
+            "description": "Output HTML with inline styles (no classes)."
+        },
+        {
+            "name": "--html-lines",
+            "description": "Include line numbers in output."
+        },
+        {
+            "name": "--html-lines-style",
+            "description": "Style for line numbers.",
+            "args": {
+                "name": "html-lines-style"
+            }
+        },
+        {
+            "name": "--html-lines-table",
+            "description": "Split line numbers and code in a HTML table"
+        },
+        {
+            "name": "--html-linkable-lines",
+            "description": "Make the line numbers linkable and be a link to themselves."
+        },
+        {
+            "name": "--html-only",
+            "description": "Output HTML fragment."
+        },
+        {
+            "name": "--html-prefix",
+            "description": "HTML CSS class prefix.",
+            "args": {
+                "name": "html-prefix"
+            }
+        },
+        {
+            "name": "--html-prevent-surrounding-pre",
+            "description": "Prevent the surrounding pre tag."
+        },
+        {
+            "name": "--html-styles",
+            "description": "Output HTML CSS styles."
+        },
+        {
+            "name": "--html-tab-width",
+            "description": "Set the HTML tab width.",
+            "args": {
+                "name": "html-tab-width"
+            }
+        },
+        {
+            "name": "--json",
+            "description": "Convenience flag to use JSON formatter."
+        },
+        {
+            "name": [
+                "-l",
+                "--lexer"
+            ],
+            "description": "Lexer to use when formatting or path to an XML file to load.",
+            "args": {
+                "name": "lexer",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--list",
+            "description": "List lexers, styles and formatters."
+        },
+        {
+            "name": "--profile",
+            "description": "Enable profiling to file.",
+            "args": {
+                "name": "profile",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-s",
+                "--style"
+            ],
+            "description": "Style to use for formatting or path to an XML file to load.",
+            "args": {
+                "name": "style",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--svg",
+            "description": "Convenience flag to use SVG formatter."
+        },
+        {
+            "name": "--trace",
+            "description": "Trace lexer states as they are traversed."
+        },
+        {
+            "name": "--unbuffered",
+            "description": "Do not buffer output."
+        },
+        {
+            "name": "--version",
+            "description": "Show version."
+        },
+        {
+            "name": "--xml",
+            "description": "Generate XML lexer definitions.",
+            "args": {
+                "name": "xml"
+            }
+        }
+    ]
+}

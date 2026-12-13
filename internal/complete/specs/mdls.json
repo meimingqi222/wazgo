@@ -1,0 +1,58 @@
+{
+    "name": "mdls",
+    "description": "list Spotlight metadata attributes",
+    "options": [
+        {
+            "name": [
+                "-n",
+                "--attr"
+            ],
+            "description": "Fetch the specified attribute",
+            "args": {
+                "name": "attr"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Display usage information"
+        },
+        {
+            "name": [
+                "-m",
+                "--nullMarker"
+            ],
+            "description": "Substitute string for null attributes in raw mode",
+            "args": {
+                "name": "nullMarker"
+            }
+        },
+        {
+            "name": [
+                "-p",
+                "--plist"
+            ],
+            "description": "Output attributes in XML format to file",
+            "args": {
+                "name": "plist",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-r",
+                "--raw"
+            ],
+            "description": "Print raw attribute data"
+        },
+        {
+            "name": [
+                "-s",
+                "--sdb"
+            ],
+            "description": "Get kMDItemSDBInfo attribute"
+        }
+    ]
+}

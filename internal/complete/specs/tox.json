@@ -1,0 +1,1096 @@
+{
+    "name": "tox",
+    "description": "automation project",
+    "subcommands": [
+        {
+            "name": [
+                "config",
+                "c"
+            ],
+            "description": "show tox configuration",
+            "options": [
+                {
+                    "name": "--core",
+                    "description": "show core options (by default is hidden unless -e ALL is passed) (default: False)"
+                },
+                {
+                    "name": "--develop",
+                    "description": "install package in development mode (default: False)"
+                },
+                {
+                    "name": "--discover",
+                    "description": "for Python discovery first try these Python executables (default: [])",
+                    "args": {
+                        "name": "discover"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-e",
+                    "description": "enumerate, comma separated (ALL -> all environments, not set -> use <env_list> from config) (default: <env_list>)",
+                    "args": {
+                        "name": "e"
+                    }
+                },
+                {
+                    "name": "-f",
+                    "description": "factors to evaluate (passing multiple factors means 'AND', passing this option multiple times means 'OR') (default: [])",
+                    "args": {
+                        "name": "f"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--hashseed",
+                    "description": "set PYTHONHASHSEED to SEED before running commands. Defaults to a random integer in the range [1, 4294967295] ([1, 1024] on Windows). Passing 'notset' suppresses this behavior. (default: 264197440)",
+                    "args": {
+                        "name": "hashseed"
+                    }
+                },
+                {
+                    "name": "-k",
+                    "description": "list just configuration keys specified (default: [])",
+                    "args": {
+                        "name": "k"
+                    }
+                },
+                {
+                    "name": "--list-dependencies",
+                    "description": "list the dependencies installed during environment setup (default: False)"
+                },
+                {
+                    "name": "-m",
+                    "description": "labels to evaluate (default: [])",
+                    "args": {
+                        "name": "m"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--no-list-dependencies",
+                    "description": "never list the dependencies installed during environment setup (default: True)"
+                },
+                {
+                    "name": "--no-recreate-pkg",
+                    "description": "if recreate is set do not recreate packaging tox environment(s) (default: False)"
+                },
+                {
+                    "name": "--result-json",
+                    "description": "write a JSON file with detailed information about all commands and results involved (default: None)",
+                    "args": {
+                        "name": "result-json",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--skip-env",
+                    "description": "exclude all environments selected that match this regular expression (default: '')",
+                    "args": {
+                        "name": "skip-env"
+                    }
+                },
+                {
+                    "name": [
+                        "-s",
+                        "--skip-missing-interpreters"
+                    ],
+                    "description": "don't fail tests for missing interpreters: {config,true,false} choice (default: config)",
+                    "args": {
+                        "name": "skip-missing-interpreters"
+                    }
+                }
+            ]
+        },
+        {
+            "name": [
+                "depends",
+                "de"
+            ],
+            "description": "visualize tox environment dependencies",
+            "options": [
+                {
+                    "name": "--discover",
+                    "description": "for Python discovery first try these Python executables (default: [])",
+                    "args": {
+                        "name": "discover"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--hashseed",
+                    "description": "set PYTHONHASHSEED to SEED before running commands. Defaults to a random integer in the range [1, 4294967295] ([1, 1024] on Windows). Passing 'notset' suppresses this behavior. (default: 264197440)",
+                    "args": {
+                        "name": "hashseed"
+                    }
+                },
+                {
+                    "name": "--list-dependencies",
+                    "description": "list the dependencies installed during environment setup (default: False)"
+                },
+                {
+                    "name": "--no-list-dependencies",
+                    "description": "never list the dependencies installed during environment setup (default: True)"
+                },
+                {
+                    "name": "--result-json",
+                    "description": "write a JSON file with detailed information about all commands and results involved (default: None)",
+                    "args": {
+                        "name": "result-json",
+                        "template": "filepaths"
+                    }
+                }
+            ]
+        },
+        {
+            "name": [
+                "devenv",
+                "d"
+            ],
+            "description": "sets up a development environment at ENVDIR based on the tox configuration specified",
+            "options": [
+                {
+                    "name": "--discover",
+                    "description": "for Python discovery first try these Python executables (default: [])",
+                    "args": {
+                        "name": "discover"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-e",
+                    "description": "environment to run (default: py)",
+                    "args": {
+                        "name": "e"
+                    }
+                },
+                {
+                    "name": "--hashseed",
+                    "description": "set PYTHONHASHSEED to SEED before running commands. Defaults to a random integer in the range [1, 4294967295] ([1, 1024] on Windows). Passing 'notset' suppresses this behavior. (default: 264197440)",
+                    "args": {
+                        "name": "hashseed"
+                    }
+                },
+                {
+                    "name": "--list-dependencies",
+                    "description": "list the dependencies installed during environment setup (default: False)"
+                },
+                {
+                    "name": "--no-list-dependencies",
+                    "description": "never list the dependencies installed during environment setup (default: True)"
+                },
+                {
+                    "name": "--no-recreate-pkg",
+                    "description": "if recreate is set do not recreate packaging tox environment(s) (default: False)"
+                },
+                {
+                    "name": "--result-json",
+                    "description": "write a JSON file with detailed information about all commands and results involved (default: None)",
+                    "args": {
+                        "name": "result-json",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--skip-env",
+                    "description": "exclude all environments selected that match this regular expression (default: '')",
+                    "args": {
+                        "name": "skip-env"
+                    }
+                }
+            ]
+        },
+        {
+            "name": [
+                "exec",
+                "e"
+            ],
+            "description": "execute an arbitrary command within a tox environment",
+            "options": [
+                {
+                    "name": "--develop",
+                    "description": "install package in development mode (default: False)"
+                },
+                {
+                    "name": "--discover",
+                    "description": "for Python discovery first try these Python executables (default: [])",
+                    "args": {
+                        "name": "discover"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-e",
+                    "description": "environment to run (default: py)",
+                    "args": {
+                        "name": "e"
+                    }
+                },
+                {
+                    "name": "--hashseed",
+                    "description": "set PYTHONHASHSEED to SEED before running commands. Defaults to a random integer in the range [1, 4294967295] ([1, 1024] on Windows). Passing 'notset' suppresses this behavior. (default: 264197440)",
+                    "args": {
+                        "name": "hashseed"
+                    }
+                },
+                {
+                    "name": "--installpkg",
+                    "description": "use specified package for installation into venv, instead of packaging the project (default: None)",
+                    "args": {
+                        "name": "installpkg"
+                    }
+                },
+                {
+                    "name": "--list-dependencies",
+                    "description": "list the dependencies installed during environment setup (default: False)"
+                },
+                {
+                    "name": "--no-list-dependencies",
+                    "description": "never list the dependencies installed during environment setup (default: True)"
+                },
+                {
+                    "name": "--no-recreate-pkg",
+                    "description": "if recreate is set do not recreate packaging tox environment(s) (default: False)"
+                },
+                {
+                    "name": [
+                        "-n",
+                        "--notest"
+                    ],
+                    "description": "do not run the test commands (default: False)"
+                },
+                {
+                    "name": [
+                        "-b",
+                        "--pkg-only"
+                    ],
+                    "description": "only perform the packaging activity"
+                },
+                {
+                    "name": "--result-json",
+                    "description": "write a JSON file with detailed information about all commands and results involved (default: None)",
+                    "args": {
+                        "name": "result-json",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--sdistonly",
+                    "description": "only perform the packaging activity"
+                },
+                {
+                    "name": "--skip-env",
+                    "description": "exclude all environments selected that match this regular expression (default: '')",
+                    "args": {
+                        "name": "skip-env"
+                    }
+                },
+                {
+                    "name": [
+                        "-s",
+                        "--skip-missing-interpreters"
+                    ],
+                    "description": "don't fail tests for missing interpreters: {config,true,false} choice (default: config)",
+                    "args": {
+                        "name": "skip-missing-interpreters"
+                    }
+                },
+                {
+                    "name": "--skip-pkg-install",
+                    "description": "skip package installation for this run (default: False)"
+                }
+            ]
+        },
+        {
+            "name": [
+                "legacy",
+                "l"
+            ],
+            "description": "legacy entry-point command",
+            "options": [
+                {
+                    "name": "--alwayscopy",
+                    "description": "deprecated use VIRTUALENV_ALWAYS_COPY=1, override always copy setting to True in all envs (default: False)"
+                },
+                {
+                    "name": "--develop",
+                    "description": "install package in development mode (default: False)"
+                },
+                {
+                    "name": "--devenv",
+                    "description": "sets up a development environment at ENVDIR based on the env's tox configuration specified by`-e` (-e defaults to py) (default: None)",
+                    "args": {
+                        "name": "devenv"
+                    }
+                },
+                {
+                    "name": "--discover",
+                    "description": "for Python discovery first try these Python executables (default: [])",
+                    "args": {
+                        "name": "discover"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-e",
+                    "description": "enumerate, comma separated (ALL -> all environments, not set -> use <env_list> from config) (default: <env_list>)",
+                    "args": {
+                        "name": "e"
+                    }
+                },
+                {
+                    "name": "-f",
+                    "description": "factors to evaluate (passing multiple factors means 'AND', passing this option multiple times means 'OR') (default: [])",
+                    "args": {
+                        "name": "f"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--force-dep",
+                    "description": "Forces a certain version of one of the dependencies when configuring the virtual environment. REQ Examples 'pytest<6.1' or 'django>=2.2'. (default: [])",
+                    "args": {
+                        "name": "force-dep"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--hashseed",
+                    "description": "set PYTHONHASHSEED to SEED before running commands. Defaults to a random integer in the range [1, 4294967295] ([1, 1024] on Windows). Passing 'notset' suppresses this behavior. (default: 264197440)",
+                    "args": {
+                        "name": "hashseed"
+                    }
+                },
+                {
+                    "name": "--help-ini",
+                    "description": "show live configuration (default: False)"
+                },
+                {
+                    "name": "--hi",
+                    "description": "show live configuration (default: False)"
+                },
+                {
+                    "name": "--installpkg",
+                    "description": "use specified package for installation into venv, instead of packaging the project (default: None)",
+                    "args": {
+                        "name": "installpkg"
+                    }
+                },
+                {
+                    "name": "--list-dependencies",
+                    "description": "list the dependencies installed during environment setup (default: False)"
+                },
+                {
+                    "name": [
+                        "-l",
+                        "--listenvs"
+                    ],
+                    "description": "show list of test environments (with description if verbose) (default: False)"
+                },
+                {
+                    "name": [
+                        "-a",
+                        "--listenvs-all"
+                    ],
+                    "description": "show list of all defined environments (with description if verbose) (default: False)"
+                },
+                {
+                    "name": "-m",
+                    "description": "labels to evaluate (default: [])",
+                    "args": {
+                        "name": "m"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--no-list-dependencies",
+                    "description": "never list the dependencies installed during environment setup (default: True)"
+                },
+                {
+                    "name": "--no-recreate-pkg",
+                    "description": "if recreate is set do not recreate packaging tox environment(s) (default: False)"
+                },
+                {
+                    "name": [
+                        "-n",
+                        "--notest"
+                    ],
+                    "description": "do not run the test commands (default: False)"
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--parallel"
+                    ],
+                    "description": "run tox environments in parallel, the argument controls limit: all, auto - cpu count, some positive number, zero is turn off (default: 0)",
+                    "args": {
+                        "name": "parallel"
+                    }
+                },
+                {
+                    "name": [
+                        "-o",
+                        "--parallel-live"
+                    ],
+                    "description": "connect to stdout while running environments"
+                },
+                {
+                    "name": "--parallel-no-spinner",
+                    "description": "run tox environments in parallel, but don't show the spinner, implies --parallel"
+                },
+                {
+                    "name": [
+                        "-b",
+                        "--pkg-only"
+                    ],
+                    "description": "only perform the packaging activity"
+                },
+                {
+                    "name": "--pre",
+                    "description": "deprecated use PIP_PRE in set_env instead - install pre-releases and development versions ofdependencies; this will set PIP_PRE=1 environment variable (default: False)"
+                },
+                {
+                    "name": "--result-json",
+                    "description": "write a JSON file with detailed information about all commands and results involved (default: None)",
+                    "args": {
+                        "name": "result-json",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--sdistonly",
+                    "description": "only perform the packaging activity"
+                },
+                {
+                    "name": "--showconfig",
+                    "description": "show live configuration (by default all env, with -l only default targets, specific via TOXENV/-e) (default: False)"
+                },
+                {
+                    "name": "--sitepackages",
+                    "description": "deprecated use VIRTUALENV_SYSTEM_SITE_PACKAGES=1, override sitepackages setting to True in all envs (default: False)"
+                },
+                {
+                    "name": "--skip-env",
+                    "description": "exclude all environments selected that match this regular expression (default: '')",
+                    "args": {
+                        "name": "skip-env"
+                    }
+                },
+                {
+                    "name": [
+                        "-s",
+                        "--skip-missing-interpreters"
+                    ],
+                    "description": "don't fail tests for missing interpreters: {config,true,false} choice (default: config)",
+                    "args": {
+                        "name": "skip-missing-interpreters"
+                    }
+                },
+                {
+                    "name": "--skip-pkg-install",
+                    "description": "skip package installation for this run (default: False)"
+                }
+            ]
+        },
+        {
+            "name": [
+                "list",
+                "l"
+            ],
+            "description": "list environments",
+            "options": [
+                {
+                    "name": "-d",
+                    "description": "list just default envs (default: False)"
+                },
+                {
+                    "name": "-f",
+                    "description": "factors to evaluate (passing multiple factors means 'AND', passing this option multiple times means 'OR') (default: [])",
+                    "args": {
+                        "name": "f"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-m",
+                    "description": "labels to evaluate (default: [])",
+                    "args": {
+                        "name": "m"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--skip-env",
+                    "description": "exclude all environments selected that match this regular expression (default: '')",
+                    "args": {
+                        "name": "skip-env"
+                    }
+                }
+            ]
+        },
+        {
+            "name": [
+                "quickstart",
+                "q"
+            ],
+            "description": "Command line script to quickly create a tox config file for a Python project"
+        },
+        {
+            "name": [
+                "run",
+                "r"
+            ],
+            "description": "run environments",
+            "options": [
+                {
+                    "name": "--develop",
+                    "description": "install package in development mode (default: False)"
+                },
+                {
+                    "name": "--discover",
+                    "description": "for Python discovery first try these Python executables (default: [])",
+                    "args": {
+                        "name": "discover"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-e",
+                    "description": "enumerate, comma separated (ALL -> all environments, not set -> use <env_list> from config) (default: <env_list>)",
+                    "args": {
+                        "name": "e"
+                    }
+                },
+                {
+                    "name": "-f",
+                    "description": "factors to evaluate (passing multiple factors means 'AND', passing this option multiple times means 'OR') (default: [])",
+                    "args": {
+                        "name": "f"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--hashseed",
+                    "description": "set PYTHONHASHSEED to SEED before running commands. Defaults to a random integer in the range [1, 4294967295] ([1, 1024] on Windows). Passing 'notset' suppresses this behavior. (default: 264197440)",
+                    "args": {
+                        "name": "hashseed"
+                    }
+                },
+                {
+                    "name": "--installpkg",
+                    "description": "use specified package for installation into venv, instead of packaging the project (default: None)",
+                    "args": {
+                        "name": "installpkg"
+                    }
+                },
+                {
+                    "name": "--list-dependencies",
+                    "description": "list the dependencies installed during environment setup (default: False)"
+                },
+                {
+                    "name": "-m",
+                    "description": "labels to evaluate (default: [])",
+                    "args": {
+                        "name": "m"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--no-list-dependencies",
+                    "description": "never list the dependencies installed during environment setup (default: True)"
+                },
+                {
+                    "name": "--no-recreate-pkg",
+                    "description": "if recreate is set do not recreate packaging tox environment(s) (default: False)"
+                },
+                {
+                    "name": [
+                        "-n",
+                        "--notest"
+                    ],
+                    "description": "do not run the test commands (default: False)"
+                },
+                {
+                    "name": [
+                        "-b",
+                        "--pkg-only"
+                    ],
+                    "description": "only perform the packaging activity"
+                },
+                {
+                    "name": "--result-json",
+                    "description": "write a JSON file with detailed information about all commands and results involved (default: None)",
+                    "args": {
+                        "name": "result-json",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--sdistonly",
+                    "description": "only perform the packaging activity"
+                },
+                {
+                    "name": "--skip-env",
+                    "description": "exclude all environments selected that match this regular expression (default: '')",
+                    "args": {
+                        "name": "skip-env"
+                    }
+                },
+                {
+                    "name": [
+                        "-s",
+                        "--skip-missing-interpreters"
+                    ],
+                    "description": "don't fail tests for missing interpreters: {config,true,false} choice (default: config)",
+                    "args": {
+                        "name": "skip-missing-interpreters"
+                    }
+                },
+                {
+                    "name": "--skip-pkg-install",
+                    "description": "skip package installation for this run (default: False)"
+                }
+            ]
+        },
+        {
+            "name": [
+                "run-parallel",
+                "p"
+            ],
+            "description": "run environments in parallel",
+            "options": [
+                {
+                    "name": "--develop",
+                    "description": "install package in development mode (default: False)"
+                },
+                {
+                    "name": "--discover",
+                    "description": "for Python discovery first try these Python executables (default: [])",
+                    "args": {
+                        "name": "discover"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-e",
+                    "description": "enumerate, comma separated (ALL -> all environments, not set -> use <env_list> from config) (default: <env_list>)",
+                    "args": {
+                        "name": "e"
+                    }
+                },
+                {
+                    "name": "-f",
+                    "description": "factors to evaluate (passing multiple factors means 'AND', passing this option multiple times means 'OR') (default: [])",
+                    "args": {
+                        "name": "f"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--hashseed",
+                    "description": "set PYTHONHASHSEED to SEED before running commands. Defaults to a random integer in the range [1, 4294967295] ([1, 1024] on Windows). Passing 'notset' suppresses this behavior. (default: 264197440)",
+                    "args": {
+                        "name": "hashseed"
+                    }
+                },
+                {
+                    "name": "--installpkg",
+                    "description": "use specified package for installation into venv, instead of packaging the project (default: None)",
+                    "args": {
+                        "name": "installpkg"
+                    }
+                },
+                {
+                    "name": "--list-dependencies",
+                    "description": "list the dependencies installed during environment setup (default: False)"
+                },
+                {
+                    "name": "-m",
+                    "description": "labels to evaluate (default: [])",
+                    "args": {
+                        "name": "m"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--no-list-dependencies",
+                    "description": "never list the dependencies installed during environment setup (default: True)"
+                },
+                {
+                    "name": "--no-recreate-pkg",
+                    "description": "if recreate is set do not recreate packaging tox environment(s) (default: False)"
+                },
+                {
+                    "name": [
+                        "-n",
+                        "--notest"
+                    ],
+                    "description": "do not run the test commands (default: False)"
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--parallel"
+                    ],
+                    "description": "run tox environments in parallel, the argument controls limit: all, auto - cpu count, some positive number, zero is turn off (default: auto)",
+                    "args": {
+                        "name": "parallel"
+                    }
+                },
+                {
+                    "name": [
+                        "-o",
+                        "--parallel-live"
+                    ],
+                    "description": "connect to stdout while running environments"
+                },
+                {
+                    "name": "--parallel-no-spinner",
+                    "description": "run tox environments in parallel, but don't show the spinner, implies --parallel"
+                },
+                {
+                    "name": [
+                        "-b",
+                        "--pkg-only"
+                    ],
+                    "description": "only perform the packaging activity"
+                },
+                {
+                    "name": "--result-json",
+                    "description": "write a JSON file with detailed information about all commands and results involved (default: None)",
+                    "args": {
+                        "name": "result-json",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--sdistonly",
+                    "description": "only perform the packaging activity"
+                },
+                {
+                    "name": "--skip-env",
+                    "description": "exclude all environments selected that match this regular expression (default: '')",
+                    "args": {
+                        "name": "skip-env"
+                    }
+                },
+                {
+                    "name": [
+                        "-s",
+                        "--skip-missing-interpreters"
+                    ],
+                    "description": "don't fail tests for missing interpreters: {config,true,false} choice (default: config)",
+                    "args": {
+                        "name": "skip-missing-interpreters"
+                    }
+                },
+                {
+                    "name": "--skip-pkg-install",
+                    "description": "skip package installation for this run (default: False)"
+                }
+            ]
+        }
+    ],
+    "options": [
+        {
+            "name": "--colored",
+            "description": "should output be enriched with colors, default is yes unless TERM=dumb or NO_COLOR is defined. (default: no)",
+            "args": {
+                "name": "colored"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": [
+                "-c",
+                "--conf"
+            ],
+            "description": "configuration file/folder for tox (if not specified will discover one) (default: None)",
+            "args": {
+                "name": "conf",
+                "template": "folders"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "--exit-and-dump-after",
+            "description": "dump tox threads after n seconds and exit the app - useful to debug when tox hangs, 0 means disabled (default: 0)",
+            "args": {
+                "name": "exit-and-dump-after"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "show this help message and exit",
+            "isPersistent": true
+        },
+        {
+            "name": "--no-provision",
+            "description": "do not perform provision, but fail and if a path was provided write provision metadata as JSON to it (default: False)",
+            "args": {
+                "name": "no-provision",
+                "template": "filepaths"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "--no-recreate-provision",
+            "description": "if recreate is set do not recreate provision tox environment (default: False)",
+            "isPersistent": true
+        },
+        {
+            "name": [
+                "-x",
+                "--override"
+            ],
+            "description": "configuration override(s), e.g., -x testenv:pypy3.ignore_errors=True (default: [])",
+            "args": {
+                "name": "override"
+            },
+            "isPersistent": true,
+            "isRepeatable": true
+        },
+        {
+            "name": [
+                "-q",
+                "--quiet"
+            ],
+            "description": "decrease verbosity (default: 0)",
+            "isPersistent": true,
+            "isRepeatable": true
+        },
+        {
+            "name": [
+                "-r",
+                "--recreate"
+            ],
+            "description": "recreate the tox environments (default: False)",
+            "isPersistent": true
+        },
+        {
+            "name": "--root",
+            "description": "project root directory (if not specified will be the folder of the config file) (default: None)",
+            "args": {
+                "name": "root",
+                "template": "folders"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "--runner",
+            "description": "the tox run engine to use when not explicitly stated in tox env configuration (default: virtualenv)",
+            "args": {
+                "name": "runner"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "increase verbosity (default: 2)",
+            "isPersistent": true,
+            "isRepeatable": true
+        },
+        {
+            "name": "--version",
+            "description": "show program's and plugins version number and exit",
+            "isPersistent": true
+        },
+        {
+            "name": "--workdir",
+            "description": "tox working directory (if not specified will be the folder of the config file) (default: None)",
+            "args": {
+                "name": "workdir",
+                "template": "folders"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "--alwayscopy",
+            "description": "deprecated use VIRTUALENV_ALWAYS_COPY=1, override always copy setting to True in all envs (default: False)"
+        },
+        {
+            "name": "--develop",
+            "description": "install package in development mode (default: False)"
+        },
+        {
+            "name": "--devenv",
+            "description": "sets up a development environment at ENVDIR based on the env's tox configuration specified by`-e` (-e defaults to py) (default: None)",
+            "args": {
+                "name": "devenv"
+            }
+        },
+        {
+            "name": "--discover",
+            "description": "for Python discovery first try these Python executables (default: [])",
+            "args": {
+                "name": "discover"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "-e",
+            "description": "enumerate, comma separated (ALL -> all environments, not set -> use <env_list> from config) (default: <env_list>)",
+            "args": {
+                "name": "e"
+            }
+        },
+        {
+            "name": "-f",
+            "description": "factors to evaluate (passing multiple factors means 'AND', passing this option multiple times means 'OR') (default: [])",
+            "args": {
+                "name": "f"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--force-dep",
+            "description": "Forces a certain version of one of the dependencies when configuring the virtual environment. REQ Examples 'pytest<6.1' or 'django>=2.2'. (default: [])",
+            "args": {
+                "name": "force-dep"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--hashseed",
+            "description": "set PYTHONHASHSEED to SEED before running commands. Defaults to a random integer in the range [1, 4294967295] ([1, 1024] on Windows). Passing 'notset' suppresses this behavior. (default: 264197440)",
+            "args": {
+                "name": "hashseed"
+            }
+        },
+        {
+            "name": "--help-ini",
+            "description": "show live configuration (default: False)"
+        },
+        {
+            "name": "--hi",
+            "description": "show live configuration (default: False)"
+        },
+        {
+            "name": "--installpkg",
+            "description": "use specified package for installation into venv, instead of packaging the project (default: None)",
+            "args": {
+                "name": "installpkg"
+            }
+        },
+        {
+            "name": "--list-dependencies",
+            "description": "list the dependencies installed during environment setup (default: False)"
+        },
+        {
+            "name": [
+                "-l",
+                "--listenvs"
+            ],
+            "description": "show list of test environments (with description if verbose) (default: False)"
+        },
+        {
+            "name": [
+                "-a",
+                "--listenvs-all"
+            ],
+            "description": "show list of all defined environments (with description if verbose) (default: False)"
+        },
+        {
+            "name": "-m",
+            "description": "labels to evaluate (default: [])",
+            "args": {
+                "name": "m"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--no-list-dependencies",
+            "description": "never list the dependencies installed during environment setup (default: True)"
+        },
+        {
+            "name": "--no-recreate-pkg",
+            "description": "if recreate is set do not recreate packaging tox environment(s) (default: False)"
+        },
+        {
+            "name": [
+                "-n",
+                "--notest"
+            ],
+            "description": "do not run the test commands (default: False)"
+        },
+        {
+            "name": [
+                "-p",
+                "--parallel"
+            ],
+            "description": "run tox environments in parallel, the argument controls limit: all, auto - cpu count, some positive number, zero is turn off (default: 0)",
+            "args": {
+                "name": "parallel"
+            }
+        },
+        {
+            "name": [
+                "-o",
+                "--parallel-live"
+            ],
+            "description": "connect to stdout while running environments"
+        },
+        {
+            "name": "--parallel-no-spinner",
+            "description": "run tox environments in parallel, but don't show the spinner, implies --parallel"
+        },
+        {
+            "name": [
+                "-b",
+                "--pkg-only"
+            ],
+            "description": "only perform the packaging activity"
+        },
+        {
+            "name": "--pre",
+            "description": "deprecated use PIP_PRE in set_env instead - install pre-releases and development versions ofdependencies; this will set PIP_PRE=1 environment variable (default: False)"
+        },
+        {
+            "name": "--result-json",
+            "description": "write a JSON file with detailed information about all commands and results involved (default: None)",
+            "args": {
+                "name": "result-json",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--sdistonly",
+            "description": "only perform the packaging activity"
+        },
+        {
+            "name": "--showconfig",
+            "description": "show live configuration (by default all env, with -l only default targets, specific via TOXENV/-e) (default: False)"
+        },
+        {
+            "name": "--sitepackages",
+            "description": "deprecated use VIRTUALENV_SYSTEM_SITE_PACKAGES=1, override sitepackages setting to True in all envs (default: False)"
+        },
+        {
+            "name": "--skip-env",
+            "description": "exclude all environments selected that match this regular expression (default: '')",
+            "args": {
+                "name": "skip-env"
+            }
+        },
+        {
+            "name": [
+                "-s",
+                "--skip-missing-interpreters"
+            ],
+            "description": "don't fail tests for missing interpreters: {config,true,false} choice (default: config)",
+            "args": {
+                "name": "skip-missing-interpreters"
+            }
+        },
+        {
+            "name": "--skip-pkg-install",
+            "description": "skip package installation for this run (default: False)"
+        }
+    ]
+}

@@ -1,0 +1,1797 @@
+{
+    "name": "newrelic",
+    "description": "The New Relic CLI",
+    "subcommands": [
+        {
+            "name": "agent",
+            "description": "Utilities for New Relic Agents",
+            "subcommands": [
+                {
+                    "name": "config",
+                    "description": "Configuration utilities/helpers for New Relic agents",
+                    "subcommands": [
+                        {
+                            "name": "migrateV3toV4",
+                            "description": "migrate V3 configuration to V4 configuration format",
+                            "options": [
+                                {
+                                    "name": "--overwrite",
+                                    "description": "if set ti true and pathOutput file exists already the old file is removed "
+                                },
+                                {
+                                    "name": [
+                                        "-c",
+                                        "--pathConfiguration"
+                                    ],
+                                    "description": "path configuration",
+                                    "args": {
+                                        "name": "pathConfiguration",
+                                        "template": "filepaths"
+                                    }
+                                },
+                                {
+                                    "name": [
+                                        "-d",
+                                        "--pathDefinition"
+                                    ],
+                                    "description": "path definition",
+                                    "args": {
+                                        "name": "pathDefinition",
+                                        "template": "filepaths"
+                                    }
+                                },
+                                {
+                                    "name": [
+                                        "-o",
+                                        "--pathOutput"
+                                    ],
+                                    "description": "path output",
+                                    "args": {
+                                        "name": "pathOutput",
+                                        "template": "filepaths"
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "name": "obfuscate",
+                            "description": "Obfuscate a configuration value using a key",
+                            "options": [
+                                {
+                                    "name": [
+                                        "-k",
+                                        "--key"
+                                    ],
+                                    "description": "the key to use when obfuscating the clear-text value",
+                                    "args": {
+                                        "name": "key"
+                                    }
+                                },
+                                {
+                                    "name": [
+                                        "-v",
+                                        "--value"
+                                    ],
+                                    "description": "the value, in clear text, to be obfuscated",
+                                    "args": {
+                                        "name": "value"
+                                    }
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "apiAccess",
+            "description": "Manage New Relic API access keys",
+            "subcommands": [
+                {
+                    "name": "apiAccessCreateKeys",
+                    "description": "Create keys. You can create keys for multiple accounts at once. You can read more about managing keys on [this documentation page](https://docs.newrelic.com/docs/apis/nerdgraph/examples/use-nerdgraph-manage-license-keys-personal-api-keys).",
+                    "options": [
+                        {
+                            "name": "--keys",
+                            "description": "A list of the configurations for each key you want to create.",
+                            "args": {
+                                "name": "keys"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "apiAccessDeleteKeys",
+                    "description": "A mutation to delete keys.",
+                    "options": [
+                        {
+                            "name": "--keys",
+                            "description": "A list of each key `id` that you want to delete. You can read more about managing keys on [this documentation page](https://docs.newrelic.com/docs/apis/nerdgraph/examples/use-nerdgraph-manage-license-keys-personal-api-keys).",
+                            "args": {
+                                "name": "keys"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "apiAccessGetKey",
+                    "description": "Fetch a single key by ID and type.",
+                    "options": [
+                        {
+                            "name": "--id",
+                            "description": "The `id` of the key. This can be used to identify a key without revealing the key itself (used to update and delete).",
+                            "args": {
+                                "name": "id"
+                            }
+                        },
+                        {
+                            "name": "--keyType",
+                            "description": "The type of key.",
+                            "args": {
+                                "name": "keyType"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "apiAccessUpdateKeys",
+                    "description": "Update keys. You can update keys for multiple accounts at once. You can read more about managing keys on [this documentation page](https://docs.newrelic.com/docs/apis/nerdgraph/examples/use-nerdgraph-manage-license-keys-personal-api-keys).",
+                    "options": [
+                        {
+                            "name": "--keys",
+                            "description": "The configurations of each key you want to update.",
+                            "args": {
+                                "name": "keys"
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "apm",
+            "description": "Interact with New Relic APM",
+            "subcommands": [
+                {
+                    "name": "application",
+                    "description": "Interact with New Relic APM applications",
+                    "subcommands": [
+                        {
+                            "name": "get",
+                            "description": "Get a New Relic application"
+                        },
+                        {
+                            "name": "search",
+                            "description": "Search for a New Relic application",
+                            "options": [
+                                {
+                                    "name": [
+                                        "-n",
+                                        "--name"
+                                    ],
+                                    "description": "search for results matching the given APM application name",
+                                    "args": {
+                                        "name": "name"
+                                    }
+                                }
+                            ]
+                        }
+                    ],
+                    "options": [
+                        {
+                            "name": [
+                                "-g",
+                                "--guid"
+                            ],
+                            "description": "search for results matching the given APM application GUID",
+                            "args": {
+                                "name": "guid"
+                            },
+                            "isPersistent": true
+                        }
+                    ]
+                },
+                {
+                    "name": "deployment",
+                    "description": "Manage New Relic APM deployment markers",
+                    "subcommands": [
+                        {
+                            "name": "create",
+                            "description": "Create a New Relic APM deployment",
+                            "options": [
+                                {
+                                    "name": "--change-log",
+                                    "description": "the change log stored with the deployment",
+                                    "args": {
+                                        "name": "change-log"
+                                    }
+                                },
+                                {
+                                    "name": "--description",
+                                    "description": "the description stored with the deployment",
+                                    "args": {
+                                        "name": "description"
+                                    }
+                                },
+                                {
+                                    "name": [
+                                        "-r",
+                                        "--revision"
+                                    ],
+                                    "description": "a freeform string representing the revision of the deployment",
+                                    "args": {
+                                        "name": "revision"
+                                    }
+                                },
+                                {
+                                    "name": "--user",
+                                    "description": "the user creating with the deployment",
+                                    "args": {
+                                        "name": "user"
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "name": "delete",
+                            "description": "Delete a New Relic APM deployment",
+                            "options": [
+                                {
+                                    "name": [
+                                        "-d",
+                                        "--deploymentID"
+                                    ],
+                                    "description": "the ID of the deployment to be deleted",
+                                    "args": {
+                                        "name": "deploymentID"
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "name": "list",
+                            "description": "List New Relic APM deployments for an application"
+                        }
+                    ]
+                }
+            ],
+            "options": [
+                {
+                    "name": "--applicationId",
+                    "description": "A New Relic APM application ID",
+                    "args": {
+                        "name": "applicationId"
+                    },
+                    "isPersistent": true
+                }
+            ]
+        },
+        {
+            "name": "completion",
+            "description": "Generate completion script",
+            "options": [
+                {
+                    "name": "--shell",
+                    "description": "Output completion for the specified shell.  (bash, powershell, zsh)",
+                    "args": {
+                        "name": "shell"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "config",
+            "description": "Manage the configuration of the New Relic CLI",
+            "subcommands": [
+                {
+                    "name": "get",
+                    "description": "Get a configuration value",
+                    "options": [
+                        {
+                            "name": [
+                                "-k",
+                                "--key"
+                            ],
+                            "description": "the key to get",
+                            "args": {
+                                "name": "key"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": [
+                        "list",
+                        "ls"
+                    ],
+                    "description": "List the current configuration values"
+                },
+                {
+                    "name": [
+                        "reset",
+                        "rm",
+                        "delete"
+                    ],
+                    "description": "Reset a configuration value to its default",
+                    "options": [
+                        {
+                            "name": [
+                                "-k",
+                                "--key"
+                            ],
+                            "description": "the key to delete",
+                            "args": {
+                                "name": "key"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "set",
+                    "description": "Set a configuration value",
+                    "options": [
+                        {
+                            "name": [
+                                "-k",
+                                "--key"
+                            ],
+                            "description": "the key to set",
+                            "args": {
+                                "name": "key"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-v",
+                                "--value"
+                            ],
+                            "description": "the value to set",
+                            "args": {
+                                "name": "value"
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "decode",
+            "description": "Decodes NR1 URL Strings ",
+            "subcommands": [
+                {
+                    "name": "entity",
+                    "description": "Decodes NR1 Entitys ",
+                    "options": [
+                        {
+                            "name": [
+                                "-k",
+                                "--key"
+                            ],
+                            "description": "the key you require back from an entity",
+                            "args": {
+                                "name": "key"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "url",
+                    "description": "Decodes NR1 URL Strings ",
+                    "options": [
+                        {
+                            "name": [
+                                "-p",
+                                "--param"
+                            ],
+                            "description": "the query parameter you want to decode",
+                            "args": {
+                                "name": "param"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-s",
+                                "--search"
+                            ],
+                            "description": "the search key you want returned",
+                            "args": {
+                                "name": "search"
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "diagnose",
+            "description": "Troubleshoot your New Relic installation",
+            "subcommands": [
+                {
+                    "name": "lint",
+                    "description": "Validate your agent config file",
+                    "options": [
+                        {
+                            "name": "--config-file",
+                            "description": "Path to the config file to be validated.",
+                            "args": {
+                                "name": "config-file",
+                                "template": "filepaths"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "run",
+                    "description": "Troubleshoot your New Relic-instrumented application",
+                    "options": [
+                        {
+                            "name": "--attachment-key",
+                            "description": "Attachment key for automatic upload to a support ticket (get key from an existing ticket).",
+                            "args": {
+                                "name": "attachment-key"
+                            }
+                        },
+                        {
+                            "name": "--list-suites",
+                            "description": "List the task suites available for the --suites argument."
+                        },
+                        {
+                            "name": "--suites",
+                            "description": "The task suite or comma-separated list of suites to run. Use --list-suites for a list of available suites.",
+                            "args": {
+                                "name": "suites"
+                            }
+                        },
+                        {
+                            "name": "--verbose",
+                            "description": "Display verbose logging during task execution."
+                        }
+                    ]
+                },
+                {
+                    "name": "update",
+                    "description": "Update the New Relic Diagnostics binary if necessary"
+                },
+                {
+                    "name": "validate",
+                    "description": "Validate your CLI configuration and connectivity"
+                }
+            ]
+        },
+        {
+            "name": "documentation",
+            "description": "Generate CLI documentation",
+            "options": [
+                {
+                    "name": "--format",
+                    "description": "Documentation format [markdown, manpage] default 'markdown'",
+                    "args": {
+                        "name": "format"
+                    }
+                },
+                {
+                    "name": [
+                        "-o",
+                        "--outputDir"
+                    ],
+                    "description": "Output directory for generated documentation",
+                    "args": {
+                        "name": "outputDir",
+                        "template": "folders"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "edge",
+            "description": "Interact with New Relic Edge",
+            "subcommands": [
+                {
+                    "name": "trace-observer",
+                    "description": "Interact with New Relic Edge trace observers.",
+                    "subcommands": [
+                        {
+                            "name": "create",
+                            "description": "Create a New Relic Edge trace observer.",
+                            "options": [
+                                {
+                                    "name": [
+                                        "-n",
+                                        "--name"
+                                    ],
+                                    "description": "the name of the trace observer",
+                                    "args": {
+                                        "name": "name"
+                                    }
+                                },
+                                {
+                                    "name": [
+                                        "-r",
+                                        "--providerRegion"
+                                    ],
+                                    "description": "the provider region in which to create the trace observer",
+                                    "args": {
+                                        "name": "providerRegion"
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "name": "delete",
+                            "description": "Delete a New Relic Edge trace observer.",
+                            "options": [
+                                {
+                                    "name": [
+                                        "-i",
+                                        "--id"
+                                    ],
+                                    "description": "the ID of the trace observer to delete",
+                                    "args": {
+                                        "name": "id"
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "name": "list",
+                            "description": "List the New Relic Edge trace observers for an account."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "entity",
+            "description": "Interact with New Relic entities",
+            "subcommands": [
+                {
+                    "name": "deployment",
+                    "description": "Manage deployment markers for a New Relic entity",
+                    "subcommands": [
+                        {
+                            "name": "create",
+                            "description": "Create a New Relic entity deployment marker",
+                            "options": [
+                                {
+                                    "name": "--changelog",
+                                    "description": "a URL for the changelog or list of changes if not linkable",
+                                    "args": {
+                                        "name": "changelog"
+                                    }
+                                },
+                                {
+                                    "name": "--commit",
+                                    "description": "the commit identifier, for example, a Git commit SHA",
+                                    "args": {
+                                        "name": "commit"
+                                    }
+                                },
+                                {
+                                    "name": "--deepLink",
+                                    "description": "a link back to the system generating the deployment",
+                                    "args": {
+                                        "name": "deepLink"
+                                    }
+                                },
+                                {
+                                    "name": "--deploymentType",
+                                    "description": "type of deployment, one of BASIC, BLUE_GREEN, CANARY, OTHER, ROLLING or SHADOW",
+                                    "args": {
+                                        "name": "deploymentType"
+                                    }
+                                },
+                                {
+                                    "name": "--description",
+                                    "description": "a description of the deployment",
+                                    "args": {
+                                        "name": "description"
+                                    }
+                                },
+                                {
+                                    "name": "--groupId",
+                                    "description": "string that can be used to correlate two or more events",
+                                    "args": {
+                                        "name": "groupId"
+                                    }
+                                },
+                                {
+                                    "name": [
+                                        "-g",
+                                        "--guid"
+                                    ],
+                                    "description": "the GUID of the entity associated with this deployment. guid is required.",
+                                    "args": {
+                                        "name": "guid"
+                                    }
+                                },
+                                {
+                                    "name": [
+                                        "-t",
+                                        "--timestamp"
+                                    ],
+                                    "description": "the start time of the deployment, the number of milliseconds since the Unix epoch, defaults to now",
+                                    "args": {
+                                        "name": "timestamp"
+                                    }
+                                },
+                                {
+                                    "name": [
+                                        "-u",
+                                        "--user"
+                                    ],
+                                    "description": "username of the deployer or bot",
+                                    "args": {
+                                        "name": "user"
+                                    }
+                                },
+                                {
+                                    "name": [
+                                        "-v",
+                                        "--version"
+                                    ],
+                                    "description": "the version of the deployed software, for example, something like v1.1. version is required.",
+                                    "args": {
+                                        "name": "version"
+                                    }
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "name": "search",
+                    "description": "Search for New Relic entities",
+                    "options": [
+                        {
+                            "name": [
+                                "-s",
+                                "--alert-severity"
+                            ],
+                            "description": "search for entities matching the given alert severity type",
+                            "args": {
+                                "name": "alert-severity"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-d",
+                                "--domain"
+                            ],
+                            "description": "search for entities matching the given entity domain",
+                            "args": {
+                                "name": "domain"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-f",
+                                "--fields-filter"
+                            ],
+                            "description": "filter search results to only return certain fields for each search result",
+                            "args": {
+                                "name": "fields-filter"
+                            },
+                            "isRepeatable": true
+                        },
+                        {
+                            "name": [
+                                "-n",
+                                "--name"
+                            ],
+                            "description": "search for entities matching the given name",
+                            "args": {
+                                "name": "name"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-r",
+                                "--reporting"
+                            ],
+                            "description": "search for entities based on whether or not an entity is reporting (true or false)",
+                            "args": {
+                                "name": "reporting"
+                            }
+                        },
+                        {
+                            "name": "--tag",
+                            "description": "search for entities matching the given entity tag",
+                            "args": {
+                                "name": "tag"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-t",
+                                "--type"
+                            ],
+                            "description": "search for entities matching the given type",
+                            "args": {
+                                "name": "type"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "tags",
+                    "description": "Manage tags on New Relic entities",
+                    "subcommands": [
+                        {
+                            "name": "create",
+                            "description": "Create tag:value pairs for the given entity",
+                            "options": [
+                                {
+                                    "name": [
+                                        "-g",
+                                        "--guid"
+                                    ],
+                                    "description": "the entity GUID to create tag values on",
+                                    "args": {
+                                        "name": "guid"
+                                    }
+                                },
+                                {
+                                    "name": [
+                                        "-t",
+                                        "--tag"
+                                    ],
+                                    "description": "the tag names to add to the entity",
+                                    "args": {
+                                        "name": "tag"
+                                    },
+                                    "isRepeatable": true
+                                }
+                            ]
+                        },
+                        {
+                            "name": "delete",
+                            "description": "Delete the given tag:value pairs from the given entity",
+                            "options": [
+                                {
+                                    "name": [
+                                        "-g",
+                                        "--guid"
+                                    ],
+                                    "description": "the entity GUID to delete tags on",
+                                    "args": {
+                                        "name": "guid"
+                                    }
+                                },
+                                {
+                                    "name": [
+                                        "-t",
+                                        "--tag"
+                                    ],
+                                    "description": "the tag keys to delete from the entity",
+                                    "args": {
+                                        "name": "tag"
+                                    },
+                                    "isRepeatable": true
+                                }
+                            ]
+                        },
+                        {
+                            "name": "delete-values",
+                            "description": "Delete the given tag/value pairs from the given entity",
+                            "options": [
+                                {
+                                    "name": [
+                                        "-g",
+                                        "--guid"
+                                    ],
+                                    "description": "the entity GUID to delete tag values on",
+                                    "args": {
+                                        "name": "guid"
+                                    }
+                                },
+                                {
+                                    "name": [
+                                        "-v",
+                                        "--value"
+                                    ],
+                                    "description": "the tag key:value pairs to delete from the entity",
+                                    "args": {
+                                        "name": "value"
+                                    },
+                                    "isRepeatable": true
+                                }
+                            ]
+                        },
+                        {
+                            "name": "get",
+                            "description": "Get the tags for a given entity",
+                            "options": [
+                                {
+                                    "name": [
+                                        "-g",
+                                        "--guid"
+                                    ],
+                                    "description": "the entity GUID to retrieve tags for",
+                                    "args": {
+                                        "name": "guid"
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "name": "replace",
+                            "description": "Replace tag:value pairs for the given entity",
+                            "options": [
+                                {
+                                    "name": [
+                                        "-g",
+                                        "--guid"
+                                    ],
+                                    "description": "the entity GUID to replace tag values on",
+                                    "args": {
+                                        "name": "guid"
+                                    }
+                                },
+                                {
+                                    "name": [
+                                        "-t",
+                                        "--tag"
+                                    ],
+                                    "description": "the tag names to replace on the entity",
+                                    "args": {
+                                        "name": "tag"
+                                    },
+                                    "isRepeatable": true
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "events",
+            "description": "Send custom events to New Relic",
+            "subcommands": [
+                {
+                    "name": "post",
+                    "description": "Post a custom event to New Relic",
+                    "options": [
+                        {
+                            "name": [
+                                "-e",
+                                "--event"
+                            ],
+                            "description": "a JSON-formatted event payload to post",
+                            "args": {
+                                "name": "event"
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "help",
+            "description": "Help about any command"
+        },
+        {
+            "name": "install",
+            "description": "Install New Relic.",
+            "options": [
+                {
+                    "name": [
+                        "-y",
+                        "--assumeYes"
+                    ],
+                    "description": "use \"yes\" for all questions during install"
+                },
+                {
+                    "name": "--localRecipes",
+                    "description": "a path to local recipes to load instead of service other fetching",
+                    "args": {
+                        "name": "localRecipes",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-n",
+                        "--recipe"
+                    ],
+                    "description": "the name of a recipe to install",
+                    "args": {
+                        "name": "recipe"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-c",
+                        "--recipePath"
+                    ],
+                    "description": "the path to a recipe file to install",
+                    "args": {
+                        "name": "recipePath",
+                        "template": "filepaths"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--tag",
+                    "description": "the tags to add during install, can be multiple. Example: --tag tag1:test,tag2:test",
+                    "args": {
+                        "name": "tag"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-t",
+                        "--testMode"
+                    ],
+                    "description": "fakes operations for UX testing"
+                }
+            ]
+        },
+        {
+            "name": "nerdgraph",
+            "description": "Execute GraphQL requests to the NerdGraph API",
+            "subcommands": [
+                {
+                    "name": "query",
+                    "description": "Execute a raw GraphQL query request to the NerdGraph API",
+                    "options": [
+                        {
+                            "name": "--queryFile",
+                            "description": "the query to use, represented as a JSON file",
+                            "args": {
+                                "name": "queryFile",
+                                "template": "filepaths"
+                            }
+                        },
+                        {
+                            "name": "--variables",
+                            "description": "the variables to pass to the GraphQL query, represented as a JSON string (this will overwrite duplicate variables that are set through variablesFile",
+                            "args": {
+                                "name": "variables"
+                            }
+                        },
+                        {
+                            "name": "--variablesFile",
+                            "description": "the variables to pass to GraphQL query, represented as a JSON file",
+                            "args": {
+                                "name": "variablesFile",
+                                "template": "filepaths"
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "nerdstorage",
+            "description": "Read, write, and delete NerdStorage documents and collections.",
+            "subcommands": [
+                {
+                    "name": "collection",
+                    "description": "Read, write, and delete NerdStorage collections.",
+                    "subcommands": [
+                        {
+                            "name": "delete",
+                            "description": "Delete a NerdStorage collection.",
+                            "options": [
+                                {
+                                    "name": [
+                                        "-c",
+                                        "--collection"
+                                    ],
+                                    "description": "the collection name to delete the document from",
+                                    "args": {
+                                        "name": "collection"
+                                    }
+                                },
+                                {
+                                    "name": [
+                                        "-e",
+                                        "--entityGuid"
+                                    ],
+                                    "description": "the entity GUID",
+                                    "args": {
+                                        "name": "entityGuid"
+                                    }
+                                },
+                                {
+                                    "name": "--packageId",
+                                    "description": "the external package ID",
+                                    "args": {
+                                        "name": "packageId"
+                                    }
+                                },
+                                {
+                                    "name": [
+                                        "-s",
+                                        "--scope"
+                                    ],
+                                    "description": "the scope to delete the document from",
+                                    "args": {
+                                        "name": "scope"
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "name": "get",
+                            "description": "Retrieve a NerdStorage collection.",
+                            "options": [
+                                {
+                                    "name": [
+                                        "-c",
+                                        "--collection"
+                                    ],
+                                    "description": "the collection name to get the document from",
+                                    "args": {
+                                        "name": "collection"
+                                    }
+                                },
+                                {
+                                    "name": [
+                                        "-e",
+                                        "--entityGuid"
+                                    ],
+                                    "description": "the entity GUID",
+                                    "args": {
+                                        "name": "entityGuid"
+                                    }
+                                },
+                                {
+                                    "name": [
+                                        "-p",
+                                        "--packageId"
+                                    ],
+                                    "description": "the external package ID",
+                                    "args": {
+                                        "name": "packageId"
+                                    }
+                                },
+                                {
+                                    "name": [
+                                        "-s",
+                                        "--scope"
+                                    ],
+                                    "description": "the scope to get the document from",
+                                    "args": {
+                                        "name": "scope"
+                                    }
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "name": "document",
+                    "description": "Read, write, and delete NerdStorage documents.",
+                    "subcommands": [
+                        {
+                            "name": "delete",
+                            "description": "Delete a NerdStorage document.",
+                            "options": [
+                                {
+                                    "name": [
+                                        "-c",
+                                        "--collection"
+                                    ],
+                                    "description": "the collection name to delete the document from",
+                                    "args": {
+                                        "name": "collection"
+                                    }
+                                },
+                                {
+                                    "name": [
+                                        "-d",
+                                        "--documentId"
+                                    ],
+                                    "description": "the document ID",
+                                    "args": {
+                                        "name": "documentId"
+                                    }
+                                },
+                                {
+                                    "name": [
+                                        "-e",
+                                        "--entityGuid"
+                                    ],
+                                    "description": "the entity GUID",
+                                    "args": {
+                                        "name": "entityGuid"
+                                    }
+                                },
+                                {
+                                    "name": [
+                                        "-p",
+                                        "--packageId"
+                                    ],
+                                    "description": "the external package ID",
+                                    "args": {
+                                        "name": "packageId"
+                                    }
+                                },
+                                {
+                                    "name": [
+                                        "-s",
+                                        "--scope"
+                                    ],
+                                    "description": "the scope to delete the document from",
+                                    "args": {
+                                        "name": "scope"
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "name": "get",
+                            "description": "Retrieve a NerdStorage document.",
+                            "options": [
+                                {
+                                    "name": [
+                                        "-c",
+                                        "--collection"
+                                    ],
+                                    "description": "the collection name to get the document from",
+                                    "args": {
+                                        "name": "collection"
+                                    }
+                                },
+                                {
+                                    "name": [
+                                        "-d",
+                                        "--documentId"
+                                    ],
+                                    "description": "the document ID",
+                                    "args": {
+                                        "name": "documentId"
+                                    }
+                                },
+                                {
+                                    "name": [
+                                        "-e",
+                                        "--entityGuid"
+                                    ],
+                                    "description": "the entity GUID",
+                                    "args": {
+                                        "name": "entityGuid"
+                                    }
+                                },
+                                {
+                                    "name": [
+                                        "-p",
+                                        "--packageId"
+                                    ],
+                                    "description": "the external package ID",
+                                    "args": {
+                                        "name": "packageId"
+                                    }
+                                },
+                                {
+                                    "name": [
+                                        "-s",
+                                        "--scope"
+                                    ],
+                                    "description": "the scope to get the document from",
+                                    "args": {
+                                        "name": "scope"
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "name": "write",
+                            "description": "Write a NerdStorage document.",
+                            "options": [
+                                {
+                                    "name": [
+                                        "-c",
+                                        "--collection"
+                                    ],
+                                    "description": "the collection name to write the document to",
+                                    "args": {
+                                        "name": "collection"
+                                    }
+                                },
+                                {
+                                    "name": [
+                                        "-o",
+                                        "--document"
+                                    ],
+                                    "description": "the document to be written, in JSON format",
+                                    "args": {
+                                        "name": "document"
+                                    }
+                                },
+                                {
+                                    "name": [
+                                        "-d",
+                                        "--documentId"
+                                    ],
+                                    "description": "the document ID",
+                                    "args": {
+                                        "name": "documentId"
+                                    }
+                                },
+                                {
+                                    "name": [
+                                        "-e",
+                                        "--entityGuid"
+                                    ],
+                                    "description": "the entity GUID",
+                                    "args": {
+                                        "name": "entityGuid"
+                                    }
+                                },
+                                {
+                                    "name": [
+                                        "-p",
+                                        "--packageId"
+                                    ],
+                                    "description": "the external package ID",
+                                    "args": {
+                                        "name": "packageId"
+                                    }
+                                },
+                                {
+                                    "name": [
+                                        "-s",
+                                        "--scope"
+                                    ],
+                                    "description": "the scope to write the document to",
+                                    "args": {
+                                        "name": "scope"
+                                    }
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "nrql",
+            "description": "Commands for interacting with the New Relic Database",
+            "subcommands": [
+                {
+                    "name": "history",
+                    "description": "Retrieve NRQL query history",
+                    "options": [
+                        {
+                            "name": [
+                                "-l",
+                                "--limit"
+                            ],
+                            "description": "history items to return (default: 10, max: 100)",
+                            "args": {
+                                "name": "limit"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "query",
+                    "description": "Execute a NRQL query to New Relic",
+                    "options": [
+                        {
+                            "name": [
+                                "-q",
+                                "--query"
+                            ],
+                            "description": "the NRQL query you want to execute",
+                            "args": {
+                                "name": "query"
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": [
+                "profile",
+                "profiles"
+            ],
+            "description": "Manage the authentication profiles for this tool",
+            "subcommands": [
+                {
+                    "name": [
+                        "add",
+                        "configure"
+                    ],
+                    "description": "Add a new profile",
+                    "options": [
+                        {
+                            "name": [
+                                "-y",
+                                "--acceptDefaults"
+                            ],
+                            "description": "suppress prompts and accept default values"
+                        },
+                        {
+                            "name": "--accountId",
+                            "description": "your account ID",
+                            "args": {
+                                "name": "accountId"
+                            }
+                        },
+                        {
+                            "name": "--apiKey",
+                            "description": "your personal API key",
+                            "args": {
+                                "name": "apiKey"
+                            }
+                        },
+                        {
+                            "name": "--licenseKey",
+                            "description": "your license key",
+                            "args": {
+                                "name": "licenseKey"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-r",
+                                "--region"
+                            ],
+                            "description": "the US or EU region",
+                            "args": {
+                                "name": "region"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "default",
+                    "description": "Set the default profile name"
+                },
+                {
+                    "name": [
+                        "delete",
+                        "remove",
+                        "rm"
+                    ],
+                    "description": "Delete a profile"
+                },
+                {
+                    "name": [
+                        "list",
+                        "ls"
+                    ],
+                    "description": "List the profiles available",
+                    "options": [
+                        {
+                            "name": [
+                                "-s",
+                                "--show-keys"
+                            ],
+                            "description": "list the profiles on your keychain"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "reporting",
+            "description": "Commands for reporting data into New Relic",
+            "subcommands": [
+                {
+                    "name": "junit",
+                    "description": "Send JUnit test run results to New Relic",
+                    "options": [
+                        {
+                            "name": "--dryRun",
+                            "description": "suppress posting custom events to NRDB"
+                        },
+                        {
+                            "name": [
+                                "-o",
+                                "--output"
+                            ],
+                            "description": "output generated custom events to stdout"
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--path"
+                            ],
+                            "description": "the path to a JUnit-formatted test results file",
+                            "args": {
+                                "name": "path",
+                                "template": "filepaths"
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "synthetics",
+            "description": "Interact with New Relic Synthetics",
+            "subcommands": [
+                {
+                    "name": "monitor",
+                    "description": "Interact with New Relic Synthetics monitors",
+                    "subcommands": [
+                        {
+                            "name": "get",
+                            "description": "Get a New Relic Synthetics monitor",
+                            "options": [
+                                {
+                                    "name": "--monitorId",
+                                    "description": "A New Relic Synthetics monitor ID",
+                                    "args": {
+                                        "name": "monitorId"
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "name": "list",
+                            "description": "List New Relic Synthetics monitors",
+                            "options": [
+                                {
+                                    "name": [
+                                        "-s",
+                                        "--statusFilter"
+                                    ],
+                                    "description": "filter the results on the status field. Possible values ENABLED, DISABLED, MUTED. Comma separated.",
+                                    "args": {
+                                        "name": "statusFilter"
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "name": "search",
+                            "description": "Search for a New Relic Synthetics Monitor",
+                            "options": [
+                                {
+                                    "name": [
+                                        "-n",
+                                        "--name"
+                                    ],
+                                    "description": "search for results matching the given Synthetics monitor name",
+                                    "args": {
+                                        "name": "name"
+                                    }
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "utils",
+            "description": "Various utility methods",
+            "subcommands": [
+                {
+                    "name": "jq",
+                    "description": "Parse json strings"
+                },
+                {
+                    "name": "semver",
+                    "description": "Work with semantic version strings",
+                    "subcommands": [
+                        {
+                            "name": "check",
+                            "description": "Check version constraints",
+                            "options": [
+                                {
+                                    "name": [
+                                        "-c",
+                                        "--constraint"
+                                    ],
+                                    "description": "the version constraint to check against",
+                                    "args": {
+                                        "name": "constraint"
+                                    }
+                                },
+                                {
+                                    "name": [
+                                        "-v",
+                                        "--version"
+                                    ],
+                                    "description": "the semver version string to check",
+                                    "args": {
+                                        "name": "version"
+                                    }
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "name": "terraform",
+                    "description": "Tools for working with Terraform",
+                    "subcommands": [
+                        {
+                            "name": "dashboard",
+                            "description": "Generate HCL for the newrelic_one_dashboard resource",
+                            "options": [
+                                {
+                                    "name": [
+                                        "-f",
+                                        "--file"
+                                    ],
+                                    "description": "a file that contains exported dashboard JSON",
+                                    "args": {
+                                        "name": "file",
+                                        "template": "filepaths"
+                                    }
+                                },
+                                {
+                                    "name": [
+                                        "-l",
+                                        "--label"
+                                    ],
+                                    "description": "the resource label to use when generating resource HCL",
+                                    "args": {
+                                        "name": "label"
+                                    }
+                                },
+                                {
+                                    "name": [
+                                        "-o",
+                                        "--out"
+                                    ],
+                                    "description": "the file to send the generated HCL to",
+                                    "args": {
+                                        "name": "out",
+                                        "template": "filepaths"
+                                    }
+                                },
+                                {
+                                    "name": [
+                                        "-w",
+                                        "--shiftWidth"
+                                    ],
+                                    "description": "the indentation shift with of the output",
+                                    "args": {
+                                        "name": "shiftWidth"
+                                    }
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "name": "yq",
+                    "description": "Parse json strings"
+                }
+            ]
+        },
+        {
+            "name": "version",
+            "description": "Show the version of the New Relic CLI"
+        },
+        {
+            "name": "workload",
+            "description": "Interact with New Relic One workloads",
+            "subcommands": [
+                {
+                    "name": "create",
+                    "description": "Create a New Relic One workload.",
+                    "options": [
+                        {
+                            "name": [
+                                "-e",
+                                "--entityGuid"
+                            ],
+                            "description": "the list of entity Guids composing the workload",
+                            "args": {
+                                "name": "entityGuid"
+                            },
+                            "isRepeatable": true
+                        },
+                        {
+                            "name": [
+                                "-q",
+                                "--entitySearchQuery"
+                            ],
+                            "description": "a list of search queries, combined using an OR operator",
+                            "args": {
+                                "name": "entitySearchQuery"
+                            },
+                            "isRepeatable": true
+                        },
+                        {
+                            "name": [
+                                "-n",
+                                "--name"
+                            ],
+                            "description": "the name of the workload",
+                            "args": {
+                                "name": "name"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-s",
+                                "--scopeAccountIds"
+                            ],
+                            "description": "accounts that will be used to get entities from",
+                            "args": {
+                                "name": "scopeAccountIds"
+                            },
+                            "isRepeatable": true
+                        }
+                    ]
+                },
+                {
+                    "name": "delete",
+                    "description": "Delete a New Relic One workload.",
+                    "options": [
+                        {
+                            "name": [
+                                "-g",
+                                "--guid"
+                            ],
+                            "description": "the GUID of the workload to delete",
+                            "args": {
+                                "name": "guid"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "duplicate",
+                    "description": "Duplicate a New Relic One workload.",
+                    "options": [
+                        {
+                            "name": [
+                                "-g",
+                                "--guid"
+                            ],
+                            "description": "the GUID of the workload you want to duplicate",
+                            "args": {
+                                "name": "guid"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-n",
+                                "--name"
+                            ],
+                            "description": "the name of the workload to duplicate",
+                            "args": {
+                                "name": "name"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "get",
+                    "description": "Get a New Relic One workload.",
+                    "options": [
+                        {
+                            "name": [
+                                "-g",
+                                "--guid"
+                            ],
+                            "description": "the GUID of the workload",
+                            "args": {
+                                "name": "guid"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "list",
+                    "description": "List the New Relic One workloads for an account."
+                },
+                {
+                    "name": "update",
+                    "description": "Update a New Relic One workload.",
+                    "options": [
+                        {
+                            "name": [
+                                "-e",
+                                "--entityGuid"
+                            ],
+                            "description": "the list of entity Guids composing the workload",
+                            "args": {
+                                "name": "entityGuid"
+                            },
+                            "isRepeatable": true
+                        },
+                        {
+                            "name": [
+                                "-q",
+                                "--entitySearchQuery"
+                            ],
+                            "description": "a list of search queries, combined using an OR operator",
+                            "args": {
+                                "name": "entitySearchQuery"
+                            },
+                            "isRepeatable": true
+                        },
+                        {
+                            "name": [
+                                "-g",
+                                "--guid"
+                            ],
+                            "description": "the GUID of the workload you want to update",
+                            "args": {
+                                "name": "guid"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-n",
+                                "--name"
+                            ],
+                            "description": "the name of the workload",
+                            "args": {
+                                "name": "name"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-s",
+                                "--scopeAccountIds"
+                            ],
+                            "description": "accounts that will be used to get entities from",
+                            "args": {
+                                "name": "scopeAccountIds"
+                            },
+                            "isRepeatable": true
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "options": [
+        {
+            "name": [
+                "-a",
+                "--accountId"
+            ],
+            "description": "the account ID to use. Can be overridden by setting NEW_RELIC_ACCOUNT_ID",
+            "args": {
+                "name": "accountId"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "--debug",
+            "description": "debug level logging",
+            "isPersistent": true
+        },
+        {
+            "name": "--format",
+            "description": "output text format [JSON, Text, YAML]",
+            "args": {
+                "name": "format"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "--plain",
+            "description": "output compact text",
+            "isPersistent": true
+        },
+        {
+            "name": "--profile",
+            "description": "the authentication profile to use",
+            "args": {
+                "name": "profile"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "--trace",
+            "description": "trace level logging",
+            "isPersistent": true
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "help for newrelic-dev"
+        }
+    ]
+}

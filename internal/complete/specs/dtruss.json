@@ -1,0 +1,126 @@
+{
+    "name": "dtruss",
+    "description": "Trace system calls made by a process",
+    "options": [
+        {
+            "name": [
+                "-a",
+                "--all"
+            ],
+            "description": "print all details"
+        },
+        {
+            "name": [
+                "-b",
+                "--buffer"
+            ],
+            "description": "dynamic variable buffer size",
+            "args": {
+                "name": "buffer"
+            }
+        },
+        {
+            "name": [
+                "-c",
+                "--counts"
+            ],
+            "description": "print syscall counts"
+        },
+        {
+            "name": [
+                "-d",
+                "--delta"
+            ],
+            "description": "print relative times (us)"
+        },
+        {
+            "name": [
+                "-e",
+                "--elapsed"
+            ],
+            "description": "print elapsed times (us)"
+        },
+        {
+            "name": [
+                "-f",
+                "--follow"
+            ],
+            "description": "follow children"
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "print usage"
+        },
+        {
+            "name": [
+                "-l",
+                "--lwpid"
+            ],
+            "description": "force printing pid/lwpid"
+        },
+        {
+            "name": [
+                "-n",
+                "--name"
+            ],
+            "description": "examine this process name",
+            "args": {
+                "name": "name"
+            }
+        },
+        {
+            "name": [
+                "-L",
+                "--nolwpid"
+            ],
+            "description": "don't print pid/lwpid"
+        },
+        {
+            "name": [
+                "-o",
+                "--oncpu"
+            ],
+            "description": "print on cpu times"
+        },
+        {
+            "name": [
+                "-p",
+                "--pid"
+            ],
+            "description": "examine this PID",
+            "args": {
+                "name": "pid"
+            }
+        },
+        {
+            "name": [
+                "-s",
+                "--stack"
+            ],
+            "description": "print stack backtraces"
+        },
+        {
+            "name": [
+                "-t",
+                "--syscall"
+            ],
+            "description": "examine this syscall only",
+            "args": {
+                "name": "syscall"
+            }
+        },
+        {
+            "name": [
+                "-W",
+                "--wait"
+            ],
+            "description": "wait for a process matching this name",
+            "args": {
+                "name": "wait"
+            }
+        }
+    ]
+}

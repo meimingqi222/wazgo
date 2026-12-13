@@ -1,0 +1,40 @@
+{
+    "name": "rwsnoop",
+    "description": "snoop read/write events",
+    "options": [
+        {
+            "name": "-P",
+            "description": "Print parent process ID"
+        },
+        {
+            "name": "-Z",
+            "description": "Print zone ID"
+        },
+        {
+            "name": "-j",
+            "description": "Print project ID"
+        },
+        {
+            "name": "-n",
+            "description": "Process name to track",
+            "args": {
+                "name": "n"
+            }
+        },
+        {
+            "name": "-p",
+            "description": "PID to track",
+            "args": {
+                "name": "p"
+            }
+        },
+        {
+            "name": "-t",
+            "description": "Print timestamp"
+        },
+        {
+            "name": "-v",
+            "description": "Print time string"
+        }
+    ]
+}

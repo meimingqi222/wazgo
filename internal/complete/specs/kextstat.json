@@ -1,0 +1,29 @@
+{
+    "name": "kextstat",
+    "description": "List loaded kernel extensions",
+    "options": [
+        {
+            "name": "-a",
+            "description": "Show all kexts"
+        },
+        {
+            "name": "-b",
+            "description": "Bundle identifier",
+            "args": {
+                "name": "b"
+            }
+        },
+        {
+            "name": "-h",
+            "description": "Display help"
+        },
+        {
+            "name": "-k",
+            "description": "Show kexts only"
+        },
+        {
+            "name": "-l",
+            "description": "Long format"
+        }
+    ]
+}

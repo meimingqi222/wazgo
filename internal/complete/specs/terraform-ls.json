@@ -1,0 +1,87 @@
+{
+    "name": "terraform-ls",
+    "description": "Terraform Language Server",
+    "subcommands": [
+        {
+            "name": "inspect-module",
+            "description": "Lists available debug items",
+            "options": [
+                {
+                    "name": "-verbose",
+                    "description": "whether to enable verbose output"
+                }
+            ]
+        },
+        {
+            "name": "serve",
+            "description": "Starts the Language Server",
+            "options": [
+                {
+                    "name": "-cpuprofile",
+                    "description": "file into which to write CPU profile",
+                    "args": {
+                        "name": "cpuprofile",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "-log-file",
+                    "description": "path to a file to log into with support for variables",
+                    "args": {
+                        "name": "log-file",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "-memprofile",
+                    "description": "file into which to write memory profile",
+                    "args": {
+                        "name": "memprofile",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "-port",
+                    "description": "port number to listen on",
+                    "args": {
+                        "name": "port"
+                    }
+                },
+                {
+                    "name": "-req-concurrency",
+                    "description": "number of RPC requests to process concurrently",
+                    "args": {
+                        "name": "req-concurrency"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "version",
+            "description": "Displays the version of the language server",
+            "options": [
+                {
+                    "name": "-json",
+                    "description": "output the version information as a JSON object"
+                }
+            ]
+        }
+    ],
+    "options": [
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "show help",
+            "isPersistent": true
+        },
+        {
+            "name": [
+                "-v",
+                "--version"
+            ],
+            "description": "show version"
+        }
+    ]
+}

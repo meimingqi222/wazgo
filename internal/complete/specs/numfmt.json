@@ -1,0 +1,124 @@
+{
+    "name": "numfmt",
+    "description": "Convert numbers from/to human-readable strings",
+    "options": [
+        {
+            "name": "--debug",
+            "description": "print warnings about invalid input"
+        },
+        {
+            "name": [
+                "-d",
+                "--delimiter"
+            ],
+            "description": "use X instead of whitespace for field delimiter",
+            "args": {
+                "name": "delimiter"
+            }
+        },
+        {
+            "name": "--field",
+            "description": "replace the numbers in these input fields (default=1)",
+            "args": {
+                "name": "field"
+            }
+        },
+        {
+            "name": "--format",
+            "description": "use printf style floating-point FORMAT",
+            "args": {
+                "name": "format"
+            }
+        },
+        {
+            "name": "--from",
+            "description": "auto-scale input numbers to UNITs",
+            "args": {
+                "name": "from"
+            }
+        },
+        {
+            "name": "--from-unit",
+            "description": "specify the input unit size (instead of the default 1)",
+            "args": {
+                "name": "from-unit"
+            }
+        },
+        {
+            "name": "--grouping",
+            "description": "use locale-defined grouping of digits"
+        },
+        {
+            "name": "--header",
+            "description": "print (without converting) the first N header lines",
+            "args": {
+                "name": "header",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--help",
+            "description": "display this help and exit"
+        },
+        {
+            "name": "--invalid",
+            "description": "failure mode for invalid numbers",
+            "args": {
+                "name": "invalid"
+            }
+        },
+        {
+            "name": "--padding",
+            "description": "pad the output to N characters",
+            "args": {
+                "name": "padding"
+            }
+        },
+        {
+            "name": "--round",
+            "description": "use METHOD for rounding when scaling",
+            "args": {
+                "name": "round"
+            }
+        },
+        {
+            "name": "--suffix",
+            "description": "add SUFFIX to output numbers, and accept optional SUFFIX in input numbers",
+            "args": {
+                "name": "suffix"
+            }
+        },
+        {
+            "name": "--to",
+            "description": "auto-scale output numbers to UNITs",
+            "args": {
+                "name": "to"
+            }
+        },
+        {
+            "name": "--to-unit",
+            "description": "the output unit size (instead of the default 1)",
+            "args": {
+                "name": "to-unit"
+            }
+        },
+        {
+            "name": "--unit-separator",
+            "description": "insert SEP between number and unit on output, and accept an optional SEP in input numbers",
+            "args": {
+                "name": "unit-separator"
+            }
+        },
+        {
+            "name": "--version",
+            "description": "output version information and exit"
+        },
+        {
+            "name": [
+                "-z",
+                "--zero-terminated"
+            ],
+            "description": "line delimiter is NUL, not newline"
+        }
+    ]
+}

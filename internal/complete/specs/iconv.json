@@ -1,0 +1,32 @@
+{
+    "name": "iconv",
+    "description": "codeset conversion utility",
+    "options": [
+        {
+            "name": "-c",
+            "description": "Prevent output of invalid characters"
+        },
+        {
+            "name": "-f",
+            "description": "Source codeset name",
+            "args": {
+                "name": "f"
+            }
+        },
+        {
+            "name": "-l",
+            "description": "List available codeset names"
+        },
+        {
+            "name": "-s",
+            "description": "Silent"
+        },
+        {
+            "name": "-t",
+            "description": "Target codeset name",
+            "args": {
+                "name": "t"
+            }
+        }
+    ]
+}

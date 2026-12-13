@@ -1,0 +1,67 @@
+{
+    "name": "avconvert",
+    "description": "AV Foundation media conversion",
+    "options": [
+        {
+            "name": "--audioCodec",
+            "description": "Audio codec",
+            "args": {
+                "name": "audioCodec"
+            }
+        },
+        {
+            "name": "--dest",
+            "description": "Destination file",
+            "args": {
+                "name": "dest",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--fileType",
+            "description": "File type",
+            "args": {
+                "name": "fileType",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--help",
+            "description": "Show help"
+        },
+        {
+            "name": "--preset",
+            "description": "Preset",
+            "args": {
+                "name": "preset"
+            }
+        },
+        {
+            "name": "--progress",
+            "description": "Show progress"
+        },
+        {
+            "name": "--showMetadata",
+            "description": "Show metadata"
+        },
+        {
+            "name": "--source",
+            "description": "Source file",
+            "args": {
+                "name": "source",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--version",
+            "description": "Show version"
+        },
+        {
+            "name": "--videoCodec",
+            "description": "Video codec",
+            "args": {
+                "name": "videoCodec"
+            }
+        }
+    ]
+}

@@ -1,0 +1,78 @@
+{
+    "name": "kotlin",
+    "description": "run Kotlin programs, scripts or REPL",
+    "options": [
+        {
+            "name": "-D",
+            "description": "Set a system JVM property",
+            "args": {
+                "name": "D",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "-J",
+            "description": "Pass an option directly to JVM",
+            "args": {
+                "name": "J",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "-X",
+            "description": "Pass -X argument to the compiler",
+            "args": {
+                "name": "X",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "-classpath",
+            "description": "Paths where to find user class files",
+            "args": {
+                "name": "classpath",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-compiler-path",
+            "description": "Kotlin compiler classpath for compiling script or expression or running REPL"
+        },
+        {
+            "name": [
+                "-e",
+                "--expression"
+            ],
+            "description": "Evaluates the expression and prints the result",
+            "args": {
+                "name": "expression"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Print a synopsis of options"
+        },
+        {
+            "name": "-howtorun",
+            "description": "How to run the supplied command with arguments",
+            "args": {
+                "name": "howtorun"
+            }
+        },
+        {
+            "name": "-no-reflect",
+            "description": "Don't include Kotlin reflection implementation into classpath"
+        },
+        {
+            "name": "-no-stdlib",
+            "description": "Don't include Kotlin standard library into classpath"
+        },
+        {
+            "name": "-version",
+            "description": "Display Kotlin version"
+        }
+    ]
+}
