@@ -81,7 +81,6 @@ func TestCmdInitZshServerIntegrationGuards(t *testing.T) {
 		return cmdInit([]string{"zsh"})
 	})
 	for _, want := range []string{
-		"_wazgo_server_start 2>/dev/null || true",
 		"_wazgo_disown_pid \"$server_pid\"",
 		"coproc : 2>/dev/null && _wazgo_disown_pid $!",
 		"timeout=1.0",
@@ -90,6 +89,9 @@ func TestCmdInitZshServerIntegrationGuards(t *testing.T) {
 		if !strings.Contains(out, want) {
 			t.Fatalf("expected zsh server guard %q in init output", want)
 		}
+	}
+	if strings.Contains(out, "\n_wazgo_server_start 2>/dev/null || true\n") {
+		t.Fatal("zsh server must start lazily so it inherits startup exports from later shell files")
 	}
 }
 

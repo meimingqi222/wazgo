@@ -144,13 +144,11 @@ _wazgo_server_start() {
     return 0
 }
 
-# Start warming the server outside ZLE; the first interactive query can then use
-# a generous timeout while the binary finishes its one-time startup.
-_wazgo_server_start 2>/dev/null || true
-
 _wazgo_server_query() {
     local frame="$1"
     local timeout="${2:-0.15}"
+    # The first query pays the server's one-time process startup. Keep that
+    # timeout generous; later warm queries keep the original short deadline.
     if [[ -z "$_WAZGO_SRV_READY" ]]; then
         timeout=1.0
     fi
