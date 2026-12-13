@@ -1,0 +1,207 @@
+{
+    "name": "lncrawl",
+    "description": "Generate and download e-books from online sources",
+    "options": [
+        {
+            "name": "--add-source-url",
+            "description": "Add source url at the end of each chapter."
+        },
+        {
+            "name": "--all",
+            "description": "Download all chapters."
+        },
+        {
+            "name": "--bot",
+            "description": "Select a bot.",
+            "args": {
+                "name": "bot"
+            }
+        },
+        {
+            "name": "--chapters",
+            "description": "A list of specific chapter urls.",
+            "args": {
+                "name": "chapters"
+            }
+        },
+        {
+            "name": "--crawler",
+            "description": "Load additional crawler files.",
+            "args": {
+                "name": "crawler",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--filename",
+            "description": "Set the output file name",
+            "args": {
+                "name": "filename",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--filename-only",
+            "description": "Skip appending chapter range with file name"
+        },
+        {
+            "name": "--first",
+            "description": "Download first few chapters.",
+            "args": {
+                "name": "first"
+            }
+        },
+        {
+            "name": [
+                "-f",
+                "--force"
+            ],
+            "description": "Force replace any existing folder."
+        },
+        {
+            "name": "--format",
+            "description": "Define which formats to output. Default: all.",
+            "args": {
+                "name": "format"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "show this help message and exit"
+        },
+        {
+            "name": [
+                "-i",
+                "--ignore"
+            ],
+            "description": "Ignore any existing folder (do not replace)."
+        },
+        {
+            "name": "-l",
+            "description": "Set log levels."
+        },
+        {
+            "name": "--last",
+            "description": "Download last few chapters.",
+            "args": {
+                "name": "last"
+            }
+        },
+        {
+            "name": "--list-sources",
+            "description": "Display a list of available sources."
+        },
+        {
+            "name": "--login",
+            "description": "User name/email address and password for login.",
+            "args": {
+                "name": "login"
+            }
+        },
+        {
+            "name": "--multi",
+            "description": "Build separate books by volumes."
+        },
+        {
+            "name": [
+                "-o",
+                "--output"
+            ],
+            "description": "Path where the downloads to be stored.",
+            "args": {
+                "name": "output",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--page",
+            "description": "The start and final chapter urls.",
+            "args": {
+                "name": "page"
+            }
+        },
+        {
+            "name": [
+                "-q",
+                "--query"
+            ],
+            "description": "Novel query followed by list of source sites.",
+            "args": {
+                "name": "query"
+            }
+        },
+        {
+            "name": "--range",
+            "description": "The start and final chapter indexes.",
+            "args": {
+                "name": "range"
+            }
+        },
+        {
+            "name": "--resume",
+            "description": "Resume download of a novel",
+            "args": {
+                "name": "resume"
+            }
+        },
+        {
+            "name": "--shard-count",
+            "description": "Discord bot shard counts.",
+            "args": {
+                "name": "shard-count"
+            }
+        },
+        {
+            "name": "--shard-id",
+            "description": "Discord bot shard id.",
+            "args": {
+                "name": "shard-id"
+            }
+        },
+        {
+            "name": "--single",
+            "description": "Put everything in a single book."
+        },
+        {
+            "name": [
+                "-s",
+                "--source"
+            ],
+            "description": "Profile page url of the novel.",
+            "args": {
+                "name": "source"
+            }
+        },
+        {
+            "name": [
+                "-x",
+                "--sources"
+            ],
+            "description": "Filter out the sources to search for novels.",
+            "args": {
+                "name": "sources"
+            }
+        },
+        {
+            "name": "--suppress",
+            "description": "Suppress all input prompts and use defaults."
+        },
+        {
+            "name": [
+                "-v",
+                "--version"
+            ],
+            "description": "show program's version number and exit"
+        },
+        {
+            "name": "--volumes",
+            "description": "The list of volume numbers to download.",
+            "args": {
+                "name": "volumes"
+            }
+        }
+    ]
+}

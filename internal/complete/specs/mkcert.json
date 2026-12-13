@@ -1,0 +1,69 @@
+{
+    "name": "mkcert",
+    "description": "simple tool for making locally-trusted development certificates",
+    "options": [
+        {
+            "name": "-CAROOT",
+            "description": "Print the CA certificate and key storage location"
+        },
+        {
+            "name": "-cert-file",
+            "description": "Customize the output paths",
+            "args": {
+                "name": "cert-file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-client",
+            "description": "Generate a certificate for client authentication"
+        },
+        {
+            "name": "-csr",
+            "description": "Generate a certificate based on the supplied CSR",
+            "args": {
+                "name": "csr"
+            }
+        },
+        {
+            "name": "-ecdsa",
+            "description": "Generate a certificate with an ECDSA key"
+        },
+        {
+            "name": "-help",
+            "description": "Print help"
+        },
+        {
+            "name": "-install",
+            "description": "Install the local CA in the system trust store"
+        },
+        {
+            "name": "-key-file",
+            "description": "Customize the output paths",
+            "args": {
+                "name": "key-file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-p12-file",
+            "description": "Customize the output paths",
+            "args": {
+                "name": "p12-file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-pkcs12",
+            "description": "Generate a \".p12\" PKCS #12 file, also know as a \".pfx\" file"
+        },
+        {
+            "name": "-uninstall",
+            "description": "Uninstall the local CA (but do not delete it)"
+        },
+        {
+            "name": "-version",
+            "description": "Print version"
+        }
+    ]
+}

@@ -1,0 +1,50 @@
+{
+    "name": "ipcs",
+    "description": "report System V interprocess communication facilities status",
+    "options": [
+        {
+            "name": "-M",
+            "description": "System information for shared memory"
+        },
+        {
+            "name": "-P",
+            "description": "System information for semaphores"
+        },
+        {
+            "name": "-Q",
+            "description": "System information for message queues"
+        },
+        {
+            "name": "-T",
+            "description": "System information for all"
+        },
+        {
+            "name": "-a",
+            "description": "Use all print options"
+        },
+        {
+            "name": "-b",
+            "description": "Maximum allowable size"
+        },
+        {
+            "name": "-c",
+            "description": "Creator's login name and group name"
+        },
+        {
+            "name": "-o",
+            "description": "Outstanding usage"
+        },
+        {
+            "name": "-p",
+            "description": "Process number information"
+        },
+        {
+            "name": "-t",
+            "description": "Time information"
+        },
+        {
+            "name": "-u",
+            "description": "Utilization information"
+        }
+    ]
+}

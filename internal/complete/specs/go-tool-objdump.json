@@ -1,0 +1,21 @@
+{
+    "name": "go-tool-objdump",
+    "description": "Objdump disassembles executable files",
+    "options": [
+        {
+            "name": "-S",
+            "description": "print Go code alongside assembly"
+        },
+        {
+            "name": "-gnu",
+            "description": "print GNU assembly next to Go assembly"
+        },
+        {
+            "name": "-s",
+            "description": "only dump symbols matching this regexp",
+            "args": {
+                "name": "s"
+            }
+        }
+    ]
+}

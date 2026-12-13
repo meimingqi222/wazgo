@@ -1,0 +1,29 @@
+{
+    "name": "clamav-config",
+    "description": "clamav config",
+    "options": [
+        {
+            "name": "--cflags",
+            "description": "print pre-processor and compiler flags"
+        },
+        {
+            "name": "--help",
+            "description": "display this help and exit"
+        },
+        {
+            "name": "--libs",
+            "description": "print library linking information"
+        },
+        {
+            "name": "--prefix",
+            "description": "change libclamav prefix [default /usr]",
+            "args": {
+                "name": "prefix"
+            }
+        },
+        {
+            "name": "--version",
+            "description": "output version information"
+        }
+    ]
+}

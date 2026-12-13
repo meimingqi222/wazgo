@@ -1,0 +1,2057 @@
+{
+    "name": "idf.py",
+    "description": "ESP-IDF CLI build management tool",
+    "subcommands": [
+        {
+            "name": "add-dependency",
+            "description": "Add dependency to the manifest file",
+            "options": [
+                {
+                    "name": "--component",
+                    "description": "Name of the component in the project",
+                    "args": {
+                        "name": "component"
+                    }
+                },
+                {
+                    "name": "--git",
+                    "description": "Git URL of the component",
+                    "args": {
+                        "name": "git"
+                    }
+                },
+                {
+                    "name": "--git-path",
+                    "description": "Path to the component in the git repository",
+                    "args": {
+                        "name": "git-path",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--git-ref",
+                    "description": "Git reference (branch, tag, commit SHA)",
+                    "args": {
+                        "name": "git-ref"
+                    }
+                },
+                {
+                    "name": "--path",
+                    "description": "Path to the component where the dependency will be added",
+                    "args": {
+                        "name": "path",
+                        "template": "filepaths"
+                    }
+                }
+            ]
+        },
+        {
+            "name": [
+                "all",
+                "build"
+            ],
+            "description": "Build the project"
+        },
+        {
+            "name": "app",
+            "description": "Build only the app"
+        },
+        {
+            "name": "app-flash",
+            "description": "Flash the app only",
+            "options": [
+                {
+                    "name": [
+                        "-a",
+                        "--all"
+                    ],
+                    "description": "Flash all data"
+                },
+                {
+                    "name": "--extra-args",
+                    "description": "Pass extra arguments to esptool separated by space",
+                    "args": {
+                        "name": "extra-args"
+                    }
+                },
+                {
+                    "name": "--force",
+                    "description": "Force write, skip security and compatibility checks"
+                },
+                {
+                    "name": "--trace",
+                    "description": "Enable trace-level output of flasher tool interactions"
+                },
+                {
+                    "name": [
+                        "-t",
+                        "--trust-flash-content"
+                    ],
+                    "description": "Skip MD5 verification of files which do not need reflashing"
+                }
+            ]
+        },
+        {
+            "name": "bootloader",
+            "description": "Build only bootloader"
+        },
+        {
+            "name": "bootloader-flash",
+            "description": "Flash bootloader only",
+            "options": [
+                {
+                    "name": [
+                        "-a",
+                        "--all"
+                    ],
+                    "description": "Flash all data"
+                },
+                {
+                    "name": "--extra-args",
+                    "description": "Pass extra arguments to esptool separated by space",
+                    "args": {
+                        "name": "extra-args"
+                    }
+                },
+                {
+                    "name": "--force",
+                    "description": "Force write, skip security and compatibility checks"
+                },
+                {
+                    "name": "--trace",
+                    "description": "Enable trace-level output of flasher tool interactions"
+                },
+                {
+                    "name": [
+                        "-t",
+                        "--trust-flash-content"
+                    ],
+                    "description": "Skip MD5 verification of files which do not need reflashing"
+                }
+            ]
+        },
+        {
+            "name": "build-file",
+            "description": "Build a standalone C file without project boilerplate",
+            "options": [
+                {
+                    "name": "--clean-cache",
+                    "description": "Remove the cached container project before building"
+                }
+            ]
+        },
+        {
+            "name": "build-system-targets",
+            "description": "Print list of build system targets"
+        },
+        {
+            "name": "clang-check",
+            "description": "Run clang-tidy check under current folder",
+            "options": [
+                {
+                    "name": "--all-files",
+                    "description": "Run clang-tidy with all files"
+                },
+                {
+                    "name": "--exclude-paths",
+                    "description": "Exclude extra files besides of the project dir",
+                    "args": {
+                        "name": "exclude-paths",
+                        "template": "folders"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--exit-code",
+                    "description": "Exit with code based on the results of the code analysis"
+                },
+                {
+                    "name": "--include-paths",
+                    "description": "Include extra files besides of the project dir",
+                    "args": {
+                        "name": "include-paths",
+                        "template": "folders"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--run-clang-tidy-options",
+                    "description": "Optional arguments passed to run-clang-tidy.py",
+                    "args": {
+                        "name": "run-clang-tidy-options"
+                    }
+                },
+                {
+                    "name": "--run-clang-tidy-py",
+                    "description": "Path to run-clang-tidy.py",
+                    "args": {
+                        "name": "run-clang-tidy-py",
+                        "template": "filepaths"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "clang-html-report",
+            "description": "Generate html report to html_report folder"
+        },
+        {
+            "name": "clean",
+            "description": "Delete build output files from the build directory"
+        },
+        {
+            "name": "config-report",
+            "description": "Generate a JSON file with the project configuration report"
+        },
+        {
+            "name": "confserver",
+            "description": "Run JSON configuration server",
+            "options": [
+                {
+                    "name": "--buffer-size",
+                    "description": "Set the buffer size (in KB)",
+                    "args": {
+                        "name": "buffer-size"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "coredump-debug",
+            "description": "Create core dump ELF file and run GDB debug session",
+            "options": [
+                {
+                    "name": "--chip-rev",
+                    "description": "Specify the chip revision",
+                    "args": {
+                        "name": "chip-rev"
+                    }
+                },
+                {
+                    "name": [
+                        "-c",
+                        "--core"
+                    ],
+                    "description": "Path to core dump file",
+                    "args": {
+                        "name": "core",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-s",
+                        "--save-core"
+                    ],
+                    "description": "Save core to file",
+                    "args": {
+                        "name": "save-core",
+                        "template": "filepaths"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "coredump-info",
+            "description": "Print crashed task's registers, callstack, and memory regions",
+            "options": [
+                {
+                    "name": "--chip-rev",
+                    "description": "Specify the chip revision",
+                    "args": {
+                        "name": "chip-rev"
+                    }
+                },
+                {
+                    "name": [
+                        "-c",
+                        "--core"
+                    ],
+                    "description": "Path to core dump file",
+                    "args": {
+                        "name": "core",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--gdb-timeout-sec",
+                    "description": "Overwrite the default internal delay for gdb responses",
+                    "args": {
+                        "name": "gdb-timeout-sec"
+                    }
+                },
+                {
+                    "name": "--print-all-vars",
+                    "description": "Print all variables tagged with COREDUMP_*_ATTR"
+                },
+                {
+                    "name": "--print-var",
+                    "description": "Print a variable or expression",
+                    "args": {
+                        "name": "print-var"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-s",
+                        "--save-core"
+                    ],
+                    "description": "Save core to file",
+                    "args": {
+                        "name": "save-core",
+                        "template": "filepaths"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "create-component",
+            "description": "Create a new component"
+        },
+        {
+            "name": "create-manifest",
+            "description": "Create manifest for specified component",
+            "options": [
+                {
+                    "name": "--component",
+                    "description": "Name of the component in the project",
+                    "args": {
+                        "name": "component"
+                    }
+                },
+                {
+                    "name": "--path",
+                    "description": "Path to the component",
+                    "args": {
+                        "name": "path",
+                        "template": "filepaths"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "create-project",
+            "description": "Create a new project",
+            "options": [
+                {
+                    "name": "--cpp",
+                    "description": "Create a C++ main source file instead of C"
+                },
+                {
+                    "name": "--path",
+                    "description": "Set the path for the new project",
+                    "args": {
+                        "name": "path",
+                        "template": "filepaths"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "create-project-from-example",
+            "description": "Create a project from an example in the ESP Component Registry",
+            "options": [
+                {
+                    "name": "--path",
+                    "description": "Set the path for the new project",
+                    "args": {
+                        "name": "path",
+                        "template": "filepaths"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "dfu",
+            "description": "Build the DFU binary",
+            "options": [
+                {
+                    "name": "--part-size",
+                    "description": "Overwrite default partition size of mkdfu.py",
+                    "args": {
+                        "name": "part-size"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "dfu-flash",
+            "description": "Flash the DFU binary",
+            "options": [
+                {
+                    "name": "--path",
+                    "description": "Specify path to DFU device",
+                    "args": {
+                        "name": "path",
+                        "template": "filepaths"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "dfu-list",
+            "description": "List DFU capable devices"
+        },
+        {
+            "name": "diag",
+            "description": "Create diagnostic report",
+            "options": [
+                {
+                    "name": [
+                        "-a",
+                        "--append"
+                    ],
+                    "description": "Use recipes specified with -r in combination with built-in recipes"
+                },
+                {
+                    "name": [
+                        "-c",
+                        "--check"
+                    ],
+                    "description": "Validate recipes"
+                },
+                {
+                    "name": [
+                        "-d",
+                        "--debug"
+                    ],
+                    "description": "Print debug information"
+                },
+                {
+                    "name": [
+                        "-f",
+                        "--force"
+                    ],
+                    "description": "Delete target file or directory if it already exists"
+                },
+                {
+                    "name": [
+                        "-l",
+                        "--list"
+                    ],
+                    "description": "Show information about available recipes"
+                },
+                {
+                    "name": "--log-prefix",
+                    "description": "Add a severity character at the beginning of log messages"
+                },
+                {
+                    "name": "--no-color",
+                    "description": "Do not emit ANSI color codes"
+                },
+                {
+                    "name": [
+                        "-o",
+                        "--output"
+                    ],
+                    "description": "Diagnostic report directory or zip file archive path",
+                    "args": {
+                        "name": "output",
+                        "template": "folders"
+                    }
+                },
+                {
+                    "name": "--purge",
+                    "description": "Use a custom purge file to remove sensitive information",
+                    "args": {
+                        "name": "purge",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-r",
+                        "--recipe"
+                    ],
+                    "description": "Recipe to use",
+                    "args": {
+                        "name": "recipe"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-t",
+                        "--tag"
+                    ],
+                    "description": "Consider only recipes containing TAG",
+                    "args": {
+                        "name": "tag"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-z",
+                        "--zip"
+                    ],
+                    "description": "Create zip archive for diagnostic report in PATH",
+                    "args": {
+                        "name": "zip",
+                        "template": "filepaths"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "docs",
+            "description": "Open web browser with documentation for ESP-IDF",
+            "options": [
+                {
+                    "name": [
+                        "-l",
+                        "--language"
+                    ],
+                    "description": "Documentation language",
+                    "args": {
+                        "name": "language"
+                    }
+                },
+                {
+                    "name": "--no-browser",
+                    "description": "Don't open browser"
+                },
+                {
+                    "name": "--starting-page",
+                    "description": "Documentation page",
+                    "args": {
+                        "name": "starting-page"
+                    }
+                },
+                {
+                    "name": [
+                        "-t",
+                        "--target"
+                    ],
+                    "description": "Chip target",
+                    "args": {
+                        "name": "target"
+                    }
+                },
+                {
+                    "name": "--version",
+                    "description": "Version of ESP-IDF",
+                    "args": {
+                        "name": "version"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "efuse-burn",
+            "description": "Burn eFuse",
+            "options": [
+                {
+                    "name": "--before",
+                    "description": "What to do before connecting to the chip",
+                    "args": {
+                        "name": "before"
+                    }
+                },
+                {
+                    "name": [
+                        "-d",
+                        "--debug"
+                    ],
+                    "description": "Print debug information"
+                },
+                {
+                    "name": "--do-not-confirm",
+                    "description": "Do not pause for confirmation before permanently writing eFuses"
+                },
+                {
+                    "name": "--virt",
+                    "description": "Work in virtual mode without connecting to a chip"
+                }
+            ]
+        },
+        {
+            "name": "efuse-burn-key",
+            "description": "Burn eFuse key",
+            "options": [
+                {
+                    "name": "--before",
+                    "description": "What to do before connecting to the chip",
+                    "args": {
+                        "name": "before"
+                    }
+                },
+                {
+                    "name": [
+                        "-d",
+                        "--debug"
+                    ],
+                    "description": "Print debug information"
+                },
+                {
+                    "name": "--do-not-confirm",
+                    "description": "Do not pause for confirmation before permanently writing eFuses"
+                },
+                {
+                    "name": "--force-write-always",
+                    "description": "Write the eFuse even if already written or write protected"
+                },
+                {
+                    "name": "--no-protect-key",
+                    "description": "Disable default read- and write-protecting of the key"
+                },
+                {
+                    "name": "--show-sensitive-info",
+                    "description": "Show data to be burned"
+                },
+                {
+                    "name": "--virt",
+                    "description": "Work in virtual mode without connecting to a chip"
+                }
+            ]
+        },
+        {
+            "name": "efuse-common-table",
+            "description": "Generate C-source for IDF's eFuse fields"
+        },
+        {
+            "name": "efuse-custom-table",
+            "description": "Generate C-source for user's eFuse fields"
+        },
+        {
+            "name": "efuse-dump",
+            "description": "Dump eFuse blocks",
+            "options": [
+                {
+                    "name": "--before",
+                    "description": "What to do before connecting to the chip",
+                    "args": {
+                        "name": "before"
+                    }
+                },
+                {
+                    "name": [
+                        "-d",
+                        "--debug"
+                    ],
+                    "description": "Print debug information"
+                },
+                {
+                    "name": "--do-not-confirm",
+                    "description": "Do not pause for confirmation before permanently writing eFuses"
+                },
+                {
+                    "name": "--file-name",
+                    "description": "Saves dump for each block into separate file",
+                    "args": {
+                        "name": "file-name",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--virt",
+                    "description": "Work in virtual mode without connecting to a chip"
+                }
+            ]
+        },
+        {
+            "name": "efuse-read-protect",
+            "description": "Read-protect eFuse",
+            "options": [
+                {
+                    "name": "--before",
+                    "description": "What to do before connecting to the chip",
+                    "args": {
+                        "name": "before"
+                    }
+                },
+                {
+                    "name": [
+                        "-d",
+                        "--debug"
+                    ],
+                    "description": "Print debug information"
+                },
+                {
+                    "name": "--do-not-confirm",
+                    "description": "Do not pause for confirmation before permanently writing eFuses"
+                },
+                {
+                    "name": "--virt",
+                    "description": "Work in virtual mode without connecting to a chip"
+                }
+            ]
+        },
+        {
+            "name": "efuse-summary",
+            "description": "Show eFuse summary",
+            "options": [
+                {
+                    "name": "--before",
+                    "description": "What to do before connecting to the chip",
+                    "args": {
+                        "name": "before"
+                    }
+                },
+                {
+                    "name": [
+                        "-d",
+                        "--debug"
+                    ],
+                    "description": "Print debug information"
+                },
+                {
+                    "name": "--do-not-confirm",
+                    "description": "Do not pause for confirmation before permanently writing eFuses"
+                },
+                {
+                    "name": "--format",
+                    "description": "Summary format",
+                    "args": {
+                        "name": "format"
+                    }
+                },
+                {
+                    "name": "--virt",
+                    "description": "Work in virtual mode without connecting to a chip"
+                }
+            ]
+        },
+        {
+            "name": "efuse-write-protect",
+            "description": "Write-protect eFuse",
+            "options": [
+                {
+                    "name": "--before",
+                    "description": "What to do before connecting to the chip",
+                    "args": {
+                        "name": "before"
+                    }
+                },
+                {
+                    "name": [
+                        "-d",
+                        "--debug"
+                    ],
+                    "description": "Print debug information"
+                },
+                {
+                    "name": "--do-not-confirm",
+                    "description": "Do not pause for confirmation before permanently writing eFuses"
+                },
+                {
+                    "name": "--virt",
+                    "description": "Work in virtual mode without connecting to a chip"
+                }
+            ]
+        },
+        {
+            "name": "encrypted-app-flash",
+            "description": "Flash the encrypted app only",
+            "options": [
+                {
+                    "name": [
+                        "-a",
+                        "--all"
+                    ],
+                    "description": "Flash all data"
+                },
+                {
+                    "name": "--extra-args",
+                    "description": "Pass extra arguments to esptool separated by space",
+                    "args": {
+                        "name": "extra-args"
+                    }
+                },
+                {
+                    "name": "--force",
+                    "description": "Force write, skip security and compatibility checks"
+                },
+                {
+                    "name": "--trace",
+                    "description": "Enable trace-level output of flasher tool interactions"
+                },
+                {
+                    "name": [
+                        "-t",
+                        "--trust-flash-content"
+                    ],
+                    "description": "Skip MD5 verification of files which do not need reflashing"
+                }
+            ]
+        },
+        {
+            "name": "encrypted-flash",
+            "description": "Flash the encrypted project",
+            "options": [
+                {
+                    "name": [
+                        "-a",
+                        "--all"
+                    ],
+                    "description": "Flash all data"
+                },
+                {
+                    "name": "--extra-args",
+                    "description": "Pass extra arguments to esptool separated by space",
+                    "args": {
+                        "name": "extra-args"
+                    }
+                },
+                {
+                    "name": "--force",
+                    "description": "Force write, skip security and compatibility checks"
+                },
+                {
+                    "name": "--trace",
+                    "description": "Enable trace-level output of flasher tool interactions"
+                },
+                {
+                    "name": [
+                        "-t",
+                        "--trust-flash-content"
+                    ],
+                    "description": "Skip MD5 verification of files which do not need reflashing"
+                }
+            ]
+        },
+        {
+            "name": [
+                "erase-flash",
+                "erase_flash"
+            ],
+            "description": "Erase entire flash chip"
+        },
+        {
+            "name": "erase-otadata",
+            "description": "Erase otadata partition"
+        },
+        {
+            "name": "flash",
+            "description": "Flash the project",
+            "options": [
+                {
+                    "name": [
+                        "-a",
+                        "--all"
+                    ],
+                    "description": "Flash all data"
+                },
+                {
+                    "name": "--extra-args",
+                    "description": "Pass extra arguments to esptool separated by space",
+                    "args": {
+                        "name": "extra-args"
+                    }
+                },
+                {
+                    "name": "--force",
+                    "description": "Force write, skip security and compatibility checks"
+                },
+                {
+                    "name": "--trace",
+                    "description": "Enable trace-level output of flasher tool interactions"
+                },
+                {
+                    "name": [
+                        "-t",
+                        "--trust-flash-content"
+                    ],
+                    "description": "Skip MD5 verification of files which do not need reflashing"
+                }
+            ]
+        },
+        {
+            "name": "fullclean",
+            "description": "Delete the entire build directory contents"
+        },
+        {
+            "name": "gdb",
+            "description": "Run the GDB",
+            "options": [
+                {
+                    "name": "--batch",
+                    "description": "Exit after processing gdbinit"
+                },
+                {
+                    "name": "--ex",
+                    "description": "Execute given GDB command",
+                    "args": {
+                        "name": "ex"
+                    }
+                },
+                {
+                    "name": "--gdb-commands",
+                    "description": "Command line arguments for gdb",
+                    "args": {
+                        "name": "gdb-commands"
+                    }
+                },
+                {
+                    "name": "--gdb-tui",
+                    "description": "Run gdb in TUI mode",
+                    "args": {
+                        "name": "gdb-tui"
+                    }
+                },
+                {
+                    "name": [
+                        "-x",
+                        "--gdbinit"
+                    ],
+                    "description": "Specify the name of gdbinit file to use",
+                    "args": {
+                        "name": "gdbinit",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--require-openocd",
+                    "description": "Fail this target if openocd failed"
+                }
+            ]
+        },
+        {
+            "name": "gdbgui",
+            "description": "GDB UI in default browser",
+            "options": [
+                {
+                    "name": "--ex",
+                    "description": "Execute given GDB command",
+                    "args": {
+                        "name": "ex"
+                    }
+                },
+                {
+                    "name": "--gdb-commands",
+                    "description": "Command line arguments for gdb",
+                    "args": {
+                        "name": "gdb-commands"
+                    }
+                },
+                {
+                    "name": "--gdbgui-port",
+                    "description": "Port on which gdbgui will be hosted",
+                    "args": {
+                        "name": "gdbgui-port"
+                    }
+                },
+                {
+                    "name": [
+                        "-x",
+                        "--gdbinit"
+                    ],
+                    "description": "Specify the name of gdbinit file to use",
+                    "args": {
+                        "name": "gdbinit",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--require-openocd",
+                    "description": "Fail this target if openocd failed"
+                }
+            ]
+        },
+        {
+            "name": "gdbtui",
+            "description": "GDB TUI mode",
+            "options": [
+                {
+                    "name": "--ex",
+                    "description": "Execute given GDB command",
+                    "args": {
+                        "name": "ex"
+                    }
+                },
+                {
+                    "name": "--gdb-commands",
+                    "description": "Command line arguments for gdb",
+                    "args": {
+                        "name": "gdb-commands"
+                    }
+                },
+                {
+                    "name": [
+                        "-x",
+                        "--gdbinit"
+                    ],
+                    "description": "Specify the name of gdbinit file to use",
+                    "args": {
+                        "name": "gdbinit",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--require-openocd",
+                    "description": "Fail this target if openocd failed"
+                }
+            ]
+        },
+        {
+            "name": "mcp-server",
+            "description": "Start MCP server for AI integration"
+        },
+        {
+            "name": "menuconfig",
+            "description": "Run menuconfig project configuration tool",
+            "options": [
+                {
+                    "name": "--color-scheme",
+                    "description": "Menuconfig color scheme",
+                    "args": {
+                        "name": "color-scheme"
+                    }
+                },
+                {
+                    "name": "--style",
+                    "description": "Menuconfig color scheme",
+                    "args": {
+                        "name": "style"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "merge-bin",
+            "description": "Merge binaries into a single image",
+            "options": [
+                {
+                    "name": "--flash-offset",
+                    "description": "Flash offset where the output file will be flashed",
+                    "args": {
+                        "name": "flash-offset",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-f",
+                        "--format"
+                    ],
+                    "description": "Format of the output file",
+                    "args": {
+                        "name": "format",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--md5-disable",
+                    "description": "Disable MD5 checksum in UF2 output"
+                },
+                {
+                    "name": [
+                        "-o",
+                        "--output"
+                    ],
+                    "description": "Output filename",
+                    "args": {
+                        "name": "output",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--pad-to-size",
+                    "description": "Pad final binary file with FF bytes up to this flash size",
+                    "args": {
+                        "name": "pad-to-size",
+                        "template": "filepaths"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "monitor",
+            "description": "Display serial output",
+            "options": [
+                {
+                    "name": [
+                        "-c",
+                        "--command-file"
+                    ],
+                    "description": "Run IDF Monitor in command-stream mode from FILE",
+                    "args": {
+                        "name": "command-file",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--disable-auto-color",
+                    "description": "Disable auto coloring logs"
+                },
+                {
+                    "name": [
+                        "-E",
+                        "--encrypted"
+                    ],
+                    "description": "Enable encrypted flash targets"
+                },
+                {
+                    "name": "--force-color",
+                    "description": "Always print ANSI for colors"
+                },
+                {
+                    "name": "--monitor-baud",
+                    "description": "Baud rate for monitor",
+                    "args": {
+                        "name": "monitor-baud"
+                    }
+                },
+                {
+                    "name": "--no-reset",
+                    "description": "Disable reset on monitor startup"
+                },
+                {
+                    "name": "--print-filter",
+                    "description": "Filter monitor output",
+                    "args": {
+                        "name": "print-filter"
+                    }
+                },
+                {
+                    "name": "--timestamp-format",
+                    "description": "Set formatting of timestamps compatible with strftime()",
+                    "args": {
+                        "name": "timestamp-format"
+                    }
+                },
+                {
+                    "name": "--timestamps",
+                    "description": "Print a time stamp in the beginning of each line"
+                }
+            ]
+        },
+        {
+            "name": "openocd",
+            "description": "Run openocd from current path",
+            "options": [
+                {
+                    "name": "--openocd-commands",
+                    "description": "Command line arguments for openocd",
+                    "args": {
+                        "name": "openocd-commands"
+                    }
+                },
+                {
+                    "name": "--openocd-scripts",
+                    "description": "Script directory for openocd cfg files",
+                    "args": {
+                        "name": "openocd-scripts",
+                        "template": "folders"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "partition-table",
+            "description": "Build only partition table"
+        },
+        {
+            "name": "partition-table-flash",
+            "description": "Flash partition table only",
+            "options": [
+                {
+                    "name": [
+                        "-a",
+                        "--all"
+                    ],
+                    "description": "Flash all data"
+                },
+                {
+                    "name": "--extra-args",
+                    "description": "Pass extra arguments to esptool separated by space",
+                    "args": {
+                        "name": "extra-args"
+                    }
+                },
+                {
+                    "name": "--force",
+                    "description": "Force write, skip security and compatibility checks"
+                },
+                {
+                    "name": "--trace",
+                    "description": "Enable trace-level output of flasher tool interactions"
+                },
+                {
+                    "name": [
+                        "-t",
+                        "--trust-flash-content"
+                    ],
+                    "description": "Skip MD5 verification of files which do not need reflashing"
+                }
+            ]
+        },
+        {
+            "name": [
+                "post-debug",
+                "post_debug"
+            ],
+            "description": "Run post-debug actions",
+            "options": [
+                {
+                    "name": "--block",
+                    "description": "Set to 1 for blocking console on outputs of async debug actions",
+                    "args": {
+                        "name": "block"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "python-clean",
+            "description": "Delete generated Python byte code from the IDF directory"
+        },
+        {
+            "name": "qemu",
+            "description": "Run QEMU",
+            "options": [
+                {
+                    "name": "--efuse-file",
+                    "description": "File used to store efuse values",
+                    "args": {
+                        "name": "efuse-file",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--flash-file",
+                    "description": "File used as the qemu flash image",
+                    "args": {
+                        "name": "flash-file",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-d",
+                        "--gdb"
+                    ],
+                    "description": "Wait for gdb to connect"
+                },
+                {
+                    "name": [
+                        "-g",
+                        "--graphics"
+                    ],
+                    "description": "Enable graphical window"
+                },
+                {
+                    "name": "--qemu-extra-args",
+                    "description": "Extra arguments to pass to QEMU",
+                    "args": {
+                        "name": "qemu-extra-args"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "read-otadata",
+            "description": "Read otadata partition"
+        },
+        {
+            "name": "reconfigure",
+            "description": "Re-run CMake"
+        },
+        {
+            "name": "refresh-config",
+            "description": "Resolve conflicts in default values of config options",
+            "options": [
+                {
+                    "name": "--policy",
+                    "description": "Policy for handling defaults in the configuration",
+                    "args": {
+                        "name": "policy"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "remove-dependency",
+            "description": "Remove specified dependency from all manifest files"
+        },
+        {
+            "name": "save-defconfig",
+            "description": "Generate a sdkconfig.defaults with minimal options",
+            "options": [
+                {
+                    "name": "--add-menu-labels",
+                    "description": "Add menu labels to minimal config"
+                }
+            ]
+        },
+        {
+            "name": "sbom-check",
+            "description": "Check application SBOM file or path for vulnerabilities",
+            "options": [
+                {
+                    "name": "--file",
+                    "description": "SBOM file to check",
+                    "args": {
+                        "name": "file",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--format",
+                    "description": "Report format",
+                    "args": {
+                        "name": "format"
+                    }
+                },
+                {
+                    "name": "--no-sync-db",
+                    "description": "Prevent automatic update of local NVD database"
+                },
+                {
+                    "name": "--nvd-api",
+                    "description": "Use NVD REST API for vulnerabilities scan"
+                },
+                {
+                    "name": "--path",
+                    "description": "Path to recursively search for SBOM YAML manifest files",
+                    "args": {
+                        "name": "path",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--report-file",
+                    "description": "Report output file",
+                    "args": {
+                        "name": "report-file",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--spdx-file",
+                    "description": "SBOM file to check (deprecated alias for --file)",
+                    "args": {
+                        "name": "spdx-file",
+                        "template": "filepaths"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "sbom-create",
+            "description": "Create application SBOM in one of the supported formats",
+            "options": [
+                {
+                    "name": "--format",
+                    "description": "Output SBOM format",
+                    "args": {
+                        "name": "format"
+                    }
+                },
+                {
+                    "name": "--output-file",
+                    "description": "Output SBOM file",
+                    "args": {
+                        "name": "output-file",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--spdx-file",
+                    "description": "Output SBOM file (deprecated alias for --output-file)",
+                    "args": {
+                        "name": "spdx-file",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--vex-format",
+                    "description": "Vulnerability information format",
+                    "args": {
+                        "name": "vex-format"
+                    }
+                },
+                {
+                    "name": "--vex-output",
+                    "description": "Output VEX file path",
+                    "args": {
+                        "name": "vex-output",
+                        "template": "filepaths"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "secure-decrypt-flash-data",
+            "description": "Decrypt flash data",
+            "options": [
+                {
+                    "name": [
+                        "-a",
+                        "--address"
+                    ],
+                    "description": "Address offset in flash",
+                    "args": {
+                        "name": "address"
+                    }
+                },
+                {
+                    "name": [
+                        "-x",
+                        "--aes-xts"
+                    ],
+                    "description": "Decrypt data using AES-XTS"
+                },
+                {
+                    "name": "--flash-crypt-conf",
+                    "description": "Override FLASH_CRYPT_CONF eFuse value",
+                    "args": {
+                        "name": "flash-crypt-conf"
+                    }
+                },
+                {
+                    "name": [
+                        "-k",
+                        "--keyfile"
+                    ],
+                    "description": "File with flash encryption key",
+                    "args": {
+                        "name": "keyfile",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-o",
+                        "--output"
+                    ],
+                    "description": "Output file for plaintext data",
+                    "args": {
+                        "name": "output",
+                        "template": "filepaths"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "secure-digest-secure-bootloader",
+            "description": "Generate secure bootloader digest",
+            "options": [
+                {
+                    "name": "--iv",
+                    "description": "128 byte IV file",
+                    "args": {
+                        "name": "iv",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-k",
+                        "--keyfile"
+                    ],
+                    "description": "256 bit key for secure boot digest",
+                    "args": {
+                        "name": "keyfile"
+                    }
+                },
+                {
+                    "name": [
+                        "-o",
+                        "--output"
+                    ],
+                    "description": "Output file for signed digest image",
+                    "args": {
+                        "name": "output",
+                        "template": "filepaths"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "secure-encrypt-flash-data",
+            "description": "Encrypt flash data",
+            "options": [
+                {
+                    "name": [
+                        "-a",
+                        "--address"
+                    ],
+                    "description": "Address offset in flash",
+                    "args": {
+                        "name": "address"
+                    }
+                },
+                {
+                    "name": [
+                        "-x",
+                        "--aes-xts"
+                    ],
+                    "description": "Encrypt data using AES-XTS"
+                },
+                {
+                    "name": "--flash-crypt-conf",
+                    "description": "Override FLASH_CRYPT_CONF eFuse value",
+                    "args": {
+                        "name": "flash-crypt-conf"
+                    }
+                },
+                {
+                    "name": [
+                        "-k",
+                        "--keyfile"
+                    ],
+                    "description": "File with flash encryption key",
+                    "args": {
+                        "name": "keyfile",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-o",
+                        "--output"
+                    ],
+                    "description": "Output file for encrypted data",
+                    "args": {
+                        "name": "output",
+                        "template": "filepaths"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "secure-encrypt-nvs-partition",
+            "description": "Encrypt NVS partition",
+            "options": [
+                {
+                    "name": [
+                        "-k",
+                        "--keyfile"
+                    ],
+                    "description": "File with NVS partition key",
+                    "args": {
+                        "name": "keyfile",
+                        "template": "filepaths"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "secure-generate-flash-encryption-key",
+            "description": "Generate flash encryption key",
+            "options": [
+                {
+                    "name": [
+                        "-l",
+                        "--keylen"
+                    ],
+                    "description": "Length of private key digest file (in bits)",
+                    "args": {
+                        "name": "keylen",
+                        "template": "filepaths"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "secure-generate-key-digest",
+            "description": "Generate key digest",
+            "options": [
+                {
+                    "name": [
+                        "-k",
+                        "--keyfile"
+                    ],
+                    "description": "Public key file for digest generation",
+                    "args": {
+                        "name": "keyfile",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-o",
+                        "--output"
+                    ],
+                    "description": "Output file for key digest",
+                    "args": {
+                        "name": "output",
+                        "template": "filepaths"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "secure-generate-nvs-partition-key",
+            "description": "Generate NVS partition key",
+            "options": [
+                {
+                    "name": [
+                        "-s",
+                        "--encryption-scheme"
+                    ],
+                    "description": "Encryption scheme to use",
+                    "args": {
+                        "name": "encryption-scheme"
+                    }
+                },
+                {
+                    "name": [
+                        "-l",
+                        "--hmac-keyfile"
+                    ],
+                    "description": "File to store the generated HMAC key",
+                    "args": {
+                        "name": "hmac-keyfile",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-k",
+                        "--keyfile"
+                    ],
+                    "description": "File to store the generated key",
+                    "args": {
+                        "name": "keyfile",
+                        "template": "filepaths"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "secure-generate-signing-key",
+            "description": "Generate secure boot signing key",
+            "options": [
+                {
+                    "name": [
+                        "-s",
+                        "--scheme"
+                    ],
+                    "description": "Scheme of secure boot signing",
+                    "args": {
+                        "name": "scheme"
+                    }
+                },
+                {
+                    "name": "--version",
+                    "description": "Version of the secure boot signing scheme",
+                    "args": {
+                        "name": "version"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "secure-sign-data",
+            "description": "Sign data for secure boot",
+            "options": [
+                {
+                    "name": [
+                        "-a",
+                        "--append-signatures"
+                    ],
+                    "description": "Append signature block(s) to already signed image"
+                },
+                {
+                    "name": [
+                        "-k",
+                        "--keyfile"
+                    ],
+                    "description": "Private key file for signing",
+                    "args": {
+                        "name": "keyfile",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-o",
+                        "--output"
+                    ],
+                    "description": "Output file for signed digest image",
+                    "args": {
+                        "name": "output",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--pub-key",
+                    "description": "Public key files corresponding to the private key",
+                    "args": {
+                        "name": "pub-key",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--signature",
+                    "description": "Pre-calculated signatures",
+                    "args": {
+                        "name": "signature"
+                    }
+                },
+                {
+                    "name": "--version",
+                    "description": "Version of the secure boot signing scheme",
+                    "args": {
+                        "name": "version"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "secure-verify-signature",
+            "description": "Verify secure boot signature",
+            "options": [
+                {
+                    "name": [
+                        "-k",
+                        "--keyfile"
+                    ],
+                    "description": "Public key file for verification",
+                    "args": {
+                        "name": "keyfile",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--version",
+                    "description": "Version of the secure boot signing scheme",
+                    "args": {
+                        "name": "version"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "set-target",
+            "description": "Set the chip target to build"
+        },
+        {
+            "name": "show-efuse-table",
+            "description": "Print eFuse table"
+        },
+        {
+            "name": "size",
+            "description": "Print basic size information about the app",
+            "options": [
+                {
+                    "name": "--diff",
+                    "description": "Show the differences in comparison with another project",
+                    "args": {
+                        "name": "diff"
+                    }
+                },
+                {
+                    "name": "--format",
+                    "description": "Specify output format",
+                    "args": {
+                        "name": "format"
+                    }
+                },
+                {
+                    "name": [
+                        "-l",
+                        "--legacy"
+                    ],
+                    "description": "Use legacy esp-idf-size version"
+                },
+                {
+                    "name": "--output-file",
+                    "description": "Print output to the specified file instead of stdout",
+                    "args": {
+                        "name": "output-file",
+                        "template": "filepaths"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "size-components",
+            "description": "Print per-component size information",
+            "options": [
+                {
+                    "name": "--diff",
+                    "description": "Show the differences in comparison with another project",
+                    "args": {
+                        "name": "diff"
+                    }
+                },
+                {
+                    "name": "--format",
+                    "description": "Specify output format",
+                    "args": {
+                        "name": "format"
+                    }
+                },
+                {
+                    "name": [
+                        "-l",
+                        "--legacy"
+                    ],
+                    "description": "Use legacy esp-idf-size version"
+                },
+                {
+                    "name": "--output-file",
+                    "description": "Print output to the specified file instead of stdout",
+                    "args": {
+                        "name": "output-file",
+                        "template": "filepaths"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "size-files",
+            "description": "Print per-source-file size information",
+            "options": [
+                {
+                    "name": "--diff",
+                    "description": "Show the differences in comparison with another project",
+                    "args": {
+                        "name": "diff"
+                    }
+                },
+                {
+                    "name": "--format",
+                    "description": "Specify output format",
+                    "args": {
+                        "name": "format"
+                    }
+                },
+                {
+                    "name": [
+                        "-l",
+                        "--legacy"
+                    ],
+                    "description": "Use legacy esp-idf-size version"
+                },
+                {
+                    "name": "--output-file",
+                    "description": "Print output to the specified file instead of stdout",
+                    "args": {
+                        "name": "output-file",
+                        "template": "filepaths"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "uf2",
+            "description": "Generate the UF2 binary with all binaries included",
+            "options": [
+                {
+                    "name": "--md5-disable",
+                    "description": "Disable MD5 checksum"
+                }
+            ]
+        },
+        {
+            "name": "uf2-app",
+            "description": "Generate a UF2 binary for the application only",
+            "options": [
+                {
+                    "name": "--md5-disable",
+                    "description": "Disable MD5 checksum"
+                }
+            ]
+        },
+        {
+            "name": "update-dependencies",
+            "description": "Update dependencies of the project"
+        }
+    ],
+    "options": [
+        {
+            "name": [
+                "-b",
+                "--baud"
+            ],
+            "description": "Global baud rate for all idf.py subcommands",
+            "args": {
+                "name": "baud"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": [
+                "-B",
+                "--build-dir"
+            ],
+            "description": "Build directory",
+            "args": {
+                "name": "build-dir",
+                "template": "folders"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "--ccache",
+            "description": "Use ccache in build",
+            "isPersistent": true
+        },
+        {
+            "name": [
+                "-w",
+                "--cmake-warn-uninitialized"
+            ],
+            "description": "Enable CMake uninitialized variable warnings",
+            "isPersistent": true
+        },
+        {
+            "name": "--configdep",
+            "description": "Use configdep wrapper to optimize rebuild process",
+            "isPersistent": true
+        },
+        {
+            "name": [
+                "-D",
+                "--define-cache-entry"
+            ],
+            "description": "Create a cmake cache entry",
+            "args": {
+                "name": "define-cache-entry"
+            },
+            "isPersistent": true,
+            "isRepeatable": true
+        },
+        {
+            "name": "--dry-run",
+            "description": "Only process arguments, but don't execute actions",
+            "isPersistent": true
+        },
+        {
+            "name": [
+                "-G",
+                "--generator"
+            ],
+            "description": "CMake generator",
+            "args": {
+                "name": "generator"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": [
+                "-j",
+                "--jobs"
+            ],
+            "description": "Number of parallel build jobs passed to the build tool",
+            "args": {
+                "name": "jobs"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "--list-targets",
+            "description": "Print list of supported targets and exit",
+            "isPersistent": true
+        },
+        {
+            "name": "--local-storage-url",
+            "description": "Mirror URLs",
+            "args": {
+                "name": "local-storage-url"
+            },
+            "isPersistent": true,
+            "isRepeatable": true
+        },
+        {
+            "name": "--no-ccache",
+            "description": "Disable ccache in build",
+            "isPersistent": true
+        },
+        {
+            "name": "--no-configdep",
+            "description": "Disable configdep wrapper",
+            "isPersistent": true
+        },
+        {
+            "name": "--no-hints",
+            "description": "Disable hints on how to resolve errors and logging",
+            "isPersistent": true
+        },
+        {
+            "name": [
+                "-n",
+                "--no-warnings"
+            ],
+            "description": "Disable CMake uninitialized variable warnings",
+            "isPersistent": true
+        },
+        {
+            "name": [
+                "-p",
+                "--port"
+            ],
+            "description": "Serial port",
+            "args": {
+                "name": "port"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "--preset",
+            "description": "Configuration preset to use",
+            "args": {
+                "name": "preset"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "--preview",
+            "description": "Enable IDF features that are still in preview",
+            "isPersistent": true
+        },
+        {
+            "name": "--profile",
+            "description": "Specifies the profile to use for this command",
+            "args": {
+                "name": "profile"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": [
+                "-C",
+                "--project-dir"
+            ],
+            "description": "Project directory",
+            "args": {
+                "name": "project-dir",
+                "template": "folders"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "--registry-url",
+            "description": "URL of the Component Registry",
+            "args": {
+                "name": "registry-url"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "--service-profile",
+            "description": "Specifies the profile to use for this command",
+            "args": {
+                "name": "service-profile"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "--storage-url",
+            "description": "Storage URLs",
+            "args": {
+                "name": "storage-url"
+            },
+            "isPersistent": true,
+            "isRepeatable": true
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "Verbose build output",
+            "isPersistent": true
+        },
+        {
+            "name": "--version",
+            "description": "Show IDF version and exit",
+            "isPersistent": true
+        }
+    ]
+}

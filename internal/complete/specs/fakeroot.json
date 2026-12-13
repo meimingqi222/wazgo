@@ -1,0 +1,64 @@
+{
+    "name": "fakeroot",
+    "description": "run a command in an environment faking root privileges for file manipulation",
+    "options": [
+        {
+            "name": "--faked",
+            "description": "Specify an alternative binary to use as faked.",
+            "args": {
+                "name": "faked"
+            }
+        },
+        {
+            "name": [
+                "-b",
+                "--fd-base"
+            ],
+            "description": "Specify fd base (TCP mode only).",
+            "args": {
+                "name": "fd-base"
+            }
+        },
+        {
+            "name": "-h",
+            "description": "Display help."
+        },
+        {
+            "name": "-i",
+            "description": "Load a fakeroot environment previously saved using -s from load-file.",
+            "args": {
+                "name": "i",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-l",
+                "--lib"
+            ],
+            "description": "Specify an alternative wrapper library.",
+            "args": {
+                "name": "lib"
+            }
+        },
+        {
+            "name": "-s",
+            "description": "Save the fakeroot environment to save-file on exit.",
+            "args": {
+                "name": "s",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-u",
+                "--unknown-is-real"
+            ],
+            "description": "Use the real ownership of files previously unknown to fakeroot."
+        },
+        {
+            "name": "-v",
+            "description": "Display version."
+        }
+    ]
+}

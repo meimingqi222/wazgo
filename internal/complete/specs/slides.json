@@ -1,0 +1,50 @@
+{
+    "name": "slides",
+    "description": "Terminal based presentation tool",
+    "subcommands": [
+        {
+            "name": "serve",
+            "description": "Start an SSH server to run slide",
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "help for serve"
+                },
+                {
+                    "name": "--host",
+                    "description": "Server host to bind to (default \"localhost\")",
+                    "args": {
+                        "name": "host"
+                    }
+                },
+                {
+                    "name": "--keyPath",
+                    "description": "Server private key path (default \"slides\")",
+                    "args": {
+                        "name": "keyPath",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--port",
+                    "description": "Server port to bind to (default 53531)",
+                    "args": {
+                        "name": "port"
+                    }
+                }
+            ]
+        }
+    ],
+    "options": [
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "help for slides"
+        }
+    ]
+}

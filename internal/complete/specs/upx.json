@@ -1,0 +1,233 @@
+{
+    "name": "upx",
+    "description": "compress or expand executable files",
+    "options": [
+        {
+            "name": "-1",
+            "description": "compress faster"
+        },
+        {
+            "name": "-2"
+        },
+        {
+            "name": "-3"
+        },
+        {
+            "name": "-4"
+        },
+        {
+            "name": "-5"
+        },
+        {
+            "name": "-6"
+        },
+        {
+            "name": "-7"
+        },
+        {
+            "name": "-8"
+        },
+        {
+            "name": "--8-bit",
+            "description": "uses 8 bit size compression [default: 32 bit]"
+        },
+        {
+            "name": "--8086",
+            "description": "make compressed exe/sys/com work on any 8086"
+        },
+        {
+            "name": "--8mib-ram",
+            "description": "8 megabyte memory limit [default: 2 MiB]"
+        },
+        {
+            "name": "-9",
+            "description": "compress better"
+        },
+        {
+            "name": "-L",
+            "description": "display software license"
+        },
+        {
+            "name": "-V",
+            "description": "display version number"
+        },
+        {
+            "name": [
+                "-k",
+                "--backup"
+            ],
+            "description": "keep backup files"
+        },
+        {
+            "name": "--best",
+            "description": "compress best (can be slow for big files)"
+        },
+        {
+            "name": "--boot-only",
+            "description": "disables client/host transfer compatibility"
+        },
+        {
+            "name": "--brute",
+            "description": "try all available compression methods & filters [slow]"
+        },
+        {
+            "name": "--catch-sigsegv",
+            "description": "debug errors in hardware or de-compressor"
+        },
+        {
+            "name": "--coff",
+            "description": "produce COFF output"
+        },
+        {
+            "name": "--color",
+            "description": "change look"
+        },
+        {
+            "name": "--compress-exports",
+            "args": {
+                "name": "compress-exports",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--compress-icons",
+            "args": {
+                "name": "compress-icons",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--compress-resources",
+            "args": {
+                "name": "compress-resources",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "-d",
+            "description": "decompress"
+        },
+        {
+            "name": "-f",
+            "description": "force compression of suspicious files"
+        },
+        {
+            "name": "--fileinfo",
+            "description": "show parameters of already-compressed file"
+        },
+        {
+            "name": "--force-overwrite",
+            "description": "force overwrite of output files"
+        },
+        {
+            "name": "-h",
+            "description": "give this help"
+        },
+        {
+            "name": "--keep-resource",
+            "description": "do not compress resources specified by list",
+            "args": {
+                "name": "keep-resource",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "-l",
+            "description": "list compressed file"
+        },
+        {
+            "name": "--le",
+            "description": "produce LE output [default: EXE]"
+        },
+        {
+            "name": "--link",
+            "description": "preserve hard links (Unix only) [USE WITH CARE]"
+        },
+        {
+            "name": "--lzma",
+            "description": "try LZMA [slower but tighter than NRV]"
+        },
+        {
+            "name": "--mono",
+            "description": "change look"
+        },
+        {
+            "name": "--no-align",
+            "description": "don't align to 2048 bytes [enables: --console-run]"
+        },
+        {
+            "name": "--no-backup",
+            "description": "no backup files [default]"
+        },
+        {
+            "name": "--no-color",
+            "description": "change look"
+        },
+        {
+            "name": "--no-link",
+            "description": "do not preserve hard links but rename files [default]"
+        },
+        {
+            "name": "--no-mode",
+            "description": "do not preserve file mode (aka permissions)"
+        },
+        {
+            "name": "--no-owner",
+            "description": "do not preserve file ownership"
+        },
+        {
+            "name": "--no-progress",
+            "description": "change look"
+        },
+        {
+            "name": "--no-reloc",
+            "description": "put no relocations in to the exe header"
+        },
+        {
+            "name": "--no-time",
+            "description": "do not preserve file timestamp"
+        },
+        {
+            "name": "-o",
+            "description": "write output to file",
+            "args": {
+                "name": "o",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--overlay",
+            "args": {
+                "name": "overlay",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--preserve-build-id",
+            "description": "copy .gnu.note.build-id to compressed output"
+        },
+        {
+            "name": "-q",
+            "description": "be quiet"
+        },
+        {
+            "name": "--strip-relocs",
+            "args": {
+                "name": "strip-relocs",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "-t",
+            "description": "test compressed file"
+        },
+        {
+            "name": "--ultra-brute",
+            "description": "try even more compression variants [very slow]"
+        },
+        {
+            "name": "-v",
+            "description": "be verbose"
+        }
+    ]
+}

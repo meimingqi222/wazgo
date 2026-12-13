@@ -1,0 +1,128 @@
+{
+    "name": "ktlint",
+    "description": "An anti-bikeshedding Kotlin linter with built-in formatter",
+    "options": [
+        {
+            "name": [
+                "-a",
+                "--android"
+            ],
+            "description": "Turn on Android Kotlin Style Guide compatibility"
+        },
+        {
+            "name": "--apply-to-idea",
+            "description": "Update Intellij IDEA"
+        },
+        {
+            "name": "--apply-to-idea-project",
+            "description": "Update Intellij IDEA project"
+        },
+        {
+            "name": "--color",
+            "description": "Make output colorful"
+        },
+        {
+            "name": "--color-name",
+            "description": "Customize the output color",
+            "args": {
+                "name": "color-name"
+            }
+        },
+        {
+            "name": "--debug",
+            "description": "Turn on debug output"
+        },
+        {
+            "name": "--disabled_rules",
+            "description": "Comma-separated list of rules to globally disable",
+            "args": {
+                "name": "disabled_rules"
+            }
+        },
+        {
+            "name": "--editorconfig",
+            "description": "Path to .editorconfig",
+            "args": {
+                "name": "editorconfig",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--experimental",
+            "description": "Enabled experimental rules (ktlint-ruleset-experimental)"
+        },
+        {
+            "name": [
+                "-F",
+                "--format"
+            ],
+            "description": "Fix any deviations from the code style"
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Show this help message and exit."
+        },
+        {
+            "name": "--install-git-pre-commit-hook",
+            "description": "Install git hook to automatically check files"
+        },
+        {
+            "name": "--install-git-pre-push-hook",
+            "description": "Install git hook to automatically check files"
+        },
+        {
+            "name": "--limit",
+            "description": "Maximum number of errors to show (default: show all)",
+            "args": {
+                "name": "limit"
+            }
+        },
+        {
+            "name": "--print-ast",
+            "description": "Print AST"
+        },
+        {
+            "name": "--relative",
+            "description": "Print files relative to the working directory"
+        },
+        {
+            "name": "--reporter",
+            "description": "A reporter to use",
+            "args": {
+                "name": "reporter"
+            }
+        },
+        {
+            "name": [
+                "-R",
+                "--ruleset"
+            ],
+            "description": "A path to a JAR file containing additional ruleset(s)",
+            "args": {
+                "name": "ruleset",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--stdin",
+            "description": "Read file from stdin"
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "Show error codes"
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "Print version information and exit."
+        }
+    ]
+}

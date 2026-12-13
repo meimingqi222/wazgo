@@ -1,0 +1,31 @@
+{
+    "name": "git-ignore",
+    "description": "Add patterns to .gitignore, or display currently ignored patterns",
+    "options": [
+        {
+            "name": [
+                "-g",
+                "--global"
+            ],
+            "description": "Use global gitignore"
+        },
+        {
+            "name": "--help",
+            "description": "show help"
+        },
+        {
+            "name": [
+                "-l",
+                "--local"
+            ],
+            "description": "Use local .gitignore (default)"
+        },
+        {
+            "name": [
+                "-p",
+                "--private"
+            ],
+            "description": "Use .git/info/exclude"
+        }
+    ]
+}

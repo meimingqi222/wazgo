@@ -1,0 +1,14 @@
+{
+    "name": "unlink",
+    "description": "call the unlink function to remove the specified file",
+    "options": [
+        {
+            "name": "--help",
+            "description": "display this help and exit"
+        },
+        {
+            "name": "--version",
+            "description": "output version information and exit"
+        }
+    ]
+}

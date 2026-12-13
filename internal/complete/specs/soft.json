@@ -1,0 +1,30 @@
+{
+    "name": "soft",
+    "description": "A self-hostable Git server for the command line",
+    "subcommands": [
+        {
+            "name": "help",
+            "description": "Help about any command"
+        },
+        {
+            "name": "serve",
+            "description": "Start the server"
+        }
+    ],
+    "options": [
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "help for soft"
+        },
+        {
+            "name": [
+                "-v",
+                "--version"
+            ],
+            "description": "version for soft"
+        }
+    ]
+}

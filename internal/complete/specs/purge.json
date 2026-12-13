@@ -1,0 +1,4 @@
+{
+    "name": "purge",
+    "description": "force disk cache to be purged"
+}

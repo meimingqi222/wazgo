@@ -1,0 +1,13 @@
+{
+    "name": "drutil",
+    "description": "interact with CD/DVD burners",
+    "options": [
+        {
+            "name": "--drive",
+            "description": "Specify a drive",
+            "args": {
+                "name": "drive"
+            }
+        }
+    ]
+}

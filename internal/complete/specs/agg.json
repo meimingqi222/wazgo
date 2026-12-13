@@ -1,0 +1,149 @@
+{
+    "name": "agg",
+    "description": "asciinema gif generator",
+    "options": [
+        {
+            "name": "--bold-is-bright",
+            "description": "Render bold text with bright colors (ANSI 0..7 → 8..15)"
+        },
+        {
+            "name": "--cols",
+            "description": "Override terminal width (number of columns)",
+            "args": {
+                "name": "cols"
+            }
+        },
+        {
+            "name": "--emoji-font-family",
+            "description": "Specify emoji font families",
+            "args": {
+                "name": "emoji-font-family"
+            }
+        },
+        {
+            "name": "--font-dir",
+            "description": "Use additional font directory; may be specified multiple times",
+            "args": {
+                "name": "font-dir",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "--font-family",
+            "description": "Specify the complete font family list, bypassing automatic fallbacks; must start with a monospace text font",
+            "args": {
+                "name": "font-family"
+            }
+        },
+        {
+            "name": "--font-size",
+            "description": "Specify font size (in pixels)",
+            "args": {
+                "name": "font-size"
+            }
+        },
+        {
+            "name": "--fps-cap",
+            "description": "Set FPS cap",
+            "args": {
+                "name": "fps-cap"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Print help (see a summary with '-h')"
+        },
+        {
+            "name": "--idle-time-limit",
+            "description": "Limit idle time to max number of seconds",
+            "args": {
+                "name": "idle-time-limit"
+            }
+        },
+        {
+            "name": "--last-frame-duration",
+            "description": "Set last frame duration",
+            "args": {
+                "name": "last-frame-duration"
+            }
+        },
+        {
+            "name": "--line-height",
+            "description": "Specify line height",
+            "args": {
+                "name": "line-height"
+            }
+        },
+        {
+            "name": "--no-loop",
+            "description": "Disable animation loop"
+        },
+        {
+            "name": [
+                "-q",
+                "--quiet"
+            ],
+            "description": "Quiet mode - suppress diagnostic messages and progress bars"
+        },
+        {
+            "name": "--renderer",
+            "description": "Select frame rendering backend",
+            "args": {
+                "name": "renderer"
+            }
+        },
+        {
+            "name": "--rows",
+            "description": "Override terminal height",
+            "args": {
+                "name": "rows"
+            }
+        },
+        {
+            "name": "--select",
+            "description": "Select frames to render",
+            "args": {
+                "name": "select"
+            }
+        },
+        {
+            "name": "--speed",
+            "description": "Adjust playback speed",
+            "args": {
+                "name": "speed"
+            }
+        },
+        {
+            "name": "--text-font-family",
+            "description": "Specify regular text font families",
+            "args": {
+                "name": "text-font-family"
+            }
+        },
+        {
+            "name": "--theme",
+            "description": "Select color theme",
+            "args": {
+                "name": "theme"
+            }
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "Enable verbose logging",
+            "isRepeatable": true
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "Print version"
+        }
+    ]
+}

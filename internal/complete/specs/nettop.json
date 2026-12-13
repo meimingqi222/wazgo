@@ -1,0 +1,85 @@
+{
+    "name": "nettop",
+    "description": "display updated information about the network",
+    "options": [
+        {
+            "name": "-J",
+            "description": "Column selection",
+            "args": {
+                "name": "J"
+            }
+        },
+        {
+            "name": "-L",
+            "description": "Samples",
+            "args": {
+                "name": "L"
+            }
+        },
+        {
+            "name": "-P",
+            "description": "Delta output"
+        },
+        {
+            "name": "-c",
+            "description": "Delta output"
+        },
+        {
+            "name": "-d",
+            "description": "Delta output"
+        },
+        {
+            "name": "-j",
+            "description": "Column selection",
+            "args": {
+                "name": "j"
+            }
+        },
+        {
+            "name": "-k",
+            "description": "Column selection",
+            "args": {
+                "name": "k"
+            }
+        },
+        {
+            "name": "-l",
+            "description": "Samples",
+            "args": {
+                "name": "l"
+            }
+        },
+        {
+            "name": "-m",
+            "description": "Mode",
+            "args": {
+                "name": "m"
+            }
+        },
+        {
+            "name": "-n",
+            "description": "Numeric output"
+        },
+        {
+            "name": "-p",
+            "description": "Process name or PID",
+            "args": {
+                "name": "p"
+            }
+        },
+        {
+            "name": "-s",
+            "description": "Refresh interval",
+            "args": {
+                "name": "s"
+            }
+        },
+        {
+            "name": "-t",
+            "description": "Type",
+            "args": {
+                "name": "t"
+            }
+        }
+    ]
+}

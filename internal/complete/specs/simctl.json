@@ -1,0 +1,202 @@
+{
+    "name": "simctl",
+    "description": "control the iOS Simulator",
+    "subcommands": [
+        {
+            "name": "addmedia",
+            "description": "Add photos, videos, or contacts to a device's library"
+        },
+        {
+            "name": "boot",
+            "description": "Boot a device"
+        },
+        {
+            "name": "clone",
+            "description": "Clone an existing device"
+        },
+        {
+            "name": "create",
+            "description": "Create a new device"
+        },
+        {
+            "name": "delete",
+            "description": "Delete specified devices, unavailable devices, or all devices"
+        },
+        {
+            "name": "diagnose",
+            "description": "Collect diagnostic information and logs",
+            "options": [
+                {
+                    "name": [
+                        "-l",
+                        "--log"
+                    ],
+                    "description": "Write output to a specific path",
+                    "args": {
+                        "name": "log",
+                        "template": "filepaths"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "erase",
+            "description": "Erase a device's contents and settings"
+        },
+        {
+            "name": "get_app_container",
+            "description": "Print the path of the installed app's container"
+        },
+        {
+            "name": "getenv",
+            "description": "Print an environment variable from a running device"
+        },
+        {
+            "name": "icloud_sync",
+            "description": "Trigger iCloud sync on a device"
+        },
+        {
+            "name": "install",
+            "description": "Install an application on a device"
+        },
+        {
+            "name": "io",
+            "description": "Set up a device IO operation (screenshot, recordVideo)"
+        },
+        {
+            "name": "keychain",
+            "description": "Manipulate a device's keychain"
+        },
+        {
+            "name": "launch",
+            "description": "Launch an application by identifier on a device",
+            "options": [
+                {
+                    "name": "--console-pty",
+                    "description": "Connect stdout/stderr of the app to the terminal"
+                }
+            ]
+        },
+        {
+            "name": "list",
+            "description": "List available devices, device types, runtimes, or device pairs",
+            "options": [
+                {
+                    "name": [
+                        "-j",
+                        "--json"
+                    ],
+                    "description": "Produce JSON output"
+                }
+            ]
+        },
+        {
+            "name": "logverbose",
+            "description": "Enable or disable verbose logging for a device"
+        },
+        {
+            "name": "openurl",
+            "description": "Open a URL in a device"
+        },
+        {
+            "name": "pair",
+            "description": "Create a new watch and phone pair"
+        },
+        {
+            "name": "pair_activate",
+            "description": "Set a given pair as active"
+        },
+        {
+            "name": "pbcopy",
+            "description": "Copy standard input onto the device pasteboard"
+        },
+        {
+            "name": "pbpaste",
+            "description": "Print the contents of the device's pasteboard to stdout"
+        },
+        {
+            "name": "pbsync",
+            "description": "Sync pasteboard content from one device to another"
+        },
+        {
+            "name": "privacy",
+            "description": "Grant, revoke, or reset privacy permissions"
+        },
+        {
+            "name": "push",
+            "description": "Send a simulated push notification"
+        },
+        {
+            "name": "rename",
+            "description": "Rename a device"
+        },
+        {
+            "name": "runtime",
+            "description": "Manage simulator runtime disk images"
+        },
+        {
+            "name": "shutdown",
+            "description": "Shut down a device"
+        },
+        {
+            "name": "spawn",
+            "description": "Spawn a process by executing a given executable on a device"
+        },
+        {
+            "name": "status_bar",
+            "description": "Set or clear status bar overrides"
+        },
+        {
+            "name": "terminate",
+            "description": "Terminate an application by identifier on a device"
+        },
+        {
+            "name": "ui",
+            "description": "Get or set UI options"
+        },
+        {
+            "name": "uninstall",
+            "description": "Uninstall an application from a device"
+        },
+        {
+            "name": "unpair",
+            "description": "Unpair a watch and phone pair"
+        },
+        {
+            "name": "upgrade",
+            "description": "Upgrade a device to a newer runtime"
+        }
+    ],
+    "options": [
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Display usage information"
+        },
+        {
+            "name": "--profiles",
+            "description": "Specify a custom profiles path",
+            "args": {
+                "name": "profiles",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--set",
+            "description": "Specify a custom set path for simulator devices",
+            "args": {
+                "name": "set",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "Verbose mode"
+        }
+    ]
+}

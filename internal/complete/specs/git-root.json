@@ -1,0 +1,17 @@
+{
+    "name": "git-root",
+    "description": "Show the path to the root directory of the git repo",
+    "options": [
+        {
+            "name": "--help",
+            "description": "show help"
+        },
+        {
+            "name": [
+                "-r",
+                "--relative"
+            ],
+            "description": "Show relative path from root to current directory"
+        }
+    ]
+}

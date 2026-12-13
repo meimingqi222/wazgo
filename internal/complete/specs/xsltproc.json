@@ -1,0 +1,159 @@
+{
+    "name": "xsltproc",
+    "description": "command line XSLT processor",
+    "options": [
+        {
+            "name": "--catalogs",
+            "description": "Use the SGML catalog specified in SGML_CATALOG_FILES"
+        },
+        {
+            "name": "--debug",
+            "description": "Output an XML tree of the transformed document"
+        },
+        {
+            "name": "--dumpextensions",
+            "description": "Dump the list of all registered extensions"
+        },
+        {
+            "name": "--encoding",
+            "description": "Specify the output encoding",
+            "args": {
+                "name": "encoding"
+            }
+        },
+        {
+            "name": "--html",
+            "description": "The input document is an HTML file"
+        },
+        {
+            "name": "--huge",
+            "description": "Relax hardcoded limits of the XML parser"
+        },
+        {
+            "name": "--load-trace",
+            "description": "Display all the documents loaded during processing"
+        },
+        {
+            "name": "--maxdepth",
+            "description": "Adjust the maximum depth of the template stack",
+            "args": {
+                "name": "maxdepth"
+            }
+        },
+        {
+            "name": "--maxparserdepth",
+            "description": "Maximum element nesting level",
+            "args": {
+                "name": "maxparserdepth"
+            }
+        },
+        {
+            "name": "--maxvars",
+            "description": "Maximum number of variables",
+            "args": {
+                "name": "maxvars"
+            }
+        },
+        {
+            "name": "--nodtdattr",
+            "description": "Do not apply default attributes from the document's DTD"
+        },
+        {
+            "name": "--nomkdir",
+            "description": "Do not create directories"
+        },
+        {
+            "name": "--nonet",
+            "description": "Do not use the Internet to fetch DTDs or entities"
+        },
+        {
+            "name": "--noout",
+            "description": "Suppress output"
+        },
+        {
+            "name": "--norman",
+            "description": "Do not profile"
+        },
+        {
+            "name": "--novalid",
+            "description": "Do not validate"
+        },
+        {
+            "name": "--nowrite",
+            "description": "Do not write to files"
+        },
+        {
+            "name": "--output",
+            "description": "Specify output file or directory",
+            "args": {
+                "name": "output",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "--param",
+            "description": "Pass a parameter to the stylesheet",
+            "args": {
+                "name": "param"
+            }
+        },
+        {
+            "name": "--path",
+            "description": "Use the list of filesystem paths to load DTDs or entities",
+            "args": {
+                "name": "path",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--profile",
+            "description": "Output profiling information"
+        },
+        {
+            "name": "--repeat",
+            "description": "Repeat 100 times for timing"
+        },
+        {
+            "name": "--seed-rand",
+            "description": "Initialize pseudo random number generator",
+            "args": {
+                "name": "seed-rand"
+            }
+        },
+        {
+            "name": "--stringparam",
+            "description": "Pass a string parameter to the stylesheet",
+            "args": {
+                "name": "stringparam"
+            }
+        },
+        {
+            "name": "--timing",
+            "description": "Output timing information"
+        },
+        {
+            "name": "--verbose",
+            "description": "Verbose"
+        },
+        {
+            "name": "--version",
+            "description": "Version"
+        },
+        {
+            "name": "--writesubtree",
+            "description": "Restrict file writing to a subtree",
+            "args": {
+                "name": "writesubtree",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--xinclude",
+            "description": "Do XInclude processing"
+        },
+        {
+            "name": "--xincludestyle",
+            "description": "Do XInclude processing on stylesheet"
+        }
+    ]
+}

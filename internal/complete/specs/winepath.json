@@ -1,0 +1,45 @@
+{
+    "name": "winepath",
+    "description": "Tool to convert Unix paths to/from Win32 paths",
+    "options": [
+        {
+            "name": "-0",
+            "description": "separate output with \\0 character, instead of a newline"
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "output this help message and exit"
+        },
+        {
+            "name": [
+                "-l",
+                "--long"
+            ],
+            "description": "converts the short Windows path of an existing file or directory to the long format"
+        },
+        {
+            "name": [
+                "-s",
+                "--short"
+            ],
+            "description": "converts the long Windows path of an existing file or directory to the short format"
+        },
+        {
+            "name": [
+                "-u",
+                "--unix"
+            ],
+            "description": "converts a Windows path to a Unix path"
+        },
+        {
+            "name": [
+                "-w",
+                "--windows"
+            ],
+            "description": "converts a Unix path to a long Windows path"
+        }
+    ]
+}

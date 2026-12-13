@@ -1,0 +1,293 @@
+{
+    "name": "gh-stack",
+    "description": "Manage stacked branches and pull requests",
+    "subcommands": [
+        {
+            "name": "add",
+            "description": "Add a new branch on top of the current stack",
+            "options": [
+                {
+                    "name": [
+                        "-A",
+                        "--all"
+                    ],
+                    "description": "Stage all changes including untracked files"
+                },
+                {
+                    "name": [
+                        "-m",
+                        "--message"
+                    ],
+                    "description": "Create a commit with this message",
+                    "args": {
+                        "name": "message"
+                    }
+                },
+                {
+                    "name": [
+                        "-u",
+                        "--update"
+                    ],
+                    "description": "Stage changes to tracked files only"
+                }
+            ]
+        },
+        {
+            "name": "alias",
+            "description": "Create a shell alias for gh stack",
+            "options": [
+                {
+                    "name": "--remove",
+                    "description": "Remove a previously created alias"
+                }
+            ]
+        },
+        {
+            "name": "bottom",
+            "description": "Check out the bottom branch of the stack (closest to the trunk)"
+        },
+        {
+            "name": "checkout",
+            "description": "Checkout a stack by stack number, PR number, PR URL, or branch name"
+        },
+        {
+            "name": "down",
+            "description": "Check out a branch further down in the stack (closer to the trunk)"
+        },
+        {
+            "name": "feedback",
+            "description": "Submit feedback for gh-stack"
+        },
+        {
+            "name": "init",
+            "description": "Initialize a new stack",
+            "options": [
+                {
+                    "name": [
+                        "-a",
+                        "--adopt"
+                    ],
+                    "description": "Deprecated: existing branches are now adopted automatically"
+                },
+                {
+                    "name": [
+                        "-b",
+                        "--base"
+                    ],
+                    "description": "Trunk branch for stack (defaults to default branch)",
+                    "args": {
+                        "name": "base"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "link",
+            "description": "Link PRs into a stack on GitHub without local tracking",
+            "options": [
+                {
+                    "name": "--base",
+                    "description": "Base branch for the bottom of the stack (defaults to the repository default branch)",
+                    "args": {
+                        "name": "base"
+                    }
+                },
+                {
+                    "name": "--open",
+                    "description": "Mark new and existing PRs as ready for review"
+                },
+                {
+                    "name": "--remote",
+                    "description": "Remote to push to (defaults to auto-detected remote)",
+                    "args": {
+                        "name": "remote"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "merge",
+            "description": "Merge a stack of pull requests",
+            "options": [
+                {
+                    "name": "--merge",
+                    "description": "Merge with a merge commit"
+                },
+                {
+                    "name": "--merge-method",
+                    "description": "Merge method to use: merge, squash, or rebase",
+                    "args": {
+                        "name": "merge-method"
+                    }
+                },
+                {
+                    "name": "--rebase",
+                    "description": "Rebase and merge"
+                },
+                {
+                    "name": "--squash",
+                    "description": "Squash and merge"
+                },
+                {
+                    "name": [
+                        "-y",
+                        "--yes"
+                    ],
+                    "description": "Merge without prompting for confirmation"
+                }
+            ]
+        },
+        {
+            "name": "modify",
+            "description": "Interactively restructure a stack",
+            "options": [
+                {
+                    "name": "--abort",
+                    "description": "Abort the modify session and restore the stack to its pre-modify state"
+                },
+                {
+                    "name": "--continue",
+                    "description": "Continue after resolving conflicts"
+                }
+            ]
+        },
+        {
+            "name": "push",
+            "description": "Push active branches in the current stack to the remote",
+            "options": [
+                {
+                    "name": "--remote",
+                    "description": "Remote to push to (defaults to auto-detected remote)",
+                    "args": {
+                        "name": "remote"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "rebase",
+            "description": "Rebase a stack of branches",
+            "options": [
+                {
+                    "name": "--abort",
+                    "description": "Abort rebase and restore all branches"
+                },
+                {
+                    "name": "--committer-date-is-author-date",
+                    "description": "Set the committer date to the author date during rebase"
+                },
+                {
+                    "name": "--continue",
+                    "description": "Continue rebase after resolving conflicts"
+                },
+                {
+                    "name": "--downstack",
+                    "description": "Only rebase branches from trunk to current branch"
+                },
+                {
+                    "name": "--no-trunk",
+                    "description": "Skip trunk. Only rebase stack branches onto each other"
+                },
+                {
+                    "name": "--preserve-dates",
+                    "description": "Alias for --committer-date-is-author-date"
+                },
+                {
+                    "name": "--remote",
+                    "description": "Remote to fetch from (defaults to auto-detected remote)",
+                    "args": {
+                        "name": "remote"
+                    }
+                },
+                {
+                    "name": "--upstack",
+                    "description": "Only rebase branches from current branch to top"
+                }
+            ]
+        },
+        {
+            "name": "submit",
+            "description": "Create a stack of PRs on GitHub",
+            "options": [
+                {
+                    "name": "--auto",
+                    "description": "Use auto-generated PR titles without prompting"
+                },
+                {
+                    "name": "--open",
+                    "description": "Mark new and existing PRs as ready for review"
+                },
+                {
+                    "name": "--remote",
+                    "description": "Remote to push to (defaults to auto-detected remote)",
+                    "args": {
+                        "name": "remote"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "switch",
+            "description": "Interactively switch to another branch in the stack"
+        },
+        {
+            "name": "sync",
+            "description": "Sync the current stack with the remote",
+            "options": [
+                {
+                    "name": "--prune",
+                    "description": "Delete local branches for merged PRs"
+                },
+                {
+                    "name": "--remote",
+                    "description": "Remote to fetch from and push to (defaults to auto-detected remote)",
+                    "args": {
+                        "name": "remote"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "top",
+            "description": "Check out the top branch of the stack (furthest from the trunk)"
+        },
+        {
+            "name": "trunk",
+            "description": "Check out the trunk branch of the stack"
+        },
+        {
+            "name": [
+                "unstack",
+                "delete"
+            ],
+            "description": "Remove a stack locally and on GitHub",
+            "options": [
+                {
+                    "name": "--local",
+                    "description": "Only delete the stack locally"
+                }
+            ]
+        },
+        {
+            "name": "up",
+            "description": "Check out a branch further up in the stack (further from the trunk)"
+        },
+        {
+            "name": "view",
+            "description": "View the current stack",
+            "options": [
+                {
+                    "name": "--json",
+                    "description": "Output stack data as JSON"
+                },
+                {
+                    "name": [
+                        "-s",
+                        "--short"
+                    ],
+                    "description": "Show compact output"
+                }
+            ]
+        }
+    ]
+}

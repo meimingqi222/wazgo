@@ -1,0 +1,62 @@
+{
+    "name": "zprint",
+    "description": "show information about kernel zones",
+    "options": [
+        {
+            "name": [
+                "-c",
+                "--column"
+            ],
+            "description": "Print zone info in columns"
+        },
+        {
+            "name": [
+                "-d",
+                "--delta"
+            ],
+            "description": "Display deltas over time"
+        },
+        {
+            "name": [
+                "-h",
+                "--heading"
+            ],
+            "description": "Show headings for the columns"
+        },
+        {
+            "name": [
+                "-L",
+                "--no-wired"
+            ],
+            "description": "Do not show wired memory information"
+        },
+        {
+            "name": [
+                "-s",
+                "--sort"
+            ],
+            "description": "Sort zones showing the zone wasting the most memory first"
+        },
+        {
+            "name": [
+                "-t",
+                "--total"
+            ],
+            "description": "Calculate total size of allocations over the life of the zone"
+        },
+        {
+            "name": [
+                "-w",
+                "--waste"
+            ],
+            "description": "Calculate how much space is allocated but not in use"
+        },
+        {
+            "name": [
+                "-l",
+                "--wired"
+            ],
+            "description": "Show all wired memory information"
+        }
+    ]
+}

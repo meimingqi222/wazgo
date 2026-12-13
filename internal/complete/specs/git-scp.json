@@ -1,0 +1,10 @@
+{
+    "name": "git-scp",
+    "description": "Copy files from the current working tree to a remote repo's working directory",
+    "options": [
+        {
+            "name": "--help",
+            "description": "show help"
+        }
+    ]
+}

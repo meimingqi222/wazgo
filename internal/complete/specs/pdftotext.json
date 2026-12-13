@@ -1,0 +1,162 @@
+{
+    "name": "pdftotext",
+    "description": "Portable Document Format (PDF) to text converter (version 3.03)",
+    "options": [
+        {
+            "name": "-?",
+            "description": "print usage information"
+        },
+        {
+            "name": "-H",
+            "description": "height of crop area in pixels (default is 0)",
+            "args": {
+                "name": "H"
+            }
+        },
+        {
+            "name": "-W",
+            "description": "width of crop area in pixels (default is 0)",
+            "args": {
+                "name": "W"
+            }
+        },
+        {
+            "name": "-bbox",
+            "description": "output bounding box for each word and page size to html. Sets -htmlmeta"
+        },
+        {
+            "name": "-bbox-layout",
+            "description": "like -bbox but with extra layout bounding box data.  Sets -htmlmeta"
+        },
+        {
+            "name": "-colspacing",
+            "description": "how much spacing we allow after a word before considering adjacent text to be a new column, as a fraction of the font size (default is 0.7, old releases had a 0.3 default)",
+            "args": {
+                "name": "colspacing"
+            }
+        },
+        {
+            "name": "-cropbox",
+            "description": "use the crop box rather than media box"
+        },
+        {
+            "name": "-enc",
+            "description": "output text encoding name",
+            "args": {
+                "name": "enc"
+            }
+        },
+        {
+            "name": "-eol",
+            "description": "output end-of-line convention (unix, dos, or mac)",
+            "args": {
+                "name": "eol"
+            }
+        },
+        {
+            "name": "-f",
+            "description": "first page to convert",
+            "args": {
+                "name": "f"
+            }
+        },
+        {
+            "name": "-fixed",
+            "description": "assume fixed-pitch (or tabular) text",
+            "args": {
+                "name": "fixed"
+            }
+        },
+        {
+            "name": "-h",
+            "description": "print usage information"
+        },
+        {
+            "name": [
+                "-help",
+                "--help"
+            ],
+            "description": "print usage information"
+        },
+        {
+            "name": "-htmlmeta",
+            "description": "generate a simple HTML file, including the meta information"
+        },
+        {
+            "name": "-l",
+            "description": "last page to convert",
+            "args": {
+                "name": "l"
+            }
+        },
+        {
+            "name": "-layout",
+            "description": "maintain original physical layout"
+        },
+        {
+            "name": "-listenc",
+            "description": "list available encodings"
+        },
+        {
+            "name": "-nodiag",
+            "description": "discard diagonal text"
+        },
+        {
+            "name": "-nopgbrk",
+            "description": "don't insert page breaks between pages"
+        },
+        {
+            "name": "-opw",
+            "description": "owner password (for encrypted files)",
+            "args": {
+                "name": "opw",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-q",
+            "description": "don't print any messages or errors"
+        },
+        {
+            "name": "-r",
+            "description": "resolution, in DPI (default is 72)",
+            "args": {
+                "name": "r"
+            }
+        },
+        {
+            "name": "-raw",
+            "description": "keep strings in content stream order"
+        },
+        {
+            "name": "-tsv",
+            "description": "generate a simple TSV file, including the meta information for bounding boxes"
+        },
+        {
+            "name": "-upw",
+            "description": "user password (for encrypted files)",
+            "args": {
+                "name": "upw",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-v",
+            "description": "print copyright and version info"
+        },
+        {
+            "name": "-x",
+            "description": "x-coordinate of the crop area top left corner",
+            "args": {
+                "name": "x"
+            }
+        },
+        {
+            "name": "-y",
+            "description": "y-coordinate of the crop area top left corner",
+            "args": {
+                "name": "y"
+            }
+        }
+    ]
+}

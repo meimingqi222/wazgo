@@ -1,0 +1,113 @@
+{
+    "name": "opensnoop",
+    "description": "Trace file open operations",
+    "options": [
+        {
+            "name": [
+                "-a",
+                "--all"
+            ],
+            "description": "print most data"
+        },
+        {
+            "name": [
+                "-A",
+                "--alldata"
+            ],
+            "description": "dump all data, space delimited"
+        },
+        {
+            "name": [
+                "-g",
+                "--args"
+            ],
+            "description": "print command arguments"
+        },
+        {
+            "name": [
+                "-c",
+                "--cwd"
+            ],
+            "description": "print cwd of process"
+        },
+        {
+            "name": [
+                "-e",
+                "--errno"
+            ],
+            "description": "print errno value"
+        },
+        {
+            "name": [
+                "-x",
+                "--failed"
+            ],
+            "description": "only print failed opens"
+        },
+        {
+            "name": [
+                "-F",
+                "--flags"
+            ],
+            "description": "print the flags passed to open"
+        },
+        {
+            "name": [
+                "-n",
+                "--name"
+            ],
+            "description": "process name to snoop",
+            "args": {
+                "name": "name"
+            }
+        },
+        {
+            "name": [
+                "-f",
+                "--pathname"
+            ],
+            "description": "pathname name to snoop",
+            "args": {
+                "name": "pathname"
+            }
+        },
+        {
+            "name": [
+                "-p",
+                "--pid"
+            ],
+            "description": "process ID to snoop",
+            "args": {
+                "name": "pid"
+            }
+        },
+        {
+            "name": [
+                "-t",
+                "--stack"
+            ],
+            "description": "print user stack trace"
+        },
+        {
+            "name": [
+                "-s",
+                "--start"
+            ],
+            "description": "print start time, us"
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "print start time, string"
+        },
+        {
+            "name": [
+                "-Z",
+                "--zone"
+            ],
+            "description": "print zonename"
+        }
+    ]
+}

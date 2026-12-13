@@ -1,0 +1,14 @@
+{
+    "name": "sleep",
+    "description": "delay for a specified amount of time",
+    "options": [
+        {
+            "name": "--help",
+            "description": "display this help and exit"
+        },
+        {
+            "name": "--version",
+            "description": "output version information and exit"
+        }
+    ]
+}

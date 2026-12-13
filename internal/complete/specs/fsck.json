@@ -1,0 +1,30 @@
+{
+    "name": "fsck",
+    "description": "File system consistency check",
+    "options": [
+        {
+            "name": "-d",
+            "description": "Debug mode"
+        },
+        {
+            "name": "-f",
+            "description": "Force"
+        },
+        {
+            "name": "-n",
+            "description": "Assume no to all questions"
+        },
+        {
+            "name": "-p",
+            "description": "Preen mode (automatic repair)"
+        },
+        {
+            "name": "-q",
+            "description": "Quiet mode"
+        },
+        {
+            "name": "-y",
+            "description": "Assume yes to all questions"
+        }
+    ]
+}

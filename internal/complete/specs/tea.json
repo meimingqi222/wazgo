@@ -1,0 +1,4836 @@
+{
+    "name": "tea",
+    "description": "command line tool to interact with Gitea",
+    "subcommands": [
+        {
+            "name": [
+                "admin",
+                "a"
+            ],
+            "description": "Operations requiring admin access on the Gitea instance",
+            "subcommands": [
+                {
+                    "name": [
+                        "users",
+                        "u"
+                    ],
+                    "description": "Manage registered users",
+                    "subcommands": [
+                        {
+                            "name": [
+                                "list",
+                                "ls"
+                            ],
+                            "description": "List Users",
+                            "options": [
+                                {
+                                    "name": [
+                                        "-f",
+                                        "--fields"
+                                    ],
+                                    "description": "Comma-separated list of fields to print. Available values:",
+                                    "args": {
+                                        "name": "fields"
+                                    }
+                                },
+                                {
+                                    "name": "--limit",
+                                    "description": "specify limit of items per page",
+                                    "args": {
+                                        "name": "limit"
+                                    }
+                                },
+                                {
+                                    "name": [
+                                        "-l",
+                                        "--login"
+                                    ],
+                                    "description": "Use a different Gitea Login. Optional",
+                                    "args": {
+                                        "name": "login"
+                                    }
+                                },
+                                {
+                                    "name": [
+                                        "-o",
+                                        "--output"
+                                    ],
+                                    "description": "Output format. (simple, table, csv, tsv, yaml, json)",
+                                    "args": {
+                                        "name": "output"
+                                    }
+                                },
+                                {
+                                    "name": [
+                                        "-p",
+                                        "--page"
+                                    ],
+                                    "description": "specify page, default is 1",
+                                    "args": {
+                                        "name": "page"
+                                    }
+                                },
+                                {
+                                    "name": [
+                                        "-R",
+                                        "--remote"
+                                    ],
+                                    "description": "Discover Gitea login from remote. Optional",
+                                    "args": {
+                                        "name": "remote"
+                                    }
+                                },
+                                {
+                                    "name": [
+                                        "-r",
+                                        "--repo"
+                                    ],
+                                    "description": "Override local repository path or gitea repository slug to interact with. Optional",
+                                    "args": {
+                                        "name": "repo",
+                                        "template": "filepaths"
+                                    }
+                                }
+                            ]
+                        }
+                    ],
+                    "options": [
+                        {
+                            "name": [
+                                "-f",
+                                "--fields"
+                            ],
+                            "description": "Comma-separated list of fields to print. Available values:",
+                            "args": {
+                                "name": "fields"
+                            }
+                        },
+                        {
+                            "name": "--limit",
+                            "description": "specify limit of items per page",
+                            "args": {
+                                "name": "limit"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-l",
+                                "--login"
+                            ],
+                            "description": "Use a different Gitea Login. Optional",
+                            "args": {
+                                "name": "login"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-o",
+                                "--output"
+                            ],
+                            "description": "Output format. (simple, table, csv, tsv, yaml, json)",
+                            "args": {
+                                "name": "output"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--page"
+                            ],
+                            "description": "specify page, default is 1",
+                            "args": {
+                                "name": "page"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-R",
+                                "--remote"
+                            ],
+                            "description": "Discover Gitea login from remote. Optional",
+                            "args": {
+                                "name": "remote"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-r",
+                                "--repo"
+                            ],
+                            "description": "Override local repository path or gitea repository slug to interact with. Optional",
+                            "args": {
+                                "name": "repo",
+                                "template": "filepaths"
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": [
+                "clone",
+                "C"
+            ],
+            "description": "Clone a repository locally",
+            "options": [
+                {
+                    "name": [
+                        "-d",
+                        "--depth"
+                    ],
+                    "description": "num commits to fetch, defaults to all",
+                    "args": {
+                        "name": "depth"
+                    }
+                },
+                {
+                    "name": [
+                        "-l",
+                        "--login"
+                    ],
+                    "description": "Use a different Gitea Login. Optional",
+                    "args": {
+                        "name": "login"
+                    }
+                }
+            ]
+        },
+        {
+            "name": [
+                "comment",
+                "c"
+            ],
+            "description": "Add a comment to an issue / pr",
+            "options": [
+                {
+                    "name": [
+                        "-l",
+                        "--login"
+                    ],
+                    "description": "Use a different Gitea Login. Optional",
+                    "args": {
+                        "name": "login"
+                    }
+                },
+                {
+                    "name": [
+                        "-o",
+                        "--output"
+                    ],
+                    "description": "Output format. (simple, table, csv, tsv, yaml, json)",
+                    "args": {
+                        "name": "output"
+                    }
+                },
+                {
+                    "name": [
+                        "-R",
+                        "--remote"
+                    ],
+                    "description": "Discover Gitea login from remote. Optional",
+                    "args": {
+                        "name": "remote"
+                    }
+                },
+                {
+                    "name": [
+                        "-r",
+                        "--repo"
+                    ],
+                    "description": "Override local repository path or gitea repository slug to interact with. Optional",
+                    "args": {
+                        "name": "repo",
+                        "template": "filepaths"
+                    }
+                }
+            ]
+        },
+        {
+            "name": [
+                "issues",
+                "issue",
+                "i"
+            ],
+            "description": "List, create and update issues",
+            "subcommands": [
+                {
+                    "name": "close",
+                    "description": "Change state of one ore more issues to 'closed'",
+                    "options": [
+                        {
+                            "name": [
+                                "-l",
+                                "--login"
+                            ],
+                            "description": "Use a different Gitea Login. Optional",
+                            "args": {
+                                "name": "login"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-o",
+                                "--output"
+                            ],
+                            "description": "Output format. (simple, table, csv, tsv, yaml, json)",
+                            "args": {
+                                "name": "output"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-R",
+                                "--remote"
+                            ],
+                            "description": "Discover Gitea login from remote. Optional",
+                            "args": {
+                                "name": "remote"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-r",
+                                "--repo"
+                            ],
+                            "description": "Override local repository path or gitea repository slug to interact with. Optional",
+                            "args": {
+                                "name": "repo",
+                                "template": "filepaths"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": [
+                        "create",
+                        "c"
+                    ],
+                    "description": "Create an issue on repository",
+                    "options": [
+                        {
+                            "name": [
+                                "-a",
+                                "--assignees"
+                            ],
+                            "description": "Comma-separated list of usernames to assign",
+                            "args": {
+                                "name": "assignees"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-D",
+                                "--deadline"
+                            ],
+                            "description": "Deadline timestamp to assign",
+                            "args": {
+                                "name": "deadline"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-d",
+                                "--description"
+                            ],
+                            "args": {
+                                "name": "description"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-L",
+                                "--labels"
+                            ],
+                            "description": "Comma-separated list of labels to assign",
+                            "args": {
+                                "name": "labels"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-l",
+                                "--login"
+                            ],
+                            "description": "Use a different Gitea Login. Optional",
+                            "args": {
+                                "name": "login"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-m",
+                                "--milestone"
+                            ],
+                            "description": "Milestone to assign",
+                            "args": {
+                                "name": "milestone"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-v",
+                                "--referenced-version"
+                            ],
+                            "description": "commit-hash or tag name to assign",
+                            "args": {
+                                "name": "referenced-version"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-R",
+                                "--remote"
+                            ],
+                            "description": "Discover Gitea login from remote. Optional",
+                            "args": {
+                                "name": "remote"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-r",
+                                "--repo"
+                            ],
+                            "description": "Override local repository path or gitea repository slug to interact with. Optional",
+                            "args": {
+                                "name": "repo",
+                                "template": "filepaths"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-t",
+                                "--title"
+                            ],
+                            "args": {
+                                "name": "title"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": [
+                        "edit",
+                        "e"
+                    ],
+                    "description": "Edit one or more issues",
+                    "options": [
+                        {
+                            "name": [
+                                "-a",
+                                "--add-assignees"
+                            ],
+                            "description": "Comma-separated list of usernames to assign",
+                            "args": {
+                                "name": "add-assignees"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-L",
+                                "--add-labels"
+                            ],
+                            "description": "Comma-separated list of labels to assign. Takes precedence over --remove-labels",
+                            "args": {
+                                "name": "add-labels"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-D",
+                                "--deadline"
+                            ],
+                            "description": "Deadline timestamp to assign",
+                            "args": {
+                                "name": "deadline"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-d",
+                                "--description"
+                            ],
+                            "args": {
+                                "name": "description"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-l",
+                                "--login"
+                            ],
+                            "description": "Use a different Gitea Login. Optional",
+                            "args": {
+                                "name": "login"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-m",
+                                "--milestone"
+                            ],
+                            "description": "Milestone to assign",
+                            "args": {
+                                "name": "milestone"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-v",
+                                "--referenced-version"
+                            ],
+                            "description": "commit-hash or tag name to assign",
+                            "args": {
+                                "name": "referenced-version"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-R",
+                                "--remote"
+                            ],
+                            "description": "Discover Gitea login from remote. Optional",
+                            "args": {
+                                "name": "remote"
+                            }
+                        },
+                        {
+                            "name": "--remove-labels",
+                            "description": "Comma-separated list of labels to remove",
+                            "args": {
+                                "name": "remove-labels"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-r",
+                                "--repo"
+                            ],
+                            "description": "Override local repository path or gitea repository slug to interact with. Optional",
+                            "args": {
+                                "name": "repo",
+                                "template": "filepaths"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-t",
+                                "--title"
+                            ],
+                            "args": {
+                                "name": "title"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": [
+                        "list",
+                        "ls"
+                    ],
+                    "description": "List issues of the repository",
+                    "options": [
+                        {
+                            "name": [
+                                "-a",
+                                "--assignee"
+                            ],
+                            "args": {
+                                "name": "assignee"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-A",
+                                "--author"
+                            ],
+                            "args": {
+                                "name": "author"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-f",
+                                "--fields"
+                            ],
+                            "description": "Comma-separated list of fields to print. Available values:",
+                            "args": {
+                                "name": "fields"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-F",
+                                "--from"
+                            ],
+                            "description": "Filter by activity after this date",
+                            "args": {
+                                "name": "from"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-k",
+                                "--keyword"
+                            ],
+                            "description": "Filter by search string",
+                            "args": {
+                                "name": "keyword"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-K",
+                                "--kind"
+                            ],
+                            "description": "Whether to return `issues`, `pulls`, or `all` (you can use this to apply advanced search filters to PRs)",
+                            "args": {
+                                "name": "kind"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-L",
+                                "--labels"
+                            ],
+                            "description": "Comma-separated list of labels to match issues against.",
+                            "args": {
+                                "name": "labels"
+                            }
+                        },
+                        {
+                            "name": "--limit",
+                            "description": "specify limit of items per page",
+                            "args": {
+                                "name": "limit"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-l",
+                                "--login"
+                            ],
+                            "description": "Use a different Gitea Login. Optional",
+                            "args": {
+                                "name": "login"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-M",
+                                "--mentions"
+                            ],
+                            "args": {
+                                "name": "mentions"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-m",
+                                "--milestones"
+                            ],
+                            "description": "Comma-separated list of milestones to match issues against.",
+                            "args": {
+                                "name": "milestones"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-o",
+                                "--output"
+                            ],
+                            "description": "Output format. (simple, table, csv, tsv, yaml, json)",
+                            "args": {
+                                "name": "output"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--page"
+                            ],
+                            "description": "specify page, default is 1",
+                            "args": {
+                                "name": "page"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-R",
+                                "--remote"
+                            ],
+                            "description": "Discover Gitea login from remote. Optional",
+                            "args": {
+                                "name": "remote"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-r",
+                                "--repo"
+                            ],
+                            "description": "Override local repository path or gitea repository slug to interact with. Optional",
+                            "args": {
+                                "name": "repo",
+                                "template": "filepaths"
+                            }
+                        },
+                        {
+                            "name": "--state",
+                            "description": "Filter by state (all|open|closed)",
+                            "args": {
+                                "name": "state"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-u",
+                                "--until"
+                            ],
+                            "description": "Filter by activity before this date",
+                            "args": {
+                                "name": "until"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": [
+                        "reopen",
+                        "open"
+                    ],
+                    "description": "Change state of one or more issues to 'open'",
+                    "options": [
+                        {
+                            "name": [
+                                "-l",
+                                "--login"
+                            ],
+                            "description": "Use a different Gitea Login. Optional",
+                            "args": {
+                                "name": "login"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-o",
+                                "--output"
+                            ],
+                            "description": "Output format. (simple, table, csv, tsv, yaml, json)",
+                            "args": {
+                                "name": "output"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-R",
+                                "--remote"
+                            ],
+                            "description": "Discover Gitea login from remote. Optional",
+                            "args": {
+                                "name": "remote"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-r",
+                                "--repo"
+                            ],
+                            "description": "Override local repository path or gitea repository slug to interact with. Optional",
+                            "args": {
+                                "name": "repo",
+                                "template": "filepaths"
+                            }
+                        }
+                    ]
+                }
+            ],
+            "options": [
+                {
+                    "name": [
+                        "-a",
+                        "--assignee"
+                    ],
+                    "args": {
+                        "name": "assignee"
+                    }
+                },
+                {
+                    "name": [
+                        "-A",
+                        "--author"
+                    ],
+                    "args": {
+                        "name": "author"
+                    }
+                },
+                {
+                    "name": "--comments",
+                    "description": "Whether to display comments (will prompt if not provided & run interactively)"
+                },
+                {
+                    "name": [
+                        "-f",
+                        "--fields"
+                    ],
+                    "description": "Comma-separated list of fields to print. Available values:",
+                    "args": {
+                        "name": "fields"
+                    }
+                },
+                {
+                    "name": [
+                        "-F",
+                        "--from"
+                    ],
+                    "description": "Filter by activity after this date",
+                    "args": {
+                        "name": "from"
+                    }
+                },
+                {
+                    "name": [
+                        "-k",
+                        "--keyword"
+                    ],
+                    "description": "Filter by search string",
+                    "args": {
+                        "name": "keyword"
+                    }
+                },
+                {
+                    "name": [
+                        "-K",
+                        "--kind"
+                    ],
+                    "description": "Whether to return `issues`, `pulls`, or `all` (you can use this to apply advanced search filters to PRs)",
+                    "args": {
+                        "name": "kind"
+                    }
+                },
+                {
+                    "name": [
+                        "-L",
+                        "--labels"
+                    ],
+                    "description": "Comma-separated list of labels to match issues against.",
+                    "args": {
+                        "name": "labels"
+                    }
+                },
+                {
+                    "name": "--limit",
+                    "description": "specify limit of items per page",
+                    "args": {
+                        "name": "limit"
+                    }
+                },
+                {
+                    "name": [
+                        "-l",
+                        "--login"
+                    ],
+                    "description": "Use a different Gitea Login. Optional",
+                    "args": {
+                        "name": "login"
+                    }
+                },
+                {
+                    "name": [
+                        "-M",
+                        "--mentions"
+                    ],
+                    "args": {
+                        "name": "mentions"
+                    }
+                },
+                {
+                    "name": [
+                        "-m",
+                        "--milestones"
+                    ],
+                    "description": "Comma-separated list of milestones to match issues against.",
+                    "args": {
+                        "name": "milestones"
+                    }
+                },
+                {
+                    "name": [
+                        "-o",
+                        "--output"
+                    ],
+                    "description": "Output format. (simple, table, csv, tsv, yaml, json)",
+                    "args": {
+                        "name": "output"
+                    }
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--page"
+                    ],
+                    "description": "specify page, default is 1",
+                    "args": {
+                        "name": "page"
+                    }
+                },
+                {
+                    "name": [
+                        "-R",
+                        "--remote"
+                    ],
+                    "description": "Discover Gitea login from remote. Optional",
+                    "args": {
+                        "name": "remote"
+                    }
+                },
+                {
+                    "name": [
+                        "-r",
+                        "--repo"
+                    ],
+                    "description": "Override local repository path or gitea repository slug to interact with. Optional",
+                    "args": {
+                        "name": "repo",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--state",
+                    "description": "Filter by state (all|open|closed)",
+                    "args": {
+                        "name": "state"
+                    }
+                },
+                {
+                    "name": [
+                        "-u",
+                        "--until"
+                    ],
+                    "description": "Filter by activity before this date",
+                    "args": {
+                        "name": "until"
+                    }
+                }
+            ]
+        },
+        {
+            "name": [
+                "labels",
+                "label"
+            ],
+            "description": "Manage issue labels",
+            "subcommands": [
+                {
+                    "name": [
+                        "create",
+                        "c"
+                    ],
+                    "description": "Create a label",
+                    "options": [
+                        {
+                            "name": "--color",
+                            "description": "label color value",
+                            "args": {
+                                "name": "color"
+                            }
+                        },
+                        {
+                            "name": "--description",
+                            "description": "label description",
+                            "args": {
+                                "name": "description"
+                            }
+                        },
+                        {
+                            "name": "--file",
+                            "description": "indicate a label file",
+                            "args": {
+                                "name": "file",
+                                "template": "filepaths"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-l",
+                                "--login"
+                            ],
+                            "description": "Use a different Gitea Login. Optional",
+                            "args": {
+                                "name": "login"
+                            }
+                        },
+                        {
+                            "name": "--name",
+                            "description": "label name",
+                            "args": {
+                                "name": "name"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-o",
+                                "--output"
+                            ],
+                            "description": "Output format. (simple, table, csv, tsv, yaml, json)",
+                            "args": {
+                                "name": "output"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-R",
+                                "--remote"
+                            ],
+                            "description": "Discover Gitea login from remote. Optional",
+                            "args": {
+                                "name": "remote"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-r",
+                                "--repo"
+                            ],
+                            "description": "Override local repository path or gitea repository slug to interact with. Optional",
+                            "args": {
+                                "name": "repo",
+                                "template": "filepaths"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": [
+                        "delete",
+                        "rm"
+                    ],
+                    "description": "Delete a label",
+                    "options": [
+                        {
+                            "name": "--id",
+                            "description": "label id",
+                            "args": {
+                                "name": "id"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-l",
+                                "--login"
+                            ],
+                            "description": "Use a different Gitea Login. Optional",
+                            "args": {
+                                "name": "login"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-o",
+                                "--output"
+                            ],
+                            "description": "Output format. (simple, table, csv, tsv, yaml, json)",
+                            "args": {
+                                "name": "output"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-R",
+                                "--remote"
+                            ],
+                            "description": "Discover Gitea login from remote. Optional",
+                            "args": {
+                                "name": "remote"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-r",
+                                "--repo"
+                            ],
+                            "description": "Override local repository path or gitea repository slug to interact with. Optional",
+                            "args": {
+                                "name": "repo",
+                                "template": "filepaths"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": [
+                        "list",
+                        "ls"
+                    ],
+                    "description": "List labels",
+                    "options": [
+                        {
+                            "name": "--limit",
+                            "description": "specify limit of items per page",
+                            "args": {
+                                "name": "limit"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-l",
+                                "--login"
+                            ],
+                            "description": "Use a different Gitea Login. Optional",
+                            "args": {
+                                "name": "login"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-o",
+                                "--output"
+                            ],
+                            "description": "Output format. (simple, table, csv, tsv, yaml, json)",
+                            "args": {
+                                "name": "output"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--page"
+                            ],
+                            "description": "specify page, default is 1",
+                            "args": {
+                                "name": "page"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-R",
+                                "--remote"
+                            ],
+                            "description": "Discover Gitea login from remote. Optional",
+                            "args": {
+                                "name": "remote"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-r",
+                                "--repo"
+                            ],
+                            "description": "Override local repository path or gitea repository slug to interact with. Optional",
+                            "args": {
+                                "name": "repo",
+                                "template": "filepaths"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-s",
+                                "--save"
+                            ],
+                            "description": "Save all the labels as a file"
+                        }
+                    ]
+                },
+                {
+                    "name": "update",
+                    "description": "Update a label",
+                    "options": [
+                        {
+                            "name": "--color",
+                            "description": "label color value",
+                            "args": {
+                                "name": "color"
+                            }
+                        },
+                        {
+                            "name": "--description",
+                            "description": "label description",
+                            "args": {
+                                "name": "description"
+                            }
+                        },
+                        {
+                            "name": "--id",
+                            "description": "label id",
+                            "args": {
+                                "name": "id"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-l",
+                                "--login"
+                            ],
+                            "description": "Use a different Gitea Login. Optional",
+                            "args": {
+                                "name": "login"
+                            }
+                        },
+                        {
+                            "name": "--name",
+                            "description": "label name",
+                            "args": {
+                                "name": "name"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-o",
+                                "--output"
+                            ],
+                            "description": "Output format. (simple, table, csv, tsv, yaml, json)",
+                            "args": {
+                                "name": "output"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-R",
+                                "--remote"
+                            ],
+                            "description": "Discover Gitea login from remote. Optional",
+                            "args": {
+                                "name": "remote"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-r",
+                                "--repo"
+                            ],
+                            "description": "Override local repository path or gitea repository slug to interact with. Optional",
+                            "args": {
+                                "name": "repo",
+                                "template": "filepaths"
+                            }
+                        }
+                    ]
+                }
+            ],
+            "options": [
+                {
+                    "name": "--limit",
+                    "description": "specify limit of items per page",
+                    "args": {
+                        "name": "limit"
+                    }
+                },
+                {
+                    "name": [
+                        "-l",
+                        "--login"
+                    ],
+                    "description": "Use a different Gitea Login. Optional",
+                    "args": {
+                        "name": "login"
+                    }
+                },
+                {
+                    "name": [
+                        "-o",
+                        "--output"
+                    ],
+                    "description": "Output format. (simple, table, csv, tsv, yaml, json)",
+                    "args": {
+                        "name": "output"
+                    }
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--page"
+                    ],
+                    "description": "specify page, default is 1",
+                    "args": {
+                        "name": "page"
+                    }
+                },
+                {
+                    "name": [
+                        "-R",
+                        "--remote"
+                    ],
+                    "description": "Discover Gitea login from remote. Optional",
+                    "args": {
+                        "name": "remote"
+                    }
+                },
+                {
+                    "name": [
+                        "-r",
+                        "--repo"
+                    ],
+                    "description": "Override local repository path or gitea repository slug to interact with. Optional",
+                    "args": {
+                        "name": "repo",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-s",
+                        "--save"
+                    ],
+                    "description": "Save all the labels as a file"
+                }
+            ]
+        },
+        {
+            "name": [
+                "logins",
+                "login"
+            ],
+            "description": "Log in to a Gitea server",
+            "subcommands": [
+                {
+                    "name": "add",
+                    "description": "Add a Gitea login",
+                    "options": [
+                        {
+                            "name": [
+                                "-i",
+                                "--insecure"
+                            ],
+                            "description": "Disable TLS verification"
+                        },
+                        {
+                            "name": [
+                                "-n",
+                                "--name"
+                            ],
+                            "description": "Login name",
+                            "args": {
+                                "name": "name"
+                            }
+                        },
+                        {
+                            "name": "--no-version-check",
+                            "description": "Do not check version of Gitea instance"
+                        },
+                        {
+                            "name": "--password",
+                            "description": "Password for basic auth (will create token)",
+                            "args": {
+                                "name": "password"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-a",
+                                "--ssh-agent-key"
+                            ],
+                            "description": "Use SSH public key or SSH fingerprint to login (needs a running ssh-agent with ssh key loaded)",
+                            "args": {
+                                "name": "ssh-agent-key"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-c",
+                                "--ssh-agent-principal"
+                            ],
+                            "description": "Use SSH certificate with specified principal to login (needs a running ssh-agent with certificate loaded)",
+                            "args": {
+                                "name": "ssh-agent-principal"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-s",
+                                "--ssh-key"
+                            ],
+                            "description": "Path to a SSH key/certificate to use, overrides auto-discovery",
+                            "args": {
+                                "name": "ssh-key",
+                                "template": "filepaths"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-t",
+                                "--token"
+                            ],
+                            "description": "Access token. Can be obtained from Settings > Applications",
+                            "args": {
+                                "name": "token"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-u",
+                                "--url"
+                            ],
+                            "description": "Server URL",
+                            "args": {
+                                "name": "url"
+                            }
+                        },
+                        {
+                            "name": "--user",
+                            "description": "User for basic auth (will create token)",
+                            "args": {
+                                "name": "user"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "default",
+                    "description": "Get or Set Default Login",
+                    "options": [
+                        {
+                            "name": [
+                                "-o",
+                                "--output"
+                            ],
+                            "description": "Output format. (simple, table, csv, tsv, yaml, json)",
+                            "args": {
+                                "name": "output"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": [
+                        "delete",
+                        "rm"
+                    ],
+                    "description": "Remove a Gitea login"
+                },
+                {
+                    "name": [
+                        "edit",
+                        "e"
+                    ],
+                    "description": "Edit Gitea logins",
+                    "options": [
+                        {
+                            "name": [
+                                "-o",
+                                "--output"
+                            ],
+                            "description": "Output format. (simple, table, csv, tsv, yaml, json)",
+                            "args": {
+                                "name": "output"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": [
+                        "list",
+                        "ls"
+                    ],
+                    "description": "List Gitea logins",
+                    "options": [
+                        {
+                            "name": [
+                                "-o",
+                                "--output"
+                            ],
+                            "description": "Output format. (simple, table, csv, tsv, yaml, json)",
+                            "args": {
+                                "name": "output"
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "logout",
+            "description": "Log out from a Gitea server"
+        },
+        {
+            "name": [
+                "milestones",
+                "milestone",
+                "ms"
+            ],
+            "description": "List and create milestones",
+            "subcommands": [
+                {
+                    "name": "close",
+                    "description": "Change state of one or more milestones to 'closed'",
+                    "options": [
+                        {
+                            "name": [
+                                "-f",
+                                "--force"
+                            ],
+                            "description": "delete milestone"
+                        },
+                        {
+                            "name": [
+                                "-l",
+                                "--login"
+                            ],
+                            "description": "Use a different Gitea Login. Optional",
+                            "args": {
+                                "name": "login"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-o",
+                                "--output"
+                            ],
+                            "description": "Output format. (simple, table, csv, tsv, yaml, json)",
+                            "args": {
+                                "name": "output"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-R",
+                                "--remote"
+                            ],
+                            "description": "Discover Gitea login from remote. Optional",
+                            "args": {
+                                "name": "remote"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-r",
+                                "--repo"
+                            ],
+                            "description": "Override local repository path or gitea repository slug to interact with. Optional",
+                            "args": {
+                                "name": "repo",
+                                "template": "filepaths"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": [
+                        "create",
+                        "c"
+                    ],
+                    "description": "Create an milestone on repository",
+                    "options": [
+                        {
+                            "name": [
+                                "-x",
+                                "--deadline"
+                            ],
+                            "description": "set milestone deadline (default is no due date)",
+                            "args": {
+                                "name": "deadline"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-d",
+                                "--description"
+                            ],
+                            "description": "milestone description to create",
+                            "args": {
+                                "name": "description"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-l",
+                                "--login"
+                            ],
+                            "description": "Use a different Gitea Login. Optional",
+                            "args": {
+                                "name": "login"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-o",
+                                "--output"
+                            ],
+                            "description": "Output format. (simple, table, csv, tsv, yaml, json)",
+                            "args": {
+                                "name": "output"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-R",
+                                "--remote"
+                            ],
+                            "description": "Discover Gitea login from remote. Optional",
+                            "args": {
+                                "name": "remote"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-r",
+                                "--repo"
+                            ],
+                            "description": "Override local repository path or gitea repository slug to interact with. Optional",
+                            "args": {
+                                "name": "repo",
+                                "template": "filepaths"
+                            }
+                        },
+                        {
+                            "name": "--state",
+                            "description": "set milestone state (default is open)",
+                            "args": {
+                                "name": "state"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-t",
+                                "--title"
+                            ],
+                            "description": "milestone title to create",
+                            "args": {
+                                "name": "title"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": [
+                        "delete",
+                        "rm"
+                    ],
+                    "description": "delete a milestone",
+                    "options": [
+                        {
+                            "name": [
+                                "-l",
+                                "--login"
+                            ],
+                            "description": "Use a different Gitea Login. Optional",
+                            "args": {
+                                "name": "login"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-o",
+                                "--output"
+                            ],
+                            "description": "Output format. (simple, table, csv, tsv, yaml, json)",
+                            "args": {
+                                "name": "output"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-R",
+                                "--remote"
+                            ],
+                            "description": "Discover Gitea login from remote. Optional",
+                            "args": {
+                                "name": "remote"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-r",
+                                "--repo"
+                            ],
+                            "description": "Override local repository path or gitea repository slug to interact with. Optional",
+                            "args": {
+                                "name": "repo",
+                                "template": "filepaths"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": [
+                        "issues",
+                        "i"
+                    ],
+                    "description": "manage issue/pull of an milestone",
+                    "subcommands": [
+                        {
+                            "name": [
+                                "add",
+                                "a"
+                            ],
+                            "description": "Add an issue/pull to an milestone",
+                            "options": [
+                                {
+                                    "name": [
+                                        "-l",
+                                        "--login"
+                                    ],
+                                    "description": "Use a different Gitea Login. Optional",
+                                    "args": {
+                                        "name": "login"
+                                    }
+                                },
+                                {
+                                    "name": [
+                                        "-o",
+                                        "--output"
+                                    ],
+                                    "description": "Output format. (simple, table, csv, tsv, yaml, json)",
+                                    "args": {
+                                        "name": "output"
+                                    }
+                                },
+                                {
+                                    "name": [
+                                        "-R",
+                                        "--remote"
+                                    ],
+                                    "description": "Discover Gitea login from remote. Optional",
+                                    "args": {
+                                        "name": "remote"
+                                    }
+                                },
+                                {
+                                    "name": [
+                                        "-r",
+                                        "--repo"
+                                    ],
+                                    "description": "Override local repository path or gitea repository slug to interact with. Optional",
+                                    "args": {
+                                        "name": "repo",
+                                        "template": "filepaths"
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "name": [
+                                "remove",
+                                "r"
+                            ],
+                            "description": "Remove an issue/pull to an milestone",
+                            "options": [
+                                {
+                                    "name": [
+                                        "-l",
+                                        "--login"
+                                    ],
+                                    "description": "Use a different Gitea Login. Optional",
+                                    "args": {
+                                        "name": "login"
+                                    }
+                                },
+                                {
+                                    "name": [
+                                        "-o",
+                                        "--output"
+                                    ],
+                                    "description": "Output format. (simple, table, csv, tsv, yaml, json)",
+                                    "args": {
+                                        "name": "output"
+                                    }
+                                },
+                                {
+                                    "name": [
+                                        "-R",
+                                        "--remote"
+                                    ],
+                                    "description": "Discover Gitea login from remote. Optional",
+                                    "args": {
+                                        "name": "remote"
+                                    }
+                                },
+                                {
+                                    "name": [
+                                        "-r",
+                                        "--repo"
+                                    ],
+                                    "description": "Override local repository path or gitea repository slug to interact with. Optional",
+                                    "args": {
+                                        "name": "repo",
+                                        "template": "filepaths"
+                                    }
+                                }
+                            ]
+                        }
+                    ],
+                    "options": [
+                        {
+                            "name": [
+                                "-f",
+                                "--fields"
+                            ],
+                            "description": "Comma-separated list of fields to print. Available values:",
+                            "args": {
+                                "name": "fields"
+                            }
+                        },
+                        {
+                            "name": "--kind",
+                            "description": "Filter by kind (issue|pull)",
+                            "args": {
+                                "name": "kind"
+                            }
+                        },
+                        {
+                            "name": "--limit",
+                            "description": "specify limit of items per page",
+                            "args": {
+                                "name": "limit"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-l",
+                                "--login"
+                            ],
+                            "description": "Use a different Gitea Login. Optional",
+                            "args": {
+                                "name": "login"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-o",
+                                "--output"
+                            ],
+                            "description": "Output format. (simple, table, csv, tsv, yaml, json)",
+                            "args": {
+                                "name": "output"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--page"
+                            ],
+                            "description": "specify page, default is 1",
+                            "args": {
+                                "name": "page"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-R",
+                                "--remote"
+                            ],
+                            "description": "Discover Gitea login from remote. Optional",
+                            "args": {
+                                "name": "remote"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-r",
+                                "--repo"
+                            ],
+                            "description": "Override local repository path or gitea repository slug to interact with. Optional",
+                            "args": {
+                                "name": "repo",
+                                "template": "filepaths"
+                            }
+                        },
+                        {
+                            "name": "--state",
+                            "description": "Filter by issue state (all|open|closed)",
+                            "args": {
+                                "name": "state"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": [
+                        "list",
+                        "ls"
+                    ],
+                    "description": "List milestones of the repository",
+                    "options": [
+                        {
+                            "name": [
+                                "-f",
+                                "--fields"
+                            ],
+                            "description": "Comma-separated list of fields to print. Available values:",
+                            "args": {
+                                "name": "fields"
+                            }
+                        },
+                        {
+                            "name": "--limit",
+                            "description": "specify limit of items per page",
+                            "args": {
+                                "name": "limit"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-l",
+                                "--login"
+                            ],
+                            "description": "Use a different Gitea Login. Optional",
+                            "args": {
+                                "name": "login"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-o",
+                                "--output"
+                            ],
+                            "description": "Output format. (simple, table, csv, tsv, yaml, json)",
+                            "args": {
+                                "name": "output"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--page"
+                            ],
+                            "description": "specify page, default is 1",
+                            "args": {
+                                "name": "page"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-R",
+                                "--remote"
+                            ],
+                            "description": "Discover Gitea login from remote. Optional",
+                            "args": {
+                                "name": "remote"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-r",
+                                "--repo"
+                            ],
+                            "description": "Override local repository path or gitea repository slug to interact with. Optional",
+                            "args": {
+                                "name": "repo",
+                                "template": "filepaths"
+                            }
+                        },
+                        {
+                            "name": "--state",
+                            "description": "Filter by milestone state (all|open|closed)",
+                            "args": {
+                                "name": "state"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": [
+                        "reopen",
+                        "open"
+                    ],
+                    "description": "Change state of one or more milestones to 'open'",
+                    "options": [
+                        {
+                            "name": [
+                                "-l",
+                                "--login"
+                            ],
+                            "description": "Use a different Gitea Login. Optional",
+                            "args": {
+                                "name": "login"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-o",
+                                "--output"
+                            ],
+                            "description": "Output format. (simple, table, csv, tsv, yaml, json)",
+                            "args": {
+                                "name": "output"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-R",
+                                "--remote"
+                            ],
+                            "description": "Discover Gitea login from remote. Optional",
+                            "args": {
+                                "name": "remote"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-r",
+                                "--repo"
+                            ],
+                            "description": "Override local repository path or gitea repository slug to interact with. Optional",
+                            "args": {
+                                "name": "repo",
+                                "template": "filepaths"
+                            }
+                        }
+                    ]
+                }
+            ],
+            "options": [
+                {
+                    "name": [
+                        "-f",
+                        "--fields"
+                    ],
+                    "description": "Comma-separated list of fields to print. Available values:",
+                    "args": {
+                        "name": "fields"
+                    }
+                },
+                {
+                    "name": "--limit",
+                    "description": "specify limit of items per page",
+                    "args": {
+                        "name": "limit"
+                    }
+                },
+                {
+                    "name": [
+                        "-l",
+                        "--login"
+                    ],
+                    "description": "Use a different Gitea Login. Optional",
+                    "args": {
+                        "name": "login"
+                    }
+                },
+                {
+                    "name": [
+                        "-o",
+                        "--output"
+                    ],
+                    "description": "Output format. (simple, table, csv, tsv, yaml, json)",
+                    "args": {
+                        "name": "output"
+                    }
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--page"
+                    ],
+                    "description": "specify page, default is 1",
+                    "args": {
+                        "name": "page"
+                    }
+                },
+                {
+                    "name": [
+                        "-R",
+                        "--remote"
+                    ],
+                    "description": "Discover Gitea login from remote. Optional",
+                    "args": {
+                        "name": "remote"
+                    }
+                },
+                {
+                    "name": [
+                        "-r",
+                        "--repo"
+                    ],
+                    "description": "Override local repository path or gitea repository slug to interact with. Optional",
+                    "args": {
+                        "name": "repo",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--state",
+                    "description": "Filter by milestone state (all|open|closed)",
+                    "args": {
+                        "name": "state"
+                    }
+                }
+            ]
+        },
+        {
+            "name": [
+                "notifications",
+                "notification",
+                "n"
+            ],
+            "description": "Show notifications",
+            "subcommands": [
+                {
+                    "name": [
+                        "ls",
+                        "list"
+                    ],
+                    "description": "List notifications",
+                    "options": [
+                        {
+                            "name": [
+                                "-f",
+                                "--fields"
+                            ],
+                            "description": "Comma-separated list of fields to print. Available values:",
+                            "args": {
+                                "name": "fields"
+                            }
+                        },
+                        {
+                            "name": "--limit",
+                            "description": "specify limit of items per page",
+                            "args": {
+                                "name": "limit"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-l",
+                                "--login"
+                            ],
+                            "description": "Use a different Gitea Login. Optional",
+                            "args": {
+                                "name": "login"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-m",
+                                "--mine"
+                            ],
+                            "description": "Show notifications across all your repositories instead of the current repository only"
+                        },
+                        {
+                            "name": [
+                                "-o",
+                                "--output"
+                            ],
+                            "description": "Output format. (simple, table, csv, tsv, yaml, json)",
+                            "args": {
+                                "name": "output"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--page"
+                            ],
+                            "description": "specify page, default is 1",
+                            "args": {
+                                "name": "page"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-R",
+                                "--remote"
+                            ],
+                            "description": "Discover Gitea login from remote. Optional",
+                            "args": {
+                                "name": "remote"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-r",
+                                "--repo"
+                            ],
+                            "description": "Override local repository path or gitea repository slug to interact with. Optional",
+                            "args": {
+                                "name": "repo",
+                                "template": "filepaths"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-s",
+                                "--states"
+                            ],
+                            "description": "Comma-separated list of notification states to filter by. Available values:",
+                            "args": {
+                                "name": "states"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-t",
+                                "--types"
+                            ],
+                            "description": "Comma-separated list of subject types to filter by. Available values:",
+                            "args": {
+                                "name": "types"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": [
+                        "pin",
+                        "p"
+                    ],
+                    "description": "Mark all filtered or a specific notification as pinned",
+                    "options": [
+                        {
+                            "name": "--limit",
+                            "description": "specify limit of items per page",
+                            "args": {
+                                "name": "limit"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-l",
+                                "--login"
+                            ],
+                            "description": "Use a different Gitea Login. Optional",
+                            "args": {
+                                "name": "login"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-m",
+                                "--mine"
+                            ],
+                            "description": "Show notifications across all your repositories instead of the current repository only"
+                        },
+                        {
+                            "name": [
+                                "-o",
+                                "--output"
+                            ],
+                            "description": "Output format. (simple, table, csv, tsv, yaml, json)",
+                            "args": {
+                                "name": "output"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--page"
+                            ],
+                            "description": "specify page, default is 1",
+                            "args": {
+                                "name": "page"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-R",
+                                "--remote"
+                            ],
+                            "description": "Discover Gitea login from remote. Optional",
+                            "args": {
+                                "name": "remote"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-r",
+                                "--repo"
+                            ],
+                            "description": "Override local repository path or gitea repository slug to interact with. Optional",
+                            "args": {
+                                "name": "repo",
+                                "template": "filepaths"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-s",
+                                "--states"
+                            ],
+                            "description": "Comma-separated list of notification states to filter by. Available values:",
+                            "args": {
+                                "name": "states"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": [
+                        "read",
+                        "r"
+                    ],
+                    "description": "Mark all filtered or a specific notification as read",
+                    "options": [
+                        {
+                            "name": "--limit",
+                            "description": "specify limit of items per page",
+                            "args": {
+                                "name": "limit"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-l",
+                                "--login"
+                            ],
+                            "description": "Use a different Gitea Login. Optional",
+                            "args": {
+                                "name": "login"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-m",
+                                "--mine"
+                            ],
+                            "description": "Show notifications across all your repositories instead of the current repository only"
+                        },
+                        {
+                            "name": [
+                                "-o",
+                                "--output"
+                            ],
+                            "description": "Output format. (simple, table, csv, tsv, yaml, json)",
+                            "args": {
+                                "name": "output"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--page"
+                            ],
+                            "description": "specify page, default is 1",
+                            "args": {
+                                "name": "page"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-R",
+                                "--remote"
+                            ],
+                            "description": "Discover Gitea login from remote. Optional",
+                            "args": {
+                                "name": "remote"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-r",
+                                "--repo"
+                            ],
+                            "description": "Override local repository path or gitea repository slug to interact with. Optional",
+                            "args": {
+                                "name": "repo",
+                                "template": "filepaths"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-s",
+                                "--states"
+                            ],
+                            "description": "Comma-separated list of notification states to filter by. Available values:",
+                            "args": {
+                                "name": "states"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "unpin",
+                    "description": "Unpin all pinned or a specific notification",
+                    "options": [
+                        {
+                            "name": "--limit",
+                            "description": "specify limit of items per page",
+                            "args": {
+                                "name": "limit"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-l",
+                                "--login"
+                            ],
+                            "description": "Use a different Gitea Login. Optional",
+                            "args": {
+                                "name": "login"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-m",
+                                "--mine"
+                            ],
+                            "description": "Show notifications across all your repositories instead of the current repository only"
+                        },
+                        {
+                            "name": [
+                                "-o",
+                                "--output"
+                            ],
+                            "description": "Output format. (simple, table, csv, tsv, yaml, json)",
+                            "args": {
+                                "name": "output"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--page"
+                            ],
+                            "description": "specify page, default is 1",
+                            "args": {
+                                "name": "page"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-R",
+                                "--remote"
+                            ],
+                            "description": "Discover Gitea login from remote. Optional",
+                            "args": {
+                                "name": "remote"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-r",
+                                "--repo"
+                            ],
+                            "description": "Override local repository path or gitea repository slug to interact with. Optional",
+                            "args": {
+                                "name": "repo",
+                                "template": "filepaths"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-s",
+                                "--states"
+                            ],
+                            "description": "Comma-separated list of notification states to filter by. Available values:",
+                            "args": {
+                                "name": "states"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": [
+                        "unread",
+                        "u"
+                    ],
+                    "description": "Mark all filtered or a specific notification as unread",
+                    "options": [
+                        {
+                            "name": "--limit",
+                            "description": "specify limit of items per page",
+                            "args": {
+                                "name": "limit"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-l",
+                                "--login"
+                            ],
+                            "description": "Use a different Gitea Login. Optional",
+                            "args": {
+                                "name": "login"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-m",
+                                "--mine"
+                            ],
+                            "description": "Show notifications across all your repositories instead of the current repository only"
+                        },
+                        {
+                            "name": [
+                                "-o",
+                                "--output"
+                            ],
+                            "description": "Output format. (simple, table, csv, tsv, yaml, json)",
+                            "args": {
+                                "name": "output"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--page"
+                            ],
+                            "description": "specify page, default is 1",
+                            "args": {
+                                "name": "page"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-R",
+                                "--remote"
+                            ],
+                            "description": "Discover Gitea login from remote. Optional",
+                            "args": {
+                                "name": "remote"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-r",
+                                "--repo"
+                            ],
+                            "description": "Override local repository path or gitea repository slug to interact with. Optional",
+                            "args": {
+                                "name": "repo",
+                                "template": "filepaths"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-s",
+                                "--states"
+                            ],
+                            "description": "Comma-separated list of notification states to filter by. Available values:",
+                            "args": {
+                                "name": "states"
+                            }
+                        }
+                    ]
+                }
+            ],
+            "options": [
+                {
+                    "name": [
+                        "-f",
+                        "--fields"
+                    ],
+                    "description": "Comma-separated list of fields to print. Available values:",
+                    "args": {
+                        "name": "fields"
+                    }
+                },
+                {
+                    "name": "--limit",
+                    "description": "specify limit of items per page",
+                    "args": {
+                        "name": "limit"
+                    }
+                },
+                {
+                    "name": [
+                        "-l",
+                        "--login"
+                    ],
+                    "description": "Use a different Gitea Login. Optional",
+                    "args": {
+                        "name": "login"
+                    }
+                },
+                {
+                    "name": [
+                        "-m",
+                        "--mine"
+                    ],
+                    "description": "Show notifications across all your repositories instead of the current repository only"
+                },
+                {
+                    "name": [
+                        "-o",
+                        "--output"
+                    ],
+                    "description": "Output format. (simple, table, csv, tsv, yaml, json)",
+                    "args": {
+                        "name": "output"
+                    }
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--page"
+                    ],
+                    "description": "specify page, default is 1",
+                    "args": {
+                        "name": "page"
+                    }
+                },
+                {
+                    "name": [
+                        "-R",
+                        "--remote"
+                    ],
+                    "description": "Discover Gitea login from remote. Optional",
+                    "args": {
+                        "name": "remote"
+                    }
+                },
+                {
+                    "name": [
+                        "-r",
+                        "--repo"
+                    ],
+                    "description": "Override local repository path or gitea repository slug to interact with. Optional",
+                    "args": {
+                        "name": "repo",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-s",
+                        "--states"
+                    ],
+                    "description": "Comma-separated list of notification states to filter by. Available values:",
+                    "args": {
+                        "name": "states"
+                    }
+                },
+                {
+                    "name": [
+                        "-t",
+                        "--types"
+                    ],
+                    "description": "Comma-separated list of subject types to filter by. Available values:",
+                    "args": {
+                        "name": "types"
+                    }
+                }
+            ]
+        },
+        {
+            "name": [
+                "open",
+                "o"
+            ],
+            "description": "Open something of the repository in web browser",
+            "options": [
+                {
+                    "name": [
+                        "-l",
+                        "--login"
+                    ],
+                    "description": "Use a different Gitea Login. Optional",
+                    "args": {
+                        "name": "login"
+                    }
+                },
+                {
+                    "name": [
+                        "-R",
+                        "--remote"
+                    ],
+                    "description": "Discover Gitea login from remote. Optional",
+                    "args": {
+                        "name": "remote"
+                    }
+                },
+                {
+                    "name": [
+                        "-r",
+                        "--repo"
+                    ],
+                    "description": "Override local repository path or gitea repository slug to interact with. Optional",
+                    "args": {
+                        "name": "repo",
+                        "template": "filepaths"
+                    }
+                }
+            ]
+        },
+        {
+            "name": [
+                "organizations",
+                "organization",
+                "org"
+            ],
+            "description": "List, create, delete organizations",
+            "subcommands": [
+                {
+                    "name": [
+                        "create",
+                        "c"
+                    ],
+                    "description": "Create an organization",
+                    "options": [
+                        {
+                            "name": [
+                                "-d",
+                                "--description"
+                            ],
+                            "args": {
+                                "name": "description"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-L",
+                                "--location"
+                            ],
+                            "args": {
+                                "name": "location"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-l",
+                                "--login"
+                            ],
+                            "description": "Use a different Gitea Login. Optional",
+                            "args": {
+                                "name": "login"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-n",
+                                "--name"
+                            ],
+                            "args": {
+                                "name": "name"
+                            }
+                        },
+                        {
+                            "name": "--repo-admins-can-change-team-access"
+                        },
+                        {
+                            "name": [
+                                "-v",
+                                "--visibility"
+                            ],
+                            "args": {
+                                "name": "visibility"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-w",
+                                "--website"
+                            ],
+                            "args": {
+                                "name": "website"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": [
+                        "delete",
+                        "rm"
+                    ],
+                    "description": "Delete users Organizations",
+                    "options": [
+                        {
+                            "name": [
+                                "-l",
+                                "--login"
+                            ],
+                            "description": "Use a different Gitea Login. Optional",
+                            "args": {
+                                "name": "login"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-R",
+                                "--remote"
+                            ],
+                            "description": "Discover Gitea login from remote. Optional",
+                            "args": {
+                                "name": "remote"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": [
+                        "list",
+                        "ls"
+                    ],
+                    "description": "List Organizations",
+                    "options": [
+                        {
+                            "name": "--limit",
+                            "description": "specify limit of items per page",
+                            "args": {
+                                "name": "limit"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-l",
+                                "--login"
+                            ],
+                            "description": "Use a different Gitea Login. Optional",
+                            "args": {
+                                "name": "login"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-o",
+                                "--output"
+                            ],
+                            "description": "Output format. (simple, table, csv, tsv, yaml, json)",
+                            "args": {
+                                "name": "output"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--page"
+                            ],
+                            "description": "specify page, default is 1",
+                            "args": {
+                                "name": "page"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-R",
+                                "--remote"
+                            ],
+                            "description": "Discover Gitea login from remote. Optional",
+                            "args": {
+                                "name": "remote"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-r",
+                                "--repo"
+                            ],
+                            "description": "Override local repository path or gitea repository slug to interact with. Optional",
+                            "args": {
+                                "name": "repo",
+                                "template": "filepaths"
+                            }
+                        }
+                    ]
+                }
+            ],
+            "options": [
+                {
+                    "name": "--limit",
+                    "description": "specify limit of items per page",
+                    "args": {
+                        "name": "limit"
+                    }
+                },
+                {
+                    "name": [
+                        "-l",
+                        "--login"
+                    ],
+                    "description": "Use a different Gitea Login. Optional",
+                    "args": {
+                        "name": "login"
+                    }
+                },
+                {
+                    "name": [
+                        "-o",
+                        "--output"
+                    ],
+                    "description": "Output format. (simple, table, csv, tsv, yaml, json)",
+                    "args": {
+                        "name": "output"
+                    }
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--page"
+                    ],
+                    "description": "specify page, default is 1",
+                    "args": {
+                        "name": "page"
+                    }
+                },
+                {
+                    "name": [
+                        "-R",
+                        "--remote"
+                    ],
+                    "description": "Discover Gitea login from remote. Optional",
+                    "args": {
+                        "name": "remote"
+                    }
+                },
+                {
+                    "name": [
+                        "-r",
+                        "--repo"
+                    ],
+                    "description": "Override local repository path or gitea repository slug to interact with. Optional",
+                    "args": {
+                        "name": "repo",
+                        "template": "filepaths"
+                    }
+                }
+            ]
+        },
+        {
+            "name": [
+                "pulls",
+                "pull",
+                "pr"
+            ],
+            "description": "Manage and checkout pull requests",
+            "subcommands": [
+                {
+                    "name": [
+                        "approve",
+                        "lgtm",
+                        "a"
+                    ],
+                    "description": "Approve a pull request",
+                    "options": [
+                        {
+                            "name": [
+                                "-l",
+                                "--login"
+                            ],
+                            "description": "Use a different Gitea Login. Optional",
+                            "args": {
+                                "name": "login"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-o",
+                                "--output"
+                            ],
+                            "description": "Output format. (simple, table, csv, tsv, yaml, json)",
+                            "args": {
+                                "name": "output"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-R",
+                                "--remote"
+                            ],
+                            "description": "Discover Gitea login from remote. Optional",
+                            "args": {
+                                "name": "remote"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-r",
+                                "--repo"
+                            ],
+                            "description": "Override local repository path or gitea repository slug to interact with. Optional",
+                            "args": {
+                                "name": "repo",
+                                "template": "filepaths"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": [
+                        "checkout",
+                        "co"
+                    ],
+                    "description": "Locally check out the given PR",
+                    "options": [
+                        {
+                            "name": [
+                                "-b",
+                                "--branch"
+                            ],
+                            "description": "Create a local branch if it doesn't exist yet"
+                        },
+                        {
+                            "name": [
+                                "-l",
+                                "--login"
+                            ],
+                            "description": "Use a different Gitea Login. Optional",
+                            "args": {
+                                "name": "login"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-o",
+                                "--output"
+                            ],
+                            "description": "Output format. (simple, table, csv, tsv, yaml, json)",
+                            "args": {
+                                "name": "output"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-R",
+                                "--remote"
+                            ],
+                            "description": "Discover Gitea login from remote. Optional",
+                            "args": {
+                                "name": "remote"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-r",
+                                "--repo"
+                            ],
+                            "description": "Override local repository path or gitea repository slug to interact with. Optional",
+                            "args": {
+                                "name": "repo",
+                                "template": "filepaths"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "clean",
+                    "description": "Deletes local & remote feature-branches for a closed pull request",
+                    "options": [
+                        {
+                            "name": "--ignore-sha",
+                            "description": "Find the local branch by name instead of commit hash (less precise)"
+                        },
+                        {
+                            "name": [
+                                "-l",
+                                "--login"
+                            ],
+                            "description": "Use a different Gitea Login. Optional",
+                            "args": {
+                                "name": "login"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-o",
+                                "--output"
+                            ],
+                            "description": "Output format. (simple, table, csv, tsv, yaml, json)",
+                            "args": {
+                                "name": "output"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-R",
+                                "--remote"
+                            ],
+                            "description": "Discover Gitea login from remote. Optional",
+                            "args": {
+                                "name": "remote"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-r",
+                                "--repo"
+                            ],
+                            "description": "Override local repository path or gitea repository slug to interact with. Optional",
+                            "args": {
+                                "name": "repo",
+                                "template": "filepaths"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "close",
+                    "description": "Change state of one or more pull requests to 'closed'",
+                    "options": [
+                        {
+                            "name": [
+                                "-l",
+                                "--login"
+                            ],
+                            "description": "Use a different Gitea Login. Optional",
+                            "args": {
+                                "name": "login"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-o",
+                                "--output"
+                            ],
+                            "description": "Output format. (simple, table, csv, tsv, yaml, json)",
+                            "args": {
+                                "name": "output"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-R",
+                                "--remote"
+                            ],
+                            "description": "Discover Gitea login from remote. Optional",
+                            "args": {
+                                "name": "remote"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-r",
+                                "--repo"
+                            ],
+                            "description": "Override local repository path or gitea repository slug to interact with. Optional",
+                            "args": {
+                                "name": "repo",
+                                "template": "filepaths"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": [
+                        "create",
+                        "c"
+                    ],
+                    "description": "Create a pull-request",
+                    "options": [
+                        {
+                            "name": "--allow-maintainer-edits",
+                            "description": "Enable maintainers to push to the base branch of created pull"
+                        },
+                        {
+                            "name": [
+                                "-a",
+                                "--assignees"
+                            ],
+                            "description": "Comma-separated list of usernames to assign",
+                            "args": {
+                                "name": "assignees"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-b",
+                                "--base"
+                            ],
+                            "description": "Branch name of the PR target (default is repos default branch)",
+                            "args": {
+                                "name": "base"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-D",
+                                "--deadline"
+                            ],
+                            "description": "Deadline timestamp to assign",
+                            "args": {
+                                "name": "deadline"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-d",
+                                "--description"
+                            ],
+                            "args": {
+                                "name": "description"
+                            }
+                        },
+                        {
+                            "name": "--head",
+                            "description": "Branch name of the PR source (default is current one). To specify a different head repo, use <user>:<branch>",
+                            "args": {
+                                "name": "head"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-L",
+                                "--labels"
+                            ],
+                            "description": "Comma-separated list of labels to assign",
+                            "args": {
+                                "name": "labels"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-l",
+                                "--login"
+                            ],
+                            "description": "Use a different Gitea Login. Optional",
+                            "args": {
+                                "name": "login"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-m",
+                                "--milestone"
+                            ],
+                            "description": "Milestone to assign",
+                            "args": {
+                                "name": "milestone"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-v",
+                                "--referenced-version"
+                            ],
+                            "description": "commit-hash or tag name to assign",
+                            "args": {
+                                "name": "referenced-version"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-R",
+                                "--remote"
+                            ],
+                            "description": "Discover Gitea login from remote. Optional",
+                            "args": {
+                                "name": "remote"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-r",
+                                "--repo"
+                            ],
+                            "description": "Override local repository path or gitea repository slug to interact with. Optional",
+                            "args": {
+                                "name": "repo",
+                                "template": "filepaths"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-t",
+                                "--title"
+                            ],
+                            "args": {
+                                "name": "title"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": [
+                        "list",
+                        "ls"
+                    ],
+                    "description": "List pull requests of the repository",
+                    "options": [
+                        {
+                            "name": [
+                                "-f",
+                                "--fields"
+                            ],
+                            "description": "Comma-separated list of fields to print. Available values:",
+                            "args": {
+                                "name": "fields"
+                            }
+                        },
+                        {
+                            "name": "--limit",
+                            "description": "specify limit of items per page",
+                            "args": {
+                                "name": "limit"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-l",
+                                "--login"
+                            ],
+                            "description": "Use a different Gitea Login. Optional",
+                            "args": {
+                                "name": "login"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-o",
+                                "--output"
+                            ],
+                            "description": "Output format. (simple, table, csv, tsv, yaml, json)",
+                            "args": {
+                                "name": "output"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--page"
+                            ],
+                            "description": "specify page, default is 1",
+                            "args": {
+                                "name": "page"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-R",
+                                "--remote"
+                            ],
+                            "description": "Discover Gitea login from remote. Optional",
+                            "args": {
+                                "name": "remote"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-r",
+                                "--repo"
+                            ],
+                            "description": "Override local repository path or gitea repository slug to interact with. Optional",
+                            "args": {
+                                "name": "repo",
+                                "template": "filepaths"
+                            }
+                        },
+                        {
+                            "name": "--state",
+                            "description": "Filter by state (all|open|closed)",
+                            "args": {
+                                "name": "state"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": [
+                        "merge",
+                        "m"
+                    ],
+                    "description": "Merge a pull request",
+                    "options": [
+                        {
+                            "name": [
+                                "-l",
+                                "--login"
+                            ],
+                            "description": "Use a different Gitea Login. Optional",
+                            "args": {
+                                "name": "login"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-m",
+                                "--message"
+                            ],
+                            "description": "Merge commit message",
+                            "args": {
+                                "name": "message"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-o",
+                                "--output"
+                            ],
+                            "description": "Output format. (simple, table, csv, tsv, yaml, json)",
+                            "args": {
+                                "name": "output"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-R",
+                                "--remote"
+                            ],
+                            "description": "Discover Gitea login from remote. Optional",
+                            "args": {
+                                "name": "remote"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-r",
+                                "--repo"
+                            ],
+                            "description": "Override local repository path or gitea repository slug to interact with. Optional",
+                            "args": {
+                                "name": "repo",
+                                "template": "filepaths"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-s",
+                                "--style"
+                            ],
+                            "description": "Kind of merge to perform: merge, rebase, squash, rebase-merge",
+                            "args": {
+                                "name": "style"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-t",
+                                "--title"
+                            ],
+                            "description": "Merge commit title",
+                            "args": {
+                                "name": "title"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "reject",
+                    "description": "Request changes to a pull request",
+                    "options": [
+                        {
+                            "name": [
+                                "-l",
+                                "--login"
+                            ],
+                            "description": "Use a different Gitea Login. Optional",
+                            "args": {
+                                "name": "login"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-o",
+                                "--output"
+                            ],
+                            "description": "Output format. (simple, table, csv, tsv, yaml, json)",
+                            "args": {
+                                "name": "output"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-R",
+                                "--remote"
+                            ],
+                            "description": "Discover Gitea login from remote. Optional",
+                            "args": {
+                                "name": "remote"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-r",
+                                "--repo"
+                            ],
+                            "description": "Override local repository path or gitea repository slug to interact with. Optional",
+                            "args": {
+                                "name": "repo",
+                                "template": "filepaths"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": [
+                        "reopen",
+                        "open"
+                    ],
+                    "description": "Change state of one or more pull requests to 'open'",
+                    "options": [
+                        {
+                            "name": [
+                                "-l",
+                                "--login"
+                            ],
+                            "description": "Use a different Gitea Login. Optional",
+                            "args": {
+                                "name": "login"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-o",
+                                "--output"
+                            ],
+                            "description": "Output format. (simple, table, csv, tsv, yaml, json)",
+                            "args": {
+                                "name": "output"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-R",
+                                "--remote"
+                            ],
+                            "description": "Discover Gitea login from remote. Optional",
+                            "args": {
+                                "name": "remote"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-r",
+                                "--repo"
+                            ],
+                            "description": "Override local repository path or gitea repository slug to interact with. Optional",
+                            "args": {
+                                "name": "repo",
+                                "template": "filepaths"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "review",
+                    "description": "Interactively review a pull request",
+                    "options": [
+                        {
+                            "name": [
+                                "-l",
+                                "--login"
+                            ],
+                            "description": "Use a different Gitea Login. Optional",
+                            "args": {
+                                "name": "login"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-o",
+                                "--output"
+                            ],
+                            "description": "Output format. (simple, table, csv, tsv, yaml, json)",
+                            "args": {
+                                "name": "output"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-R",
+                                "--remote"
+                            ],
+                            "description": "Discover Gitea login from remote. Optional",
+                            "args": {
+                                "name": "remote"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-r",
+                                "--repo"
+                            ],
+                            "description": "Override local repository path or gitea repository slug to interact with. Optional",
+                            "args": {
+                                "name": "repo",
+                                "template": "filepaths"
+                            }
+                        }
+                    ]
+                }
+            ],
+            "options": [
+                {
+                    "name": "--comments",
+                    "description": "Whether to display comments (will prompt if not provided & run interactively)"
+                },
+                {
+                    "name": [
+                        "-f",
+                        "--fields"
+                    ],
+                    "description": "Comma-separated list of fields to print. Available values:",
+                    "args": {
+                        "name": "fields"
+                    }
+                },
+                {
+                    "name": "--limit",
+                    "description": "specify limit of items per page",
+                    "args": {
+                        "name": "limit"
+                    }
+                },
+                {
+                    "name": [
+                        "-l",
+                        "--login"
+                    ],
+                    "description": "Use a different Gitea Login. Optional",
+                    "args": {
+                        "name": "login"
+                    }
+                },
+                {
+                    "name": [
+                        "-o",
+                        "--output"
+                    ],
+                    "description": "Output format. (simple, table, csv, tsv, yaml, json)",
+                    "args": {
+                        "name": "output"
+                    }
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--page"
+                    ],
+                    "description": "specify page, default is 1",
+                    "args": {
+                        "name": "page"
+                    }
+                },
+                {
+                    "name": [
+                        "-R",
+                        "--remote"
+                    ],
+                    "description": "Discover Gitea login from remote. Optional",
+                    "args": {
+                        "name": "remote"
+                    }
+                },
+                {
+                    "name": [
+                        "-r",
+                        "--repo"
+                    ],
+                    "description": "Override local repository path or gitea repository slug to interact with. Optional",
+                    "args": {
+                        "name": "repo",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--state",
+                    "description": "Filter by state (all|open|closed)",
+                    "args": {
+                        "name": "state"
+                    }
+                }
+            ]
+        },
+        {
+            "name": [
+                "releases",
+                "release",
+                "r"
+            ],
+            "description": "Manage releases",
+            "subcommands": [
+                {
+                    "name": [
+                        "create",
+                        "c"
+                    ],
+                    "description": "Create a release",
+                    "options": [
+                        {
+                            "name": [
+                                "-a",
+                                "--asset"
+                            ],
+                            "description": "Path to file attachment. Can be specified multiple times",
+                            "args": {
+                                "name": "asset",
+                                "template": "filepaths"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-d",
+                                "--draft"
+                            ],
+                            "description": "Is a draft"
+                        },
+                        {
+                            "name": [
+                                "-l",
+                                "--login"
+                            ],
+                            "description": "Use a different Gitea Login. Optional",
+                            "args": {
+                                "name": "login"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-n",
+                                "--note"
+                            ],
+                            "description": "Release notes",
+                            "args": {
+                                "name": "note"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-f",
+                                "--note-file"
+                            ],
+                            "description": "Release notes file name. If set, --note is ignored",
+                            "args": {
+                                "name": "note-file",
+                                "template": "filepaths"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-o",
+                                "--output"
+                            ],
+                            "description": "Output format. (simple, table, csv, tsv, yaml, json)",
+                            "args": {
+                                "name": "output"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--prerelease"
+                            ],
+                            "description": "Is a pre-release"
+                        },
+                        {
+                            "name": [
+                                "-R",
+                                "--remote"
+                            ],
+                            "description": "Discover Gitea login from remote. Optional",
+                            "args": {
+                                "name": "remote"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-r",
+                                "--repo"
+                            ],
+                            "description": "Override local repository path or gitea repository slug to interact with. Optional",
+                            "args": {
+                                "name": "repo",
+                                "template": "filepaths"
+                            }
+                        },
+                        {
+                            "name": "--tag",
+                            "description": "Tag name. If the tag does not exist yet, it will be created by Gitea",
+                            "args": {
+                                "name": "tag"
+                            }
+                        },
+                        {
+                            "name": "--target",
+                            "description": "Target branch name or commit hash. Defaults to the default branch of the repo",
+                            "args": {
+                                "name": "target"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-t",
+                                "--title"
+                            ],
+                            "description": "Release title",
+                            "args": {
+                                "name": "title"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": [
+                        "delete",
+                        "rm"
+                    ],
+                    "description": "Delete one or more releases",
+                    "options": [
+                        {
+                            "name": [
+                                "-y",
+                                "--confirm"
+                            ],
+                            "description": "Confirm deletion (required)"
+                        },
+                        {
+                            "name": "--delete-tag",
+                            "description": "Also delete the git tag for this release"
+                        },
+                        {
+                            "name": [
+                                "-l",
+                                "--login"
+                            ],
+                            "description": "Use a different Gitea Login. Optional",
+                            "args": {
+                                "name": "login"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-o",
+                                "--output"
+                            ],
+                            "description": "Output format. (simple, table, csv, tsv, yaml, json)",
+                            "args": {
+                                "name": "output"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-R",
+                                "--remote"
+                            ],
+                            "description": "Discover Gitea login from remote. Optional",
+                            "args": {
+                                "name": "remote"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-r",
+                                "--repo"
+                            ],
+                            "description": "Override local repository path or gitea repository slug to interact with. Optional",
+                            "args": {
+                                "name": "repo",
+                                "template": "filepaths"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": [
+                        "edit",
+                        "e"
+                    ],
+                    "description": "Edit one or more releases",
+                    "options": [
+                        {
+                            "name": [
+                                "-d",
+                                "--draft"
+                            ],
+                            "description": "Mark as Draft [True/false]",
+                            "args": {
+                                "name": "draft"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-l",
+                                "--login"
+                            ],
+                            "description": "Use a different Gitea Login. Optional",
+                            "args": {
+                                "name": "login"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-n",
+                                "--note"
+                            ],
+                            "description": "Change Notes",
+                            "args": {
+                                "name": "note"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-o",
+                                "--output"
+                            ],
+                            "description": "Output format. (simple, table, csv, tsv, yaml, json)",
+                            "args": {
+                                "name": "output"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--prerelease"
+                            ],
+                            "description": "Mark as Pre-Release [True/false]",
+                            "args": {
+                                "name": "prerelease"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-R",
+                                "--remote"
+                            ],
+                            "description": "Discover Gitea login from remote. Optional",
+                            "args": {
+                                "name": "remote"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-r",
+                                "--repo"
+                            ],
+                            "description": "Override local repository path or gitea repository slug to interact with. Optional",
+                            "args": {
+                                "name": "repo",
+                                "template": "filepaths"
+                            }
+                        },
+                        {
+                            "name": "--tag",
+                            "description": "Change Tag",
+                            "args": {
+                                "name": "tag"
+                            }
+                        },
+                        {
+                            "name": "--target",
+                            "description": "Change Target",
+                            "args": {
+                                "name": "target"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-t",
+                                "--title"
+                            ],
+                            "description": "Change Title",
+                            "args": {
+                                "name": "title"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": [
+                        "list",
+                        "ls"
+                    ],
+                    "description": "List Releases",
+                    "options": [
+                        {
+                            "name": "--limit",
+                            "description": "specify limit of items per page",
+                            "args": {
+                                "name": "limit"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-l",
+                                "--login"
+                            ],
+                            "description": "Use a different Gitea Login. Optional",
+                            "args": {
+                                "name": "login"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-o",
+                                "--output"
+                            ],
+                            "description": "Output format. (simple, table, csv, tsv, yaml, json)",
+                            "args": {
+                                "name": "output"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--page"
+                            ],
+                            "description": "specify page, default is 1",
+                            "args": {
+                                "name": "page"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-R",
+                                "--remote"
+                            ],
+                            "description": "Discover Gitea login from remote. Optional",
+                            "args": {
+                                "name": "remote"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-r",
+                                "--repo"
+                            ],
+                            "description": "Override local repository path or gitea repository slug to interact with. Optional",
+                            "args": {
+                                "name": "repo",
+                                "template": "filepaths"
+                            }
+                        }
+                    ]
+                }
+            ],
+            "options": [
+                {
+                    "name": [
+                        "-l",
+                        "--login"
+                    ],
+                    "description": "Use a different Gitea Login. Optional",
+                    "args": {
+                        "name": "login"
+                    }
+                },
+                {
+                    "name": [
+                        "-o",
+                        "--output"
+                    ],
+                    "description": "Output format. (simple, table, csv, tsv, yaml, json)",
+                    "args": {
+                        "name": "output"
+                    }
+                },
+                {
+                    "name": [
+                        "-R",
+                        "--remote"
+                    ],
+                    "description": "Discover Gitea login from remote. Optional",
+                    "args": {
+                        "name": "remote"
+                    }
+                },
+                {
+                    "name": [
+                        "-r",
+                        "--repo"
+                    ],
+                    "description": "Override local repository path or gitea repository slug to interact with. Optional",
+                    "args": {
+                        "name": "repo",
+                        "template": "filepaths"
+                    }
+                }
+            ]
+        },
+        {
+            "name": [
+                "repos",
+                "repo"
+            ],
+            "description": "Show repository details",
+            "subcommands": [
+                {
+                    "name": [
+                        "create",
+                        "c"
+                    ],
+                    "description": "Create a repository",
+                    "options": [
+                        {
+                            "name": "--branch",
+                            "description": "use custom default branch (need --init)",
+                            "args": {
+                                "name": "branch"
+                            }
+                        },
+                        {
+                            "name": "--description",
+                            "description": "add description to repo",
+                            "args": {
+                                "name": "description"
+                            }
+                        },
+                        {
+                            "name": "--gitignores",
+                            "description": "list of gitignore templates (need --init)",
+                            "args": {
+                                "name": "gitignores"
+                            }
+                        },
+                        {
+                            "name": "--init",
+                            "description": "initialize repo"
+                        },
+                        {
+                            "name": "--labels",
+                            "description": "name of label set to add",
+                            "args": {
+                                "name": "labels"
+                            }
+                        },
+                        {
+                            "name": "--license",
+                            "description": "add license (need --init)",
+                            "args": {
+                                "name": "license"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-l",
+                                "--login"
+                            ],
+                            "description": "Use a different Gitea Login. Optional",
+                            "args": {
+                                "name": "login"
+                            }
+                        },
+                        {
+                            "name": "--name",
+                            "description": "name of new repo",
+                            "args": {
+                                "name": "name"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-o",
+                                "--output"
+                            ],
+                            "description": "Output format. (simple, table, csv, tsv, yaml, json)",
+                            "args": {
+                                "name": "output"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-O",
+                                "--owner"
+                            ],
+                            "description": "name of repo owner",
+                            "args": {
+                                "name": "owner"
+                            }
+                        },
+                        {
+                            "name": "--private",
+                            "description": "make repo private"
+                        },
+                        {
+                            "name": "--readme",
+                            "description": "use readme template (need --init)",
+                            "args": {
+                                "name": "readme"
+                            }
+                        },
+                        {
+                            "name": "--template",
+                            "description": "make repo a template repo"
+                        },
+                        {
+                            "name": "--trustmodel",
+                            "description": "select trust model (committer,collaborator,collaborator+committer)",
+                            "args": {
+                                "name": "trustmodel"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": [
+                        "create-from-template",
+                        "ct"
+                    ],
+                    "description": "Create a repository based on an existing template",
+                    "options": [
+                        {
+                            "name": "--avatar",
+                            "description": "copy repo avatar from template"
+                        },
+                        {
+                            "name": "--content",
+                            "description": "copy git content from template"
+                        },
+                        {
+                            "name": "--description",
+                            "description": "add custom description to repo",
+                            "args": {
+                                "name": "description"
+                            }
+                        },
+                        {
+                            "name": "--githooks",
+                            "description": "copy git hooks from template"
+                        },
+                        {
+                            "name": "--labels",
+                            "description": "copy repo labels from template"
+                        },
+                        {
+                            "name": [
+                                "-l",
+                                "--login"
+                            ],
+                            "description": "Use a different Gitea Login. Optional",
+                            "args": {
+                                "name": "login"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-n",
+                                "--name"
+                            ],
+                            "description": "name of new repo",
+                            "args": {
+                                "name": "name"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-o",
+                                "--output"
+                            ],
+                            "description": "Output format. (simple, table, csv, tsv, yaml, json)",
+                            "args": {
+                                "name": "output"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-O",
+                                "--owner"
+                            ],
+                            "description": "name of repo owner",
+                            "args": {
+                                "name": "owner"
+                            }
+                        },
+                        {
+                            "name": "--private",
+                            "description": "make new repo private"
+                        },
+                        {
+                            "name": [
+                                "-t",
+                                "--template"
+                            ],
+                            "description": "source template to copy from",
+                            "args": {
+                                "name": "template"
+                            }
+                        },
+                        {
+                            "name": "--topics",
+                            "description": "copy topics from template"
+                        },
+                        {
+                            "name": "--webhooks",
+                            "description": "copy webhooks from template"
+                        }
+                    ]
+                },
+                {
+                    "name": [
+                        "fork",
+                        "f"
+                    ],
+                    "description": "Fork an existing repository",
+                    "options": [
+                        {
+                            "name": [
+                                "-l",
+                                "--login"
+                            ],
+                            "description": "Use a different Gitea Login. Optional",
+                            "args": {
+                                "name": "login"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-O",
+                                "--owner"
+                            ],
+                            "description": "name of fork's owner, defaults to current user",
+                            "args": {
+                                "name": "owner"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-R",
+                                "--remote"
+                            ],
+                            "description": "Discover Gitea login from remote. Optional",
+                            "args": {
+                                "name": "remote"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-r",
+                                "--repo"
+                            ],
+                            "description": "Override local repository path or gitea repository slug to interact with. Optional",
+                            "args": {
+                                "name": "repo",
+                                "template": "filepaths"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": [
+                        "list",
+                        "ls"
+                    ],
+                    "description": "List repositories you have access to",
+                    "options": [
+                        {
+                            "name": [
+                                "-f",
+                                "--fields"
+                            ],
+                            "description": "Comma-separated list of fields to print. Available values:",
+                            "args": {
+                                "name": "fields"
+                            }
+                        },
+                        {
+                            "name": "--limit",
+                            "description": "specify limit of items per page",
+                            "args": {
+                                "name": "limit"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-l",
+                                "--login"
+                            ],
+                            "description": "Use a different Gitea Login. Optional",
+                            "args": {
+                                "name": "login"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-o",
+                                "--output"
+                            ],
+                            "description": "Output format. (simple, table, csv, tsv, yaml, json)",
+                            "args": {
+                                "name": "output"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--page"
+                            ],
+                            "description": "specify page, default is 1",
+                            "args": {
+                                "name": "page"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-s",
+                                "--starred"
+                            ],
+                            "description": "List your starred repos instead"
+                        },
+                        {
+                            "name": [
+                                "-T",
+                                "--type"
+                            ],
+                            "description": "Filter by type: fork, mirror, source",
+                            "args": {
+                                "name": "type"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-w",
+                                "--watched"
+                            ],
+                            "description": "List your watched repos instead"
+                        }
+                    ]
+                },
+                {
+                    "name": [
+                        "search",
+                        "s"
+                    ],
+                    "description": "Find any repo on an Gitea instance",
+                    "options": [
+                        {
+                            "name": "--archived",
+                            "description": "Filter archived repos (true|false)",
+                            "args": {
+                                "name": "archived"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-f",
+                                "--fields"
+                            ],
+                            "description": "Comma-separated list of fields to print. Available values:",
+                            "args": {
+                                "name": "fields"
+                            }
+                        },
+                        {
+                            "name": "--limit",
+                            "description": "specify limit of items per page",
+                            "args": {
+                                "name": "limit"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-l",
+                                "--login"
+                            ],
+                            "description": "Use a different Gitea Login. Optional",
+                            "args": {
+                                "name": "login"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-o",
+                                "--output"
+                            ],
+                            "description": "Output format. (simple, table, csv, tsv, yaml, json)",
+                            "args": {
+                                "name": "output"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-O",
+                                "--owner"
+                            ],
+                            "description": "Filter by owner",
+                            "args": {
+                                "name": "owner"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--page"
+                            ],
+                            "description": "specify page, default is 1",
+                            "args": {
+                                "name": "page"
+                            }
+                        },
+                        {
+                            "name": "--private",
+                            "description": "Filter private repos (true|false)",
+                            "args": {
+                                "name": "private"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-t",
+                                "--topic"
+                            ],
+                            "description": "Search for term in repo topics instead of name"
+                        },
+                        {
+                            "name": [
+                                "-T",
+                                "--type"
+                            ],
+                            "description": "Filter by type: fork, mirror, source",
+                            "args": {
+                                "name": "type"
+                            }
+                        }
+                    ]
+                }
+            ],
+            "options": [
+                {
+                    "name": [
+                        "-f",
+                        "--fields"
+                    ],
+                    "description": "Comma-separated list of fields to print. Available values:",
+                    "args": {
+                        "name": "fields"
+                    }
+                },
+                {
+                    "name": "--limit",
+                    "description": "specify limit of items per page",
+                    "args": {
+                        "name": "limit"
+                    }
+                },
+                {
+                    "name": [
+                        "-l",
+                        "--login"
+                    ],
+                    "description": "Use a different Gitea Login. Optional",
+                    "args": {
+                        "name": "login"
+                    }
+                },
+                {
+                    "name": [
+                        "-o",
+                        "--output"
+                    ],
+                    "description": "Output format. (simple, table, csv, tsv, yaml, json)",
+                    "args": {
+                        "name": "output"
+                    }
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--page"
+                    ],
+                    "description": "specify page, default is 1",
+                    "args": {
+                        "name": "page"
+                    }
+                },
+                {
+                    "name": [
+                        "-s",
+                        "--starred"
+                    ],
+                    "description": "List your starred repos instead"
+                },
+                {
+                    "name": [
+                        "-T",
+                        "--type"
+                    ],
+                    "description": "Filter by type: fork, mirror, source",
+                    "args": {
+                        "name": "type"
+                    }
+                },
+                {
+                    "name": [
+                        "-w",
+                        "--watched"
+                    ],
+                    "description": "List your watched repos instead"
+                }
+            ]
+        },
+        {
+            "name": [
+                "shellcompletion",
+                "autocomplete"
+            ],
+            "description": "Install shell completion for tea",
+            "options": [
+                {
+                    "name": "--install",
+                    "description": "Persist in shell config instead of printing commands"
+                }
+            ]
+        },
+        {
+            "name": [
+                "times",
+                "time",
+                "t"
+            ],
+            "description": "Operate on tracked times of a repository's issues & pulls",
+            "subcommands": [
+                {
+                    "name": [
+                        "add",
+                        "a"
+                    ],
+                    "description": "Track spent time on an issue",
+                    "options": [
+                        {
+                            "name": [
+                                "-l",
+                                "--login"
+                            ],
+                            "description": "Use a different Gitea Login. Optional",
+                            "args": {
+                                "name": "login"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-R",
+                                "--remote"
+                            ],
+                            "description": "Discover Gitea login from remote. Optional",
+                            "args": {
+                                "name": "remote"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-r",
+                                "--repo"
+                            ],
+                            "description": "Override local repository path or gitea repository slug to interact with. Optional",
+                            "args": {
+                                "name": "repo",
+                                "template": "filepaths"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": [
+                        "delete",
+                        "rm"
+                    ],
+                    "description": "Delete a single tracked time on an issue",
+                    "options": [
+                        {
+                            "name": [
+                                "-l",
+                                "--login"
+                            ],
+                            "description": "Use a different Gitea Login. Optional",
+                            "args": {
+                                "name": "login"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-R",
+                                "--remote"
+                            ],
+                            "description": "Discover Gitea login from remote. Optional",
+                            "args": {
+                                "name": "remote"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-r",
+                                "--repo"
+                            ],
+                            "description": "Override local repository path or gitea repository slug to interact with. Optional",
+                            "args": {
+                                "name": "repo",
+                                "template": "filepaths"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": [
+                        "list",
+                        "ls"
+                    ],
+                    "description": "List tracked times on issues & pulls",
+                    "options": [
+                        {
+                            "name": "--fields",
+                            "description": "Comma-separated list of fields to print. Available values:",
+                            "args": {
+                                "name": "fields"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-f",
+                                "--from"
+                            ],
+                            "description": "Show only times tracked after this date",
+                            "args": {
+                                "name": "from"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-l",
+                                "--login"
+                            ],
+                            "description": "Use a different Gitea Login. Optional",
+                            "args": {
+                                "name": "login"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-m",
+                                "--mine"
+                            ],
+                            "description": "Show all times tracked by you across all repositories (overrides command arguments)"
+                        },
+                        {
+                            "name": [
+                                "-o",
+                                "--output"
+                            ],
+                            "description": "Output format. (simple, table, csv, tsv, yaml, json)",
+                            "args": {
+                                "name": "output"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-R",
+                                "--remote"
+                            ],
+                            "description": "Discover Gitea login from remote. Optional",
+                            "args": {
+                                "name": "remote"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-r",
+                                "--repo"
+                            ],
+                            "description": "Override local repository path or gitea repository slug to interact with. Optional",
+                            "args": {
+                                "name": "repo",
+                                "template": "filepaths"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-t",
+                                "--total"
+                            ],
+                            "description": "Print the total duration at the end"
+                        },
+                        {
+                            "name": [
+                                "-u",
+                                "--until"
+                            ],
+                            "description": "Show only times tracked before this date",
+                            "args": {
+                                "name": "until"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "reset",
+                    "description": "Reset tracked time on an issue",
+                    "options": [
+                        {
+                            "name": [
+                                "-l",
+                                "--login"
+                            ],
+                            "description": "Use a different Gitea Login. Optional",
+                            "args": {
+                                "name": "login"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-R",
+                                "--remote"
+                            ],
+                            "description": "Discover Gitea login from remote. Optional",
+                            "args": {
+                                "name": "remote"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-r",
+                                "--repo"
+                            ],
+                            "description": "Override local repository path or gitea repository slug to interact with. Optional",
+                            "args": {
+                                "name": "repo",
+                                "template": "filepaths"
+                            }
+                        }
+                    ]
+                }
+            ],
+            "options": [
+                {
+                    "name": "--fields",
+                    "description": "Comma-separated list of fields to print. Available values:",
+                    "args": {
+                        "name": "fields"
+                    }
+                },
+                {
+                    "name": [
+                        "-f",
+                        "--from"
+                    ],
+                    "description": "Show only times tracked after this date",
+                    "args": {
+                        "name": "from"
+                    }
+                },
+                {
+                    "name": [
+                        "-l",
+                        "--login"
+                    ],
+                    "description": "Use a different Gitea Login. Optional",
+                    "args": {
+                        "name": "login"
+                    }
+                },
+                {
+                    "name": [
+                        "-m",
+                        "--mine"
+                    ],
+                    "description": "Show all times tracked by you across all repositories (overrides command arguments)"
+                },
+                {
+                    "name": [
+                        "-o",
+                        "--output"
+                    ],
+                    "description": "Output format. (simple, table, csv, tsv, yaml, json)",
+                    "args": {
+                        "name": "output"
+                    }
+                },
+                {
+                    "name": [
+                        "-R",
+                        "--remote"
+                    ],
+                    "description": "Discover Gitea login from remote. Optional",
+                    "args": {
+                        "name": "remote"
+                    }
+                },
+                {
+                    "name": [
+                        "-r",
+                        "--repo"
+                    ],
+                    "description": "Override local repository path or gitea repository slug to interact with. Optional",
+                    "args": {
+                        "name": "repo",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-t",
+                        "--total"
+                    ],
+                    "description": "Print the total duration at the end"
+                },
+                {
+                    "name": [
+                        "-u",
+                        "--until"
+                    ],
+                    "description": "Show only times tracked before this date",
+                    "args": {
+                        "name": "until"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "whoami",
+            "description": "Show current logged in user"
+        }
+    ]
+}

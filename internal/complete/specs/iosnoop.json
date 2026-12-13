@@ -1,0 +1,75 @@
+{
+    "name": "iosnoop",
+    "description": "print disk I/O events as they occur",
+    "options": [
+        {
+            "name": "-A",
+            "description": "Dump all data, space delimited"
+        },
+        {
+            "name": "-D",
+            "description": "Print time delta"
+        },
+        {
+            "name": "-N",
+            "description": "Print major and minor numbers"
+        },
+        {
+            "name": "-a",
+            "description": "Print all data"
+        },
+        {
+            "name": "-d",
+            "description": "Device instance",
+            "args": {
+                "name": "d"
+            }
+        },
+        {
+            "name": "-e",
+            "description": "Print device name"
+        },
+        {
+            "name": "-f",
+            "description": "Filename",
+            "args": {
+                "name": "f",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-i",
+            "description": "Print device instance"
+        },
+        {
+            "name": "-m",
+            "description": "Mount point",
+            "args": {
+                "name": "m"
+            }
+        },
+        {
+            "name": "-n",
+            "description": "Name",
+            "args": {
+                "name": "n"
+            }
+        },
+        {
+            "name": "-o",
+            "description": "Print disk delta time"
+        },
+        {
+            "name": "-s",
+            "description": "Print start time"
+        },
+        {
+            "name": "-t",
+            "description": "Print completion time"
+        },
+        {
+            "name": "-v",
+            "description": "Print completion time string"
+        }
+    ]
+}

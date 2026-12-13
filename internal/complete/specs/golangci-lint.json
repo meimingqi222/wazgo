@@ -1,0 +1,738 @@
+{
+    "name": "golangci-lint",
+    "description": "golangci-lint is a smart linters runner.",
+    "subcommands": [
+        {
+            "name": "cache",
+            "description": "Cache control and information.",
+            "subcommands": [
+                {
+                    "name": "clean",
+                    "description": "Clean cache"
+                },
+                {
+                    "name": "status",
+                    "description": "Show cache status"
+                }
+            ]
+        },
+        {
+            "name": "completion",
+            "description": "Generate the autocompletion script for the specified shell",
+            "subcommands": [
+                {
+                    "name": "bash",
+                    "description": "Generate the autocompletion script for bash",
+                    "options": [
+                        {
+                            "name": "--no-descriptions",
+                            "description": "disable completion descriptions"
+                        }
+                    ]
+                },
+                {
+                    "name": "fish",
+                    "description": "Generate the autocompletion script for fish",
+                    "options": [
+                        {
+                            "name": "--no-descriptions",
+                            "description": "disable completion descriptions"
+                        }
+                    ]
+                },
+                {
+                    "name": "powershell",
+                    "description": "Generate the autocompletion script for powershell",
+                    "options": [
+                        {
+                            "name": "--no-descriptions",
+                            "description": "disable completion descriptions"
+                        }
+                    ]
+                },
+                {
+                    "name": "zsh",
+                    "description": "Generate the autocompletion script for zsh",
+                    "options": [
+                        {
+                            "name": "--no-descriptions",
+                            "description": "disable completion descriptions"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "config",
+            "description": "Configuration file information and verification.",
+            "subcommands": [
+                {
+                    "name": "path",
+                    "description": "Print used configuration path.",
+                    "options": [
+                        {
+                            "name": "--json",
+                            "description": "Display as JSON"
+                        }
+                    ]
+                },
+                {
+                    "name": "verify",
+                    "description": "Verify configuration against JSON schema.",
+                    "options": [
+                        {
+                            "name": "--schema",
+                            "description": "JSON schema URL",
+                            "args": {
+                                "name": "schema"
+                            }
+                        }
+                    ]
+                }
+            ],
+            "options": [
+                {
+                    "name": [
+                        "-c",
+                        "--config"
+                    ],
+                    "description": "Read config from file path `PATH`",
+                    "args": {
+                        "name": "config",
+                        "template": "filepaths"
+                    },
+                    "isPersistent": true
+                },
+                {
+                    "name": "--no-config",
+                    "description": "Don't read config file",
+                    "isPersistent": true
+                }
+            ]
+        },
+        {
+            "name": "custom",
+            "description": "Build a version of golangci-lint with custom linters.",
+            "options": [
+                {
+                    "name": "--destination",
+                    "description": "The directory path used to store the custom binary",
+                    "args": {
+                        "name": "destination",
+                        "template": "folders"
+                    },
+                    "isPersistent": true
+                },
+                {
+                    "name": "--name",
+                    "description": "The name of the custom binary",
+                    "args": {
+                        "name": "name"
+                    },
+                    "isPersistent": true
+                },
+                {
+                    "name": "--version",
+                    "description": "The golangci-lint version used to build the custom binary",
+                    "args": {
+                        "name": "version"
+                    },
+                    "isPersistent": true
+                }
+            ]
+        },
+        {
+            "name": "fmt",
+            "description": "Format Go source files.",
+            "options": [
+                {
+                    "name": [
+                        "-c",
+                        "--config"
+                    ],
+                    "description": "Read config from file path `PATH`",
+                    "args": {
+                        "name": "config",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-d",
+                        "--diff"
+                    ],
+                    "description": "Display diffs instead of rewriting files"
+                },
+                {
+                    "name": "--diff-colored",
+                    "description": "Display diffs instead of rewriting files (with colors)"
+                },
+                {
+                    "name": [
+                        "-E",
+                        "--enable"
+                    ],
+                    "description": "Enable specific formatter",
+                    "args": {
+                        "name": "enable"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--no-config",
+                    "description": "Don't read config file"
+                },
+                {
+                    "name": "--stdin",
+                    "description": "Use standard input for piping source files"
+                }
+            ]
+        },
+        {
+            "name": "formatters",
+            "description": "List current formatters configuration.",
+            "options": [
+                {
+                    "name": [
+                        "-c",
+                        "--config"
+                    ],
+                    "description": "Read config from file path `PATH`",
+                    "args": {
+                        "name": "config",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-E",
+                        "--enable"
+                    ],
+                    "description": "Enable specific formatter",
+                    "args": {
+                        "name": "enable"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--json",
+                    "description": "Display as JSON"
+                },
+                {
+                    "name": "--no-config",
+                    "description": "Don't read config file"
+                }
+            ]
+        },
+        {
+            "name": "help",
+            "description": "Display extra help",
+            "subcommands": [
+                {
+                    "name": "formatters",
+                    "description": "Display help for formatters.",
+                    "options": [
+                        {
+                            "name": "--json",
+                            "description": "Display as JSON"
+                        }
+                    ]
+                },
+                {
+                    "name": "linters",
+                    "description": "Display help for linters.",
+                    "options": [
+                        {
+                            "name": "--json",
+                            "description": "Display as JSON"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "linters",
+            "description": "List current linters configuration.",
+            "options": [
+                {
+                    "name": [
+                        "-c",
+                        "--config"
+                    ],
+                    "description": "Read config from file path `PATH`",
+                    "args": {
+                        "name": "config",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--default",
+                    "description": "Default set of linters to enable",
+                    "args": {
+                        "name": "default"
+                    }
+                },
+                {
+                    "name": [
+                        "-D",
+                        "--disable"
+                    ],
+                    "description": "Disable specific linter",
+                    "args": {
+                        "name": "disable"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-E",
+                        "--enable"
+                    ],
+                    "description": "Enable specific linter",
+                    "args": {
+                        "name": "enable"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--enable-only",
+                    "description": "Override linters configuration section to only run the specific linter(s)",
+                    "args": {
+                        "name": "enable-only"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--fast-only",
+                    "description": "Filter enabled linters to run only fast linters"
+                },
+                {
+                    "name": "--json",
+                    "description": "Display as JSON"
+                },
+                {
+                    "name": "--no-config",
+                    "description": "Don't read config file"
+                }
+            ]
+        },
+        {
+            "name": "migrate",
+            "description": "Migrate configuration file from v1 to v2.",
+            "options": [
+                {
+                    "name": [
+                        "-c",
+                        "--config"
+                    ],
+                    "description": "Read config from file path `PATH`",
+                    "args": {
+                        "name": "config",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--format",
+                    "description": "Output file format.",
+                    "args": {
+                        "name": "format",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--no-config",
+                    "description": "Don't read config file"
+                },
+                {
+                    "name": "--skip-validation",
+                    "description": "Skip validation of the configuration file against the JSON Schema for v1."
+                }
+            ]
+        },
+        {
+            "name": "run",
+            "description": "Lint the code.",
+            "options": [
+                {
+                    "name": "--cpu-profile-path",
+                    "description": "Path to CPU profile output file",
+                    "args": {
+                        "name": "cpu-profile-path",
+                        "template": "filepaths"
+                    },
+                    "isPersistent": true
+                },
+                {
+                    "name": "--mem-profile-path",
+                    "description": "Path to memory profile output file",
+                    "args": {
+                        "name": "mem-profile-path",
+                        "template": "filepaths"
+                    },
+                    "isPersistent": true
+                },
+                {
+                    "name": "--print-resources-usage",
+                    "description": "Print avg and max memory usage of golangci-lint and total time",
+                    "isPersistent": true
+                },
+                {
+                    "name": "--trace-path",
+                    "description": "Path to trace output file",
+                    "args": {
+                        "name": "trace-path",
+                        "template": "filepaths"
+                    },
+                    "isPersistent": true
+                },
+                {
+                    "name": "--allow-parallel-runners",
+                    "description": "Allow multiple parallel golangci-lint instances running."
+                },
+                {
+                    "name": "--allow-serial-runners",
+                    "description": "Allow multiple golangci-lint instances running, but serialize them around a lock."
+                },
+                {
+                    "name": "--build-tags",
+                    "description": "Build tags",
+                    "args": {
+                        "name": "build-tags"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-j",
+                        "--concurrency"
+                    ],
+                    "description": "Number of CPUs to use (Default: Automatically set to match Linux container CPU quota and fall back to the number of logical CPUs in the machine)",
+                    "args": {
+                        "name": "concurrency"
+                    }
+                },
+                {
+                    "name": [
+                        "-c",
+                        "--config"
+                    ],
+                    "description": "Read config from file path `PATH`",
+                    "args": {
+                        "name": "config",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--default",
+                    "description": "Default set of linters to enable",
+                    "args": {
+                        "name": "default"
+                    }
+                },
+                {
+                    "name": [
+                        "-D",
+                        "--disable"
+                    ],
+                    "description": "Disable specific linter",
+                    "args": {
+                        "name": "disable"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-E",
+                        "--enable"
+                    ],
+                    "description": "Enable specific linter",
+                    "args": {
+                        "name": "enable"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--enable-only",
+                    "description": "Override linters configuration section to only run the specific linter(s)",
+                    "args": {
+                        "name": "enable-only"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--fast-only",
+                    "description": "Filter enabled linters to run only fast linters"
+                },
+                {
+                    "name": "--fix",
+                    "description": "Apply the fixes detected by the linters and formatters (if it's supported by the linter)"
+                },
+                {
+                    "name": "--internal-cmd-test",
+                    "description": "Option is used only for testing golangci-lint command, don't use it"
+                },
+                {
+                    "name": "--issues-exit-code",
+                    "description": "Exit code when issues were found",
+                    "args": {
+                        "name": "issues-exit-code"
+                    }
+                },
+                {
+                    "name": "--max-issues-per-linter",
+                    "description": "Maximum issues count per one linter. Set to 0 to disable",
+                    "args": {
+                        "name": "max-issues-per-linter"
+                    }
+                },
+                {
+                    "name": "--max-same-issues",
+                    "description": "Maximum count of issues with the same text. Set to 0 to disable",
+                    "args": {
+                        "name": "max-same-issues"
+                    }
+                },
+                {
+                    "name": "--modules-download-mode",
+                    "description": "Modules download mode. If not empty, passed as -mod=<mode> to go tools",
+                    "args": {
+                        "name": "modules-download-mode"
+                    }
+                },
+                {
+                    "name": [
+                        "-n",
+                        "--new"
+                    ],
+                    "description": "Show only new issues: if there are unstaged changes or untracked files, only those changes are analyzed, else only changes in HEAD~ are analyzed."
+                },
+                {
+                    "name": "--new-from-merge-base",
+                    "description": "Show only new issues created after the best common ancestor (merge-base against HEAD)",
+                    "args": {
+                        "name": "new-from-merge-base"
+                    }
+                },
+                {
+                    "name": "--new-from-patch",
+                    "description": "Show only new issues created in git patch with file path `PATH`",
+                    "args": {
+                        "name": "new-from-patch",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--new-from-rev",
+                    "description": "Show only new issues created after git revision `REV`",
+                    "args": {
+                        "name": "new-from-rev"
+                    }
+                },
+                {
+                    "name": "--no-config",
+                    "description": "Don't read config file"
+                },
+                {
+                    "name": "--output.checkstyle.path",
+                    "description": "Output path can be either `stdout`, `stderr` or path to the file to write to.",
+                    "args": {
+                        "name": "output.checkstyle.path",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--output.code-climate.path",
+                    "description": "Output path can be either `stdout`, `stderr` or path to the file to write to.",
+                    "args": {
+                        "name": "output.code-climate.path",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--output.html.path",
+                    "description": "Output path can be either `stdout`, `stderr` or path to the file to write to.",
+                    "args": {
+                        "name": "output.html.path",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--output.json.path",
+                    "description": "Output path can be either `stdout`, `stderr` or path to the file to write to.",
+                    "args": {
+                        "name": "output.json.path",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--output.junit-xml.extended",
+                    "description": "Support extra JUnit XML fields."
+                },
+                {
+                    "name": "--output.junit-xml.path",
+                    "description": "Output path can be either `stdout`, `stderr` or path to the file to write to.",
+                    "args": {
+                        "name": "output.junit-xml.path",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--output.sarif.path",
+                    "description": "Output path can be either `stdout`, `stderr` or path to the file to write to.",
+                    "args": {
+                        "name": "output.sarif.path",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--output.tab.colors",
+                    "description": "Use colors."
+                },
+                {
+                    "name": "--output.tab.path",
+                    "description": "Output path can be either `stdout`, `stderr` or path to the file to write to.",
+                    "args": {
+                        "name": "output.tab.path",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--output.tab.print-linter-name",
+                    "description": "Print linter name in the end of issue text."
+                },
+                {
+                    "name": "--output.teamcity.path",
+                    "description": "Output path can be either `stdout`, `stderr` or path to the file to write to.",
+                    "args": {
+                        "name": "output.teamcity.path",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--output.text.colors",
+                    "description": "Use colors."
+                },
+                {
+                    "name": "--output.text.path",
+                    "description": "Output path can be either `stdout`, `stderr` or path to the file to write to.",
+                    "args": {
+                        "name": "output.text.path",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--output.text.print-issued-lines",
+                    "description": "Print lines of code with issue."
+                },
+                {
+                    "name": "--output.text.print-linter-name",
+                    "description": "Print linter name in the end of issue text."
+                },
+                {
+                    "name": "--path-mode",
+                    "description": "Path mode to use (empty, or 'abs')",
+                    "args": {
+                        "name": "path-mode",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--path-prefix",
+                    "description": "Path prefix to add to output",
+                    "args": {
+                        "name": "path-prefix",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--show-stats",
+                    "description": "Show statistics per linter"
+                },
+                {
+                    "name": "--skip-dirs",
+                    "description": "Regexps of directories to skip",
+                    "args": {
+                        "name": "skip-dirs"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--skip-files",
+                    "description": "Regexps of files to skip",
+                    "args": {
+                        "name": "skip-files",
+                        "template": "filepaths"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--tests",
+                    "description": "Analyze tests (*_test.go)"
+                },
+                {
+                    "name": "--timeout",
+                    "description": "Timeout for total work. Disabled by default",
+                    "args": {
+                        "name": "timeout"
+                    }
+                },
+                {
+                    "name": "--uniq-by-line",
+                    "description": "Make issues output unique by line"
+                },
+                {
+                    "name": "--whole-files",
+                    "description": "Show issues in any part of update files (requires new-from-rev or new-from-patch)"
+                }
+            ]
+        },
+        {
+            "name": "version",
+            "description": "Display the golangci-lint version.",
+            "options": [
+                {
+                    "name": "--debug",
+                    "description": "Add build information"
+                },
+                {
+                    "name": "--json",
+                    "description": "Display as JSON"
+                },
+                {
+                    "name": "--short",
+                    "description": "Display only the version number"
+                }
+            ]
+        }
+    ],
+    "options": [
+        {
+            "name": "--color",
+            "description": "Use color when printing; can be 'always', 'auto', or 'never'",
+            "args": {
+                "name": "color"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Help for a command",
+            "isPersistent": true
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "Verbose output",
+            "isPersistent": true
+        },
+        {
+            "name": "--version",
+            "description": "Print version"
+        }
+    ]
+}

@@ -1,0 +1,361 @@
+{
+    "name": "crush",
+    "description": "A terminal-first AI assistant for software development",
+    "subcommands": [
+        {
+            "name": "completion",
+            "description": "Generate the autocompletion script for the specified shell",
+            "subcommands": [
+                {
+                    "name": "bash",
+                    "description": "Generate the autocompletion script for bash",
+                    "options": [
+                        {
+                            "name": "--no-descriptions",
+                            "description": "disable completion descriptions"
+                        }
+                    ]
+                },
+                {
+                    "name": "fish",
+                    "description": "Generate the autocompletion script for fish",
+                    "options": [
+                        {
+                            "name": "--no-descriptions",
+                            "description": "disable completion descriptions"
+                        }
+                    ]
+                },
+                {
+                    "name": "powershell",
+                    "description": "Generate the autocompletion script for powershell",
+                    "options": [
+                        {
+                            "name": "--no-descriptions",
+                            "description": "disable completion descriptions"
+                        }
+                    ]
+                },
+                {
+                    "name": "zsh",
+                    "description": "Generate the autocompletion script for zsh",
+                    "options": [
+                        {
+                            "name": "--no-descriptions",
+                            "description": "disable completion descriptions"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "dirs",
+            "description": "Show config and data directories"
+        },
+        {
+            "name": "help",
+            "description": "Help about any command"
+        },
+        {
+            "name": [
+                "login",
+                "auth"
+            ],
+            "description": "Login Crush to a platform",
+            "options": [
+                {
+                    "name": [
+                        "-f",
+                        "--force"
+                    ],
+                    "description": "Force re-authentication even if already logged in"
+                }
+            ]
+        },
+        {
+            "name": [
+                "logout",
+                "signout"
+            ],
+            "description": "Logout Crush from a platform",
+            "options": [
+                {
+                    "name": [
+                        "-f",
+                        "--force"
+                    ],
+                    "description": "Skip logout confirmation prompt"
+                }
+            ]
+        },
+        {
+            "name": "logs",
+            "description": "View crush logs",
+            "options": [
+                {
+                    "name": [
+                        "-f",
+                        "--follow"
+                    ],
+                    "description": "Follow log output"
+                },
+                {
+                    "name": [
+                        "-t",
+                        "--tail"
+                    ],
+                    "description": "Show only the last N lines default: 1000 for performance",
+                    "args": {
+                        "name": "tail"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "models",
+            "description": "List all available models from known providers"
+        },
+        {
+            "name": "projects",
+            "description": "List project directories",
+            "options": [
+                {
+                    "name": "--json",
+                    "description": "Output as JSON"
+                }
+            ]
+        },
+        {
+            "name": [
+                "run",
+                "r"
+            ],
+            "description": "Run a single non-interactive prompt",
+            "options": [
+                {
+                    "name": [
+                        "-C",
+                        "--continue"
+                    ],
+                    "description": "Continue the most recent session"
+                },
+                {
+                    "name": [
+                        "-m",
+                        "--model"
+                    ],
+                    "description": "Model to use. Accepts 'model' or 'provider/model' to disambiguate models with the same name across providers",
+                    "args": {
+                        "name": "model"
+                    }
+                },
+                {
+                    "name": [
+                        "-q",
+                        "--quiet"
+                    ],
+                    "description": "Hide spinner"
+                },
+                {
+                    "name": [
+                        "-s",
+                        "--session"
+                    ],
+                    "description": "Continue a previous session by ID",
+                    "args": {
+                        "name": "session"
+                    }
+                },
+                {
+                    "name": "--small-model",
+                    "description": "Small model to use. If not provided, uses the default small model for the provider",
+                    "args": {
+                        "name": "small-model"
+                    }
+                },
+                {
+                    "name": [
+                        "-v",
+                        "--verbose"
+                    ],
+                    "description": "Show logs"
+                }
+            ]
+        },
+        {
+            "name": "server",
+            "description": "Start the Crush server",
+            "options": [
+                {
+                    "name": [
+                        "-H",
+                        "--host"
+                    ],
+                    "description": "Server host (TCP or Unix socket)",
+                    "args": {
+                        "name": "host"
+                    }
+                }
+            ]
+        },
+        {
+            "name": [
+                "session",
+                "sessions",
+                "s"
+            ],
+            "description": "Manage sessions",
+            "subcommands": [
+                {
+                    "name": [
+                        "delete",
+                        "rm"
+                    ],
+                    "description": "Delete a session",
+                    "options": [
+                        {
+                            "name": "--json",
+                            "description": "output in JSON format"
+                        }
+                    ]
+                },
+                {
+                    "name": "last",
+                    "description": "Show most recent session",
+                    "options": [
+                        {
+                            "name": "--json",
+                            "description": "output in JSON format"
+                        }
+                    ]
+                },
+                {
+                    "name": [
+                        "list",
+                        "ls"
+                    ],
+                    "description": "List all sessions",
+                    "options": [
+                        {
+                            "name": "--json",
+                            "description": "output in JSON format"
+                        }
+                    ]
+                },
+                {
+                    "name": "rename",
+                    "description": "Rename a session",
+                    "options": [
+                        {
+                            "name": "--json",
+                            "description": "output in JSON format"
+                        }
+                    ]
+                },
+                {
+                    "name": "show",
+                    "description": "Show session details",
+                    "options": [
+                        {
+                            "name": "--json",
+                            "description": "output in JSON format"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "stats",
+            "description": "Show usage statistics"
+        },
+        {
+            "name": "update-providers",
+            "description": "Update providers",
+            "options": [
+                {
+                    "name": "--source",
+                    "description": "Provider source to update (catwalk or hyper)",
+                    "args": {
+                        "name": "source"
+                    }
+                }
+            ]
+        }
+    ],
+    "options": [
+        {
+            "name": [
+                "-c",
+                "--cwd"
+            ],
+            "description": "Current working directory",
+            "args": {
+                "name": "cwd",
+                "template": "folders"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": [
+                "-D",
+                "--data-dir"
+            ],
+            "description": "Custom crush data directory",
+            "args": {
+                "name": "data-dir",
+                "template": "folders"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": [
+                "-d",
+                "--debug"
+            ],
+            "description": "Debug",
+            "isPersistent": true
+        },
+        {
+            "name": [
+                "-H",
+                "--host"
+            ],
+            "description": "Connect to a specific crush server host (for advanced users)",
+            "args": {
+                "name": "host"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": [
+                "-C",
+                "--continue"
+            ],
+            "description": "Continue the most recent session"
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Help"
+        },
+        {
+            "name": [
+                "-s",
+                "--session"
+            ],
+            "description": "Continue a previous session by ID",
+            "args": {
+                "name": "session"
+            }
+        },
+        {
+            "name": [
+                "-y",
+                "--yolo"
+            ],
+            "description": "Automatically accept all permissions (dangerous mode)"
+        }
+    ]
+}

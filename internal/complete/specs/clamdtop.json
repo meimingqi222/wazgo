@@ -1,0 +1,38 @@
+{
+    "name": "clamdtop",
+    "description": "monitor the Clam AntiVirus Daemon",
+    "options": [
+        {
+            "name": [
+                "-c",
+                "--config-file"
+            ],
+            "description": "Read clamd's configuration files from FILE",
+            "args": {
+                "name": "config-file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-d",
+                "--defaultcolors"
+            ],
+            "description": "Use default terminal colors"
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Show this help"
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "Show version"
+        }
+    ]
+}

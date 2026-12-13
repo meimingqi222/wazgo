@@ -1,0 +1,99 @@
+{
+    "name": "gunzip",
+    "description": "Uncompress files",
+    "options": [
+        {
+            "name": [
+                "-f",
+                "--force"
+            ],
+            "description": "force overwrite of output file and compress links"
+        },
+        {
+            "name": "--help",
+            "description": "display this help and exit"
+        },
+        {
+            "name": [
+                "-k",
+                "--keep"
+            ],
+            "description": "keep (don't delete) input files"
+        },
+        {
+            "name": [
+                "-l",
+                "--list"
+            ],
+            "description": "list compressed file contents"
+        },
+        {
+            "name": [
+                "-N",
+                "--name"
+            ],
+            "description": "save or restore the original name and timestamp"
+        },
+        {
+            "name": [
+                "-n",
+                "--no-name"
+            ],
+            "description": "do not save or restore the original name and timestamp"
+        },
+        {
+            "name": [
+                "-q",
+                "--quiet"
+            ],
+            "description": "suppress all warnings"
+        },
+        {
+            "name": [
+                "-r",
+                "--recursive"
+            ],
+            "description": "operate recursively on directories"
+        },
+        {
+            "name": [
+                "-c",
+                "--stdout"
+            ],
+            "description": "write on standard output, keep original files unchanged"
+        },
+        {
+            "name": [
+                "-S",
+                "--suffix"
+            ],
+            "description": "use suffix SUF on compressed files",
+            "args": {
+                "name": "suffix",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--synchronous",
+            "description": "synchronous output (safer if system crashes, but slower)"
+        },
+        {
+            "name": [
+                "-t",
+                "--test"
+            ],
+            "description": "test compressed file integrity"
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "verbose mode"
+        },
+        {
+            "name": "--version",
+            "description": "display version information and exit"
+        }
+    ]
+}

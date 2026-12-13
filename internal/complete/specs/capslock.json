@@ -1,0 +1,45 @@
+{
+    "name": "capslock",
+    "description": "Capslock is a capability analysis CLI for Go packages ",
+    "options": [
+        {
+            "name": "-buildtags",
+            "description": "command-separated list of build tags to use when loading packages",
+            "args": {
+                "name": "buildtags"
+            }
+        },
+        {
+            "name": "-goarch",
+            "description": "GOARCH value to use when loading packages",
+            "args": {
+                "name": "goarch"
+            }
+        },
+        {
+            "name": "-goos",
+            "description": "GOOS value to use when loading packages",
+            "args": {
+                "name": "goos"
+            }
+        },
+        {
+            "name": "-noisy",
+            "description": "include output on unanalyzed function calls"
+        },
+        {
+            "name": "-output",
+            "description": "output mode to use",
+            "args": {
+                "name": "output"
+            }
+        },
+        {
+            "name": "-packages",
+            "description": "target patterns to be analysed",
+            "args": {
+                "name": "packages"
+            }
+        }
+    ]
+}

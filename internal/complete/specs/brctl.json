@@ -1,0 +1,145 @@
+{
+    "name": "brctl",
+    "description": "manage the CloudDocs daemon",
+    "subcommands": [
+        {
+            "name": "diagnose",
+            "description": "diagnose and collect logs",
+            "options": [
+                {
+                    "name": "--collect-mobile-documents",
+                    "description": "collect mobile documents"
+                },
+                {
+                    "name": "--name",
+                    "description": "change the device name",
+                    "args": {
+                        "name": "name"
+                    }
+                },
+                {
+                    "name": "--sysdiagnose",
+                    "description": "do not collect what's already part of sysdiagnose"
+                }
+            ]
+        },
+        {
+            "name": "download",
+            "description": "download a local copy of the document"
+        },
+        {
+            "name": "dump",
+            "description": "dump the CloudDocs database",
+            "options": [
+                {
+                    "name": "--database-path",
+                    "description": "use the database at <db-path>",
+                    "args": {
+                        "name": "database-path",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--output",
+                    "description": "redirect output to <file-path>",
+                    "args": {
+                        "name": "output",
+                        "template": "filepaths"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "evict",
+            "description": "evict the local copy of the document"
+        },
+        {
+            "name": "log",
+            "description": "manage CloudDocs logging",
+            "options": [
+                {
+                    "name": "--color",
+                    "description": "turn on or off color use (yes/no)",
+                    "args": {
+                        "name": "color"
+                    }
+                },
+                {
+                    "name": "--digest",
+                    "description": "only print digest logs"
+                },
+                {
+                    "name": "--filter",
+                    "description": "only show lines matching predicate",
+                    "args": {
+                        "name": "filter"
+                    }
+                },
+                {
+                    "name": "--home",
+                    "description": "use this as the ~ prefix, to look for ~/L/",
+                    "args": {
+                        "name": "home"
+                    }
+                },
+                {
+                    "name": "--multiline",
+                    "description": "turn on or off multiple line logging (yes/no)",
+                    "args": {
+                        "name": "multiline"
+                    }
+                },
+                {
+                    "name": "--n",
+                    "description": "number of initial lines to display",
+                    "args": {
+                        "name": "n"
+                    }
+                },
+                {
+                    "name": "--page",
+                    "description": "use paging"
+                },
+                {
+                    "name": "--path",
+                    "description": "use <logs-dir> instead of default",
+                    "args": {
+                        "name": "path",
+                        "template": "folders"
+                    }
+                },
+                {
+                    "name": "--shorten",
+                    "description": "shorten UUIDs, paths, etc"
+                },
+                {
+                    "name": "--wait",
+                    "description": "wait for new logs continuously"
+                }
+            ]
+        },
+        {
+            "name": "monitor",
+            "description": "monitor a container using NSMetadataQuery",
+            "options": [
+                {
+                    "name": "--scope",
+                    "description": "restrict the NSMDQ scope to DOCS, DATA, or BOTH",
+                    "args": {
+                        "name": "scope"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "versions",
+            "description": "list non-local versions of a document",
+            "options": [
+                {
+                    "name": "--all",
+                    "description": "List all non-local versions including those that are locally cached"
+                }
+            ]
+        }
+    ]
+}

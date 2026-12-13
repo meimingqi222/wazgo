@@ -1,0 +1,86 @@
+{
+    "name": "vivid",
+    "description": "LS_COLORS manager with multiple themes",
+    "subcommands": [
+        {
+            "name": "generate",
+            "description": "Generate a LS_COLORS expression",
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Prints help information"
+                }
+            ]
+        },
+        {
+            "name": "help",
+            "description": "Prints this message or the help of the given subcommand(s)"
+        },
+        {
+            "name": "preview",
+            "description": "Preview a given theme",
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Prints help information"
+                }
+            ]
+        },
+        {
+            "name": "themes",
+            "description": "Prints list of available themes",
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Prints help information"
+                }
+            ]
+        }
+    ],
+    "options": [
+        {
+            "name": [
+                "-m",
+                "--color-mode"
+            ],
+            "description": "Type of ANSI colors to be used",
+            "args": {
+                "name": "color-mode"
+            }
+        },
+        {
+            "name": [
+                "-d",
+                "--database"
+            ],
+            "description": "Path to filetypes database (filetypes.yml)",
+            "args": {
+                "name": "database",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Prints help information"
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "Prints version information"
+        }
+    ]
+}

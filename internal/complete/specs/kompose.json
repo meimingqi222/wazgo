@@ -1,0 +1,225 @@
+{
+    "name": "kompose",
+    "description": "A tool helping Docker Compose users move to Kubernetes",
+    "subcommands": [
+        {
+            "name": "completion",
+            "description": "Output shell completion code"
+        },
+        {
+            "name": "convert",
+            "description": "Convert a Docker Compose file",
+            "options": [
+                {
+                    "name": "--build",
+                    "description": "Set the type of build (\"local\"|\"build-config\"(OpenShift only)|\"none\")",
+                    "args": {
+                        "name": "build"
+                    }
+                },
+                {
+                    "name": "--build-branch",
+                    "description": "Specify repository branch to use for buildconfig (default master)",
+                    "args": {
+                        "name": "build-branch"
+                    }
+                },
+                {
+                    "name": "--build-repo",
+                    "description": "Specify source repository for buildconfig (default remote origin)",
+                    "args": {
+                        "name": "build-repo"
+                    }
+                },
+                {
+                    "name": [
+                        "-c",
+                        "--chart"
+                    ],
+                    "description": "Create a Helm chart for converted objects"
+                },
+                {
+                    "name": "--controller",
+                    "description": "Set the output controller (\"deployment\"|\"daemonSet\"|\"replicationController\")",
+                    "args": {
+                        "name": "controller"
+                    }
+                },
+                {
+                    "name": "--daemon-set",
+                    "description": "Generate a Kubernetes daemonset object (deprecated, use --controller instead)"
+                },
+                {
+                    "name": [
+                        "-d",
+                        "--deployment"
+                    ],
+                    "description": "Generate a Kubernetes deployment object (deprecated, use --controller instead)"
+                },
+                {
+                    "name": "--deployment-config",
+                    "description": "Generate an OpenShift deploymentconfig object"
+                },
+                {
+                    "name": "--emptyvols",
+                    "description": "Use Empty Volumes. Do not generate PVCs"
+                },
+                {
+                    "name": "--indent",
+                    "description": "Spaces length to indent generated yaml files",
+                    "args": {
+                        "name": "indent",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--insecure-repository",
+                    "description": "Use an insecure Docker repository for OpenShift ImageStream"
+                },
+                {
+                    "name": [
+                        "-j",
+                        "--json"
+                    ],
+                    "description": "Generate resource files into JSON format"
+                },
+                {
+                    "name": "--multiple-container-mode",
+                    "description": "Create multiple containers grouped by 'kompose.service.group' label"
+                },
+                {
+                    "name": [
+                        "-o",
+                        "--out"
+                    ],
+                    "description": "Specify a file name or directory to save objects to (if path does not exist, a file will be created)",
+                    "args": {
+                        "name": "out",
+                        "template": "folders"
+                    }
+                },
+                {
+                    "name": "--push-image",
+                    "description": "If we should push the docker image we built"
+                },
+                {
+                    "name": "--push-image-registry",
+                    "description": "Specify registry for pushing image, which will override registry from image name.",
+                    "args": {
+                        "name": "push-image-registry"
+                    }
+                },
+                {
+                    "name": "--pvc-request-size",
+                    "description": "Specify the size of pvc storage requests in the generated resource spec",
+                    "args": {
+                        "name": "pvc-request-size"
+                    }
+                },
+                {
+                    "name": "--replicas",
+                    "description": "Specify the number of replicas in the generated resource spec",
+                    "args": {
+                        "name": "replicas"
+                    }
+                },
+                {
+                    "name": "--replication-controller",
+                    "description": "Generate a Kubernetes replication controller object (deprecated, use --controller instead)"
+                },
+                {
+                    "name": "--service-group-mode",
+                    "description": "Group multiple service to create single workload by `label`(`kompose.service.group`) or `volume`(shared volumes)",
+                    "args": {
+                        "name": "service-group-mode"
+                    }
+                },
+                {
+                    "name": "--service-group-name",
+                    "description": "Using with --service-group-mode=volume to specific a final service name for the group",
+                    "args": {
+                        "name": "service-group-name"
+                    }
+                },
+                {
+                    "name": "--stdout",
+                    "description": "Print converted objects to stdout"
+                },
+                {
+                    "name": "--volumes",
+                    "description": "Volumes to be generated (\"persistentVolumeClaim\"|\"emptyDir\"|\"hostPath\" | \"configMap\")",
+                    "args": {
+                        "name": "volumes"
+                    }
+                },
+                {
+                    "name": "--with-kompose-annotation",
+                    "description": "Add kompose annotations to generated resource"
+                },
+                {
+                    "name": [
+                        "-y",
+                        "--yaml"
+                    ],
+                    "description": "Generate resource files into YAML format"
+                }
+            ]
+        },
+        {
+            "name": "help",
+            "description": "Help about any command"
+        },
+        {
+            "name": "version",
+            "description": "Print the version of Kompose"
+        }
+    ],
+    "options": [
+        {
+            "name": "--error-on-warning",
+            "description": "Treat any warning as an error",
+            "isPersistent": true
+        },
+        {
+            "name": [
+                "-f",
+                "--file"
+            ],
+            "description": "Specify an alternative compose file",
+            "args": {
+                "name": "file",
+                "template": "filepaths"
+            },
+            "isPersistent": true,
+            "isRepeatable": true
+        },
+        {
+            "name": "--provider",
+            "description": "Specify a provider. Kubernetes or OpenShift.",
+            "args": {
+                "name": "provider"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "--suppress-warnings",
+            "description": "Suppress all warnings",
+            "isPersistent": true
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "verbose output",
+            "isPersistent": true
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "help for kompose"
+        }
+    ]
+}

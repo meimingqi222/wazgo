@@ -1,0 +1,48 @@
+{
+    "name": "uptime",
+    "description": "Tell how long the system has been running",
+    "options": [
+        {
+            "name": [
+                "-c",
+                "--container"
+            ],
+            "description": "show container uptime"
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "display this help and exit"
+        },
+        {
+            "name": [
+                "-p",
+                "--pretty"
+            ],
+            "description": "show uptime in pretty format"
+        },
+        {
+            "name": [
+                "-r",
+                "--raw"
+            ],
+            "description": "show uptime values in raw format"
+        },
+        {
+            "name": [
+                "-s",
+                "--since"
+            ],
+            "description": "system up since"
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "output version information and exit"
+        }
+    ]
+}

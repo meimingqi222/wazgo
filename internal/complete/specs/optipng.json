@@ -1,0 +1,154 @@
+{
+    "name": "optipng",
+    "description": "Optimize Portable Network Graphics files",
+    "options": [
+        {
+            "name": "-backup",
+            "description": "keep a backup of the modified files"
+        },
+        {
+            "name": "-clobber",
+            "description": "overwrite existing files"
+        },
+        {
+            "name": "-dir",
+            "description": "write output file(s) to <directory>",
+            "args": {
+                "name": "dir",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "-f",
+            "description": "PNG delta filters (0-5)",
+            "args": {
+                "name": "f"
+            }
+        },
+        {
+            "name": "-fix",
+            "description": "enable error recovery"
+        },
+        {
+            "name": "-force",
+            "description": "enforce writing of a new output file"
+        },
+        {
+            "name": "-full",
+            "description": "produce a full report on IDAT (might reduce speed)"
+        },
+        {
+            "name": "-help",
+            "description": "show help"
+        },
+        {
+            "name": "-i",
+            "description": "PNG interlace type (0-1)",
+            "args": {
+                "name": "i"
+            }
+        },
+        {
+            "name": "-keep",
+            "description": "keep a backup of the modified files"
+        },
+        {
+            "name": "-log",
+            "description": "log messages to <file>",
+            "args": {
+                "name": "log",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-nb",
+            "description": "no bit depth reduction"
+        },
+        {
+            "name": "-nc",
+            "description": "no color type reduction"
+        },
+        {
+            "name": "-np",
+            "description": "no palette reduction"
+        },
+        {
+            "name": "-nx",
+            "description": "no reductions"
+        },
+        {
+            "name": "-nz",
+            "description": "no IDAT recoding"
+        },
+        {
+            "name": "-o",
+            "description": "optimization level (0-7)",
+            "args": {
+                "name": "o"
+            }
+        },
+        {
+            "name": "-out",
+            "description": "write output file to <file>",
+            "args": {
+                "name": "out",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-preserve",
+            "description": "preserve file attributes if possible"
+        },
+        {
+            "name": "-quiet",
+            "description": "run in quiet mode"
+        },
+        {
+            "name": "-silent",
+            "description": "run in quiet mode"
+        },
+        {
+            "name": "-simulate",
+            "description": "run in simulation mode"
+        },
+        {
+            "name": "-snip",
+            "description": "cut one image out of multi-image or animation files"
+        },
+        {
+            "name": "-strip",
+            "description": "strip metadata objects (e.g. \"all\")",
+            "args": {
+                "name": "strip"
+            }
+        },
+        {
+            "name": "-zc",
+            "description": "zlib compression levels (1-9)",
+            "args": {
+                "name": "zc"
+            }
+        },
+        {
+            "name": "-zm",
+            "description": "zlib memory levels (1-9)",
+            "args": {
+                "name": "zm"
+            }
+        },
+        {
+            "name": "-zs",
+            "description": "zlib compression strategies (0-3)",
+            "args": {
+                "name": "zs"
+            }
+        },
+        {
+            "name": "-zw",
+            "description": "zlib window size (256,512,1k,2k,4k,8k,16k,32k)",
+            "args": {
+                "name": "zw"
+            }
+        }
+    ]
+}

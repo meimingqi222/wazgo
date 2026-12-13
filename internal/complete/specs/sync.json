@@ -1,0 +1,28 @@
+{
+    "name": "sync",
+    "description": "Synchronize cached writes to persistent storage",
+    "options": [
+        {
+            "name": [
+                "-d",
+                "--data"
+            ],
+            "description": "sync only file data, no unneeded metadata"
+        },
+        {
+            "name": [
+                "-f",
+                "--file-system"
+            ],
+            "description": "sync the file systems that contain the files"
+        },
+        {
+            "name": "--help",
+            "description": "display this help and exit"
+        },
+        {
+            "name": "--version",
+            "description": "output version information and exit"
+        }
+    ]
+}

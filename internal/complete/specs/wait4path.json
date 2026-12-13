@@ -1,0 +1,4 @@
+{
+    "name": "wait4path",
+    "description": "wait for given path to show up in the namespace"
+}

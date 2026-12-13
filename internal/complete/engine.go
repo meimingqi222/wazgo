@@ -109,7 +109,7 @@ func (e *Engine) Complete(req Request) []Suggestion {
 	switch {
 	case len(completed) == 0:
 		// Completing the command name itself.
-		raw = e.commandSuggestions(query, aliases)
+		raw = e.commandSuggestions(query, aliases, req.Shell)
 	default:
 		completed = expandAliasTokens(completed, req.Shell, aliases)
 		raw = e.argumentSuggestions(completed, trailingSpace, query, activeReq)
@@ -155,9 +155,30 @@ func (e *Engine) FirstLineSuggestion(line, cwd, shell string) string {
 	return ""
 }
 
-func (e *Engine) commandSuggestions(query string, aliases map[string]string) []Suggestion {
+// shellBuiltins are commands POSIX shells run without a PATH executable, so
+// their specs stay offered even though no file backs them.
+var shellBuiltins = map[string]bool{
+	"cd": true, "export": true, "source": true, "exec": true, "alias": true, "unset": true,
+	"set": true, "eval": true, "pushd": true, "popd": true, "builtin": true, "type": true,
+}
+
+func (e *Engine) commandSuggestions(query string, aliases map[string]string, shell string) []Suggestion {
 	seen := map[string]bool{}
 	var out []Suggestion
+	extra := e.ExtraCommands
+	if e.ExtraCommandProvider != nil {
+		extra = e.ExtraCommandProvider()
+	}
+	// Outside PowerShell, only offer spec'd commands that can actually run
+	// here; otherwise Windows-only tools and PowerShell cmdlets flood zsh/bash.
+	// PowerShell keeps every spec because cmdlets are not PATH executables.
+	var runnable map[string]bool
+	if len(extra) > 0 && !shellutil.IsPowerShell(shell) {
+		runnable = make(map[string]bool, len(extra))
+		for _, c := range extra {
+			runnable[c] = true
+		}
+	}
 	for name, exp := range aliases {
 		if seen[name] {
 			continue
@@ -166,7 +187,7 @@ func (e *Engine) commandSuggestions(query string, aliases map[string]string) []S
 		out = append(out, Suggestion{Value: name, Display: name, Description: "alias: " + exp, Type: TypeCommand})
 	}
 	for _, name := range e.registry.SpecNames() {
-		if seen[name] {
+		if seen[name] || (runnable != nil && !runnable[name] && !shellBuiltins[name]) {
 			continue
 		}
 		seen[name] = true
@@ -180,10 +201,6 @@ func (e *Engine) commandSuggestions(query string, aliases map[string]string) []S
 			}
 		}
 		out = append(out, Suggestion{Value: name, Display: name, Description: desc, Type: TypeCommand})
-	}
-	extra := e.ExtraCommands
-	if e.ExtraCommandProvider != nil {
-		extra = e.ExtraCommandProvider()
 	}
 	for _, c := range extra {
 		if seen[c] {
@@ -670,7 +687,7 @@ func (e *Engine) argValueSuggestions(cmd string, arg *Arg, query string, req Req
 		}
 	}
 	if arg.IsCommand {
-		out = append(out, e.commandSuggestions(query, e.resolveAliases(req))...)
+		out = append(out, e.commandSuggestions(query, e.resolveAliases(req), req.Shell)...)
 	}
 	if len(out) == 0 && len(arg.Templates) == 0 && len(arg.Generators) == 0 && len(arg.Suggestions) == 0 {
 		// No metadata: files are the safest guess for free-form arguments.

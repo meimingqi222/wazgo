@@ -1,0 +1,168 @@
+{
+    "name": "go-tool-fix",
+    "description": "Fix finds Go programs that use old APIs",
+    "options": [
+        {
+            "name": "-V",
+            "description": "print version and exit"
+        },
+        {
+            "name": "-all",
+            "description": "no effect (deprecated)"
+        },
+        {
+            "name": "-any",
+            "description": "enable any analysis"
+        },
+        {
+            "name": "-atomictypes",
+            "description": "enable atomictypes analysis"
+        },
+        {
+            "name": "-buildtag",
+            "description": "enable buildtag analysis"
+        },
+        {
+            "name": "-buildtags",
+            "description": "deprecated alias for -buildtag"
+        },
+        {
+            "name": "-c",
+            "description": "display offending line with this many lines of context",
+            "args": {
+                "name": "c"
+            }
+        },
+        {
+            "name": "-diff",
+            "description": "with -fix, don't update the files, but print a unified diff"
+        },
+        {
+            "name": "-embedlit",
+            "description": "enable embedlit analysis"
+        },
+        {
+            "name": "-errorsastype",
+            "description": "enable errorsastype analysis"
+        },
+        {
+            "name": "-fix",
+            "description": "apply all suggested fixes"
+        },
+        {
+            "name": "-flags",
+            "description": "print analyzer flags in JSON"
+        },
+        {
+            "name": "-forvar",
+            "description": "enable forvar analysis"
+        },
+        {
+            "name": "-hostport",
+            "description": "enable hostport analysis"
+        },
+        {
+            "name": "-inline",
+            "description": "enable inline analysis"
+        },
+        {
+            "name": "-inline.allow_binding_decl",
+            "description": "permit inlinings that require a 'var params = args' declaration"
+        },
+        {
+            "name": "-inline.lazy_edits",
+            "description": "compute edits lazily"
+        },
+        {
+            "name": "-json",
+            "description": "emit JSON output"
+        },
+        {
+            "name": "-mapsloop",
+            "description": "enable mapsloop analysis"
+        },
+        {
+            "name": "-minmax",
+            "description": "enable minmax analysis"
+        },
+        {
+            "name": "-newexpr",
+            "description": "enable newexpr analysis"
+        },
+        {
+            "name": "-omitzero",
+            "description": "enable omitzero analysis"
+        },
+        {
+            "name": "-plusbuild",
+            "description": "enable plusbuild analysis"
+        },
+        {
+            "name": "-rangeint",
+            "description": "enable rangeint analysis"
+        },
+        {
+            "name": "-reflecttypefor",
+            "description": "enable reflecttypefor analysis"
+        },
+        {
+            "name": "-slicesbackward",
+            "description": "enable slicesbackward analysis"
+        },
+        {
+            "name": "-slicescontains",
+            "description": "enable slicescontains analysis"
+        },
+        {
+            "name": "-slicessort",
+            "description": "enable slicessort analysis"
+        },
+        {
+            "name": "-source",
+            "description": "no effect (deprecated)"
+        },
+        {
+            "name": "-stditerators",
+            "description": "enable stditerators analysis"
+        },
+        {
+            "name": "-stringsbuilder",
+            "description": "enable stringsbuilder analysis"
+        },
+        {
+            "name": "-stringscut",
+            "description": "enable stringscut analysis"
+        },
+        {
+            "name": "-stringscutprefix",
+            "description": "enable stringscutprefix analysis"
+        },
+        {
+            "name": "-stringsseq",
+            "description": "enable stringsseq analysis"
+        },
+        {
+            "name": "-tags",
+            "description": "no effect (deprecated)",
+            "args": {
+                "name": "tags"
+            }
+        },
+        {
+            "name": "-testingcontext",
+            "description": "enable testingcontext analysis"
+        },
+        {
+            "name": "-unsafefuncs",
+            "description": "enable unsafefuncs analysis"
+        },
+        {
+            "name": "-v",
+            "description": "no effect (deprecated)"
+        },
+        {
+            "name": "-waitgroupgo",
+            "description": "enable waitgroupgo analysis"
+        }
+    ]
+}

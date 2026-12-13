@@ -1,0 +1,59 @@
+{
+    "name": "iotop",
+    "description": "display top disk I/O events by process",
+    "options": [
+        {
+            "name": "-C",
+            "description": "Don't clear screen"
+        },
+        {
+            "name": "-D",
+            "description": "Print delta times"
+        },
+        {
+            "name": "-P",
+            "description": "Print percent I/O"
+        },
+        {
+            "name": "-Z",
+            "description": "Print zone ID"
+        },
+        {
+            "name": "-d",
+            "description": "Device instance",
+            "args": {
+                "name": "d"
+            }
+        },
+        {
+            "name": "-f",
+            "description": "Filename",
+            "args": {
+                "name": "f",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-j",
+            "description": "Print project ID"
+        },
+        {
+            "name": "-m",
+            "description": "Mount point",
+            "args": {
+                "name": "m"
+            }
+        },
+        {
+            "name": "-o",
+            "description": "Print disk delta times"
+        },
+        {
+            "name": "-t",
+            "description": "Top number only",
+            "args": {
+                "name": "t"
+            }
+        }
+    ]
+}

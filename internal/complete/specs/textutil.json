@@ -1,0 +1,54 @@
+{
+    "name": "textutil",
+    "description": "text converter utility",
+    "options": [
+        {
+            "name": "--convert",
+            "description": "Convert to the specified format",
+            "args": {
+                "name": "convert"
+            }
+        },
+        {
+            "name": "--encoding",
+            "description": "Set the encoding",
+            "args": {
+                "name": "encoding"
+            }
+        },
+        {
+            "name": "--format",
+            "description": "Set the format",
+            "args": {
+                "name": "format"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Display usage information"
+        },
+        {
+            "name": "--info",
+            "description": "Print information about the file"
+        },
+        {
+            "name": "--input",
+            "description": "Input file",
+            "args": {
+                "name": "input",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--output",
+            "description": "Output file",
+            "args": {
+                "name": "output",
+                "template": "filepaths"
+            }
+        }
+    ]
+}

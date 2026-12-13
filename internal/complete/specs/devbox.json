@@ -1,0 +1,1706 @@
+{
+    "name": "devbox",
+    "description": "Instant, easy, predictable development environments",
+    "subcommands": [
+        {
+            "name": "add",
+            "description": "Add a new package to your devbox",
+            "options": [
+                {
+                    "name": "--allow-insecure",
+                    "description": "allow adding packages marked as insecure.",
+                    "args": {
+                        "name": "allow-insecure"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-c",
+                        "--config"
+                    ],
+                    "description": "path to directory containing a devbox.json config file",
+                    "args": {
+                        "name": "config",
+                        "template": "folders"
+                    }
+                },
+                {
+                    "name": "--disable-plugin",
+                    "description": "disable plugin (if any) for this package."
+                },
+                {
+                    "name": "--environment",
+                    "description": "environment to use, when supported (e.g.secrets support dev, prod, preview.)",
+                    "args": {
+                        "name": "environment"
+                    }
+                },
+                {
+                    "name": [
+                        "-e",
+                        "--exclude-platform"
+                    ],
+                    "description": "exclude packages from a specific platform.",
+                    "args": {
+                        "name": "exclude-platform"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-o",
+                        "--outputs"
+                    ],
+                    "description": "specify the outputs to select for the nix package",
+                    "args": {
+                        "name": "outputs"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--patch",
+                    "description": "allow Devbox to patch the package to fix known issues (auto, always, never)",
+                    "args": {
+                        "name": "patch"
+                    }
+                },
+                {
+                    "name": "--patch-glibc",
+                    "description": "patch any ELF binaries to use the latest glibc version in nixpkgs"
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--platform"
+                    ],
+                    "description": "add packages to run on only this platform.",
+                    "args": {
+                        "name": "platform"
+                    },
+                    "isRepeatable": true
+                }
+            ]
+        },
+        {
+            "name": "auth",
+            "description": "Devbox auth commands",
+            "subcommands": [
+                {
+                    "name": "login",
+                    "description": "Login to devbox"
+                },
+                {
+                    "name": "logout",
+                    "description": "Logout from devbox"
+                },
+                {
+                    "name": "tokens",
+                    "description": "Manage devbox auth tokens",
+                    "subcommands": [
+                        {
+                            "name": "new",
+                            "description": "Create a new token"
+                        }
+                    ]
+                },
+                {
+                    "name": "whoami",
+                    "description": "Show the current user",
+                    "options": [
+                        {
+                            "name": "--show-tokens",
+                            "description": "Show the access, id, and refresh tokens"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "cache",
+            "description": "Collection of commands to interact with nix cache",
+            "subcommands": [
+                {
+                    "name": "enable",
+                    "description": "Enable the Devbox Nix cache for your account"
+                },
+                {
+                    "name": "info",
+                    "description": "Output information about the nix cache"
+                },
+                {
+                    "name": [
+                        "upload",
+                        "copy"
+                    ],
+                    "description": "upload specified or nix packages in current project to cache",
+                    "options": [
+                        {
+                            "name": [
+                                "-c",
+                                "--config"
+                            ],
+                            "description": "path to directory containing a devbox.json config file",
+                            "args": {
+                                "name": "config",
+                                "template": "folders"
+                            }
+                        },
+                        {
+                            "name": "--to",
+                            "description": "URI of the cache to copy to",
+                            "args": {
+                                "name": "to"
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "completion",
+            "description": "Generate the autocompletion script for the specified shell",
+            "subcommands": [
+                {
+                    "name": "bash",
+                    "description": "Generate the autocompletion script for bash",
+                    "options": [
+                        {
+                            "name": "--no-descriptions",
+                            "description": "disable completion descriptions"
+                        }
+                    ]
+                },
+                {
+                    "name": "fish",
+                    "description": "Generate the autocompletion script for fish",
+                    "options": [
+                        {
+                            "name": "--no-descriptions",
+                            "description": "disable completion descriptions"
+                        }
+                    ]
+                },
+                {
+                    "name": "powershell",
+                    "description": "Generate the autocompletion script for powershell",
+                    "options": [
+                        {
+                            "name": "--no-descriptions",
+                            "description": "disable completion descriptions"
+                        }
+                    ]
+                },
+                {
+                    "name": "zsh",
+                    "description": "Generate the autocompletion script for zsh",
+                    "options": [
+                        {
+                            "name": "--no-descriptions",
+                            "description": "disable completion descriptions"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "create",
+            "description": "Initialize a directory as a devbox project using a template",
+            "options": [
+                {
+                    "name": [
+                        "-r",
+                        "--repo"
+                    ],
+                    "description": "Git repository HTTPS URL to import template files from. Example: https://github.com/jetify-com/devbox",
+                    "args": {
+                        "name": "repo",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--show-all",
+                    "description": "show all available templates"
+                },
+                {
+                    "name": [
+                        "-s",
+                        "--subdir"
+                    ],
+                    "description": "Subdirectory of the Git repository in which the template files reside. Example: examples/tutorial",
+                    "args": {
+                        "name": "subdir",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-t",
+                        "--template"
+                    ],
+                    "description": "template to initialize the project with",
+                    "args": {
+                        "name": "template"
+                    }
+                }
+            ]
+        },
+        {
+            "name": [
+                "generate",
+                "gen"
+            ],
+            "description": "Generate supporting files for your project",
+            "subcommands": [
+                {
+                    "name": "alias",
+                    "description": "Generate shell script aliases for this project",
+                    "options": [
+                        {
+                            "name": [
+                                "-c",
+                                "--config"
+                            ],
+                            "description": "path to directory containing a devbox.json config file",
+                            "args": {
+                                "name": "config",
+                                "template": "folders"
+                            }
+                        },
+                        {
+                            "name": "--environment",
+                            "description": "environment to use, when supported (e.g.secrets support dev, prod, preview.)",
+                            "args": {
+                                "name": "environment"
+                            }
+                        },
+                        {
+                            "name": "--no-prefix",
+                            "description": "Do not use a prefix for the generated aliases"
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--prefix"
+                            ],
+                            "description": "Prefix for the generated aliases",
+                            "args": {
+                                "name": "prefix"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "devcontainer",
+                    "description": "Generate Dockerfile and devcontainer.json files under .devcontainer/ directory",
+                    "options": [
+                        {
+                            "name": [
+                                "-f",
+                                "--force"
+                            ],
+                            "description": "force overwrite on existing files"
+                        },
+                        {
+                            "name": "--root-user",
+                            "description": "Use root as default user inside the container"
+                        }
+                    ]
+                },
+                {
+                    "name": "direnv",
+                    "description": "Generate a .envrc file that integrates direnv with this devbox project",
+                    "options": [
+                        {
+                            "name": [
+                                "-e",
+                                "--env"
+                            ],
+                            "description": "environment variables to set in the devbox environment",
+                            "args": {
+                                "name": "env"
+                            },
+                            "isPersistent": true
+                        },
+                        {
+                            "name": "--env-file",
+                            "description": "path to a file containing environment variables to set in the devbox environment",
+                            "args": {
+                                "name": "env-file",
+                                "template": "filepaths"
+                            },
+                            "isPersistent": true
+                        },
+                        {
+                            "name": [
+                                "-c",
+                                "--config"
+                            ],
+                            "description": "path to directory containing a devbox.json config file",
+                            "args": {
+                                "name": "config",
+                                "template": "folders"
+                            }
+                        },
+                        {
+                            "name": "--environment",
+                            "description": "environment to use, when supported (e.g.secrets support dev, prod, preview.)",
+                            "args": {
+                                "name": "environment"
+                            }
+                        },
+                        {
+                            "name": "--envrc-dir",
+                            "description": "path to directory where the .envrc file should be generated.",
+                            "args": {
+                                "name": "envrc-dir",
+                                "template": "folders"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-f",
+                                "--force"
+                            ],
+                            "description": "force overwrite existing files"
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--print-envrc"
+                            ],
+                            "description": "output contents of devbox configuration to use in .envrc"
+                        }
+                    ]
+                },
+                {
+                    "name": "dockerfile",
+                    "description": "Generate a Dockerfile that replicates devbox shell",
+                    "options": [
+                        {
+                            "name": [
+                                "-c",
+                                "--config"
+                            ],
+                            "description": "path to directory containing a devbox.json config file",
+                            "args": {
+                                "name": "config",
+                                "template": "folders"
+                            }
+                        },
+                        {
+                            "name": "--environment",
+                            "description": "environment to use, when supported (e.g.secrets support dev, prod, preview.)",
+                            "args": {
+                                "name": "environment"
+                            }
+                        },
+                        {
+                            "name": "--for",
+                            "description": "Generate Dockerfile for a specific type of container (dev, prod)",
+                            "args": {
+                                "name": "for"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-f",
+                                "--force"
+                            ],
+                            "description": "force overwrite existing files"
+                        },
+                        {
+                            "name": "--root-user",
+                            "description": "Use root as default user inside the container"
+                        }
+                    ]
+                },
+                {
+                    "name": "readme",
+                    "description": "Generate markdown readme file for this project",
+                    "options": [
+                        {
+                            "name": [
+                                "-c",
+                                "--config"
+                            ],
+                            "description": "path to directory containing a devbox.json config file",
+                            "args": {
+                                "name": "config",
+                                "template": "folders"
+                            }
+                        },
+                        {
+                            "name": "--environment",
+                            "description": "environment to use, when supported (e.g.secrets support dev, prod, preview.)",
+                            "args": {
+                                "name": "environment"
+                            }
+                        },
+                        {
+                            "name": "--save-template",
+                            "description": "Save default template for the README file"
+                        },
+                        {
+                            "name": [
+                                "-t",
+                                "--template"
+                            ],
+                            "description": "Path to a custom template for the README file",
+                            "args": {
+                                "name": "template",
+                                "template": "filepaths"
+                            }
+                        }
+                    ]
+                }
+            ],
+            "options": [
+                {
+                    "name": [
+                        "-c",
+                        "--config"
+                    ],
+                    "description": "path to directory containing a devbox.json config file",
+                    "args": {
+                        "name": "config",
+                        "template": "folders"
+                    }
+                },
+                {
+                    "name": "--environment",
+                    "description": "environment to use, when supported (e.g.secrets support dev, prod, preview.)",
+                    "args": {
+                        "name": "environment"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "global",
+            "description": "Manage global devbox packages",
+            "subcommands": [
+                {
+                    "name": "add",
+                    "description": "Add a new package to your devbox",
+                    "options": [
+                        {
+                            "name": "--allow-insecure",
+                            "description": "allow adding packages marked as insecure.",
+                            "args": {
+                                "name": "allow-insecure"
+                            },
+                            "isRepeatable": true
+                        },
+                        {
+                            "name": [
+                                "-c",
+                                "--config"
+                            ],
+                            "description": "path to directory containing a devbox.json config file",
+                            "args": {
+                                "name": "config",
+                                "template": "folders"
+                            }
+                        },
+                        {
+                            "name": "--disable-plugin",
+                            "description": "disable plugin (if any) for this package."
+                        },
+                        {
+                            "name": "--environment",
+                            "description": "environment to use, when supported (e.g.secrets support dev, prod, preview.)",
+                            "args": {
+                                "name": "environment"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-e",
+                                "--exclude-platform"
+                            ],
+                            "description": "exclude packages from a specific platform.",
+                            "args": {
+                                "name": "exclude-platform"
+                            },
+                            "isRepeatable": true
+                        },
+                        {
+                            "name": [
+                                "-o",
+                                "--outputs"
+                            ],
+                            "description": "specify the outputs to select for the nix package",
+                            "args": {
+                                "name": "outputs"
+                            },
+                            "isRepeatable": true
+                        },
+                        {
+                            "name": "--patch",
+                            "description": "allow Devbox to patch the package to fix known issues (auto, always, never)",
+                            "args": {
+                                "name": "patch"
+                            }
+                        },
+                        {
+                            "name": "--patch-glibc",
+                            "description": "patch any ELF binaries to use the latest glibc version in nixpkgs"
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--platform"
+                            ],
+                            "description": "add packages to run on only this platform.",
+                            "args": {
+                                "name": "platform"
+                            },
+                            "isRepeatable": true
+                        }
+                    ]
+                },
+                {
+                    "name": "install",
+                    "description": "Install all packages mentioned in devbox.json",
+                    "options": [
+                        {
+                            "name": [
+                                "-c",
+                                "--config"
+                            ],
+                            "description": "path to directory containing a devbox.json config file",
+                            "args": {
+                                "name": "config",
+                                "template": "folders"
+                            }
+                        },
+                        {
+                            "name": "--environment",
+                            "description": "environment to use, when supported (e.g.secrets support dev, prod, preview.)",
+                            "args": {
+                                "name": "environment"
+                            }
+                        },
+                        {
+                            "name": "--tidy-lockfile",
+                            "description": "Fix missing store paths in the devbox.lock file."
+                        }
+                    ]
+                },
+                {
+                    "name": [
+                        "list",
+                        "ls"
+                    ],
+                    "description": "List installed packages",
+                    "options": [
+                        {
+                            "name": [
+                                "-c",
+                                "--config"
+                            ],
+                            "description": "path to directory containing a devbox.json config file",
+                            "args": {
+                                "name": "config",
+                                "template": "folders"
+                            }
+                        },
+                        {
+                            "name": "--environment",
+                            "description": "environment to use, when supported (e.g.secrets support dev, prod, preview.)",
+                            "args": {
+                                "name": "environment"
+                            }
+                        },
+                        {
+                            "name": "--outdated",
+                            "description": "List outdated packages"
+                        }
+                    ]
+                },
+                {
+                    "name": "path",
+                    "description": "Show path to [global] devbox config",
+                    "options": [
+                        {
+                            "name": [
+                                "-c",
+                                "--config"
+                            ],
+                            "description": "path to directory containing a devbox.json config file",
+                            "args": {
+                                "name": "config",
+                                "template": "folders"
+                            }
+                        },
+                        {
+                            "name": "--environment",
+                            "description": "environment to use, when supported (e.g.secrets support dev, prod, preview.)",
+                            "args": {
+                                "name": "environment"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "pull",
+                    "description": "Pull a config from a file or URL",
+                    "options": [
+                        {
+                            "name": [
+                                "-c",
+                                "--config"
+                            ],
+                            "description": "path to directory containing a devbox.json config file",
+                            "args": {
+                                "name": "config",
+                                "template": "folders"
+                            }
+                        },
+                        {
+                            "name": "--environment",
+                            "description": "environment to use, when supported (e.g.secrets support dev, prod, preview.)",
+                            "args": {
+                                "name": "environment"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-f",
+                                "--force"
+                            ],
+                            "description": "Force overwrite of existing [global] config files"
+                        }
+                    ]
+                },
+                {
+                    "name": "push",
+                    "description": "Push a [global] config. Leave empty to use jetify cloud. Can be a git repo for self storage.",
+                    "options": [
+                        {
+                            "name": [
+                                "-c",
+                                "--config"
+                            ],
+                            "description": "path to directory containing a devbox.json config file",
+                            "args": {
+                                "name": "config",
+                                "template": "folders"
+                            }
+                        },
+                        {
+                            "name": "--environment",
+                            "description": "environment to use, when supported (e.g.secrets support dev, prod, preview.)",
+                            "args": {
+                                "name": "environment"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "rm",
+                    "description": "Remove a package from your devbox",
+                    "options": [
+                        {
+                            "name": [
+                                "-c",
+                                "--config"
+                            ],
+                            "description": "path to directory containing a devbox.json config file",
+                            "args": {
+                                "name": "config",
+                                "template": "folders"
+                            }
+                        },
+                        {
+                            "name": "--environment",
+                            "description": "environment to use, when supported (e.g.secrets support dev, prod, preview.)",
+                            "args": {
+                                "name": "environment"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "run",
+                    "description": "Run a script or command in a shell with access to your packages",
+                    "options": [
+                        {
+                            "name": [
+                                "-e",
+                                "--env"
+                            ],
+                            "description": "environment variables to set in the devbox environment",
+                            "args": {
+                                "name": "env"
+                            },
+                            "isPersistent": true
+                        },
+                        {
+                            "name": "--env-file",
+                            "description": "path to a file containing environment variables to set in the devbox environment",
+                            "args": {
+                                "name": "env-file",
+                                "template": "filepaths"
+                            },
+                            "isPersistent": true
+                        },
+                        {
+                            "name": "--all-projects",
+                            "description": "run command in all projects in the working directory, recursively. If command is not found in any project, it will be skipped."
+                        },
+                        {
+                            "name": [
+                                "-c",
+                                "--config"
+                            ],
+                            "description": "path to directory containing a devbox.json config file",
+                            "args": {
+                                "name": "config",
+                                "template": "folders"
+                            }
+                        },
+                        {
+                            "name": "--environment",
+                            "description": "environment to use, when supported (e.g.secrets support dev, prod, preview.)",
+                            "args": {
+                                "name": "environment"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-l",
+                                "--list"
+                            ],
+                            "description": "list all scripts defined in devbox.json"
+                        },
+                        {
+                            "name": "--omit-nix-env",
+                            "description": "shell environment will omit the env-vars from print-dev-env"
+                        },
+                        {
+                            "name": "--pure",
+                            "description": "if this flag is specified, devbox runs the script in an isolated environment inheriting almost no variables from the current environment. A few variables, in particular HOME, USER and DISPLAY, are retained."
+                        },
+                        {
+                            "name": "--recompute",
+                            "description": "recompute environment if needed"
+                        }
+                    ]
+                },
+                {
+                    "name": "services",
+                    "description": "Interact with devbox services.",
+                    "subcommands": [
+                        {
+                            "name": "attach",
+                            "description": "Attach to a running process-compose for the current project"
+                        },
+                        {
+                            "name": "ls",
+                            "description": "List available services"
+                        },
+                        {
+                            "name": "pcport",
+                            "description": "Display the port that process-compose is running on"
+                        },
+                        {
+                            "name": "restart",
+                            "description": "Restart service. If no service is specified, restarts all services"
+                        },
+                        {
+                            "name": "start",
+                            "description": "Start service. If no service is specified, starts all services"
+                        },
+                        {
+                            "name": [
+                                "stop",
+                                "down"
+                            ],
+                            "description": "Stop one or more services in the current project. If no service is specified, stops all services in the current project.",
+                            "options": [
+                                {
+                                    "name": "--all-projects",
+                                    "description": "stop all running services across all your projects."
+                                }
+                            ]
+                        },
+                        {
+                            "name": "up",
+                            "description": "Starts process manager with specified services. If no services are listed, starts the process manager with all the services in your project",
+                            "options": [
+                                {
+                                    "name": [
+                                        "-b",
+                                        "--background"
+                                    ],
+                                    "description": "run service in background"
+                                },
+                                {
+                                    "name": "--pcflags",
+                                    "description": "pass flags directly to process compose",
+                                    "args": {
+                                        "name": "pcflags"
+                                    },
+                                    "isRepeatable": true
+                                },
+                                {
+                                    "name": [
+                                        "-p",
+                                        "--pcport"
+                                    ],
+                                    "description": "specify the port for process-compose to use. You can also set the pcport by exporting DEVBOX_PC_PORT_NUM",
+                                    "args": {
+                                        "name": "pcport"
+                                    }
+                                },
+                                {
+                                    "name": "--process-compose-file",
+                                    "description": "path to process compose file or directory containing process compose-file.yaml|yml. Default is directory containing devbox.json",
+                                    "args": {
+                                        "name": "process-compose-file",
+                                        "template": "folders"
+                                    }
+                                }
+                            ]
+                        }
+                    ],
+                    "options": [
+                        {
+                            "name": [
+                                "-c",
+                                "--config"
+                            ],
+                            "description": "path to directory containing a devbox.json config file",
+                            "args": {
+                                "name": "config",
+                                "template": "folders"
+                            },
+                            "isPersistent": true
+                        },
+                        {
+                            "name": [
+                                "-e",
+                                "--env"
+                            ],
+                            "description": "environment variables to set in the devbox environment",
+                            "args": {
+                                "name": "env"
+                            },
+                            "isPersistent": true
+                        },
+                        {
+                            "name": "--env-file",
+                            "description": "path to a file containing environment variables to set in the devbox environment",
+                            "args": {
+                                "name": "env-file",
+                                "template": "filepaths"
+                            },
+                            "isPersistent": true
+                        },
+                        {
+                            "name": "--environment",
+                            "description": "environment to use, when supported (e.g. secrets support dev, prod, preview.)",
+                            "args": {
+                                "name": "environment"
+                            },
+                            "isPersistent": true
+                        },
+                        {
+                            "name": "--run-in-current-shell",
+                            "description": "run the command in the current shell instead of a new shell",
+                            "isPersistent": true
+                        }
+                    ]
+                },
+                {
+                    "name": "shellenv",
+                    "description": "Print shell commands that create a Devbox Environment in the shell",
+                    "options": [
+                        {
+                            "name": [
+                                "-e",
+                                "--env"
+                            ],
+                            "description": "environment variables to set in the devbox environment",
+                            "args": {
+                                "name": "env"
+                            },
+                            "isPersistent": true
+                        },
+                        {
+                            "name": "--env-file",
+                            "description": "path to a file containing environment variables to set in the devbox environment",
+                            "args": {
+                                "name": "env-file",
+                                "template": "filepaths"
+                            },
+                            "isPersistent": true
+                        },
+                        {
+                            "name": [
+                                "-c",
+                                "--config"
+                            ],
+                            "description": "path to directory containing a devbox.json config file",
+                            "args": {
+                                "name": "config",
+                                "template": "folders"
+                            }
+                        },
+                        {
+                            "name": "--environment",
+                            "description": "environment to use, when supported (e.g.secrets support dev, prod, preview.)",
+                            "args": {
+                                "name": "environment"
+                            }
+                        },
+                        {
+                            "name": "--format",
+                            "description": "Output format for shell environment (nushell)",
+                            "args": {
+                                "name": "format"
+                            }
+                        },
+                        {
+                            "name": "--init-hook",
+                            "description": "runs init hook after exporting shell environment"
+                        },
+                        {
+                            "name": "--install",
+                            "description": "install packages before exporting shell environment"
+                        },
+                        {
+                            "name": "--no-refresh-alias",
+                            "description": "by default, devbox will add refresh alias to the environmentUse this flag to disable this behavior."
+                        },
+                        {
+                            "name": "--omit-nix-env",
+                            "description": "shell environment will omit the env-vars from print-dev-env"
+                        },
+                        {
+                            "name": "--preserve-path-stack",
+                            "description": "preserves existing PATH order if this project's environment is already in PATH. Useful if you want to avoid overshadowing another devbox project that is already active"
+                        },
+                        {
+                            "name": "--pure",
+                            "description": "if this flag is specified, devbox creates an isolated environment inheriting almost no variables from the current environment. A few variables, in particular HOME, USER and DISPLAY, are retained."
+                        },
+                        {
+                            "name": [
+                                "-r",
+                                "--recompute"
+                            ],
+                            "description": "Recompute environment if needed"
+                        }
+                    ]
+                },
+                {
+                    "name": "update",
+                    "description": "Update packages in your devbox",
+                    "options": [
+                        {
+                            "name": "--all-projects",
+                            "description": "update all projects in the working directory, recursively."
+                        },
+                        {
+                            "name": [
+                                "-c",
+                                "--config"
+                            ],
+                            "description": "path to directory containing a devbox.json config file",
+                            "args": {
+                                "name": "config",
+                                "template": "folders"
+                            }
+                        },
+                        {
+                            "name": "--environment",
+                            "description": "environment to use, when supported (e.g.secrets support dev, prod, preview.)",
+                            "args": {
+                                "name": "environment"
+                            }
+                        },
+                        {
+                            "name": "--no-install",
+                            "description": "update lockfile but don't install anything"
+                        },
+                        {
+                            "name": "--sync-lock",
+                            "description": "sync all devbox.lock dependencies in multiple projects. Dependencies will sync to the latest local version."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "help",
+            "description": "Help about any command"
+        },
+        {
+            "name": "info",
+            "description": "Display package info",
+            "options": [
+                {
+                    "name": [
+                        "-c",
+                        "--config"
+                    ],
+                    "description": "path to directory containing a devbox.json config file",
+                    "args": {
+                        "name": "config",
+                        "template": "folders"
+                    }
+                },
+                {
+                    "name": "--environment",
+                    "description": "environment to use, when supported (e.g.secrets support dev, prod, preview.)",
+                    "args": {
+                        "name": "environment"
+                    }
+                },
+                {
+                    "name": "--markdown",
+                    "description": "output in markdown format"
+                }
+            ]
+        },
+        {
+            "name": "init",
+            "description": "Initialize a directory as a devbox project",
+            "options": [
+                {
+                    "name": "--auto",
+                    "description": "Automatically detect packages to add"
+                },
+                {
+                    "name": "--dry-run",
+                    "description": "Dry run for auto mode. Prints the config that would be used"
+                }
+            ]
+        },
+        {
+            "name": "install",
+            "description": "Install all packages mentioned in devbox.json",
+            "options": [
+                {
+                    "name": [
+                        "-c",
+                        "--config"
+                    ],
+                    "description": "path to directory containing a devbox.json config file",
+                    "args": {
+                        "name": "config",
+                        "template": "folders"
+                    }
+                },
+                {
+                    "name": "--environment",
+                    "description": "environment to use, when supported (e.g.secrets support dev, prod, preview.)",
+                    "args": {
+                        "name": "environment"
+                    }
+                },
+                {
+                    "name": "--tidy-lockfile",
+                    "description": "Fix missing store paths in the devbox.lock file."
+                }
+            ]
+        },
+        {
+            "name": [
+                "list",
+                "ls"
+            ],
+            "description": "List installed packages",
+            "options": [
+                {
+                    "name": [
+                        "-c",
+                        "--config"
+                    ],
+                    "description": "path to directory containing a devbox.json config file",
+                    "args": {
+                        "name": "config",
+                        "template": "folders"
+                    }
+                },
+                {
+                    "name": "--environment",
+                    "description": "environment to use, when supported (e.g.secrets support dev, prod, preview.)",
+                    "args": {
+                        "name": "environment"
+                    }
+                },
+                {
+                    "name": "--outdated",
+                    "description": "List outdated packages"
+                }
+            ]
+        },
+        {
+            "name": "rm",
+            "description": "Remove a package from your devbox",
+            "options": [
+                {
+                    "name": [
+                        "-c",
+                        "--config"
+                    ],
+                    "description": "path to directory containing a devbox.json config file",
+                    "args": {
+                        "name": "config",
+                        "template": "folders"
+                    }
+                },
+                {
+                    "name": "--environment",
+                    "description": "environment to use, when supported (e.g.secrets support dev, prod, preview.)",
+                    "args": {
+                        "name": "environment"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "run",
+            "description": "Run a script or command in a shell with access to your packages",
+            "options": [
+                {
+                    "name": [
+                        "-e",
+                        "--env"
+                    ],
+                    "description": "environment variables to set in the devbox environment",
+                    "args": {
+                        "name": "env"
+                    },
+                    "isPersistent": true
+                },
+                {
+                    "name": "--env-file",
+                    "description": "path to a file containing environment variables to set in the devbox environment",
+                    "args": {
+                        "name": "env-file",
+                        "template": "filepaths"
+                    },
+                    "isPersistent": true
+                },
+                {
+                    "name": "--all-projects",
+                    "description": "run command in all projects in the working directory, recursively. If command is not found in any project, it will be skipped."
+                },
+                {
+                    "name": [
+                        "-c",
+                        "--config"
+                    ],
+                    "description": "path to directory containing a devbox.json config file",
+                    "args": {
+                        "name": "config",
+                        "template": "folders"
+                    }
+                },
+                {
+                    "name": "--environment",
+                    "description": "environment to use, when supported (e.g.secrets support dev, prod, preview.)",
+                    "args": {
+                        "name": "environment"
+                    }
+                },
+                {
+                    "name": [
+                        "-l",
+                        "--list"
+                    ],
+                    "description": "list all scripts defined in devbox.json"
+                },
+                {
+                    "name": "--omit-nix-env",
+                    "description": "shell environment will omit the env-vars from print-dev-env"
+                },
+                {
+                    "name": "--pure",
+                    "description": "if this flag is specified, devbox runs the script in an isolated environment inheriting almost no variables from the current environment. A few variables, in particular HOME, USER and DISPLAY, are retained."
+                },
+                {
+                    "name": "--recompute",
+                    "description": "recompute environment if needed"
+                }
+            ]
+        },
+        {
+            "name": "search",
+            "description": "Search for nix packages",
+            "options": [
+                {
+                    "name": "--show-all",
+                    "description": "show all available templates"
+                }
+            ]
+        },
+        {
+            "name": [
+                "secrets",
+                "envsec"
+            ],
+            "description": "Interact with devbox secrets in jetify cloud.",
+            "subcommands": [
+                {
+                    "name": "download",
+                    "description": "Download environment variables into the specified file",
+                    "options": [
+                        {
+                            "name": [
+                                "-f",
+                                "--format"
+                            ],
+                            "description": "file format: dotenv or json",
+                            "args": {
+                                "name": "format",
+                                "template": "filepaths"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "init",
+                    "description": "Initialize secrets management with jetify cloud",
+                    "options": [
+                        {
+                            "name": [
+                                "-f",
+                                "--force"
+                            ],
+                            "description": "Force initialization even if already initialized"
+                        }
+                    ]
+                },
+                {
+                    "name": [
+                        "list",
+                        "ls"
+                    ],
+                    "description": "List all secrets",
+                    "options": [
+                        {
+                            "name": [
+                                "-f",
+                                "--format"
+                            ],
+                            "description": "Display the key values of each secret in the specified format, one of: table | dotenv | json.",
+                            "args": {
+                                "name": "format"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-s",
+                                "--show"
+                            ],
+                            "description": "Display secret values in plaintext"
+                        }
+                    ]
+                },
+                {
+                    "name": [
+                        "remove",
+                        "rm"
+                    ],
+                    "description": "Remove one or more environment variables"
+                },
+                {
+                    "name": "set",
+                    "description": "Securely store one or more environment variables"
+                },
+                {
+                    "name": "upload",
+                    "description": "Upload variables defined in one or more .env files.",
+                    "options": [
+                        {
+                            "name": [
+                                "-f",
+                                "--format"
+                            ],
+                            "description": "File format: dotenv or json",
+                            "args": {
+                                "name": "format",
+                                "template": "filepaths"
+                            }
+                        }
+                    ]
+                }
+            ],
+            "options": [
+                {
+                    "name": [
+                        "-c",
+                        "--config"
+                    ],
+                    "description": "path to directory containing a devbox.json config file",
+                    "args": {
+                        "name": "config",
+                        "template": "folders"
+                    },
+                    "isPersistent": true
+                },
+                {
+                    "name": "--environment",
+                    "description": "environment to use, when supported (e.g. secrets support dev, prod, preview.)",
+                    "args": {
+                        "name": "environment"
+                    },
+                    "isPersistent": true
+                }
+            ]
+        },
+        {
+            "name": "services",
+            "description": "Interact with devbox services.",
+            "subcommands": [
+                {
+                    "name": "attach",
+                    "description": "Attach to a running process-compose for the current project"
+                },
+                {
+                    "name": "ls",
+                    "description": "List available services"
+                },
+                {
+                    "name": "pcport",
+                    "description": "Display the port that process-compose is running on"
+                },
+                {
+                    "name": "restart",
+                    "description": "Restart service. If no service is specified, restarts all services"
+                },
+                {
+                    "name": "start",
+                    "description": "Start service. If no service is specified, starts all services"
+                },
+                {
+                    "name": [
+                        "stop",
+                        "down"
+                    ],
+                    "description": "Stop one or more services in the current project. If no service is specified, stops all services in the current project.",
+                    "options": [
+                        {
+                            "name": "--all-projects",
+                            "description": "stop all running services across all your projects."
+                        }
+                    ]
+                },
+                {
+                    "name": "up",
+                    "description": "Starts process manager with specified services. If no services are listed, starts the process manager with all the services in your project",
+                    "options": [
+                        {
+                            "name": [
+                                "-b",
+                                "--background"
+                            ],
+                            "description": "run service in background"
+                        },
+                        {
+                            "name": "--pcflags",
+                            "description": "pass flags directly to process compose",
+                            "args": {
+                                "name": "pcflags"
+                            },
+                            "isRepeatable": true
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--pcport"
+                            ],
+                            "description": "specify the port for process-compose to use. You can also set the pcport by exporting DEVBOX_PC_PORT_NUM",
+                            "args": {
+                                "name": "pcport"
+                            }
+                        },
+                        {
+                            "name": "--process-compose-file",
+                            "description": "path to process compose file or directory containing process compose-file.yaml|yml. Default is directory containing devbox.json",
+                            "args": {
+                                "name": "process-compose-file",
+                                "template": "folders"
+                            }
+                        }
+                    ]
+                }
+            ],
+            "options": [
+                {
+                    "name": [
+                        "-c",
+                        "--config"
+                    ],
+                    "description": "path to directory containing a devbox.json config file",
+                    "args": {
+                        "name": "config",
+                        "template": "folders"
+                    },
+                    "isPersistent": true
+                },
+                {
+                    "name": [
+                        "-e",
+                        "--env"
+                    ],
+                    "description": "environment variables to set in the devbox environment",
+                    "args": {
+                        "name": "env"
+                    },
+                    "isPersistent": true
+                },
+                {
+                    "name": "--env-file",
+                    "description": "path to a file containing environment variables to set in the devbox environment",
+                    "args": {
+                        "name": "env-file",
+                        "template": "filepaths"
+                    },
+                    "isPersistent": true
+                },
+                {
+                    "name": "--environment",
+                    "description": "environment to use, when supported (e.g. secrets support dev, prod, preview.)",
+                    "args": {
+                        "name": "environment"
+                    },
+                    "isPersistent": true
+                },
+                {
+                    "name": "--run-in-current-shell",
+                    "description": "run the command in the current shell instead of a new shell",
+                    "isPersistent": true
+                }
+            ]
+        },
+        {
+            "name": "shell",
+            "description": "Start a new shell with access to your packages",
+            "options": [
+                {
+                    "name": [
+                        "-e",
+                        "--env"
+                    ],
+                    "description": "environment variables to set in the devbox environment",
+                    "args": {
+                        "name": "env"
+                    },
+                    "isPersistent": true
+                },
+                {
+                    "name": "--env-file",
+                    "description": "path to a file containing environment variables to set in the devbox environment",
+                    "args": {
+                        "name": "env-file",
+                        "template": "filepaths"
+                    },
+                    "isPersistent": true
+                },
+                {
+                    "name": [
+                        "-c",
+                        "--config"
+                    ],
+                    "description": "path to directory containing a devbox.json config file",
+                    "args": {
+                        "name": "config",
+                        "template": "folders"
+                    }
+                },
+                {
+                    "name": "--environment",
+                    "description": "environment to use, when supported (e.g.secrets support dev, prod, preview.)",
+                    "args": {
+                        "name": "environment"
+                    }
+                },
+                {
+                    "name": "--omit-nix-env",
+                    "description": "shell environment will omit the env-vars from print-dev-env"
+                },
+                {
+                    "name": "--print-env",
+                    "description": "print script to setup shell environment"
+                },
+                {
+                    "name": "--pure",
+                    "description": "if this flag is specified, devbox creates an isolated shell inheriting almost no variables from the current environment. A few variables, in particular HOME, USER and DISPLAY, are retained."
+                },
+                {
+                    "name": "--recompute",
+                    "description": "recompute environment if needed"
+                }
+            ]
+        },
+        {
+            "name": "shellenv",
+            "description": "Print shell commands that create a Devbox Environment in the shell",
+            "options": [
+                {
+                    "name": [
+                        "-e",
+                        "--env"
+                    ],
+                    "description": "environment variables to set in the devbox environment",
+                    "args": {
+                        "name": "env"
+                    },
+                    "isPersistent": true
+                },
+                {
+                    "name": "--env-file",
+                    "description": "path to a file containing environment variables to set in the devbox environment",
+                    "args": {
+                        "name": "env-file",
+                        "template": "filepaths"
+                    },
+                    "isPersistent": true
+                },
+                {
+                    "name": [
+                        "-c",
+                        "--config"
+                    ],
+                    "description": "path to directory containing a devbox.json config file",
+                    "args": {
+                        "name": "config",
+                        "template": "folders"
+                    }
+                },
+                {
+                    "name": "--environment",
+                    "description": "environment to use, when supported (e.g.secrets support dev, prod, preview.)",
+                    "args": {
+                        "name": "environment"
+                    }
+                },
+                {
+                    "name": "--format",
+                    "description": "Output format for shell environment (nushell)",
+                    "args": {
+                        "name": "format"
+                    }
+                },
+                {
+                    "name": "--init-hook",
+                    "description": "runs init hook after exporting shell environment"
+                },
+                {
+                    "name": "--install",
+                    "description": "install packages before exporting shell environment"
+                },
+                {
+                    "name": "--no-refresh-alias",
+                    "description": "by default, devbox will add refresh alias to the environmentUse this flag to disable this behavior."
+                },
+                {
+                    "name": "--omit-nix-env",
+                    "description": "shell environment will omit the env-vars from print-dev-env"
+                },
+                {
+                    "name": "--preserve-path-stack",
+                    "description": "preserves existing PATH order if this project's environment is already in PATH. Useful if you want to avoid overshadowing another devbox project that is already active"
+                },
+                {
+                    "name": "--pure",
+                    "description": "if this flag is specified, devbox creates an isolated environment inheriting almost no variables from the current environment. A few variables, in particular HOME, USER and DISPLAY, are retained."
+                },
+                {
+                    "name": [
+                        "-r",
+                        "--recompute"
+                    ],
+                    "description": "Recompute environment if needed"
+                }
+            ]
+        },
+        {
+            "name": "update",
+            "description": "Update packages in your devbox",
+            "options": [
+                {
+                    "name": "--all-projects",
+                    "description": "update all projects in the working directory, recursively."
+                },
+                {
+                    "name": [
+                        "-c",
+                        "--config"
+                    ],
+                    "description": "path to directory containing a devbox.json config file",
+                    "args": {
+                        "name": "config",
+                        "template": "folders"
+                    }
+                },
+                {
+                    "name": "--environment",
+                    "description": "environment to use, when supported (e.g.secrets support dev, prod, preview.)",
+                    "args": {
+                        "name": "environment"
+                    }
+                },
+                {
+                    "name": "--no-install",
+                    "description": "update lockfile but don't install anything"
+                },
+                {
+                    "name": "--sync-lock",
+                    "description": "sync all devbox.lock dependencies in multiple projects. Dependencies will sync to the latest local version."
+                }
+            ]
+        },
+        {
+            "name": "version",
+            "description": "Print version information",
+            "subcommands": [
+                {
+                    "name": "update",
+                    "description": "Update devbox launcher and binary"
+                }
+            ],
+            "options": [
+                {
+                    "name": [
+                        "-v",
+                        "--verbose"
+                    ],
+                    "description": "displays additional version information"
+                }
+            ]
+        }
+    ],
+    "options": [
+        {
+            "name": "--debug",
+            "description": "Show full stack traces on errors",
+            "isPersistent": true
+        },
+        {
+            "name": [
+                "-q",
+                "--quiet"
+            ],
+            "description": "suppresses logs",
+            "isPersistent": true
+        },
+        {
+            "name": "--trace",
+            "description": "write a trace to a file",
+            "args": {
+                "name": "trace",
+                "isOptional": true,
+                "template": "filepaths"
+            },
+            "isPersistent": true
+        }
+    ]
+}

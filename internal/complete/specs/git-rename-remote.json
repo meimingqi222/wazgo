@@ -1,0 +1,10 @@
+{
+    "name": "git-rename-remote",
+    "description": "Rename a git remote regardless of name conflict",
+    "options": [
+        {
+            "name": "--help",
+            "description": "show help"
+        }
+    ]
+}

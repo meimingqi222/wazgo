@@ -1,0 +1,86 @@
+{
+    "name": "bputil",
+    "description": "modify security settings on Apple Silicon Macs",
+    "options": [
+        {
+            "name": "-a",
+            "description": "All"
+        },
+        {
+            "name": "-c",
+            "description": "Clear"
+        },
+        {
+            "name": "-d",
+            "description": "Display local policy container"
+        },
+        {
+            "name": "-e",
+            "description": "Enable"
+        },
+        {
+            "name": "-f",
+            "description": "Force"
+        },
+        {
+            "name": "-g",
+            "description": "Get"
+        },
+        {
+            "name": "-j",
+            "description": "Disable"
+        },
+        {
+            "name": "-k",
+            "description": "Kernel"
+        },
+        {
+            "name": "-l",
+            "description": "List all local policy containers"
+        },
+        {
+            "name": "-m",
+            "description": "Modify"
+        },
+        {
+            "name": "-n",
+            "description": "Next"
+        },
+        {
+            "name": "-p",
+            "description": "Password",
+            "args": {
+                "name": "p"
+            }
+        },
+        {
+            "name": "-r",
+            "description": "Recovery APFS Volume Group UUID",
+            "args": {
+                "name": "r"
+            }
+        },
+        {
+            "name": "-s",
+            "description": "Status"
+        },
+        {
+            "name": "-u",
+            "description": "Username",
+            "args": {
+                "name": "u"
+            }
+        },
+        {
+            "name": "-v",
+            "description": "APFS Volume Group UUID",
+            "args": {
+                "name": "v"
+            }
+        },
+        {
+            "name": "-z",
+            "description": "Zero"
+        }
+    ]
+}

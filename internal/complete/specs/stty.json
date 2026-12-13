@@ -1,0 +1,39 @@
+{
+    "name": "stty",
+    "description": "change and print terminal line settings",
+    "options": [
+        {
+            "name": [
+                "-a",
+                "--all"
+            ],
+            "description": "print all current settings in human-readable form"
+        },
+        {
+            "name": [
+                "-F",
+                "--file"
+            ],
+            "description": "open and use the specified DEVICE instead of stdin",
+            "args": {
+                "name": "file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--help",
+            "description": "display this help and exit"
+        },
+        {
+            "name": [
+                "-g",
+                "--save"
+            ],
+            "description": "print all current settings in a stty-readable form"
+        },
+        {
+            "name": "--version",
+            "description": "output version information and exit"
+        }
+    ]
+}

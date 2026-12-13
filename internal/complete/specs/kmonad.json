@@ -1,0 +1,30 @@
+{
+    "name": "kmonad",
+    "description": "an onion of buttons",
+    "options": [
+        {
+            "name": [
+                "-d",
+                "--dry-run"
+            ],
+            "description": "only try parsing the config file"
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Show this help text"
+        },
+        {
+            "name": [
+                "-l",
+                "--log-level"
+            ],
+            "description": "How much info to print out",
+            "args": {
+                "name": "log-level"
+            }
+        }
+    ]
+}

@@ -1,0 +1,150 @@
+{
+    "name": "inshellisense",
+    "description": "IDE style command line auto complete",
+    "subcommands": [
+        {
+            "name": "complete",
+            "description": "generates a completion for the provided input",
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "display help for command"
+                }
+            ]
+        },
+        {
+            "name": "doctor",
+            "description": "checks the health of this inshellisense installation",
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "display help for command"
+                }
+            ]
+        },
+        {
+            "name": "init",
+            "description": "generates shell configurations and prints the source command for the specified shell",
+            "options": [
+                {
+                    "name": "--generate-full-configs"
+                },
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "display help for command"
+                }
+            ]
+        },
+        {
+            "name": "specs",
+            "description": "manage specs",
+            "subcommands": [
+                {
+                    "name": "help",
+                    "description": "display help for command"
+                },
+                {
+                    "name": "list",
+                    "description": "list the names of all available specs",
+                    "options": [
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "display help for command"
+                        },
+                        {
+                            "name": [
+                                "-s",
+                                "--shell"
+                            ],
+                            "description": "shell to use alias specs, supported shells: bash, zsh",
+                            "args": {
+                                "name": "shell"
+                            }
+                        }
+                    ]
+                }
+            ],
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "display help for command"
+                }
+            ]
+        },
+        {
+            "name": "uninstall",
+            "description": "removes all configuration for inshellisense",
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "display help for command"
+                }
+            ]
+        }
+    ],
+    "options": [
+        {
+            "name": [
+                "-c",
+                "--check"
+            ],
+            "description": "check if shell is in an inshellisense session"
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "display help for command"
+        },
+        {
+            "name": [
+                "-l",
+                "--login"
+            ],
+            "description": "start shell as a login shell"
+        },
+        {
+            "name": [
+                "-s",
+                "--shell"
+            ],
+            "description": "shell to use for command execution, supported shells:",
+            "args": {
+                "name": "shell"
+            }
+        },
+        {
+            "name": [
+                "-V",
+                "--verbose"
+            ],
+            "description": "enable verbose logging"
+        },
+        {
+            "name": [
+                "-v",
+                "--version"
+            ],
+            "description": "output the current version"
+        }
+    ]
+}

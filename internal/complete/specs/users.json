@@ -1,0 +1,14 @@
+{
+    "name": "users",
+    "description": "print the user names of users currently logged in to the current host",
+    "options": [
+        {
+            "name": "--help",
+            "description": "display this help and exit"
+        },
+        {
+            "name": "--version",
+            "description": "output version information and exit"
+        }
+    ]
+}

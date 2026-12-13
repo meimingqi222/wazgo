@@ -1,0 +1,13 @@
+{
+    "name": "wall",
+    "description": "write a message to users",
+    "options": [
+        {
+            "name": "-g",
+            "description": "Send messages to users in this group",
+            "args": {
+                "name": "g"
+            }
+        }
+    ]
+}

@@ -1,0 +1,59 @@
+{
+    "name": "visudo",
+    "description": "safely edit the sudoers file",
+    "options": [
+        {
+            "name": [
+                "-c",
+                "--check"
+            ],
+            "description": "check-only mode"
+        },
+        {
+            "name": [
+                "-f",
+                "--file"
+            ],
+            "description": "specify sudoers file location",
+            "args": {
+                "name": "file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "display help message and exit"
+        },
+        {
+            "name": [
+                "-I",
+                "--no-includes"
+            ],
+            "description": "do not edit include files"
+        },
+        {
+            "name": [
+                "-q",
+                "--quiet"
+            ],
+            "description": "less verbose (quiet) syntax error messages"
+        },
+        {
+            "name": [
+                "-s",
+                "--strict"
+            ],
+            "description": "strict syntax checking"
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "display version information and exit"
+        }
+    ]
+}

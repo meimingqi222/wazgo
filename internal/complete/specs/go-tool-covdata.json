@@ -1,0 +1,486 @@
+{
+    "name": "go-tool-covdata",
+    "description": "read and manipulate coverage data files",
+    "subcommands": [
+        {
+            "name": "debugdump",
+            "description": "dump data in human-readable format for debugging purposes",
+            "options": [
+                {
+                    "name": "-cpuprofile",
+                    "description": "Write CPU profile to specified file",
+                    "args": {
+                        "name": "cpuprofile",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "-hw",
+                    "description": "Panic on warnings (for stack trace)"
+                },
+                {
+                    "name": "-i",
+                    "description": "Input dirs to examine (comma separated)",
+                    "args": {
+                        "name": "i"
+                    }
+                },
+                {
+                    "name": "-live",
+                    "description": "Select only live (executed) functions for dump output"
+                },
+                {
+                    "name": "-memprofile",
+                    "description": "Write memory profile to specified file",
+                    "args": {
+                        "name": "memprofile",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "-memprofilerate",
+                    "description": "Set memprofile sampling rate to value",
+                    "args": {
+                        "name": "memprofilerate"
+                    }
+                },
+                {
+                    "name": "-pkg",
+                    "description": "Restrict output to package(s) matching specified package pattern",
+                    "args": {
+                        "name": "pkg"
+                    }
+                },
+                {
+                    "name": "-v",
+                    "description": "Verbose trace output level",
+                    "args": {
+                        "name": "v"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "func",
+            "description": "output coverage profile information for each function",
+            "options": [
+                {
+                    "name": "-cpuprofile",
+                    "description": "Write CPU profile to specified file",
+                    "args": {
+                        "name": "cpuprofile",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "-hw",
+                    "description": "Panic on warnings (for stack trace)"
+                },
+                {
+                    "name": "-i",
+                    "description": "Input dirs to examine (comma separated)",
+                    "args": {
+                        "name": "i"
+                    }
+                },
+                {
+                    "name": "-memprofile",
+                    "description": "Write memory profile to specified file",
+                    "args": {
+                        "name": "memprofile",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "-memprofilerate",
+                    "description": "Set memprofile sampling rate to value",
+                    "args": {
+                        "name": "memprofilerate"
+                    }
+                },
+                {
+                    "name": "-pkg",
+                    "description": "Restrict output to package(s) matching specified package pattern",
+                    "args": {
+                        "name": "pkg"
+                    }
+                },
+                {
+                    "name": "-v",
+                    "description": "Verbose trace output level",
+                    "args": {
+                        "name": "v"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "intersect",
+            "description": "generate intersection of two sets of data files",
+            "options": [
+                {
+                    "name": "-cpuprofile",
+                    "description": "Write CPU profile to specified file",
+                    "args": {
+                        "name": "cpuprofile",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "-hw",
+                    "description": "Panic on warnings (for stack trace)"
+                },
+                {
+                    "name": "-i",
+                    "description": "Input dirs to examine (comma separated)",
+                    "args": {
+                        "name": "i"
+                    }
+                },
+                {
+                    "name": "-memprofile",
+                    "description": "Write memory profile to specified file",
+                    "args": {
+                        "name": "memprofile",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "-memprofilerate",
+                    "description": "Set memprofile sampling rate to value",
+                    "args": {
+                        "name": "memprofilerate"
+                    }
+                },
+                {
+                    "name": "-o",
+                    "description": "Output directory to write",
+                    "args": {
+                        "name": "o",
+                        "template": "folders"
+                    }
+                },
+                {
+                    "name": "-pkg",
+                    "description": "Restrict output to package(s) matching specified package pattern",
+                    "args": {
+                        "name": "pkg"
+                    }
+                },
+                {
+                    "name": "-v",
+                    "description": "Verbose trace output level",
+                    "args": {
+                        "name": "v"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "merge",
+            "description": "merge data files together",
+            "options": [
+                {
+                    "name": "-cpuprofile",
+                    "description": "Write CPU profile to specified file",
+                    "args": {
+                        "name": "cpuprofile",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "-hw",
+                    "description": "Panic on warnings (for stack trace)"
+                },
+                {
+                    "name": "-i",
+                    "description": "Input dirs to examine (comma separated)",
+                    "args": {
+                        "name": "i"
+                    }
+                },
+                {
+                    "name": "-memprofile",
+                    "description": "Write memory profile to specified file",
+                    "args": {
+                        "name": "memprofile",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "-memprofilerate",
+                    "description": "Set memprofile sampling rate to value",
+                    "args": {
+                        "name": "memprofilerate"
+                    }
+                },
+                {
+                    "name": "-o",
+                    "description": "Output directory to write",
+                    "args": {
+                        "name": "o",
+                        "template": "folders"
+                    }
+                },
+                {
+                    "name": "-pcombine",
+                    "description": "Combine profiles derived from distinct program executables"
+                },
+                {
+                    "name": "-pkg",
+                    "description": "Restrict output to package(s) matching specified package pattern",
+                    "args": {
+                        "name": "pkg"
+                    }
+                },
+                {
+                    "name": "-v",
+                    "description": "Verbose trace output level",
+                    "args": {
+                        "name": "v"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "percent",
+            "description": "output total percentage of statements covered",
+            "options": [
+                {
+                    "name": "-cpuprofile",
+                    "description": "Write CPU profile to specified file",
+                    "args": {
+                        "name": "cpuprofile",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "-hw",
+                    "description": "Panic on warnings (for stack trace)"
+                },
+                {
+                    "name": "-i",
+                    "description": "Input dirs to examine (comma separated)",
+                    "args": {
+                        "name": "i"
+                    }
+                },
+                {
+                    "name": "-memprofile",
+                    "description": "Write memory profile to specified file",
+                    "args": {
+                        "name": "memprofile",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "-memprofilerate",
+                    "description": "Set memprofile sampling rate to value",
+                    "args": {
+                        "name": "memprofilerate"
+                    }
+                },
+                {
+                    "name": "-o",
+                    "description": "Output text format to file",
+                    "args": {
+                        "name": "o",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "-pkg",
+                    "description": "Restrict output to package(s) matching specified package pattern",
+                    "args": {
+                        "name": "pkg"
+                    }
+                },
+                {
+                    "name": "-v",
+                    "description": "Verbose trace output level",
+                    "args": {
+                        "name": "v"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "pkglist",
+            "description": "output list of package import paths",
+            "options": [
+                {
+                    "name": "-cpuprofile",
+                    "description": "Write CPU profile to specified file",
+                    "args": {
+                        "name": "cpuprofile",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "-hw",
+                    "description": "Panic on warnings (for stack trace)"
+                },
+                {
+                    "name": "-i",
+                    "description": "Input dirs to examine (comma separated)",
+                    "args": {
+                        "name": "i"
+                    }
+                },
+                {
+                    "name": "-memprofile",
+                    "description": "Write memory profile to specified file",
+                    "args": {
+                        "name": "memprofile",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "-memprofilerate",
+                    "description": "Set memprofile sampling rate to value",
+                    "args": {
+                        "name": "memprofilerate"
+                    }
+                },
+                {
+                    "name": "-pkg",
+                    "description": "Restrict output to package(s) matching specified package pattern.",
+                    "args": {
+                        "name": "pkg"
+                    }
+                },
+                {
+                    "name": "-v",
+                    "description": "Verbose trace output level",
+                    "args": {
+                        "name": "v"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "subtract",
+            "description": "subtract one set of data files from another set",
+            "options": [
+                {
+                    "name": "-cpuprofile",
+                    "description": "Write CPU profile to specified file",
+                    "args": {
+                        "name": "cpuprofile",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "-hw",
+                    "description": "Panic on warnings (for stack trace)"
+                },
+                {
+                    "name": "-i",
+                    "description": "Input dirs to examine (comma separated)",
+                    "args": {
+                        "name": "i"
+                    }
+                },
+                {
+                    "name": "-memprofile",
+                    "description": "Write memory profile to specified file",
+                    "args": {
+                        "name": "memprofile",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "-memprofilerate",
+                    "description": "Set memprofile sampling rate to value",
+                    "args": {
+                        "name": "memprofilerate"
+                    }
+                },
+                {
+                    "name": "-o",
+                    "description": "Output directory to write",
+                    "args": {
+                        "name": "o",
+                        "template": "folders"
+                    }
+                },
+                {
+                    "name": "-pkg",
+                    "description": "Restrict output to package(s) matching specified package pattern",
+                    "args": {
+                        "name": "pkg"
+                    }
+                },
+                {
+                    "name": "-v",
+                    "description": "Verbose trace output level",
+                    "args": {
+                        "name": "v"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "textfmt",
+            "description": "convert coverage data to textual format",
+            "options": [
+                {
+                    "name": "-cpuprofile",
+                    "description": "Write CPU profile to specified file",
+                    "args": {
+                        "name": "cpuprofile",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "-hw",
+                    "description": "Panic on warnings (for stack trace)"
+                },
+                {
+                    "name": "-i",
+                    "description": "Input dirs to examine (comma separated)",
+                    "args": {
+                        "name": "i"
+                    }
+                },
+                {
+                    "name": "-memprofile",
+                    "description": "Write memory profile to specified file",
+                    "args": {
+                        "name": "memprofile",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "-memprofilerate",
+                    "description": "Set memprofile sampling rate to value",
+                    "args": {
+                        "name": "memprofilerate"
+                    }
+                },
+                {
+                    "name": "-o",
+                    "description": "Output text format to file",
+                    "args": {
+                        "name": "o",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "-pkg",
+                    "description": "Restrict output to package(s) matching specified package pattern",
+                    "args": {
+                        "name": "pkg"
+                    }
+                },
+                {
+                    "name": "-v",
+                    "description": "Verbose trace output level",
+                    "args": {
+                        "name": "v"
+                    }
+                }
+            ]
+        }
+    ]
+}

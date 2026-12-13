@@ -1,0 +1,89 @@
+{
+    "name": "mount",
+    "description": "mount file systems",
+    "options": [
+        {
+            "name": [
+                "-a",
+                "--all"
+            ],
+            "description": "mount all filesystems mentioned in fstab"
+        },
+        {
+            "name": [
+                "-d",
+                "--dry-run"
+            ],
+            "description": "dry run; skip the mount(2) syscall"
+        },
+        {
+            "name": [
+                "-f",
+                "--force"
+            ],
+            "description": "force revocation of write access when downgrading to read-only"
+        },
+        {
+            "name": [
+                "-F",
+                "--fskit"
+            ],
+            "description": "force filesystem type to be considered as an FSModule"
+        },
+        {
+            "name": [
+                "-k",
+                "--nofollow"
+            ],
+            "description": "don't follow symlinks in mount-on directory"
+        },
+        {
+            "name": [
+                "-o",
+                "--options"
+            ],
+            "description": "comma-separated list of mount options",
+            "args": {
+                "name": "options"
+            }
+        },
+        {
+            "name": [
+                "-r",
+                "--read-only"
+            ],
+            "description": "mount the filesystem read-only"
+        },
+        {
+            "name": [
+                "-w",
+                "--read-write"
+            ],
+            "description": "mount the filesystem read-write"
+        },
+        {
+            "name": [
+                "-t",
+                "--types"
+            ],
+            "description": "limit the set of filesystem types",
+            "args": {
+                "name": "types"
+            }
+        },
+        {
+            "name": [
+                "-u",
+                "--update"
+            ],
+            "description": "change the status of an already mounted filesystem"
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "verbose mode"
+        }
+    ]
+}

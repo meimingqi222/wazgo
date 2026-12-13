@@ -1,0 +1,2859 @@
+{
+    "name": "faas-cli",
+    "description": "Manage your OpenFaaS functions from the command line",
+    "subcommands": [
+        {
+            "name": "build",
+            "description": "Builds OpenFaaS function containers",
+            "options": [
+                {
+                    "name": [
+                        "-b",
+                        "--build-arg"
+                    ],
+                    "description": "Add a build-arg for Docker (KEY=VALUE)",
+                    "args": {
+                        "name": "build-arg"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--build-label",
+                    "description": "Add a label for Docker image (LABEL=VALUE)",
+                    "args": {
+                        "name": "build-label"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-o",
+                        "--build-option"
+                    ],
+                    "description": "Set a build option, e.g. dev",
+                    "args": {
+                        "name": "build-option"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--copy-extra",
+                    "description": "Extra paths that will be copied into the function build context",
+                    "args": {
+                        "name": "copy-extra"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--debug",
+                    "description": "Enable debug output when pulling templates"
+                },
+                {
+                    "name": "--disable-stack-pull",
+                    "description": "Disables the template configuration in the stack.yaml"
+                },
+                {
+                    "name": "--envsubst",
+                    "description": "Substitute environment variables in stack.yaml file"
+                },
+                {
+                    "name": "--handler",
+                    "description": "Directory with handler for function, e.g. handler.js",
+                    "args": {
+                        "name": "handler",
+                        "template": "folders"
+                    }
+                },
+                {
+                    "name": "--image",
+                    "description": "Docker image name to build",
+                    "args": {
+                        "name": "image"
+                    }
+                },
+                {
+                    "name": "--lang",
+                    "description": "Programming language template",
+                    "args": {
+                        "name": "lang"
+                    }
+                },
+                {
+                    "name": "--name",
+                    "description": "Name of the deployed function",
+                    "args": {
+                        "name": "name"
+                    }
+                },
+                {
+                    "name": "--no-cache",
+                    "description": "Do not use Docker's build cache"
+                },
+                {
+                    "name": "--overwrite",
+                    "description": "Overwrite existing templates from the template repository"
+                },
+                {
+                    "name": "--parallel",
+                    "description": "Build in parallel to depth specified.",
+                    "args": {
+                        "name": "parallel"
+                    }
+                },
+                {
+                    "name": "--pull",
+                    "description": "Force a re-pull of base images in template during build, useful for publishing images"
+                },
+                {
+                    "name": "--quiet",
+                    "description": "Perform a quiet build, without showing output from Docker"
+                },
+                {
+                    "name": "--shrinkwrap",
+                    "description": "Just write files to ./build/ folder for shrink-wrapping"
+                },
+                {
+                    "name": "--squash",
+                    "description": "Use Docker's squash flag for smaller images [experimental] "
+                },
+                {
+                    "name": "--tag",
+                    "description": "Override latest tag on function Docker image, accepts 'digest', 'sha', 'branch', or 'describe', or 'latest'",
+                    "args": {
+                        "name": "tag"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "chart",
+            "description": "Helm chart commands",
+            "subcommands": [
+                {
+                    "name": "export",
+                    "description": "Render a Helm chart and export each resource as a separate YAML file",
+                    "options": [
+                        {
+                            "name": "--crds",
+                            "description": "Include CRDs in the output"
+                        },
+                        {
+                            "name": [
+                                "-n",
+                                "--namespace"
+                            ],
+                            "description": "Kubernetes namespace for rendered manifests",
+                            "args": {
+                                "name": "namespace"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-o",
+                                "--output"
+                            ],
+                            "description": "Output directory for rendered YAML files",
+                            "args": {
+                                "name": "output",
+                                "template": "folders"
+                            }
+                        },
+                        {
+                            "name": "--release",
+                            "description": "Helm release name",
+                            "args": {
+                                "name": "release"
+                            }
+                        },
+                        {
+                            "name": "--set",
+                            "description": "Set individual values (key=value)",
+                            "args": {
+                                "name": "set"
+                            },
+                            "isRepeatable": true
+                        },
+                        {
+                            "name": "--values",
+                            "description": "Path to values file(s) to use during rendering",
+                            "args": {
+                                "name": "values",
+                                "template": "filepaths"
+                            },
+                            "isRepeatable": true
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "completion",
+            "description": "Generates shell auto completion",
+            "options": [
+                {
+                    "name": "--shell",
+                    "description": "Outputs shell completion, must be bash or zsh",
+                    "args": {
+                        "name": "shell"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "deploy",
+            "description": "Deploy OpenFaaS functions",
+            "options": [
+                {
+                    "name": "--annotation",
+                    "description": "Set one or more annotation (ANNOTATION=VALUE)",
+                    "args": {
+                        "name": "annotation"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--constraint",
+                    "description": "Apply a constraint to the function",
+                    "args": {
+                        "name": "constraint"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--cpu-limit",
+                    "description": "Supply the CPU limit for the function in Mi (when not using a YAML file)",
+                    "args": {
+                        "name": "cpu-limit",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--cpu-request",
+                    "description": "Supply the CPU request for the function in Mi (when not using a YAML file)",
+                    "args": {
+                        "name": "cpu-request",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-e",
+                        "--env"
+                    ],
+                    "description": "Set one or more environment variables (ENVVAR=VALUE)",
+                    "args": {
+                        "name": "env"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--envsubst",
+                    "description": "Substitute environment variables in stack.yaml file"
+                },
+                {
+                    "name": "--fprocess",
+                    "description": "fprocess value to be run as a serverless function by the watchdog",
+                    "args": {
+                        "name": "fprocess"
+                    }
+                },
+                {
+                    "name": [
+                        "-g",
+                        "--gateway"
+                    ],
+                    "description": "Gateway URL starting with http(s)://",
+                    "args": {
+                        "name": "gateway"
+                    }
+                },
+                {
+                    "name": "--handler",
+                    "description": "Directory with handler for function, e.g. handler.js",
+                    "args": {
+                        "name": "handler",
+                        "template": "folders"
+                    }
+                },
+                {
+                    "name": "--image",
+                    "description": "Docker image name to build",
+                    "args": {
+                        "name": "image"
+                    }
+                },
+                {
+                    "name": [
+                        "-l",
+                        "--label"
+                    ],
+                    "description": "Set one or more label (LABEL=VALUE)",
+                    "args": {
+                        "name": "label"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--lang",
+                    "description": "Programming language template",
+                    "args": {
+                        "name": "lang"
+                    }
+                },
+                {
+                    "name": "--memory-limit",
+                    "description": "Supply the memory limit for the function in Mi (when not using a YAML file)",
+                    "args": {
+                        "name": "memory-limit",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--memory-request",
+                    "description": "Supply the memory request for the function in Mi (when not using a YAML file)",
+                    "args": {
+                        "name": "memory-request",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--name",
+                    "description": "Name of the deployed function",
+                    "args": {
+                        "name": "name"
+                    }
+                },
+                {
+                    "name": [
+                        "-n",
+                        "--namespace"
+                    ],
+                    "description": "Namespace of the function",
+                    "args": {
+                        "name": "namespace"
+                    }
+                },
+                {
+                    "name": "--network",
+                    "description": "Name of the network",
+                    "args": {
+                        "name": "network"
+                    }
+                },
+                {
+                    "name": "--read-template",
+                    "description": "Read the function's template"
+                },
+                {
+                    "name": "--readonly",
+                    "description": "Force the root container filesystem to be read only"
+                },
+                {
+                    "name": "--replace",
+                    "description": "Remove and re-create existing function(s)"
+                },
+                {
+                    "name": "--secret",
+                    "description": "Give the function access to a secure secret",
+                    "args": {
+                        "name": "secret"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--tag",
+                    "description": "Override latest tag on function Docker image, accepts 'latest', 'sha', 'branch', or 'describe'",
+                    "args": {
+                        "name": "tag"
+                    }
+                },
+                {
+                    "name": "--timeout",
+                    "description": "Timeout for any HTTP calls made to the OpenFaaS API.",
+                    "args": {
+                        "name": "timeout"
+                    }
+                },
+                {
+                    "name": "--tls-no-verify",
+                    "description": "Disable TLS validation"
+                },
+                {
+                    "name": [
+                        "-k",
+                        "--token"
+                    ],
+                    "description": "Pass a JWT token to use instead of basic auth",
+                    "args": {
+                        "name": "token"
+                    }
+                },
+                {
+                    "name": "--update",
+                    "description": "Perform rolling update on existing function(s)"
+                }
+            ]
+        },
+        {
+            "name": "describe",
+            "description": "Describe an OpenFaaS function",
+            "options": [
+                {
+                    "name": "--envsubst",
+                    "description": "Substitute environment variables in stack.yaml file"
+                },
+                {
+                    "name": [
+                        "-g",
+                        "--gateway"
+                    ],
+                    "description": "Gateway URL starting with http(s)://",
+                    "args": {
+                        "name": "gateway"
+                    }
+                },
+                {
+                    "name": [
+                        "-j",
+                        "--json"
+                    ],
+                    "description": "Output function details as JSON"
+                },
+                {
+                    "name": "--name",
+                    "description": "Name of the function",
+                    "args": {
+                        "name": "name"
+                    }
+                },
+                {
+                    "name": [
+                        "-n",
+                        "--namespace"
+                    ],
+                    "description": "Namespace of the function",
+                    "args": {
+                        "name": "namespace"
+                    }
+                },
+                {
+                    "name": "--tls-no-verify",
+                    "description": "Disable TLS validation"
+                },
+                {
+                    "name": [
+                        "-k",
+                        "--token"
+                    ],
+                    "description": "Pass a JWT token to use instead of basic auth",
+                    "args": {
+                        "name": "token"
+                    }
+                },
+                {
+                    "name": [
+                        "-v",
+                        "--verbose"
+                    ],
+                    "description": "Enable verbose output"
+                }
+            ]
+        },
+        {
+            "name": "diff",
+            "description": "Diff stack.yaml against deployed functions",
+            "options": [
+                {
+                    "name": "--env",
+                    "description": "Environment diff mode: local, remote, or all",
+                    "args": {
+                        "name": "env"
+                    }
+                },
+                {
+                    "name": "--envsubst",
+                    "description": "Substitute environment variables in stack.yaml file"
+                },
+                {
+                    "name": [
+                        "-g",
+                        "--gateway"
+                    ],
+                    "description": "Gateway URL starting with http(s)://",
+                    "args": {
+                        "name": "gateway"
+                    }
+                },
+                {
+                    "name": [
+                        "-n",
+                        "--namespace"
+                    ],
+                    "description": "Namespace override for the diff",
+                    "args": {
+                        "name": "namespace"
+                    }
+                },
+                {
+                    "name": "--tag",
+                    "description": "Override latest tag on function Docker image, accepts 'digest', 'sha', 'branch', or 'describe', or 'latest'",
+                    "args": {
+                        "name": "tag"
+                    }
+                },
+                {
+                    "name": "--tls-no-verify",
+                    "description": "Disable TLS validation"
+                },
+                {
+                    "name": [
+                        "-k",
+                        "--token"
+                    ],
+                    "description": "Pass a JWT token to use instead of basic auth",
+                    "args": {
+                        "name": "token"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "generate",
+            "description": "Generate Kubernetes CRD YAML file",
+            "options": [
+                {
+                    "name": "--annotation",
+                    "description": "Any annotations you want to add (to store functions only)",
+                    "args": {
+                        "name": "annotation"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--api",
+                    "description": "CRD API version e.g openfaas.com/v1",
+                    "args": {
+                        "name": "api"
+                    }
+                },
+                {
+                    "name": "--arch",
+                    "description": "Desired image arch. (Default x86_64)",
+                    "args": {
+                        "name": "arch"
+                    }
+                },
+                {
+                    "name": [
+                        "-e",
+                        "--env"
+                    ],
+                    "description": "Set one or more environment variables (ENVVAR=VALUE) (to store functions only)",
+                    "args": {
+                        "name": "env"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--envsubst",
+                    "description": "Substitute environment variables in stack.yaml file"
+                },
+                {
+                    "name": "--from-store",
+                    "description": "generate using a store image",
+                    "args": {
+                        "name": "from-store"
+                    }
+                },
+                {
+                    "name": "--label",
+                    "description": "Any labels you want to add (to store functions only)",
+                    "args": {
+                        "name": "label"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--name",
+                    "description": "for use with --from-store, override the name for the generated function",
+                    "args": {
+                        "name": "name"
+                    }
+                },
+                {
+                    "name": [
+                        "-n",
+                        "--namespace"
+                    ],
+                    "description": "Kubernetes namespace for functions",
+                    "args": {
+                        "name": "namespace"
+                    }
+                },
+                {
+                    "name": "--output",
+                    "description": "output format e.g stack.yaml, for use with --from-store to generate an OpenFaaS stack.yaml",
+                    "args": {
+                        "name": "output"
+                    }
+                },
+                {
+                    "name": "--tag",
+                    "description": "Override latest tag on function Docker image, accepts 'digest', 'latest', 'sha', 'branch', 'describe'",
+                    "args": {
+                        "name": "tag"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "help",
+            "description": "Help about any command"
+        },
+        {
+            "name": "invoke",
+            "description": "Invoke an OpenFaaS function",
+            "options": [
+                {
+                    "name": [
+                        "-a",
+                        "--async"
+                    ],
+                    "description": "Invoke the function asynchronously"
+                },
+                {
+                    "name": "--auth",
+                    "description": "Authenticate with an OpenFaaS token when invoking the function"
+                },
+                {
+                    "name": "--content-type",
+                    "description": "The content-type HTTP header such as application/json",
+                    "args": {
+                        "name": "content-type"
+                    }
+                },
+                {
+                    "name": "--envsubst",
+                    "description": "Substitute environment variables in stack.yaml file"
+                },
+                {
+                    "name": [
+                        "-g",
+                        "--gateway"
+                    ],
+                    "description": "Gateway URL starting with http(s)://",
+                    "args": {
+                        "name": "gateway"
+                    }
+                },
+                {
+                    "name": [
+                        "-H",
+                        "--header"
+                    ],
+                    "description": "pass HTTP request header",
+                    "args": {
+                        "name": "header"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--key",
+                    "description": "key to be used to sign the request (must be used with --sign)",
+                    "args": {
+                        "name": "key"
+                    }
+                },
+                {
+                    "name": [
+                        "-m",
+                        "--method"
+                    ],
+                    "description": "pass HTTP request method",
+                    "args": {
+                        "name": "method"
+                    }
+                },
+                {
+                    "name": "--name",
+                    "description": "Name of the deployed function",
+                    "args": {
+                        "name": "name"
+                    }
+                },
+                {
+                    "name": [
+                        "-n",
+                        "--namespace"
+                    ],
+                    "description": "Namespace of the deployed function",
+                    "args": {
+                        "name": "namespace"
+                    }
+                },
+                {
+                    "name": "--query",
+                    "description": "pass query-string options",
+                    "args": {
+                        "name": "query"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--sign",
+                    "description": "name of HTTP request header to hold the signature",
+                    "args": {
+                        "name": "sign"
+                    }
+                },
+                {
+                    "name": "--tls-no-verify",
+                    "description": "Disable TLS validation"
+                }
+            ]
+        },
+        {
+            "name": [
+                "list",
+                "ls"
+            ],
+            "description": "List OpenFaaS functions",
+            "options": [
+                {
+                    "name": "--envsubst",
+                    "description": "Substitute environment variables in stack.yaml file"
+                },
+                {
+                    "name": [
+                        "-g",
+                        "--gateway"
+                    ],
+                    "description": "Gateway URL starting with http(s)://",
+                    "args": {
+                        "name": "gateway"
+                    }
+                },
+                {
+                    "name": [
+                        "-j",
+                        "--json"
+                    ],
+                    "description": "Output functions as JSON"
+                },
+                {
+                    "name": [
+                        "-n",
+                        "--namespace"
+                    ],
+                    "description": "Namespace of the function",
+                    "args": {
+                        "name": "namespace"
+                    }
+                },
+                {
+                    "name": [
+                        "-q",
+                        "--quiet"
+                    ],
+                    "description": "Quiet mode - print out only the function's ID"
+                },
+                {
+                    "name": "--sort",
+                    "description": "Sort the functions by \"name\" or \"invocations\"",
+                    "args": {
+                        "name": "sort"
+                    }
+                },
+                {
+                    "name": "--tls-no-verify",
+                    "description": "Disable TLS validation"
+                },
+                {
+                    "name": [
+                        "-k",
+                        "--token"
+                    ],
+                    "description": "Pass a JWT token to use instead of basic auth",
+                    "args": {
+                        "name": "token"
+                    }
+                },
+                {
+                    "name": [
+                        "-v",
+                        "--verbose"
+                    ],
+                    "description": "Verbose output for the function list"
+                }
+            ]
+        },
+        {
+            "name": "local-run",
+            "description": "Start a function with docker for local testing (experimental feature)",
+            "options": [
+                {
+                    "name": "--build",
+                    "description": "Build function prior to local-run"
+                },
+                {
+                    "name": [
+                        "-b",
+                        "--build-arg"
+                    ],
+                    "description": "Add a build-arg for Docker (KEY=VALUE)",
+                    "args": {
+                        "name": "build-arg"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--build-label",
+                    "description": "Add a label for Docker image (LABEL=VALUE)",
+                    "args": {
+                        "name": "build-label"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-o",
+                        "--build-option"
+                    ],
+                    "description": "Set a build option, e.g. dev",
+                    "args": {
+                        "name": "build-option"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--copy-extra",
+                    "description": "Extra paths that will be copied into the function build context",
+                    "args": {
+                        "name": "copy-extra"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--debug",
+                    "description": "Enable debug output when pulling templates"
+                },
+                {
+                    "name": "--disable-stack-pull",
+                    "description": "Disables the template configuration in the stack.yaml"
+                },
+                {
+                    "name": [
+                        "-e",
+                        "--env"
+                    ],
+                    "description": "additional environment variables (ENVVAR=VALUE), use this to experiment with different values for your function",
+                    "args": {
+                        "name": "env"
+                    }
+                },
+                {
+                    "name": "--envsubst",
+                    "description": "Substitute environment variables in stack.yaml file"
+                },
+                {
+                    "name": "--handler",
+                    "description": "Directory with handler for function, e.g. handler.js",
+                    "args": {
+                        "name": "handler",
+                        "template": "folders"
+                    }
+                },
+                {
+                    "name": "--image",
+                    "description": "Docker image name to build",
+                    "args": {
+                        "name": "image"
+                    }
+                },
+                {
+                    "name": "--lang",
+                    "description": "Programming language template",
+                    "args": {
+                        "name": "lang"
+                    }
+                },
+                {
+                    "name": "--name",
+                    "description": "Name of the deployed function",
+                    "args": {
+                        "name": "name"
+                    }
+                },
+                {
+                    "name": "--network",
+                    "description": "connect function to an existing network, use 'host' to access other process already running on localhost. When using this, '--port' is ignored, if you have port collisions, you may change the port using '-e port=NEW_PORT'",
+                    "args": {
+                        "name": "network"
+                    }
+                },
+                {
+                    "name": "--no-cache",
+                    "description": "Do not use Docker's build cache"
+                },
+                {
+                    "name": "--overwrite",
+                    "description": "Overwrite existing templates from the template repository"
+                },
+                {
+                    "name": "--parallel",
+                    "description": "Build in parallel to depth specified.",
+                    "args": {
+                        "name": "parallel"
+                    }
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--port"
+                    ],
+                    "description": "port to bind the function to, set to \"0\" to use a random port",
+                    "args": {
+                        "name": "port"
+                    }
+                },
+                {
+                    "name": "--print",
+                    "description": "Print the docker command instead of running it"
+                },
+                {
+                    "name": "--pull",
+                    "description": "Force a re-pull of base images in template during build, useful for publishing images"
+                },
+                {
+                    "name": "--quiet",
+                    "description": "Perform a quiet build, without showing output from Docker"
+                },
+                {
+                    "name": "--shrinkwrap",
+                    "description": "Just write files to ./build/ folder for shrink-wrapping"
+                },
+                {
+                    "name": "--squash",
+                    "description": "Use Docker's squash flag for smaller images [experimental] "
+                },
+                {
+                    "name": "--tag",
+                    "description": "Override latest tag on function Docker image, accepts 'digest', 'sha', 'branch', or 'describe', or 'latest'",
+                    "args": {
+                        "name": "tag"
+                    }
+                },
+                {
+                    "name": "--watch",
+                    "description": "Watch for changes in files and re-deploy"
+                }
+            ]
+        },
+        {
+            "name": "login",
+            "description": "Log in to OpenFaaS gateway",
+            "options": [
+                {
+                    "name": [
+                        "-g",
+                        "--gateway"
+                    ],
+                    "description": "Gateway URL starting with http(s)://",
+                    "args": {
+                        "name": "gateway"
+                    }
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--password"
+                    ],
+                    "description": "Gateway password",
+                    "args": {
+                        "name": "password"
+                    }
+                },
+                {
+                    "name": [
+                        "-s",
+                        "--password-stdin"
+                    ],
+                    "description": "Reads the gateway password from stdin"
+                },
+                {
+                    "name": "--timeout",
+                    "description": "Override the timeout for this API call",
+                    "args": {
+                        "name": "timeout"
+                    }
+                },
+                {
+                    "name": "--tls-no-verify",
+                    "description": "Disable TLS validation"
+                },
+                {
+                    "name": [
+                        "-u",
+                        "--username"
+                    ],
+                    "description": "Gateway username",
+                    "args": {
+                        "name": "username"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "logout",
+            "description": "Log out from OpenFaaS gateway",
+            "options": [
+                {
+                    "name": [
+                        "-g",
+                        "--gateway"
+                    ],
+                    "description": "Gateway URL starting with http(s)://",
+                    "args": {
+                        "name": "gateway"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "logs",
+            "description": "Fetch logs for a functions",
+            "options": [
+                {
+                    "name": [
+                        "-g",
+                        "--gateway"
+                    ],
+                    "description": "Gateway URL starting with http(s)://",
+                    "args": {
+                        "name": "gateway"
+                    }
+                },
+                {
+                    "name": "--instance",
+                    "description": "print the function instance name/id"
+                },
+                {
+                    "name": [
+                        "-j",
+                        "--json"
+                    ],
+                    "description": "Output logs as JSON (equivalent to --output=json)"
+                },
+                {
+                    "name": "--lines",
+                    "description": "number of recent log lines file to display. Defaults to -1, unlimited if <=0",
+                    "args": {
+                        "name": "lines",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--name",
+                    "description": "print the function name"
+                },
+                {
+                    "name": [
+                        "-n",
+                        "--namespace"
+                    ],
+                    "description": "Namespace of the function",
+                    "args": {
+                        "name": "namespace"
+                    }
+                },
+                {
+                    "name": [
+                        "-o",
+                        "--output"
+                    ],
+                    "description": "output logs as (plain|keyvalue|json), JSON includes all available keys",
+                    "args": {
+                        "name": "output"
+                    }
+                },
+                {
+                    "name": "--since",
+                    "description": "return logs newer than a relative duration like 5s",
+                    "args": {
+                        "name": "since"
+                    }
+                },
+                {
+                    "name": "--since-time",
+                    "description": "include logs since the given timestamp (RFC3339)",
+                    "args": {
+                        "name": "since-time"
+                    }
+                },
+                {
+                    "name": [
+                        "-t",
+                        "--tail"
+                    ],
+                    "description": "tail logs and continue printing new logs until the end of the request, up to 30s"
+                },
+                {
+                    "name": "--time-format",
+                    "description": "string format for the timestamp, any value go time format string is allowed, empty will not print the timestamp",
+                    "args": {
+                        "name": "time-format"
+                    }
+                },
+                {
+                    "name": "--tls-no-verify",
+                    "description": "Disable TLS validation"
+                },
+                {
+                    "name": [
+                        "-k",
+                        "--token"
+                    ],
+                    "description": "Pass a JWT token to use instead of basic auth",
+                    "args": {
+                        "name": "token"
+                    }
+                }
+            ]
+        },
+        {
+            "name": [
+                "namespace",
+                "ns"
+            ],
+            "description": "Manage OpenFaaS namespaces",
+            "subcommands": [
+                {
+                    "name": "create",
+                    "description": "Create a new namespace",
+                    "options": [
+                        {
+                            "name": "--annotation",
+                            "description": "Set one or more annotation (ANNOTATION=VALUE)",
+                            "args": {
+                                "name": "annotation"
+                            },
+                            "isRepeatable": true
+                        },
+                        {
+                            "name": [
+                                "-l",
+                                "--label"
+                            ],
+                            "description": "Set one or more label (LABEL=VALUE)",
+                            "args": {
+                                "name": "label"
+                            },
+                            "isRepeatable": true
+                        }
+                    ]
+                },
+                {
+                    "name": "get",
+                    "description": "Get existing namespace"
+                },
+                {
+                    "name": [
+                        "list",
+                        "ls"
+                    ],
+                    "description": "List OpenFaaS namespaces",
+                    "options": [
+                        {
+                            "name": [
+                                "-j",
+                                "--json"
+                            ],
+                            "description": "Output namespaces as JSON"
+                        }
+                    ]
+                },
+                {
+                    "name": [
+                        "remove",
+                        "rm",
+                        "delete"
+                    ],
+                    "description": "Remove existing namespace"
+                },
+                {
+                    "name": "update",
+                    "description": "Update a namespace",
+                    "options": [
+                        {
+                            "name": "--annotation",
+                            "description": "Set one or more annotation (ANNOTATION=VALUE)",
+                            "args": {
+                                "name": "annotation"
+                            },
+                            "isRepeatable": true
+                        },
+                        {
+                            "name": [
+                                "-l",
+                                "--label"
+                            ],
+                            "description": "Set one or more label (LABEL=VALUE)",
+                            "args": {
+                                "name": "label"
+                            },
+                            "isRepeatable": true
+                        }
+                    ]
+                }
+            ],
+            "options": [
+                {
+                    "name": [
+                        "-g",
+                        "--gateway"
+                    ],
+                    "description": "Gateway URL starting with http(s)://",
+                    "args": {
+                        "name": "gateway"
+                    },
+                    "isPersistent": true
+                },
+                {
+                    "name": "--tls-no-verify",
+                    "description": "Disable TLS validation",
+                    "isPersistent": true
+                },
+                {
+                    "name": [
+                        "-k",
+                        "--token"
+                    ],
+                    "description": "Pass a JWT token to use instead of basic auth",
+                    "args": {
+                        "name": "token"
+                    },
+                    "isPersistent": true
+                }
+            ]
+        },
+        {
+            "name": "new",
+            "description": "Create a new template in the current folder with the name given as name",
+            "options": [
+                {
+                    "name": [
+                        "-a",
+                        "--append"
+                    ],
+                    "description": "Append to existing YAML file",
+                    "args": {
+                        "name": "append",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--cpu-limit",
+                    "description": "Set a limit for the CPU",
+                    "args": {
+                        "name": "cpu-limit"
+                    }
+                },
+                {
+                    "name": "--cpu-request",
+                    "description": "Set a request value for the CPU",
+                    "args": {
+                        "name": "cpu-request"
+                    }
+                },
+                {
+                    "name": [
+                        "-g",
+                        "--gateway"
+                    ],
+                    "description": "Gateway URL to store in YAML stack file",
+                    "args": {
+                        "name": "gateway",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--handler",
+                    "description": "directory the handler will be written to",
+                    "args": {
+                        "name": "handler",
+                        "template": "folders"
+                    }
+                },
+                {
+                    "name": "--lang",
+                    "description": "Language or template to use",
+                    "args": {
+                        "name": "lang"
+                    }
+                },
+                {
+                    "name": "--list",
+                    "description": "List available languages"
+                },
+                {
+                    "name": "--memory-limit",
+                    "description": "Set a limit for the memory",
+                    "args": {
+                        "name": "memory-limit"
+                    }
+                },
+                {
+                    "name": "--memory-request",
+                    "description": "Set a request or the memory",
+                    "args": {
+                        "name": "memory-request"
+                    }
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--prefix"
+                    ],
+                    "description": "Set prefix for the function image",
+                    "args": {
+                        "name": "prefix"
+                    }
+                },
+                {
+                    "name": [
+                        "-q",
+                        "--quiet"
+                    ],
+                    "description": "Skip template notes"
+                }
+            ]
+        },
+        {
+            "name": "plugin",
+            "description": "Manage plugins",
+            "subcommands": [
+                {
+                    "name": "get",
+                    "description": "Get a plugin",
+                    "options": [
+                        {
+                            "name": "--arch",
+                            "description": "The architecture to pull the plugin for, give a value or leave blank for auto-detection",
+                            "args": {
+                                "name": "arch"
+                            }
+                        },
+                        {
+                            "name": "--os",
+                            "description": "The OS to pull the plugin for, give a value or leave blank for auto-detection",
+                            "args": {
+                                "name": "os"
+                            }
+                        },
+                        {
+                            "name": "--path",
+                            "description": "The path for the plugin",
+                            "args": {
+                                "name": "path",
+                                "template": "filepaths"
+                            }
+                        },
+                        {
+                            "name": "--registry",
+                            "description": "The registry to pull the plugin from",
+                            "args": {
+                                "name": "registry"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-v",
+                                "--verbose"
+                            ],
+                            "description": "Verbose output"
+                        },
+                        {
+                            "name": "--version",
+                            "description": "Version or SHA for plugin",
+                            "args": {
+                                "name": "version"
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "publish",
+            "description": "Builds and pushes multi-arch OpenFaaS container images",
+            "options": [
+                {
+                    "name": [
+                        "-b",
+                        "--build-arg"
+                    ],
+                    "description": "Add a build-arg for Docker (KEY=VALUE)",
+                    "args": {
+                        "name": "build-arg"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--build-label",
+                    "description": "Add a label for Docker image (LABEL=VALUE)",
+                    "args": {
+                        "name": "build-label"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-o",
+                        "--build-option"
+                    ],
+                    "description": "Set a build option, e.g. dev",
+                    "args": {
+                        "name": "build-option"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--builder-public-key",
+                    "description": "Builder public key as a literal value, or a path to a file containing raw base64 or the JSON response from /publickey",
+                    "args": {
+                        "name": "builder-public-key",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--copy-extra",
+                    "description": "Extra paths that will be copied into the function build context",
+                    "args": {
+                        "name": "copy-extra"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--debug",
+                    "description": "Enable debug output when pulling templates"
+                },
+                {
+                    "name": "--disable-stack-pull",
+                    "description": "Disables the template configuration in the stack.yaml"
+                },
+                {
+                    "name": "--envsubst",
+                    "description": "Substitute environment variables in stack.yaml file"
+                },
+                {
+                    "name": "--extra-tag",
+                    "description": "Additional extra image tag",
+                    "args": {
+                        "name": "extra-tag"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--handler",
+                    "description": "Directory with handler for function, e.g. handler.js",
+                    "args": {
+                        "name": "handler",
+                        "template": "folders"
+                    }
+                },
+                {
+                    "name": "--image",
+                    "description": "Docker image name to build",
+                    "args": {
+                        "name": "image"
+                    }
+                },
+                {
+                    "name": "--lang",
+                    "description": "Programming language template",
+                    "args": {
+                        "name": "lang"
+                    }
+                },
+                {
+                    "name": "--name",
+                    "description": "Name of the deployed function",
+                    "args": {
+                        "name": "name"
+                    }
+                },
+                {
+                    "name": "--no-cache",
+                    "description": "Do not use Docker's build cache"
+                },
+                {
+                    "name": "--overwrite",
+                    "description": "Overwrite existing templates from the template repository"
+                },
+                {
+                    "name": "--parallel",
+                    "description": "Build in parallel to depth specified.",
+                    "args": {
+                        "name": "parallel"
+                    }
+                },
+                {
+                    "name": "--payload-secret",
+                    "description": "Path to the payload secret file",
+                    "args": {
+                        "name": "payload-secret",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--platforms",
+                    "description": "A set of platforms to publish",
+                    "args": {
+                        "name": "platforms"
+                    }
+                },
+                {
+                    "name": "--pull",
+                    "description": "Force a re-pull of base images in template during build, useful for publishing images"
+                },
+                {
+                    "name": "--quiet",
+                    "description": "Perform a quiet build, without showing output from Docker"
+                },
+                {
+                    "name": "--remote-builder",
+                    "description": "URL to the builder",
+                    "args": {
+                        "name": "remote-builder"
+                    }
+                },
+                {
+                    "name": "--reset-qemu",
+                    "description": "Runs \"docker run multiarch/qemu-user-static --reset -p yes\" to enable multi-arch builds. Compatible with AMD64 machines only."
+                },
+                {
+                    "name": "--shrinkwrap",
+                    "description": "Just write files to ./build/ folder for shrink-wrapping"
+                },
+                {
+                    "name": "--squash",
+                    "description": "Use Docker's squash flag for smaller images [experimental] "
+                },
+                {
+                    "name": "--tag",
+                    "description": "Override latest tag on function Docker image, accepts 'digest', 'latest', 'sha', 'branch', or 'describe'",
+                    "args": {
+                        "name": "tag"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "push",
+            "description": "Push OpenFaaS functions to remote registry (Docker Hub)",
+            "options": [
+                {
+                    "name": "--envsubst",
+                    "description": "Substitute environment variables in stack.yaml file"
+                },
+                {
+                    "name": "--parallel",
+                    "description": "Push images in parallel to depth specified.",
+                    "args": {
+                        "name": "parallel"
+                    }
+                },
+                {
+                    "name": "--quiet",
+                    "description": "Perform a quiet build, without showing output from Docker"
+                },
+                {
+                    "name": "--tag",
+                    "description": "Override latest tag on function Docker image, accepts 'digest', 'latest', 'sha', 'branch', 'describe'",
+                    "args": {
+                        "name": "tag"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "ready",
+            "description": "Block until the gateway or a function is ready for use",
+            "options": [
+                {
+                    "name": "--attempts",
+                    "description": "Number of attempts to check the gateway",
+                    "args": {
+                        "name": "attempts"
+                    }
+                },
+                {
+                    "name": [
+                        "-g",
+                        "--gateway"
+                    ],
+                    "description": "Gateway URL starting with http(s)://",
+                    "args": {
+                        "name": "gateway"
+                    }
+                },
+                {
+                    "name": "--interval",
+                    "description": "Interval between attempts in seconds",
+                    "args": {
+                        "name": "interval"
+                    }
+                },
+                {
+                    "name": [
+                        "-n",
+                        "--namespace"
+                    ],
+                    "description": "Namespace of the function",
+                    "args": {
+                        "name": "namespace"
+                    }
+                },
+                {
+                    "name": "--tls-no-verify",
+                    "description": "Disable TLS validation"
+                }
+            ]
+        },
+        {
+            "name": "registry-login",
+            "description": "Generate and save the registry authentication file",
+            "options": [
+                {
+                    "name": "--account-id",
+                    "description": "Your AWS Account id",
+                    "args": {
+                        "name": "account-id"
+                    }
+                },
+                {
+                    "name": "--ecr",
+                    "description": "If we are using ECR we need a different set of flags, so if this is set, we need to set --account-id and --region"
+                },
+                {
+                    "name": "--password",
+                    "description": "The registry password",
+                    "args": {
+                        "name": "password"
+                    }
+                },
+                {
+                    "name": [
+                        "-s",
+                        "--password-stdin"
+                    ],
+                    "description": "Reads the docker password from stdin, either pipe to the command or remember to press ctrl+d when reading interactively"
+                },
+                {
+                    "name": "--region",
+                    "description": "Your AWS region",
+                    "args": {
+                        "name": "region"
+                    }
+                },
+                {
+                    "name": "--server",
+                    "description": "The server URL, it is defaulted to the docker registry",
+                    "args": {
+                        "name": "server"
+                    }
+                },
+                {
+                    "name": [
+                        "-u",
+                        "--username"
+                    ],
+                    "description": "The Registry Username",
+                    "args": {
+                        "name": "username"
+                    }
+                }
+            ]
+        },
+        {
+            "name": [
+                "remove",
+                "rm",
+                "delete"
+            ],
+            "description": "Remove deployed OpenFaaS functions",
+            "options": [
+                {
+                    "name": "--envsubst",
+                    "description": "Substitute environment variables in stack.yaml file"
+                },
+                {
+                    "name": [
+                        "-g",
+                        "--gateway"
+                    ],
+                    "description": "Gateway URL starting with http(s)://",
+                    "args": {
+                        "name": "gateway"
+                    }
+                },
+                {
+                    "name": [
+                        "-n",
+                        "--namespace"
+                    ],
+                    "description": "Namespace of the function",
+                    "args": {
+                        "name": "namespace"
+                    }
+                },
+                {
+                    "name": "--tls-no-verify",
+                    "description": "Disable TLS validation"
+                },
+                {
+                    "name": [
+                        "-k",
+                        "--token"
+                    ],
+                    "description": "Pass a JWT token to use instead of basic auth",
+                    "args": {
+                        "name": "token"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "secret",
+            "description": "OpenFaaS secret commands",
+            "subcommands": [
+                {
+                    "name": "apply",
+                    "description": "Apply secrets from .secrets folder",
+                    "options": [
+                        {
+                            "name": [
+                                "-g",
+                                "--gateway"
+                            ],
+                            "description": "Gateway URL starting with http(s)://",
+                            "args": {
+                                "name": "gateway"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-n",
+                                "--namespace"
+                            ],
+                            "description": "Namespace of the function",
+                            "args": {
+                                "name": "namespace"
+                            }
+                        },
+                        {
+                            "name": "--tls-no-verify",
+                            "description": "Disable TLS validation"
+                        },
+                        {
+                            "name": [
+                                "-k",
+                                "--token"
+                            ],
+                            "description": "Pass a JWT token to use instead of basic auth",
+                            "args": {
+                                "name": "token"
+                            }
+                        },
+                        {
+                            "name": "--trim",
+                            "description": "Trim whitespace from the start and end of the secret value"
+                        }
+                    ]
+                },
+                {
+                    "name": "create",
+                    "description": "Create a new secret",
+                    "options": [
+                        {
+                            "name": "--from-file",
+                            "description": "Path and filename containing value for the secret",
+                            "args": {
+                                "name": "from-file",
+                                "template": "filepaths"
+                            }
+                        },
+                        {
+                            "name": "--from-literal",
+                            "description": "Literal value for the secret",
+                            "args": {
+                                "name": "from-literal"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-g",
+                                "--gateway"
+                            ],
+                            "description": "Gateway URL starting with http(s)://",
+                            "args": {
+                                "name": "gateway"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-n",
+                                "--namespace"
+                            ],
+                            "description": "Namespace of the function",
+                            "args": {
+                                "name": "namespace"
+                            }
+                        },
+                        {
+                            "name": "--replace",
+                            "description": "Replace the secret if it already exists using an update"
+                        },
+                        {
+                            "name": "--tls-no-verify",
+                            "description": "Disable TLS validation"
+                        },
+                        {
+                            "name": [
+                                "-k",
+                                "--token"
+                            ],
+                            "description": "Pass a JWT token to use instead of basic auth",
+                            "args": {
+                                "name": "token"
+                            }
+                        },
+                        {
+                            "name": "--trim",
+                            "description": "Trim whitespace from the start and end of the secret value"
+                        }
+                    ]
+                },
+                {
+                    "name": [
+                        "generate",
+                        "gen"
+                    ],
+                    "description": "Generate a random secret value",
+                    "options": [
+                        {
+                            "name": "--length",
+                            "description": "Number of random bytes",
+                            "args": {
+                                "name": "length"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-o",
+                                "--output"
+                            ],
+                            "description": "Write to file instead of stdout",
+                            "args": {
+                                "name": "output",
+                                "template": "filepaths"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "keygen",
+                    "description": "Generate a keypair for sealing build secrets",
+                    "options": [
+                        {
+                            "name": [
+                                "-o",
+                                "--output"
+                            ],
+                            "description": "Output path for the private key (public key gets .pub appended)",
+                            "args": {
+                                "name": "output",
+                                "template": "filepaths"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": [
+                        "list",
+                        "ls"
+                    ],
+                    "description": "List all secrets",
+                    "options": [
+                        {
+                            "name": [
+                                "-g",
+                                "--gateway"
+                            ],
+                            "description": "Gateway URL starting with http(s)://",
+                            "args": {
+                                "name": "gateway"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-j",
+                                "--json"
+                            ],
+                            "description": "Output secrets as JSON"
+                        },
+                        {
+                            "name": [
+                                "-n",
+                                "--namespace"
+                            ],
+                            "description": "Namespace of the function",
+                            "args": {
+                                "name": "namespace"
+                            }
+                        },
+                        {
+                            "name": "--tls-no-verify",
+                            "description": "Disable TLS validation"
+                        },
+                        {
+                            "name": [
+                                "-k",
+                                "--token"
+                            ],
+                            "description": "Pass a JWT token to use instead of basic auth",
+                            "args": {
+                                "name": "token"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": [
+                        "remove",
+                        "rm",
+                        "delete"
+                    ],
+                    "description": "remove a secret",
+                    "options": [
+                        {
+                            "name": [
+                                "-g",
+                                "--gateway"
+                            ],
+                            "description": "Gateway URL starting with http(s)://",
+                            "args": {
+                                "name": "gateway"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-n",
+                                "--namespace"
+                            ],
+                            "description": "Namespace of the function",
+                            "args": {
+                                "name": "namespace"
+                            }
+                        },
+                        {
+                            "name": "--tls-no-verify",
+                            "description": "Disable TLS validation"
+                        },
+                        {
+                            "name": [
+                                "-k",
+                                "--token"
+                            ],
+                            "description": "Pass a JWT token to use instead of basic auth",
+                            "args": {
+                                "name": "token"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "seal",
+                    "description": "Seal build secrets into an encrypted file",
+                    "options": [
+                        {
+                            "name": "--from-file",
+                            "description": "Secret from file in key=path format (can be repeated)",
+                            "args": {
+                                "name": "from-file",
+                                "template": "filepaths"
+                            },
+                            "isRepeatable": true
+                        },
+                        {
+                            "name": "--from-literal",
+                            "description": "Literal secret in key=value format (can be repeated)",
+                            "args": {
+                                "name": "from-literal"
+                            },
+                            "isRepeatable": true
+                        },
+                        {
+                            "name": [
+                                "-o",
+                                "--output"
+                            ],
+                            "description": "Output file path",
+                            "args": {
+                                "name": "output",
+                                "template": "filepaths"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "unseal",
+                    "description": "Unseal and inspect a sealed secrets file",
+                    "options": [
+                        {
+                            "name": "--in",
+                            "description": "Path to the sealed secrets file",
+                            "args": {
+                                "name": "in",
+                                "template": "filepaths"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-j",
+                                "--json"
+                            ],
+                            "description": "Output secrets as JSON"
+                        },
+                        {
+                            "name": "--key",
+                            "description": "Unseal a single key (omit to print all)",
+                            "args": {
+                                "name": "key"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": [
+                        "update",
+                        "u"
+                    ],
+                    "description": "Update a secret",
+                    "options": [
+                        {
+                            "name": "--from-file",
+                            "description": "Path to the secret file",
+                            "args": {
+                                "name": "from-file",
+                                "template": "filepaths"
+                            }
+                        },
+                        {
+                            "name": "--from-literal",
+                            "description": "Value of the secret",
+                            "args": {
+                                "name": "from-literal"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-g",
+                                "--gateway"
+                            ],
+                            "description": "Gateway URL starting with http(s)://",
+                            "args": {
+                                "name": "gateway"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-n",
+                                "--namespace"
+                            ],
+                            "description": "Namespace of the function",
+                            "args": {
+                                "name": "namespace"
+                            }
+                        },
+                        {
+                            "name": "--tls-no-verify",
+                            "description": "Disable TLS validation"
+                        },
+                        {
+                            "name": [
+                                "-k",
+                                "--token"
+                            ],
+                            "description": "Pass a JWT token to use instead of basic auth",
+                            "args": {
+                                "name": "token"
+                            }
+                        },
+                        {
+                            "name": "--trim",
+                            "description": "trim whitespace from the start and end of the secret value"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "store",
+            "description": "OpenFaaS store commands",
+            "subcommands": [
+                {
+                    "name": "deploy",
+                    "description": "Deploy OpenFaaS functions from a store",
+                    "options": [
+                        {
+                            "name": "--annotation",
+                            "description": "Set one or more annotation (ANNOTATION=VALUE)",
+                            "args": {
+                                "name": "annotation"
+                            },
+                            "isRepeatable": true
+                        },
+                        {
+                            "name": "--constraint",
+                            "description": "Apply a constraint to the function",
+                            "args": {
+                                "name": "constraint"
+                            },
+                            "isRepeatable": true
+                        },
+                        {
+                            "name": "--cpu-limit",
+                            "description": "Supply the CPU limit for the function in Mi",
+                            "args": {
+                                "name": "cpu-limit"
+                            }
+                        },
+                        {
+                            "name": "--cpu-request",
+                            "description": "Supply the CPU request for the function in Mi",
+                            "args": {
+                                "name": "cpu-request"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-e",
+                                "--env"
+                            ],
+                            "description": "Adds one or more environment variables to the defined ones by store (ENVVAR=VALUE)",
+                            "args": {
+                                "name": "env"
+                            },
+                            "isRepeatable": true
+                        },
+                        {
+                            "name": [
+                                "-g",
+                                "--gateway"
+                            ],
+                            "description": "Gateway URL starting with http(s)://",
+                            "args": {
+                                "name": "gateway"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-l",
+                                "--label"
+                            ],
+                            "description": "Set one or more label (LABEL=VALUE)",
+                            "args": {
+                                "name": "label"
+                            },
+                            "isRepeatable": true
+                        },
+                        {
+                            "name": "--memory-limit",
+                            "description": "Supply the memory limit for the function in Mi",
+                            "args": {
+                                "name": "memory-limit"
+                            }
+                        },
+                        {
+                            "name": "--memory-request",
+                            "description": "Supply the memory request for the function in Mi",
+                            "args": {
+                                "name": "memory-request"
+                            }
+                        },
+                        {
+                            "name": "--name",
+                            "description": "Name of the deployed function (overriding name from the store)",
+                            "args": {
+                                "name": "name"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-n",
+                                "--namespace"
+                            ],
+                            "description": "Namespace of the function",
+                            "args": {
+                                "name": "namespace"
+                            }
+                        },
+                        {
+                            "name": "--replace",
+                            "description": "Replace any existing function"
+                        },
+                        {
+                            "name": "--secret",
+                            "description": "Give the function access to a secure secret",
+                            "args": {
+                                "name": "secret"
+                            },
+                            "isRepeatable": true
+                        },
+                        {
+                            "name": "--timeout",
+                            "description": "Timeout for any HTTP calls made to the OpenFaaS API.",
+                            "args": {
+                                "name": "timeout"
+                            }
+                        },
+                        {
+                            "name": "--tls-no-verify",
+                            "description": "Disable TLS validation"
+                        },
+                        {
+                            "name": [
+                                "-k",
+                                "--token"
+                            ],
+                            "description": "Pass a JWT token to use instead of basic auth",
+                            "args": {
+                                "name": "token"
+                            }
+                        },
+                        {
+                            "name": "--update",
+                            "description": "Update existing functions"
+                        }
+                    ]
+                },
+                {
+                    "name": [
+                        "describe",
+                        "inspect"
+                    ],
+                    "description": "Show details of OpenFaaS function from a store",
+                    "options": [
+                        {
+                            "name": [
+                                "-j",
+                                "--json"
+                            ],
+                            "description": "Output function details as JSON"
+                        }
+                    ]
+                },
+                {
+                    "name": [
+                        "list",
+                        "ls"
+                    ],
+                    "description": "List available OpenFaaS functions in a store",
+                    "options": [
+                        {
+                            "name": [
+                                "-j",
+                                "--json"
+                            ],
+                            "description": "Output functions as JSON"
+                        },
+                        {
+                            "name": [
+                                "-v",
+                                "--verbose"
+                            ],
+                            "description": "Enable verbose output to see the full description of each function in the store"
+                        }
+                    ]
+                }
+            ],
+            "options": [
+                {
+                    "name": [
+                        "-p",
+                        "--platform"
+                    ],
+                    "description": "Target platform for store",
+                    "args": {
+                        "name": "platform"
+                    },
+                    "isPersistent": true
+                },
+                {
+                    "name": [
+                        "-u",
+                        "--url"
+                    ],
+                    "description": "Alternative Store URL starting with http(s)://",
+                    "args": {
+                        "name": "url"
+                    },
+                    "isPersistent": true
+                }
+            ]
+        },
+        {
+            "name": "template",
+            "description": "OpenFaaS template store and pull commands",
+            "subcommands": [
+                {
+                    "name": "pull",
+                    "description": "Downloads templates from the specified git repo",
+                    "subcommands": [
+                        {
+                            "name": "stack",
+                            "description": "Downloads templates specified in the function definition yaml file",
+                            "options": [
+                                {
+                                    "name": "--debug",
+                                    "description": "Enable debug output"
+                                },
+                                {
+                                    "name": "--overwrite",
+                                    "description": "Overwrite existing templates?"
+                                }
+                            ]
+                        }
+                    ],
+                    "options": [
+                        {
+                            "name": "--debug",
+                            "description": "Enable debug output"
+                        },
+                        {
+                            "name": "--overwrite",
+                            "description": "Overwrite existing templates?"
+                        }
+                    ]
+                },
+                {
+                    "name": "store",
+                    "description": "Command for pulling and listing templates from store",
+                    "subcommands": [
+                        {
+                            "name": "describe",
+                            "description": "Describe the template",
+                            "options": [
+                                {
+                                    "name": [
+                                        "-u",
+                                        "--url"
+                                    ],
+                                    "description": "Use as alternative store for templates",
+                                    "args": {
+                                        "name": "url"
+                                    },
+                                    "isPersistent": true
+                                },
+                                {
+                                    "name": [
+                                        "-j",
+                                        "--json"
+                                    ],
+                                    "description": "Output template details as JSON"
+                                }
+                            ]
+                        },
+                        {
+                            "name": [
+                                "list",
+                                "ls"
+                            ],
+                            "description": "List templates from OpenFaaS organizations",
+                            "options": [
+                                {
+                                    "name": [
+                                        "-u",
+                                        "--url"
+                                    ],
+                                    "description": "Use as alternative store for templates",
+                                    "args": {
+                                        "name": "url"
+                                    },
+                                    "isPersistent": true
+                                },
+                                {
+                                    "name": [
+                                        "-j",
+                                        "--json"
+                                    ],
+                                    "description": "Output templates as JSON"
+                                },
+                                {
+                                    "name": [
+                                        "-o",
+                                        "--official"
+                                    ],
+                                    "description": "Shows only official templates"
+                                },
+                                {
+                                    "name": [
+                                        "-p",
+                                        "--platform"
+                                    ],
+                                    "description": "Shows the platform if the output is verbose",
+                                    "args": {
+                                        "name": "platform"
+                                    }
+                                },
+                                {
+                                    "name": [
+                                        "-r",
+                                        "--recommended"
+                                    ],
+                                    "description": "Shows only recommended templates"
+                                },
+                                {
+                                    "name": [
+                                        "-v",
+                                        "--verbose"
+                                    ],
+                                    "description": "Shows additional language and platform"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "pull",
+                            "description": "Pull templates from store",
+                            "options": [
+                                {
+                                    "name": [
+                                        "-u",
+                                        "--url"
+                                    ],
+                                    "description": "Use as alternative store for templates",
+                                    "args": {
+                                        "name": "url"
+                                    },
+                                    "isPersistent": true
+                                }
+                            ]
+                        }
+                    ],
+                    "options": [
+                        {
+                            "name": "--debug",
+                            "description": "Enable debug output",
+                            "isPersistent": true
+                        },
+                        {
+                            "name": "--overwrite",
+                            "description": "Overwrite existing templates?",
+                            "isPersistent": true
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "up",
+            "description": "Builds, pushes and deploys OpenFaaS function containers",
+            "options": [
+                {
+                    "name": "--annotation",
+                    "description": "Set one or more annotation (ANNOTATION=VALUE)",
+                    "args": {
+                        "name": "annotation"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-b",
+                        "--build-arg"
+                    ],
+                    "description": "Add a build-arg for Docker (KEY=VALUE)",
+                    "args": {
+                        "name": "build-arg"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--build-label",
+                    "description": "Add a label for Docker image (LABEL=VALUE)",
+                    "args": {
+                        "name": "build-label"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-o",
+                        "--build-option"
+                    ],
+                    "description": "Set a build option, e.g. dev",
+                    "args": {
+                        "name": "build-option"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--builder-public-key",
+                    "description": "Builder public key as a literal value, or a path to a file containing raw base64 or the JSON response from /publickey",
+                    "args": {
+                        "name": "builder-public-key",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--constraint",
+                    "description": "Apply a constraint to the function",
+                    "args": {
+                        "name": "constraint"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--copy-extra",
+                    "description": "Extra paths that will be copied into the function build context",
+                    "args": {
+                        "name": "copy-extra"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--cpu-limit",
+                    "description": "Supply the CPU limit for the function in Mi (when not using a YAML file)",
+                    "args": {
+                        "name": "cpu-limit",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--cpu-request",
+                    "description": "Supply the CPU request for the function in Mi (when not using a YAML file)",
+                    "args": {
+                        "name": "cpu-request",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--debug",
+                    "description": "Enable debug output when pulling templates"
+                },
+                {
+                    "name": "--disable-stack-pull",
+                    "description": "Disables the template configuration in the stack.yaml"
+                },
+                {
+                    "name": [
+                        "-e",
+                        "--env"
+                    ],
+                    "description": "Set one or more environment variables (ENVVAR=VALUE)",
+                    "args": {
+                        "name": "env"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--envsubst",
+                    "description": "Substitute environment variables in stack.yaml file"
+                },
+                {
+                    "name": "--fprocess",
+                    "description": "fprocess value to be run as a serverless function by the watchdog",
+                    "args": {
+                        "name": "fprocess"
+                    }
+                },
+                {
+                    "name": [
+                        "-g",
+                        "--gateway"
+                    ],
+                    "description": "Gateway URL starting with http(s)://",
+                    "args": {
+                        "name": "gateway"
+                    }
+                },
+                {
+                    "name": "--handler",
+                    "description": "Directory with handler for function, e.g. handler.js",
+                    "args": {
+                        "name": "handler",
+                        "template": "folders"
+                    }
+                },
+                {
+                    "name": "--image",
+                    "description": "Docker image name to build",
+                    "args": {
+                        "name": "image"
+                    }
+                },
+                {
+                    "name": [
+                        "-l",
+                        "--label"
+                    ],
+                    "description": "Set one or more label (LABEL=VALUE)",
+                    "args": {
+                        "name": "label"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--lang",
+                    "description": "Programming language template",
+                    "args": {
+                        "name": "lang"
+                    }
+                },
+                {
+                    "name": "--memory-limit",
+                    "description": "Supply the memory limit for the function in Mi (when not using a YAML file)",
+                    "args": {
+                        "name": "memory-limit",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--memory-request",
+                    "description": "Supply the memory request for the function in Mi (when not using a YAML file)",
+                    "args": {
+                        "name": "memory-request",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--name",
+                    "description": "Name of the deployed function",
+                    "args": {
+                        "name": "name"
+                    }
+                },
+                {
+                    "name": [
+                        "-n",
+                        "--namespace"
+                    ],
+                    "description": "Namespace of the function",
+                    "args": {
+                        "name": "namespace"
+                    }
+                },
+                {
+                    "name": "--network",
+                    "description": "Name of the network",
+                    "args": {
+                        "name": "network"
+                    }
+                },
+                {
+                    "name": "--no-cache",
+                    "description": "Do not use Docker's build cache"
+                },
+                {
+                    "name": "--overwrite",
+                    "description": "Overwrite existing templates from the template repository"
+                },
+                {
+                    "name": "--parallel",
+                    "description": "Build in parallel to depth specified.",
+                    "args": {
+                        "name": "parallel"
+                    }
+                },
+                {
+                    "name": "--payload-secret",
+                    "description": "Path to the payload secret file",
+                    "args": {
+                        "name": "payload-secret",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--platforms",
+                    "description": "Publish for these platforms, when used with --publish",
+                    "args": {
+                        "name": "platforms"
+                    }
+                },
+                {
+                    "name": "--publish",
+                    "description": "Use faas-cli publish instead of faas-cli build followed by faas-cli push"
+                },
+                {
+                    "name": "--pull",
+                    "description": "Force a re-pull of base images in template during build, useful for publishing images"
+                },
+                {
+                    "name": "--quiet",
+                    "description": "Perform a quiet build, without showing output from Docker"
+                },
+                {
+                    "name": "--read-template",
+                    "description": "Read the function's template"
+                },
+                {
+                    "name": "--readonly",
+                    "description": "Force the root container filesystem to be read only"
+                },
+                {
+                    "name": "--remote-builder",
+                    "description": "URL to the builder",
+                    "args": {
+                        "name": "remote-builder"
+                    }
+                },
+                {
+                    "name": "--replace",
+                    "description": "Remove and re-create existing function(s)"
+                },
+                {
+                    "name": "--secret",
+                    "description": "Give the function access to a secure secret",
+                    "args": {
+                        "name": "secret"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--shrinkwrap",
+                    "description": "Just write files to ./build/ folder for shrink-wrapping"
+                },
+                {
+                    "name": "--skip-deploy",
+                    "description": "Skip function deployment"
+                },
+                {
+                    "name": "--skip-push",
+                    "description": "Skip pushing function to remote registry"
+                },
+                {
+                    "name": "--squash",
+                    "description": "Use Docker's squash flag for smaller images [experimental] "
+                },
+                {
+                    "name": "--tag",
+                    "description": "Override latest tag on function Docker image, accepts 'digest', 'sha', 'branch', or 'describe', or 'latest'",
+                    "args": {
+                        "name": "tag"
+                    }
+                },
+                {
+                    "name": "--timeout",
+                    "description": "Timeout for any HTTP calls made to the OpenFaaS API.",
+                    "args": {
+                        "name": "timeout"
+                    }
+                },
+                {
+                    "name": "--tls-no-verify",
+                    "description": "Disable TLS validation"
+                },
+                {
+                    "name": [
+                        "-k",
+                        "--token"
+                    ],
+                    "description": "Pass a JWT token to use instead of basic auth",
+                    "args": {
+                        "name": "token"
+                    }
+                },
+                {
+                    "name": "--update",
+                    "description": "Perform rolling update on existing function(s)"
+                },
+                {
+                    "name": "--watch",
+                    "description": "Watch for changes in files and re-deploy"
+                }
+            ]
+        },
+        {
+            "name": "version",
+            "description": "Display the clients version information",
+            "options": [
+                {
+                    "name": "--envsubst",
+                    "description": "Substitute environment variables in stack.yaml file"
+                },
+                {
+                    "name": [
+                        "-g",
+                        "--gateway"
+                    ],
+                    "description": "Gateway URL starting with http(s)://",
+                    "args": {
+                        "name": "gateway"
+                    }
+                },
+                {
+                    "name": [
+                        "-j",
+                        "--json"
+                    ],
+                    "description": "Output version as JSON"
+                },
+                {
+                    "name": "--short-version",
+                    "description": "Just print Git SHA"
+                },
+                {
+                    "name": "--tls-no-verify",
+                    "description": "Disable TLS validation"
+                },
+                {
+                    "name": [
+                        "-k",
+                        "--token"
+                    ],
+                    "description": "Pass a JWT token to use instead of basic auth",
+                    "args": {
+                        "name": "token"
+                    }
+                },
+                {
+                    "name": "--warn-update",
+                    "description": "Check for new version and warn about updating"
+                }
+            ]
+        }
+    ],
+    "options": [
+        {
+            "name": "--filter",
+            "description": "Wildcard to match with function names in YAML file",
+            "args": {
+                "name": "filter",
+                "template": "filepaths"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "--regex",
+            "description": "Regex to match with function names in YAML file",
+            "args": {
+                "name": "regex",
+                "template": "filepaths"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": [
+                "-f",
+                "--yaml"
+            ],
+            "description": "Path to YAML file describing function(s)",
+            "args": {
+                "name": "yaml",
+                "template": "filepaths"
+            },
+            "isPersistent": true
+        }
+    ]
+}

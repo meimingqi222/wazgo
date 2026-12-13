@@ -1,0 +1,351 @@
+{
+    "name": "vdir",
+    "description": "list directory contents",
+    "options": [
+        {
+            "name": "-1",
+            "description": "list one file per line.  Avoid '\n' with -q or -b"
+        },
+        {
+            "name": "-C",
+            "description": "list entries by columns"
+        },
+        {
+            "name": "-S",
+            "description": "sort by file size, largest first"
+        },
+        {
+            "name": "-U",
+            "description": "do not sort; list entries in directory order"
+        },
+        {
+            "name": "-X",
+            "description": "sort alphabetically by entry extension"
+        },
+        {
+            "name": [
+                "-a",
+                "--all"
+            ],
+            "description": "do not ignore entries starting with ."
+        },
+        {
+            "name": [
+                "-A",
+                "--almost-all"
+            ],
+            "description": "do not list implied . and .."
+        },
+        {
+            "name": "--author",
+            "description": "with -l, print the author of each file"
+        },
+        {
+            "name": "--block-size",
+            "description": "with -l, scale sizes by SIZE when printing them;",
+            "args": {
+                "name": "block-size"
+            }
+        },
+        {
+            "name": "-c",
+            "description": "with -lt: sort by, and show, ctime (time of last"
+        },
+        {
+            "name": [
+                "-F",
+                "--classify"
+            ],
+            "description": "append indicator (one of */=>@|) to entries"
+        },
+        {
+            "name": "--color",
+            "description": "colorize the output; WHEN can be 'always' (default",
+            "args": {
+                "name": "color"
+            }
+        },
+        {
+            "name": [
+                "-Z",
+                "--context"
+            ],
+            "description": "print any security context of each file"
+        },
+        {
+            "name": [
+                "-L",
+                "--dereference"
+            ],
+            "description": "when showing file information for a symbolic"
+        },
+        {
+            "name": [
+                "-H",
+                "--dereference-command-line"
+            ]
+        },
+        {
+            "name": "--dereference-command-line-symlink-to-dir"
+        },
+        {
+            "name": [
+                "-d",
+                "--directory"
+            ],
+            "description": "list directories themselves, not their contents"
+        },
+        {
+            "name": [
+                "-D",
+                "--dired"
+            ],
+            "description": "generate output designed for Emacs' dired mode"
+        },
+        {
+            "name": [
+                "-b",
+                "--escape"
+            ],
+            "description": "print C-style escapes for nongraphic characters"
+        },
+        {
+            "name": "-f",
+            "description": "do not sort, enable -aU, disable -ls --color"
+        },
+        {
+            "name": "--file-type",
+            "description": "likewise, except do not append '*'"
+        },
+        {
+            "name": "--format",
+            "description": "across -x, commas -m, horizontal -x, long -l,",
+            "args": {
+                "name": "format"
+            }
+        },
+        {
+            "name": "--full-time",
+            "description": "like -l --time-style=full-iso"
+        },
+        {
+            "name": "-g",
+            "description": "like -l, but do not list owner"
+        },
+        {
+            "name": "--group-directories-first"
+        },
+        {
+            "name": "--help",
+            "description": "display this help and exit"
+        },
+        {
+            "name": "--hide",
+            "description": "do not list implied entries matching shell PATTERN",
+            "args": {
+                "name": "hide"
+            }
+        },
+        {
+            "name": [
+                "-q",
+                "--hide-control-chars"
+            ],
+            "description": "print ? instead of nongraphic characters"
+        },
+        {
+            "name": [
+                "-h",
+                "--human-readable"
+            ],
+            "description": "with -l and -s, print sizes like 1K 234M 2G etc."
+        },
+        {
+            "name": "--hyperlink",
+            "description": "hyperlink file names; WHEN can be 'always'",
+            "args": {
+                "name": "hyperlink",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-I",
+                "--ignore"
+            ],
+            "description": "do not list implied entries matching shell PATTERN",
+            "args": {
+                "name": "ignore"
+            }
+        },
+        {
+            "name": [
+                "-B",
+                "--ignore-backups"
+            ],
+            "description": "do not list implied entries ending with ~"
+        },
+        {
+            "name": "--indicator-style",
+            "description": "append indicator with style WORD to entry names:",
+            "args": {
+                "name": "indicator-style"
+            }
+        },
+        {
+            "name": [
+                "-i",
+                "--inode"
+            ],
+            "description": "print the index number of each file"
+        },
+        {
+            "name": [
+                "-k",
+                "--kibibytes"
+            ],
+            "description": "default to 1024-byte blocks for disk usage;"
+        },
+        {
+            "name": "-l",
+            "description": "use a long listing format"
+        },
+        {
+            "name": [
+                "-N",
+                "--literal"
+            ],
+            "description": "print entry names without quoting"
+        },
+        {
+            "name": "-m",
+            "description": "fill width with a comma separated list of entries"
+        },
+        {
+            "name": [
+                "-G",
+                "--no-group"
+            ],
+            "description": "in a long listing, don't print group names"
+        },
+        {
+            "name": [
+                "-n",
+                "--numeric-uid-gid"
+            ],
+            "description": "like -l, but list numeric user and group IDs"
+        },
+        {
+            "name": "-o",
+            "description": "like -l, but do not list group information"
+        },
+        {
+            "name": [
+                "-Q",
+                "--quote-name"
+            ],
+            "description": "enclose entry names in double quotes"
+        },
+        {
+            "name": "--quoting-style",
+            "description": "use quoting style WORD for entry names:",
+            "args": {
+                "name": "quoting-style"
+            }
+        },
+        {
+            "name": [
+                "-R",
+                "--recursive"
+            ],
+            "description": "list subdirectories recursively"
+        },
+        {
+            "name": [
+                "-r",
+                "--reverse"
+            ],
+            "description": "reverse order while sorting"
+        },
+        {
+            "name": "--show-control-chars",
+            "description": "show nongraphic characters as-is (the default,"
+        },
+        {
+            "name": "--si",
+            "description": "likewise, but use powers of 1000 not 1024"
+        },
+        {
+            "name": [
+                "-s",
+                "--size"
+            ],
+            "description": "print the allocated size of each file, in blocks"
+        },
+        {
+            "name": "--sort",
+            "description": "sort by WORD instead of name: none (-U), size (-S),",
+            "args": {
+                "name": "sort"
+            }
+        },
+        {
+            "name": "-t",
+            "description": "sort by time, newest first; see --time"
+        },
+        {
+            "name": [
+                "-T",
+                "--tabsize"
+            ],
+            "description": "assume tab stops at each COLS instead of 8",
+            "args": {
+                "name": "tabsize"
+            }
+        },
+        {
+            "name": "--time",
+            "description": "change the default of using modification times;",
+            "args": {
+                "name": "time"
+            }
+        },
+        {
+            "name": "--time-style",
+            "description": "time/date format with -l; see TIME_STYLE below",
+            "args": {
+                "name": "time-style"
+            }
+        },
+        {
+            "name": "-u",
+            "description": "with -lt: sort by, and show, access time;"
+        },
+        {
+            "name": "-v",
+            "description": "natural sort of (version) numbers within text"
+        },
+        {
+            "name": "--version",
+            "description": "output version information and exit"
+        },
+        {
+            "name": [
+                "-w",
+                "--width"
+            ],
+            "description": "set output width to COLS.  0 means no limit",
+            "args": {
+                "name": "width"
+            }
+        },
+        {
+            "name": "-x",
+            "description": "list entries by lines instead of by columns"
+        },
+        {
+            "name": "--zero",
+            "description": "end each output line with NUL, not newline"
+        }
+    ]
+}

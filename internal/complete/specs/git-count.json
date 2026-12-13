@@ -1,0 +1,14 @@
+{
+    "name": "git-count",
+    "description": "Show commit count",
+    "options": [
+        {
+            "name": "--all",
+            "description": "Show verbose commit count details per author"
+        },
+        {
+            "name": "--help",
+            "description": "show help"
+        }
+    ]
+}

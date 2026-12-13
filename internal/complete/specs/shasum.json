@@ -1,0 +1,53 @@
+{
+    "name": "shasum",
+    "description": "print or check SHA checksums",
+    "options": [
+        {
+            "name": "-0",
+            "description": "Read NUL-terminated filenames"
+        },
+        {
+            "name": "-U",
+            "description": "Universal mode"
+        },
+        {
+            "name": "-a",
+            "description": "Algorithm (1, 224, 256, 384, 512)",
+            "args": {
+                "name": "a"
+            }
+        },
+        {
+            "name": "-b",
+            "description": "Binary mode"
+        },
+        {
+            "name": "-c",
+            "description": "Check checksums"
+        },
+        {
+            "name": "-h",
+            "description": "Display help"
+        },
+        {
+            "name": "-q",
+            "description": "Quiet mode"
+        },
+        {
+            "name": "-s",
+            "description": "Skip checksum verification"
+        },
+        {
+            "name": "-t",
+            "description": "Text mode (default)"
+        },
+        {
+            "name": "-v",
+            "description": "Verbose"
+        },
+        {
+            "name": "-w",
+            "description": "Warn about checksum format"
+        }
+    ]
+}

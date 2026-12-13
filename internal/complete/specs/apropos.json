@@ -1,0 +1,132 @@
+{
+    "name": "apropos",
+    "description": "search the manual page names and descriptions",
+    "options": [
+        {
+            "name": [
+                "-a",
+                "--and"
+            ],
+            "description": "require all keywords to match"
+        },
+        {
+            "name": [
+                "-C",
+                "--config-file"
+            ],
+            "description": "use this user configuration file",
+            "args": {
+                "name": "config-file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-d",
+                "--debug"
+            ],
+            "description": "emit debugging messages"
+        },
+        {
+            "name": [
+                "-e",
+                "--exact"
+            ],
+            "description": "search each keyword for exact match"
+        },
+        {
+            "name": [
+                "-?",
+                "--help"
+            ],
+            "description": "give this help list"
+        },
+        {
+            "name": [
+                "-L",
+                "--locale"
+            ],
+            "description": "define the locale for this search",
+            "args": {
+                "name": "locale"
+            }
+        },
+        {
+            "name": [
+                "-l",
+                "--long"
+            ],
+            "description": "do not trim output to terminal width"
+        },
+        {
+            "name": [
+                "-M",
+                "--manpath"
+            ],
+            "description": "set search path for manual pages to PATH",
+            "args": {
+                "name": "manpath",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-r",
+                "--regex"
+            ],
+            "description": "interpret each keyword as a regex"
+        },
+        {
+            "name": "--section",
+            "description": "search only these sections (colon-separated)",
+            "args": {
+                "name": "section"
+            }
+        },
+        {
+            "name": [
+                "-s",
+                "--sections"
+            ],
+            "description": "search only these sections (colon-separated)",
+            "args": {
+                "name": "sections"
+            }
+        },
+        {
+            "name": [
+                "-m",
+                "--systems"
+            ],
+            "description": "use manual pages from other systems",
+            "args": {
+                "name": "systems"
+            }
+        },
+        {
+            "name": "--usage",
+            "description": "give a short usage message"
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "print verbose warning messages"
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "print program version"
+        },
+        {
+            "name": [
+                "-w",
+                "--wildcard"
+            ],
+            "description": "the keyword(s) contain wildcards"
+        }
+    ]
+}

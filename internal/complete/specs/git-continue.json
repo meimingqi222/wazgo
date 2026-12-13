@@ -1,0 +1,10 @@
+{
+    "name": "git-continue",
+    "description": "Continue current revert, rebase, merge or cherry-pick",
+    "options": [
+        {
+            "name": "--help",
+            "description": "show help"
+        }
+    ]
+}

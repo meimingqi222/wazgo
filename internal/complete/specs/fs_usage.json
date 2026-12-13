@@ -1,0 +1,82 @@
+{
+    "name": "fs_usage",
+    "description": "file system usage trace",
+    "options": [
+        {
+            "name": [
+                "-b",
+                "--bootcache"
+            ],
+            "description": "Annotate disk I/O events with BootCache info"
+        },
+        {
+            "name": [
+                "-E",
+                "--endtime"
+            ],
+            "description": "End time for trace processing",
+            "args": {
+                "name": "endtime"
+            }
+        },
+        {
+            "name": [
+                "-e",
+                "--exclude"
+            ],
+            "description": "Exclude sampling data from output"
+        },
+        {
+            "name": [
+                "-f",
+                "--filter"
+            ],
+            "description": "Turn on output filtering based on the filter file"
+        },
+        {
+            "name": [
+                "-R",
+                "--rawfile"
+            ],
+            "description": "Process raw trace data from the specified file",
+            "args": {
+                "name": "rawfile",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-S",
+                "--starttime"
+            ],
+            "description": "Start time for trace processing",
+            "args": {
+                "name": "starttime"
+            }
+        },
+        {
+            "name": [
+                "-t",
+                "--time"
+            ],
+            "description": "Set timeout in seconds",
+            "args": {
+                "name": "time"
+            }
+        },
+        {
+            "name": [
+                "-F",
+                "--trim"
+            ],
+            "description": "Trim pathnames from the right side"
+        },
+        {
+            "name": [
+                "-w",
+                "--wide"
+            ],
+            "description": "Force wider, more detailed output"
+        }
+    ]
+}

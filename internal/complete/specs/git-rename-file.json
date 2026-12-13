@@ -1,0 +1,13 @@
+{
+    "name": "git-rename-file",
+    "description": "Rename a file or directory so Git recognizes the change",
+    "options": [
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "show help"
+        }
+    ]
+}

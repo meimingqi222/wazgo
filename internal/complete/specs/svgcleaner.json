@@ -1,0 +1,394 @@
+{
+    "name": "svgcleaner",
+    "description": "clean up your SVG files from the unnecessary data",
+    "options": [
+        {
+            "name": "--allow-bigger-file",
+            "description": "Allow bigger file"
+        },
+        {
+            "name": "--apply-transform-to-gradients",
+            "description": "Apply transformations to gradients",
+            "args": {
+                "name": "apply-transform-to-gradients"
+            }
+        },
+        {
+            "name": "--apply-transform-to-paths",
+            "description": "Apply transformations to paths",
+            "args": {
+                "name": "apply-transform-to-paths"
+            }
+        },
+        {
+            "name": "--apply-transform-to-shapes",
+            "description": "Apply transformations to shapes",
+            "args": {
+                "name": "apply-transform-to-shapes"
+            }
+        },
+        {
+            "name": "--convert-segments",
+            "description": "Convert path segments into shorter ones",
+            "args": {
+                "name": "convert-segments",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--convert-shapes",
+            "description": "Convert basic shapes into paths",
+            "args": {
+                "name": "convert-shapes"
+            }
+        },
+        {
+            "name": "--coordinates-precision",
+            "description": "Set coordinates numeric precision",
+            "args": {
+                "name": "coordinates-precision"
+            }
+        },
+        {
+            "name": "--copy-on-error",
+            "description": "Copy an original file to the destination on error"
+        },
+        {
+            "name": "--group-by-style",
+            "description": "Group elements by equal styles",
+            "args": {
+                "name": "group-by-style"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Print help information"
+        },
+        {
+            "name": "--indent",
+            "description": "Set XML nodes indent",
+            "args": {
+                "name": "indent"
+            }
+        },
+        {
+            "name": "--join-arcto-flags",
+            "description": "Join ArcTo flags",
+            "args": {
+                "name": "join-arcto-flags"
+            }
+        },
+        {
+            "name": "--join-style-attributes",
+            "description": "Join presentational attributes",
+            "args": {
+                "name": "join-style-attributes"
+            }
+        },
+        {
+            "name": "--list-separator",
+            "description": "Set number list separator",
+            "args": {
+                "name": "list-separator"
+            }
+        },
+        {
+            "name": "--merge-gradients",
+            "description": "Merge gradients",
+            "args": {
+                "name": "merge-gradients"
+            }
+        },
+        {
+            "name": "--multipass",
+            "description": "Clean a file multiple times"
+        },
+        {
+            "name": "--no-defaults",
+            "description": "Reset default flags to 'no'"
+        },
+        {
+            "name": "--paths-coordinates-precision",
+            "description": "Set path's coordinates numeric precision",
+            "args": {
+                "name": "paths-coordinates-precision",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--paths-to-relative",
+            "description": "Convert path segments into relative ones",
+            "args": {
+                "name": "paths-to-relative",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--properties-precision",
+            "description": "Set properties numeric precision",
+            "args": {
+                "name": "properties-precision"
+            }
+        },
+        {
+            "name": "--quiet",
+            "description": "Show only warnings and errors"
+        },
+        {
+            "name": "--regroup-gradient-stops",
+            "description": "Regroup gradient 'stop' elements",
+            "args": {
+                "name": "regroup-gradient-stops"
+            }
+        },
+        {
+            "name": "--remove-comments",
+            "description": "Remove XML comments",
+            "args": {
+                "name": "remove-comments"
+            }
+        },
+        {
+            "name": "--remove-declarations",
+            "description": "Remove XML declarations",
+            "args": {
+                "name": "remove-declarations"
+            }
+        },
+        {
+            "name": "--remove-default-attributes",
+            "description": "Remove attributes with default values",
+            "args": {
+                "name": "remove-default-attributes"
+            }
+        },
+        {
+            "name": "--remove-desc",
+            "description": "Remove 'desc' element",
+            "args": {
+                "name": "remove-desc"
+            }
+        },
+        {
+            "name": "--remove-dupl-cmd-in-paths",
+            "description": "Remove subsequent segments command from paths",
+            "args": {
+                "name": "remove-dupl-cmd-in-paths"
+            }
+        },
+        {
+            "name": "--remove-dupl-fegaussianblur",
+            "description": "Remove duplicated 'feGaussianBlur' elements",
+            "args": {
+                "name": "remove-dupl-fegaussianblur"
+            }
+        },
+        {
+            "name": "--remove-dupl-lineargradient",
+            "description": "Remove duplicated 'linearGradient' elements",
+            "args": {
+                "name": "remove-dupl-lineargradient"
+            }
+        },
+        {
+            "name": "--remove-dupl-radialgradient",
+            "description": "Remove duplicated 'radialGradient' elements",
+            "args": {
+                "name": "remove-dupl-radialgradient"
+            }
+        },
+        {
+            "name": "--remove-gradient-attributes",
+            "description": "Remove inheritable gradient attributes",
+            "args": {
+                "name": "remove-gradient-attributes"
+            }
+        },
+        {
+            "name": "--remove-invalid-stops",
+            "description": "Remove invalid 'stop' elements",
+            "args": {
+                "name": "remove-invalid-stops"
+            }
+        },
+        {
+            "name": "--remove-invisible-elements",
+            "description": "Remove invisible elements",
+            "args": {
+                "name": "remove-invisible-elements"
+            }
+        },
+        {
+            "name": "--remove-metadata",
+            "description": "Remove 'metadata' element",
+            "args": {
+                "name": "remove-metadata"
+            }
+        },
+        {
+            "name": "--remove-needless-attributes",
+            "description": "Remove attributes that doesn't belong to this element",
+            "args": {
+                "name": "remove-needless-attributes"
+            }
+        },
+        {
+            "name": "--remove-nonsvg-attributes",
+            "description": "Remove non-SVG attributes",
+            "args": {
+                "name": "remove-nonsvg-attributes"
+            }
+        },
+        {
+            "name": "--remove-nonsvg-elements",
+            "description": "Remove non-SVG elements",
+            "args": {
+                "name": "remove-nonsvg-elements"
+            }
+        },
+        {
+            "name": "--remove-text-attributes",
+            "description": "Remove text-related attributes if there is no text",
+            "args": {
+                "name": "remove-text-attributes"
+            }
+        },
+        {
+            "name": "--remove-title",
+            "description": "Remove 'title' element",
+            "args": {
+                "name": "remove-title"
+            }
+        },
+        {
+            "name": "--remove-unreferenced-ids",
+            "description": "Remove unreferenced 'id' attributes",
+            "args": {
+                "name": "remove-unreferenced-ids"
+            }
+        },
+        {
+            "name": "--remove-unresolved-classes",
+            "description": "Remove unresolved classes from 'class' attributes",
+            "args": {
+                "name": "remove-unresolved-classes"
+            }
+        },
+        {
+            "name": "--remove-unused-coordinates",
+            "description": "Remove unused coordinate attributes",
+            "args": {
+                "name": "remove-unused-coordinates"
+            }
+        },
+        {
+            "name": "--remove-unused-defs",
+            "description": "Remove unused referenced elements",
+            "args": {
+                "name": "remove-unused-defs"
+            }
+        },
+        {
+            "name": "--remove-unused-segments",
+            "description": "Remove unused path segments",
+            "args": {
+                "name": "remove-unused-segments",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--remove-version",
+            "description": "Remove 'version' and 'baseProfile' attributes",
+            "args": {
+                "name": "remove-version"
+            }
+        },
+        {
+            "name": "--remove-xmlns-xlink-attribute",
+            "description": "Remove an unused 'xmlns:xlink' attribute",
+            "args": {
+                "name": "remove-xmlns-xlink-attribute"
+            }
+        },
+        {
+            "name": "--resolve-use",
+            "description": "Resolve 'use' elements",
+            "args": {
+                "name": "resolve-use"
+            }
+        },
+        {
+            "name": "--simplify-transforms",
+            "description": "Simplify transform matrices",
+            "args": {
+                "name": "simplify-transforms"
+            }
+        },
+        {
+            "name": [
+                "-c",
+                "--stdout"
+            ],
+            "description": "Print result to the standard output"
+        },
+        {
+            "name": "--transforms-precision",
+            "description": "Set transform values numeric precision",
+            "args": {
+                "name": "transforms-precision"
+            }
+        },
+        {
+            "name": "--trim-colors",
+            "description": "Use #RGB notation",
+            "args": {
+                "name": "trim-colors"
+            }
+        },
+        {
+            "name": "--trim-ids",
+            "description": "Trim 'id' attributes",
+            "args": {
+                "name": "trim-ids"
+            }
+        },
+        {
+            "name": "--trim-paths",
+            "description": "Use compact notation for paths",
+            "args": {
+                "name": "trim-paths"
+            }
+        },
+        {
+            "name": "--ungroup-defs",
+            "description": "Ungroup 'defs' element",
+            "args": {
+                "name": "ungroup-defs"
+            }
+        },
+        {
+            "name": "--ungroup-groups",
+            "description": "Ungroup groups",
+            "args": {
+                "name": "ungroup-groups"
+            }
+        },
+        {
+            "name": "--use-implicit-cmds",
+            "description": "Use implicit LineTo commands",
+            "args": {
+                "name": "use-implicit-cmds"
+            }
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "Print version information"
+        }
+    ]
+}

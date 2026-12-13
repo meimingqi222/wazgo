@@ -1,0 +1,326 @@
+{
+    "name": "diskutil",
+    "description": "modify, verify and repair local disks",
+    "subcommands": [
+        {
+            "name": "addPartition",
+            "description": "Add a new partition to a disk"
+        },
+        {
+            "name": "apfs",
+            "description": "APFS container and volume operations",
+            "subcommands": [
+                {
+                    "name": "addVolume",
+                    "description": "Add a new APFS volume to a container"
+                },
+                {
+                    "name": "changeVolumeRole",
+                    "description": "Change role metadata flags on a volume"
+                },
+                {
+                    "name": "convert",
+                    "description": "Non-destructively convert an HFS volume to APFS"
+                },
+                {
+                    "name": "create",
+                    "description": "Create a logical volume group"
+                },
+                {
+                    "name": "createContainer",
+                    "description": "Create an empty APFS container"
+                },
+                {
+                    "name": "defragment",
+                    "description": "Manage background defragmentation"
+                },
+                {
+                    "name": "deleteContainer",
+                    "description": "Destroy an APFS container and all volumes"
+                },
+                {
+                    "name": "deleteVolumeGroup",
+                    "description": "Remove all volumes in an APFS volume group"
+                },
+                {
+                    "name": "encryptVolume",
+                    "description": "Start encryption on a logical volume"
+                },
+                {
+                    "name": "eraseVolume",
+                    "description": "Erase and format a volume"
+                },
+                {
+                    "name": "list",
+                    "description": "List partitions on all disks or a specified disk"
+                },
+                {
+                    "name": "listCryptoUsers",
+                    "description": "List cryptographic users on a volume"
+                },
+                {
+                    "name": "listSnapshots",
+                    "description": "Show APFS snapshots on a volume"
+                },
+                {
+                    "name": "lockVolume",
+                    "description": "Unmount and lock an encrypted APFS volume"
+                },
+                {
+                    "name": "resizeContainer",
+                    "description": "Resize an APFS container"
+                },
+                {
+                    "name": "setPassphraseHint",
+                    "description": "Set or clear a passphrase hint"
+                },
+                {
+                    "name": "updatePreboot",
+                    "description": "Update the Preboot volume"
+                }
+            ]
+        },
+        {
+            "name": "appleRAID",
+            "description": "Apple RAID set operations",
+            "subcommands": [
+                {
+                    "name": "add",
+                    "description": "Add a new member to a RAID set"
+                },
+                {
+                    "name": "create",
+                    "description": "Create a logical volume group"
+                },
+                {
+                    "name": "delete",
+                    "description": "Delete a logical volume group"
+                },
+                {
+                    "name": "enable",
+                    "description": "Enable a RAID set"
+                },
+                {
+                    "name": "list",
+                    "description": "List partitions on all disks or a specified disk"
+                },
+                {
+                    "name": "remove",
+                    "description": "Remove a member from a RAID set"
+                },
+                {
+                    "name": "repair",
+                    "description": "Repair a RAID set"
+                },
+                {
+                    "name": "spare",
+                    "description": "Add a spare to a RAID set"
+                },
+                {
+                    "name": "status",
+                    "description": "Show status of a RAID set"
+                },
+                {
+                    "name": "update",
+                    "description": "Update RAID set properties"
+                }
+            ]
+        },
+        {
+            "name": "coreStorage",
+            "description": "CoreStorage logical volume operations",
+            "subcommands": [
+                {
+                    "name": "addDisk",
+                    "description": "Add a physical disk to a logical volume group"
+                },
+                {
+                    "name": "create",
+                    "description": "Create a logical volume group"
+                },
+                {
+                    "name": "createVolume",
+                    "description": "Create a logical volume"
+                },
+                {
+                    "name": "delete",
+                    "description": "Delete a logical volume group"
+                },
+                {
+                    "name": "deleteVolume",
+                    "description": "Delete a logical volume"
+                },
+                {
+                    "name": "encryptVolume",
+                    "description": "Start encryption on a logical volume"
+                },
+                {
+                    "name": "list",
+                    "description": "List partitions on all disks or a specified disk"
+                },
+                {
+                    "name": "listLvFamily",
+                    "description": "List logical volume families"
+                },
+                {
+                    "name": "removeDisk",
+                    "description": "Remove a physical disk from a logical volume group"
+                },
+                {
+                    "name": "resizeDisk",
+                    "description": "Resize a physical disk in a logical volume group"
+                },
+                {
+                    "name": "resizeVolume",
+                    "description": "Resize a volume"
+                },
+                {
+                    "name": "unlockVolume",
+                    "description": "Unlock an encrypted logical volume"
+                },
+                {
+                    "name": "updateVolume",
+                    "description": "Update logical volume properties"
+                }
+            ]
+        },
+        {
+            "name": "disableJournaling",
+            "description": "Disable journaling on an HFS+ volume"
+        },
+        {
+            "name": "disableOwnership",
+            "description": "Disable ownership for a volume"
+        },
+        {
+            "name": "eject",
+            "description": "Eject a disk"
+        },
+        {
+            "name": "enableJournaling",
+            "description": "Enable journaling on an HFS+ volume"
+        },
+        {
+            "name": "enableOwnership",
+            "description": "Enable ownership for a volume"
+        },
+        {
+            "name": "eraseDisk",
+            "description": "Erase and format a disk"
+        },
+        {
+            "name": "eraseFreespace",
+            "description": "Erase the free space on a volume"
+        },
+        {
+            "name": "imageVolume",
+            "description": "Create and attach a disk image to a volume"
+        },
+        {
+            "name": "info",
+            "description": "Get information on a specific disk or partition"
+        },
+        {
+            "name": "infoFilesystem",
+            "description": "Get filesystem information on a specific volume"
+        },
+        {
+            "name": "mergePartitions",
+            "description": "Merge two or more partitions into one"
+        },
+        {
+            "name": "mount",
+            "description": "Mount a volume"
+        },
+        {
+            "name": "partitionDisk",
+            "description": "Partition a disk"
+        },
+        {
+            "name": "reformat",
+            "description": "Reformat an existing volume"
+        },
+        {
+            "name": "repairDisk",
+            "description": "Repair the partition map of a disk"
+        },
+        {
+            "name": "repairVolume",
+            "description": "Repair the filesystem of a volume"
+        },
+        {
+            "name": "secureErase",
+            "description": "Securely erase a disk or volume"
+        },
+        {
+            "name": "splitPartition",
+            "description": "Split an existing partition"
+        },
+        {
+            "name": "unmount",
+            "description": "Unmount a volume"
+        },
+        {
+            "name": "unmountDisk",
+            "description": "Unmount all volumes on a disk"
+        },
+        {
+            "name": "verifyDisk",
+            "description": "Verify the partition map of a disk"
+        },
+        {
+            "name": "verifyVolume",
+            "description": "Verify the filesystem of a volume"
+        }
+    ],
+    "options": [
+        {
+            "name": [
+                "-a",
+                "--acls"
+            ],
+            "description": "Enable ACL support on the volume",
+            "isPersistent": true
+        },
+        {
+            "name": [
+                "-f",
+                "--force"
+            ],
+            "description": "Force operation",
+            "isPersistent": true
+        },
+        {
+            "name": [
+                "-i",
+                "--interactive"
+            ],
+            "description": "Interactive mode",
+            "isPersistent": true
+        },
+        {
+            "name": [
+                "-p",
+                "--plist"
+            ],
+            "description": "Output in plist format",
+            "isPersistent": true
+        },
+        {
+            "name": [
+                "-q",
+                "--quiet"
+            ],
+            "description": "Quiet mode",
+            "isPersistent": true
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "Verbose mode",
+            "isPersistent": true
+        }
+    ]
+}

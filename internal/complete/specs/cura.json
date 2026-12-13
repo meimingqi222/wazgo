@@ -1,0 +1,37 @@
+{
+    "name": "cura",
+    "description": "Powerful, easy-to-use 3D printing software",
+    "options": [
+        {
+            "name": "--debug",
+            "description": "Turn on the debug mode by setting this option."
+        },
+        {
+            "name": "--external-backend",
+            "description": "Use an externally started backend instead of starting"
+        },
+        {
+            "name": "--headless",
+            "description": "Hides all GUI elements."
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "show help"
+        },
+        {
+            "name": "--single-instance",
+            "description": "run a single instance only"
+        },
+        {
+            "name": "--trigger-early-crash",
+            "description": "FOR TESTING ONLY. Trigger an early crash to show the crash dialog"
+        },
+        {
+            "name": "--version",
+            "description": "show program's version number and exit"
+        }
+    ]
+}

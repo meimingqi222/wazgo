@@ -1,0 +1,136 @@
+{
+    "name": "supervisorctl",
+    "description": "control applications run by supervisord from the cmd line",
+    "subcommands": [
+        {
+            "name": "add",
+            "description": "Activates any updates in config for process/group"
+        },
+        {
+            "name": "clear",
+            "description": "Clear a process’ log files"
+        },
+        {
+            "name": "fg",
+            "description": "Connect to a process in foreground mode Press Ctrl+C to exit foreground"
+        },
+        {
+            "name": "help",
+            "description": "Print help for <action>"
+        },
+        {
+            "name": "pid",
+            "description": "Get the PID of supervisord"
+        },
+        {
+            "name": "reload",
+            "description": "Restarts the remote supervisord"
+        },
+        {
+            "name": "remove",
+            "description": "Activates any updates in config for process/group"
+        },
+        {
+            "name": "reread",
+            "description": "Reload the daemon’s configuration files, without add/remove (no restarts)"
+        },
+        {
+            "name": "restart",
+            "description": "Restart a process"
+        },
+        {
+            "name": "signal",
+            "description": "Signal process"
+        },
+        {
+            "name": "start",
+            "description": "Start a process"
+        },
+        {
+            "name": "status",
+            "description": "Get all process status info"
+        },
+        {
+            "name": "stop",
+            "description": "Stop a process"
+        },
+        {
+            "name": "tail",
+            "description": "Output the last part of process log",
+            "options": [
+                {
+                    "name": "-f",
+                    "description": "continuous tail"
+                }
+            ]
+        },
+        {
+            "name": "update",
+            "description": "Reload config and add/remove as necessary, and will restart affected programs"
+        }
+    ],
+    "options": [
+        {
+            "name": [
+                "-c",
+                "--configuration"
+            ],
+            "description": "configuration file path",
+            "args": {
+                "name": "configuration",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "print usage message and exit"
+        },
+        {
+            "name": [
+                "-r",
+                "--history-file"
+            ],
+            "description": "keep a readline history"
+        },
+        {
+            "name": [
+                "-i",
+                "--interactive"
+            ],
+            "description": "start an interactive shell after executing commands"
+        },
+        {
+            "name": [
+                "-p",
+                "--password"
+            ],
+            "description": "password to use for authentication with server",
+            "args": {
+                "name": "password"
+            }
+        },
+        {
+            "name": [
+                "-s",
+                "--serverurl"
+            ],
+            "description": "URL on which supervisord server is listening",
+            "args": {
+                "name": "serverurl"
+            }
+        },
+        {
+            "name": [
+                "-u",
+                "--username"
+            ],
+            "description": "username to use for authentication with server",
+            "args": {
+                "name": "username"
+            }
+        }
+    ]
+}

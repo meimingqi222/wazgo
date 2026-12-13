@@ -1,0 +1,196 @@
+{
+    "name": "fury",
+    "description": "Command line interface to Gemfury API",
+    "subcommands": [
+        {
+            "name": "accounts",
+            "description": "Listing of your collaborations"
+        },
+        {
+            "name": "git",
+            "description": "Git repository commands",
+            "subcommands": [
+                {
+                    "name": "config",
+                    "description": "Configure Git build",
+                    "subcommands": [
+                        {
+                            "name": "get",
+                            "description": "Get Git build environment key"
+                        },
+                        {
+                            "name": "set",
+                            "description": "Set Git build environment key"
+                        },
+                        {
+                            "name": "unset",
+                            "description": "Remove Git build environment key"
+                        }
+                    ]
+                },
+                {
+                    "name": [
+                        "destroy",
+                        "reset"
+                    ],
+                    "description": "Remove Git repository",
+                    "options": [
+                        {
+                            "name": "--reset-only",
+                            "description": "Reset repo without destroying"
+                        }
+                    ]
+                },
+                {
+                    "name": "list",
+                    "description": "List repos in this account"
+                },
+                {
+                    "name": "rebuild",
+                    "description": "Run the builder on the repo",
+                    "options": [
+                        {
+                            "name": [
+                                "-r",
+                                "--revision"
+                            ],
+                            "description": "Revision",
+                            "args": {
+                                "name": "revision"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "rename",
+                    "description": "Rename a Git repository"
+                },
+                {
+                    "name": "stack",
+                    "description": "Configure Git stack",
+                    "subcommands": [
+                        {
+                            "name": "set",
+                            "description": "Set Git stack for repo"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "help",
+            "description": "Help about any command"
+        },
+        {
+            "name": "login",
+            "description": "Authenticate into Gemfury account"
+        },
+        {
+            "name": "logout",
+            "description": "Clear CLI session credentials"
+        },
+        {
+            "name": [
+                "packages",
+                "list"
+            ],
+            "description": "List packages in this account"
+        },
+        {
+            "name": "push",
+            "description": "Upload a new version of a package",
+            "options": [
+                {
+                    "name": "--public",
+                    "description": "Create as public package"
+                },
+                {
+                    "name": "--quiet",
+                    "description": "Do not show progress bar"
+                }
+            ]
+        },
+        {
+            "name": "sharing",
+            "description": "Collaboration commands",
+            "subcommands": [
+                {
+                    "name": "add",
+                    "description": "Add a collaborator",
+                    "options": [
+                        {
+                            "name": "--role",
+                            "description": "Collaborator role",
+                            "args": {
+                                "name": "role"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "remove",
+                    "description": "Remove a collaborator"
+                }
+            ]
+        },
+        {
+            "name": "versions",
+            "description": "List versions for a package"
+        },
+        {
+            "name": "whoami",
+            "description": "Show current account"
+        },
+        {
+            "name": "yank",
+            "description": "Remove a package version",
+            "options": [
+                {
+                    "name": [
+                        "-v",
+                        "--version"
+                    ],
+                    "description": "Version",
+                    "args": {
+                        "name": "version"
+                    }
+                }
+            ]
+        }
+    ],
+    "options": [
+        {
+            "name": [
+                "-a",
+                "--account"
+            ],
+            "description": "Current account username",
+            "args": {
+                "name": "account"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "--api-token",
+            "description": "Inline authentication token",
+            "args": {
+                "name": "api-token"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "help for fury"
+        },
+        {
+            "name": [
+                "-v",
+                "--version"
+            ],
+            "description": "version for fury"
+        }
+    ]
+}

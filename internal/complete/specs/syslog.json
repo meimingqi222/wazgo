@@ -1,0 +1,142 @@
+{
+    "name": "syslog",
+    "description": "Apple System Log utility",
+    "options": [
+        {
+            "name": "--B",
+            "description": "Binary output"
+        },
+        {
+            "name": "--C",
+            "description": "Fetch and print console messages"
+        },
+        {
+            "name": "--config",
+            "description": "Configuration options"
+        },
+        {
+            "name": [
+                "-d",
+                "--dir"
+            ],
+            "description": "Read log messages from a directory",
+            "args": {
+                "name": "dir",
+                "template": "folders"
+            }
+        },
+        {
+            "name": [
+                "-E",
+                "--encoding"
+            ],
+            "description": "Encoding format",
+            "args": {
+                "name": "encoding"
+            }
+        },
+        {
+            "name": [
+                "-x",
+                "--extract"
+            ],
+            "description": "Copy log messages to a file"
+        },
+        {
+            "name": [
+                "-f",
+                "--file"
+            ],
+            "description": "Read log messages from a file",
+            "args": {
+                "name": "file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-F",
+                "--format"
+            ],
+            "description": "Output format string",
+            "args": {
+                "name": "format"
+            }
+        },
+        {
+            "name": "--help",
+            "description": "Print usage message"
+        },
+        {
+            "name": [
+                "-r",
+                "--host"
+            ],
+            "description": "Send to remote host",
+            "args": {
+                "name": "host"
+            }
+        },
+        {
+            "name": [
+                "-k",
+                "--keyval"
+            ],
+            "description": "Use key-value pairs for structured message"
+        },
+        {
+            "name": [
+                "-l",
+                "--level"
+            ],
+            "description": "Set log level (priority) of the message",
+            "args": {
+                "name": "level"
+            }
+        },
+        {
+            "name": "--module",
+            "description": "Module name",
+            "args": {
+                "name": "module"
+            }
+        },
+        {
+            "name": [
+                "-c",
+                "--process"
+            ],
+            "description": "Get or set log mask for a process",
+            "args": {
+                "name": "process"
+            }
+        },
+        {
+            "name": [
+                "-s",
+                "--send"
+            ],
+            "description": "Send log messages"
+        },
+        {
+            "name": [
+                "-T",
+                "--timeformat"
+            ],
+            "description": "Time format string",
+            "args": {
+                "name": "timeformat"
+            }
+        },
+        {
+            "name": [
+                "-w",
+                "--wait"
+            ],
+            "description": "Wait for new log messages",
+            "args": {
+                "name": "wait"
+            }
+        }
+    ]
+}

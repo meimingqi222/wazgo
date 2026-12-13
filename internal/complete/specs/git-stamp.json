@@ -1,0 +1,17 @@
+{
+    "name": "git-stamp",
+    "description": "Stamp the last commit message with issue references or review links",
+    "options": [
+        {
+            "name": "--help",
+            "description": "show help"
+        },
+        {
+            "name": [
+                "-r",
+                "--replace"
+            ],
+            "description": "Replace all previous stamps with same identifier"
+        }
+    ]
+}

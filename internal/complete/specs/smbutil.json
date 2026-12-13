@@ -1,0 +1,212 @@
+{
+    "name": "smbutil",
+    "description": "interface to the SMB requester",
+    "subcommands": [
+        {
+            "name": "dfs",
+            "description": "Display Dfs referrals for a URL"
+        },
+        {
+            "name": "help",
+            "description": "Print usage information about a command"
+        },
+        {
+            "name": "identity",
+            "description": "Display the user's identity as known by the server",
+            "options": [
+                {
+                    "name": "-N",
+                    "description": "Don't prompt for a password"
+                }
+            ]
+        },
+        {
+            "name": "lookup",
+            "description": "Resolve NetBIOS name to IP address",
+            "options": [
+                {
+                    "name": "-e",
+                    "description": "Unpercent escape NetBIOS names"
+                },
+                {
+                    "name": "-t",
+                    "description": "NetBIOS name type",
+                    "args": {
+                        "name": "t"
+                    }
+                },
+                {
+                    "name": "-w",
+                    "description": "NetBIOS name server",
+                    "args": {
+                        "name": "w"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "multichannel",
+            "description": "Print multichannel attributes of shares",
+            "options": [
+                {
+                    "name": "-a",
+                    "description": "Print attributes of all mounted shares"
+                },
+                {
+                    "name": "-c",
+                    "description": "Print client interface information"
+                },
+                {
+                    "name": "-f",
+                    "description": "Output format",
+                    "args": {
+                        "name": "f"
+                    }
+                },
+                {
+                    "name": "-i",
+                    "description": "Print session information"
+                },
+                {
+                    "name": "-m",
+                    "description": "Print attributes of the share mounted at path",
+                    "args": {
+                        "name": "m",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "-s",
+                    "description": "Print server interface information"
+                },
+                {
+                    "name": "-x",
+                    "description": "Print established connection information"
+                }
+            ]
+        },
+        {
+            "name": "smbstat",
+            "description": "List information about a file or directory",
+            "options": [
+                {
+                    "name": "-f",
+                    "description": "Output format",
+                    "args": {
+                        "name": "f"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "snapshot",
+            "description": "List snapshots for mounted shares",
+            "options": [
+                {
+                    "name": "-a",
+                    "description": "List snapshots of all mounted shares"
+                },
+                {
+                    "name": "-f",
+                    "description": "Output format",
+                    "args": {
+                        "name": "f"
+                    }
+                },
+                {
+                    "name": "-m",
+                    "description": "List snapshots for the item at path",
+                    "args": {
+                        "name": "m",
+                        "template": "filepaths"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "statshares",
+            "description": "Print attributes of mounted shares",
+            "options": [
+                {
+                    "name": "-a",
+                    "description": "Print attributes of all mounted shares"
+                },
+                {
+                    "name": "-f",
+                    "description": "Output format",
+                    "args": {
+                        "name": "f"
+                    }
+                },
+                {
+                    "name": "-m",
+                    "description": "Print attributes of the share mounted at path",
+                    "args": {
+                        "name": "m",
+                        "template": "filepaths"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "status",
+            "description": "Resolve hostname to NetBIOS workgroup and system name",
+            "options": [
+                {
+                    "name": "-a",
+                    "description": "Display all NetBIOS names"
+                },
+                {
+                    "name": "-e",
+                    "description": "Percent escape NetBIOS names"
+                }
+            ]
+        },
+        {
+            "name": "view",
+            "description": "List resources available on a server",
+            "options": [
+                {
+                    "name": "-A",
+                    "description": "Authorize only"
+                },
+                {
+                    "name": "-G",
+                    "description": "Allow guest access"
+                },
+                {
+                    "name": "-N",
+                    "description": "Don't prompt for a password"
+                },
+                {
+                    "name": "-a",
+                    "description": "Authorize with anonymous only"
+                },
+                {
+                    "name": "-f",
+                    "description": "Don't share session"
+                },
+                {
+                    "name": "-g",
+                    "description": "Authorize with guest only"
+                }
+            ]
+        }
+    ],
+    "options": [
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Print a short help message"
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "Verbose output"
+        }
+    ]
+}

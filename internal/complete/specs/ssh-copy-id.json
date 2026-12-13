@@ -1,0 +1,47 @@
+{
+    "name": "ssh-copy-id",
+    "description": "use locally available keys to authorise logins on a remote machine",
+    "options": [
+        {
+            "name": "-?",
+            "description": "Print Usage summary"
+        },
+        {
+            "name": "-f",
+            "description": "Forced mode"
+        },
+        {
+            "name": "-h",
+            "description": "Print Usage summary"
+        },
+        {
+            "name": "-i",
+            "description": "Use only the key(s) contained in identity_file",
+            "args": {
+                "name": "i"
+            }
+        },
+        {
+            "name": "-n",
+            "description": "do a dry-run"
+        },
+        {
+            "name": "-o",
+            "description": "ssh option",
+            "args": {
+                "name": "o"
+            }
+        },
+        {
+            "name": "-p",
+            "description": "ssh port",
+            "args": {
+                "name": "p"
+            }
+        },
+        {
+            "name": "-s",
+            "description": "SFTP mode"
+        }
+    ]
+}

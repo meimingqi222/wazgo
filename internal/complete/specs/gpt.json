@@ -1,0 +1,164 @@
+{
+    "name": "gpt",
+    "description": "GUID partition table maintenance utility",
+    "subcommands": [
+        {
+            "name": "add",
+            "description": "add a new partition to an existing table",
+            "options": [
+                {
+                    "name": [
+                        "-b",
+                        "--block"
+                    ],
+                    "description": "Starting sector number",
+                    "args": {
+                        "name": "block"
+                    }
+                },
+                {
+                    "name": [
+                        "-i",
+                        "--index"
+                    ],
+                    "description": "Entry index in the GPT table",
+                    "args": {
+                        "name": "index"
+                    }
+                },
+                {
+                    "name": [
+                        "-s",
+                        "--size"
+                    ],
+                    "description": "Size of the partition in sectors",
+                    "args": {
+                        "name": "size"
+                    }
+                },
+                {
+                    "name": [
+                        "-t",
+                        "--type"
+                    ],
+                    "description": "Partition type UUID",
+                    "args": {
+                        "name": "type"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "create",
+            "description": "create a new GPT",
+            "options": [
+                {
+                    "name": [
+                        "-f",
+                        "--force"
+                    ],
+                    "description": "Force creation"
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--protective"
+                    ],
+                    "description": "Create only protective MBR"
+                }
+            ]
+        },
+        {
+            "name": "destroy",
+            "description": "destroy the GPT",
+            "options": [
+                {
+                    "name": [
+                        "-r",
+                        "--recursive"
+                    ],
+                    "description": "Destroy recursively"
+                }
+            ]
+        },
+        {
+            "name": "label",
+            "description": "label a partition",
+            "options": [
+                {
+                    "name": "--a",
+                    "description": "Apply to all matching"
+                },
+                {
+                    "name": [
+                        "-f",
+                        "--file"
+                    ],
+                    "description": "Read label from file",
+                    "args": {
+                        "name": "file",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-l",
+                        "--label"
+                    ],
+                    "description": "Label string",
+                    "args": {
+                        "name": "label"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "recover",
+            "description": "recover the GPT"
+        },
+        {
+            "name": "remove",
+            "description": "remove a partition from the table",
+            "options": [
+                {
+                    "name": "--a",
+                    "description": "Remove all partitions"
+                }
+            ]
+        },
+        {
+            "name": "show",
+            "description": "show the partition table",
+            "options": [
+                {
+                    "name": [
+                        "-l",
+                        "--list"
+                    ],
+                    "description": "Show partition details"
+                }
+            ]
+        }
+    ],
+    "options": [
+        {
+            "name": "--f",
+            "description": "Open the device with O_SHLOCK|O_RDWR mode"
+        },
+        {
+            "name": "--p",
+            "description": "Change the number of partitions the GPT can accommodate",
+            "args": {
+                "name": "p"
+            }
+        },
+        {
+            "name": "--r",
+            "description": "Open the device for reading only"
+        },
+        {
+            "name": "--v",
+            "description": "Increase verbosity level"
+        }
+    ]
+}

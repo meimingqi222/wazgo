@@ -1,0 +1,48 @@
+{
+    "name": "afinfo",
+    "description": "Audio File Info",
+    "options": [
+        {
+            "name": "-b",
+            "description": "Brief info"
+        },
+        {
+            "name": "-c",
+            "description": "Find and print a chunk",
+            "args": {
+                "name": "c"
+            }
+        },
+        {
+            "name": "-h",
+            "description": "Print help text"
+        },
+        {
+            "name": "-i",
+            "description": "Print contents of the InfoDictionary"
+        },
+        {
+            "name": "--leaks",
+            "description": "Run leaks at the end"
+        },
+        {
+            "name": "-r",
+            "description": "Real time"
+        },
+        {
+            "name": "-u",
+            "description": "Find and print a property or user data property",
+            "args": {
+                "name": "u"
+            }
+        },
+        {
+            "name": "--warnings",
+            "description": "Print warnings"
+        },
+        {
+            "name": "-x",
+            "description": "Print output in xml format"
+        }
+    ]
+}

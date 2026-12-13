@@ -1,0 +1,149 @@
+{
+    "name": "script",
+    "description": "make typescript of terminal session",
+    "options": [
+        {
+            "name": [
+                "-a",
+                "--append"
+            ],
+            "description": "append to the log file"
+        },
+        {
+            "name": [
+                "-c",
+                "--command"
+            ],
+            "description": "run command rather than interactive shell",
+            "args": {
+                "name": "command"
+            }
+        },
+        {
+            "name": [
+                "-E",
+                "--echo"
+            ],
+            "description": "echo input in session (auto, always or never)",
+            "args": {
+                "name": "echo"
+            }
+        },
+        {
+            "name": [
+                "-f",
+                "--flush"
+            ],
+            "description": "run flush after each write"
+        },
+        {
+            "name": "--force",
+            "description": "use output file even when it is a link"
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "display this help"
+        },
+        {
+            "name": [
+                "-I",
+                "--log-in"
+            ],
+            "description": "log stdin to file",
+            "args": {
+                "name": "log-in",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-B",
+                "--log-io"
+            ],
+            "description": "log stdin and stdout to file",
+            "args": {
+                "name": "log-io",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-O",
+                "--log-out"
+            ],
+            "description": "log stdout to file (default)",
+            "args": {
+                "name": "log-out",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-T",
+                "--log-timing"
+            ],
+            "description": "log timing information to file",
+            "args": {
+                "name": "log-timing",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-m",
+                "--logging-format"
+            ],
+            "description": "force to 'classic' or 'advanced' format",
+            "args": {
+                "name": "logging-format"
+            }
+        },
+        {
+            "name": [
+                "-o",
+                "--output-limit"
+            ],
+            "description": "terminate if output files exceed size",
+            "args": {
+                "name": "output-limit",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-q",
+                "--quiet"
+            ],
+            "description": "be quiet"
+        },
+        {
+            "name": [
+                "-e",
+                "--return"
+            ],
+            "description": "return exit code of the child process"
+        },
+        {
+            "name": [
+                "-t",
+                "--timing"
+            ],
+            "description": "deprecated alias to -T (default file is stderr)",
+            "args": {
+                "name": "timing",
+                "isOptional": true,
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "display version"
+        }
+    ]
+}

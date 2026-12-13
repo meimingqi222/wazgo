@@ -1,0 +1,124 @@
+{
+    "name": "hunspell",
+    "description": "spell checker",
+    "options": [
+        {
+            "name": "-1",
+            "description": "check only first field in lines (delimiter = tabulator)"
+        },
+        {
+            "name": "-D",
+            "description": "show available dictionaries"
+        },
+        {
+            "name": "-G",
+            "description": "print only correct words or lines"
+        },
+        {
+            "name": "-H",
+            "description": "HTML input file format"
+        },
+        {
+            "name": "-L",
+            "description": "print lines with misspelled words"
+        },
+        {
+            "name": "-O",
+            "description": "OpenDocument (ODF or Flat ODF) input file format"
+        },
+        {
+            "name": "-P",
+            "description": "set password for encrypted dictionaries",
+            "args": {
+                "name": "P"
+            }
+        },
+        {
+            "name": "-S",
+            "description": "suffix words of the input text"
+        },
+        {
+            "name": "-X",
+            "description": "XML input file format"
+        },
+        {
+            "name": "-a",
+            "description": "Ispell's pipe interface"
+        },
+        {
+            "name": "--check-apostrophe",
+            "description": "check Unicode typographic apostrophe"
+        },
+        {
+            "name": "--check-url",
+            "description": "check URLs, e-mail addresses and directory paths"
+        },
+        {
+            "name": "-d",
+            "description": "use d (d2 etc.) dictionaries",
+            "args": {
+                "name": "d"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "display this help and exit"
+        },
+        {
+            "name": "-i",
+            "description": "input encoding",
+            "args": {
+                "name": "i"
+            }
+        },
+        {
+            "name": "-l",
+            "description": "print misspelled words"
+        },
+        {
+            "name": "-m",
+            "description": "analyze the words of the input text"
+        },
+        {
+            "name": "-n",
+            "description": "nroff/troff input file format"
+        },
+        {
+            "name": "-p",
+            "description": "set dict custom dictionary",
+            "args": {
+                "name": "p"
+            }
+        },
+        {
+            "name": "-r",
+            "description": "warn of the potential mistakes (rare words)"
+        },
+        {
+            "name": "-s",
+            "description": "stem the words of the input text"
+        },
+        {
+            "name": "-t",
+            "description": "TeX/LaTeX input file format"
+        },
+        {
+            "name": [
+                "-v",
+                "--version"
+            ],
+            "description": "print version number"
+        },
+        {
+            "name": "-vv",
+            "description": "print Ispell compatible version number"
+        },
+        {
+            "name": "-w",
+            "description": "print misspelled words (= lines) from one word/line input"
+        }
+    ]
+}

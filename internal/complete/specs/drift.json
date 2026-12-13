@@ -1,0 +1,96 @@
+{
+    "name": "drift",
+    "description": "A standalone git diff pager for the terminal",
+    "options": [
+        {
+            "name": [
+                "-A",
+                "--all"
+            ],
+            "description": "Also show untracked (non-ignored) files as new-file diffs. Only affects the working-tree view"
+        },
+        {
+            "name": "--cached",
+            "description": "Show staged changes (index vs HEAD)"
+        },
+        {
+            "name": [
+                "-c",
+                "--config"
+            ],
+            "description": "Path to a config file (toml/yaml/json). Overrides auto-discovery",
+            "args": {
+                "name": "config",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-U",
+                "--context"
+            ],
+            "description": "Lines of context around each change (git `-U`)",
+            "args": {
+                "name": "context"
+            }
+        },
+        {
+            "name": "--diff-algorithm",
+            "description": "Diff algorithm: myers, minimal, patience, or histogram",
+            "args": {
+                "name": "diff-algorithm"
+            }
+        },
+        {
+            "name": [
+                "-C",
+                "--directory"
+            ],
+            "description": "Run as if drift was started in this directory (like `git -C`). Works with worktrees and bare repositories",
+            "args": {
+                "name": "directory",
+                "template": "folders"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Print help"
+        },
+        {
+            "name": "--ignore-whitespace",
+            "description": "Ignore whitespace-only changes (git `-w`)"
+        },
+        {
+            "name": "--interval",
+            "description": "How often (ms) watch mode polls for unstaged working-tree edits, which the git index/refs watcher can't see",
+            "args": {
+                "name": "interval"
+            }
+        },
+        {
+            "name": "--no-syntax",
+            "description": "Disable syntax highlighting for this run"
+        },
+        {
+            "name": "--staged",
+            "description": "Show staged changes (index vs HEAD)"
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "Print version"
+        },
+        {
+            "name": [
+                "-w",
+                "--watch"
+            ],
+            "description": "Watch the git index and refs and refresh the diff on change"
+        }
+    ]
+}

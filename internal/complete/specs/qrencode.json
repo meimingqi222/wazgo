@@ -1,0 +1,178 @@
+{
+    "name": "qrencode",
+    "description": "Encode input data in a QR Code and save as a PNG or EPS image",
+    "options": [
+        {
+            "name": [
+                "-8",
+                "--8bit"
+            ],
+            "description": "encode entire data in 8-bit mode. -k, -c and -i will be ignored."
+        },
+        {
+            "name": "--background",
+            "description": "specify foreground/background color in hexadecimal notation.",
+            "args": {
+                "name": "background"
+            }
+        },
+        {
+            "name": [
+                "-c",
+                "--casesensitive"
+            ],
+            "description": "encode lower-case alphabet characters in 8-bit mode."
+        },
+        {
+            "name": [
+                "-d",
+                "--dpi"
+            ],
+            "description": "specify the DPI of the generated PNG.",
+            "args": {
+                "name": "dpi"
+            }
+        },
+        {
+            "name": "--foreground",
+            "description": "specify foreground/background color in hexadecimal notation.",
+            "args": {
+                "name": "foreground"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "display the help message."
+        },
+        {
+            "name": [
+                "-i",
+                "--ignorecase"
+            ],
+            "description": "ignore case distinctions and use only upper-case characters."
+        },
+        {
+            "name": "--inline",
+            "description": "only useful for SVG output, generates an SVG without the XML tag."
+        },
+        {
+            "name": [
+                "-k",
+                "--kanji"
+            ],
+            "description": "assume that the input text contains kanji (shift-jis)."
+        },
+        {
+            "name": [
+                "-l",
+                "--level"
+            ],
+            "description": "specify error correction level from L (lowest) to H (highest).",
+            "args": {
+                "name": "level"
+            }
+        },
+        {
+            "name": [
+                "-m",
+                "--margin"
+            ],
+            "description": "specify the width of the margins.",
+            "args": {
+                "name": "margin"
+            }
+        },
+        {
+            "name": [
+                "-M",
+                "--micro"
+            ],
+            "description": "encode in a Micro QR Code."
+        },
+        {
+            "name": [
+                "-o",
+                "--output"
+            ],
+            "description": "write image to FILENAME.",
+            "args": {
+                "name": "output",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-r",
+                "--read-from"
+            ],
+            "description": "read input data from FILENAME.",
+            "args": {
+                "name": "read-from",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--rle",
+            "description": "enable run-length encoding for SVG."
+        },
+        {
+            "name": [
+                "-s",
+                "--size"
+            ],
+            "description": "specify module size in dots (pixels).",
+            "args": {
+                "name": "size"
+            }
+        },
+        {
+            "name": "--strict-version",
+            "description": "disable automatic version number adjustment."
+        },
+        {
+            "name": [
+                "-S",
+                "--structured"
+            ],
+            "description": "make structured symbols."
+        },
+        {
+            "name": "--svg-path",
+            "description": "use single path to draw modules for SVG."
+        },
+        {
+            "name": [
+                "-v",
+                "--symversion"
+            ],
+            "description": "specify the minimum version of the symbol.",
+            "args": {
+                "name": "symversion"
+            }
+        },
+        {
+            "name": [
+                "-t",
+                "--type"
+            ],
+            "description": "specify the type of the generated image.",
+            "args": {
+                "name": "type"
+            }
+        },
+        {
+            "name": "--verbose",
+            "description": "display verbose information to stderr."
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "display the version number and copyrights of the qrencode."
+        }
+    ]
+}

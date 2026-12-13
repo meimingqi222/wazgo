@@ -1,0 +1,76 @@
+{
+    "name": "google-chrome",
+    "description": "chrome browser",
+    "options": [
+        {
+            "name": "--app",
+            "description": "Runs URL in app mode",
+            "args": {
+                "name": "app"
+            }
+        },
+        {
+            "name": "--enable-features",
+            "description": "Comma-separated list of features to enable",
+            "args": {
+                "name": "enable-features"
+            }
+        },
+        {
+            "name": "--force-dark-mode",
+            "description": "Force dark mode"
+        },
+        {
+            "name": "--new-window",
+            "description": "If PATH or URL is given, open it in a new window."
+        },
+        {
+            "name": "--no-proxy-server",
+            "description": "Disables  the  proxy  server"
+        },
+        {
+            "name": "--ozone-platform",
+            "description": "Specify the ozone platform to use",
+            "args": {
+                "name": "ozone-platform"
+            }
+        },
+        {
+            "name": "--password-store",
+            "description": "Set the password store to use",
+            "args": {
+                "name": "password-store"
+            }
+        },
+        {
+            "name": "--proxy-auto-detect",
+            "description": "Autodetect proxy configuration"
+        },
+        {
+            "name": "--proxy-pac-url",
+            "description": "Specify proxy autoconfiguration URL",
+            "args": {
+                "name": "proxy-pac-url"
+            }
+        },
+        {
+            "name": "--proxy-server",
+            "description": "Specify the HTTP/SOCKS4/SOCKS5 proxy server to use for requests.",
+            "args": {
+                "name": "proxy-server"
+            }
+        },
+        {
+            "name": "--user-data-dir",
+            "description": "Specifies the directory that user data is  kept  in",
+            "args": {
+                "name": "user-data-dir",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "--version",
+            "description": "Show version information."
+        }
+    ]
+}

@@ -1,0 +1,52 @@
+{
+    "name": "go-carpet",
+    "description": "show test coverage for Go source files",
+    "options": [
+        {
+            "name": "--256colors",
+            "description": "use more colors on 256-color terminal"
+        },
+        {
+            "name": "--args",
+            "description": "pass additional arguments for go test",
+            "args": {
+                "name": "args"
+            }
+        },
+        {
+            "name": "--file",
+            "description": "comma-separated list of files to test",
+            "args": {
+                "name": "file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--func",
+            "description": "comma-separated functions list",
+            "args": {
+                "name": "func"
+            }
+        },
+        {
+            "name": "--include-vendor",
+            "description": "include vendor directories for show coverage"
+        },
+        {
+            "name": "--mincov",
+            "description": "coverage threshold of the file to be displayed (in percent)",
+            "args": {
+                "name": "mincov",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--summary",
+            "description": "only show summary for each file"
+        },
+        {
+            "name": "--version",
+            "description": "get version"
+        }
+    ]
+}

@@ -1,0 +1,32 @@
+{
+    "name": "chroot",
+    "description": "run command or interactive shell with special root directory",
+    "options": [
+        {
+            "name": "--groups",
+            "description": "specify supplementary groups as g1,g2,..,gN",
+            "args": {
+                "name": "groups"
+            }
+        },
+        {
+            "name": "--help",
+            "description": "display this help and exit"
+        },
+        {
+            "name": "--skip-chdir",
+            "description": "do not change working directory to '/'"
+        },
+        {
+            "name": "--userspec",
+            "description": "specify user and group (ID or name) to use",
+            "args": {
+                "name": "userspec"
+            }
+        },
+        {
+            "name": "--version",
+            "description": "output version information and exit"
+        }
+    ]
+}

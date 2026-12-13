@@ -1,0 +1,27 @@
+{
+    "name": "envsubst",
+    "description": "Substitutes the values of environment variables",
+    "options": [
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "display this help and exit"
+        },
+        {
+            "name": [
+                "-v",
+                "--variables"
+            ],
+            "description": "output the variables occurring in SHELL-FORMAT"
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "output version information and exit"
+        }
+    ]
+}

@@ -1,0 +1,283 @@
+{
+    "name": "git-p4",
+    "description": "Import from and submit to Perforce repositories",
+    "subcommands": [
+        {
+            "name": "clone",
+            "description": "Create a new Git repository from an existing p4 repository",
+            "options": [
+                {
+                    "name": "-/",
+                    "description": "Exclude selected depot paths",
+                    "args": {
+                        "name": "/"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--bare",
+                    "description": "Perform a bare clone"
+                },
+                {
+                    "name": "--branch",
+                    "description": "Import changes into <ref> instead of refs/remotes/p4/master",
+                    "args": {
+                        "name": "branch"
+                    }
+                },
+                {
+                    "name": "--changes-block-size",
+                    "description": "Internal block size for converting revision specifiers",
+                    "args": {
+                        "name": "changes-block-size"
+                    }
+                },
+                {
+                    "name": "--changesfile",
+                    "description": "Import exactly the p4 change numbers listed in file",
+                    "args": {
+                        "name": "changesfile",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--destination",
+                    "description": "Where to create the Git repository",
+                    "args": {
+                        "name": "destination"
+                    }
+                },
+                {
+                    "name": "--detect-branches",
+                    "description": "Use branch detection algorithm to find new paths in p4"
+                },
+                {
+                    "name": "--detect-labels",
+                    "description": "Query p4 for labels associated with the depot paths"
+                },
+                {
+                    "name": "--import-labels",
+                    "description": "Import labels from p4 into Git"
+                },
+                {
+                    "name": "--import-local",
+                    "description": "Put p4 branches in refs/heads/p4/ instead of refs/remotes/p4/"
+                },
+                {
+                    "name": "--keep-path",
+                    "description": "Retain full p4 depot path in Git"
+                },
+                {
+                    "name": "--max-changes",
+                    "description": "Import at most n changes",
+                    "args": {
+                        "name": "max-changes"
+                    }
+                },
+                {
+                    "name": "--silent",
+                    "description": "Do not print any progress information"
+                },
+                {
+                    "name": "--use-client-spec",
+                    "description": "Use a client spec to find the list of interesting files"
+                }
+            ]
+        },
+        {
+            "name": "rebase",
+            "description": "Sync plus rebase the current branch onto the updated p4 remote branch",
+            "options": [
+                {
+                    "name": "--import-labels",
+                    "description": "Import p4 labels"
+                }
+            ]
+        },
+        {
+            "name": "submit",
+            "description": "Submit changes from Git back to the p4 repository",
+            "options": [
+                {
+                    "name": [
+                        "-M",
+                        "--M"
+                    ],
+                    "description": "Detect renames"
+                },
+                {
+                    "name": "--branch",
+                    "description": "After submitting, sync this named branch instead of the default p4/master",
+                    "args": {
+                        "name": "branch"
+                    }
+                },
+                {
+                    "name": "--commit",
+                    "description": "Submit only the specified commit or range of commits",
+                    "args": {
+                        "name": "commit"
+                    }
+                },
+                {
+                    "name": "--conflict",
+                    "description": "Conflict behavior when applying a commit to p4",
+                    "args": {
+                        "name": "conflict"
+                    }
+                },
+                {
+                    "name": "--disable-p4sync",
+                    "description": "Disable the automatic sync of p4/master after submit"
+                },
+                {
+                    "name": "--disable-rebase",
+                    "description": "Disable the automatic rebase after submit"
+                },
+                {
+                    "name": [
+                        "-n",
+                        "--dry-run"
+                    ],
+                    "description": "Show what commits would be submitted to p4"
+                },
+                {
+                    "name": "--export-labels",
+                    "description": "Export tags from Git as p4 labels"
+                },
+                {
+                    "name": "--no-verify",
+                    "description": "Bypass p4-pre-submit and p4-changelist hooks"
+                },
+                {
+                    "name": "--origin",
+                    "description": "Upstream location from which commits are identified to submit",
+                    "args": {
+                        "name": "origin"
+                    }
+                },
+                {
+                    "name": "--prepare-p4-only",
+                    "description": "Apply a commit to the p4 workspace without submitting"
+                },
+                {
+                    "name": "--preserve-user",
+                    "description": "Re-author p4 changes before submitting to p4"
+                },
+                {
+                    "name": "--shelve",
+                    "description": "Create a series of shelved changelists instead of submitting"
+                },
+                {
+                    "name": "--update-shelve",
+                    "description": "Update an existing shelved changelist with this commit",
+                    "args": {
+                        "name": "update-shelve"
+                    },
+                    "isRepeatable": true
+                }
+            ]
+        },
+        {
+            "name": "sync",
+            "description": "Import new changes from p4 into Git",
+            "options": [
+                {
+                    "name": "-/",
+                    "description": "Exclude selected depot paths",
+                    "args": {
+                        "name": "/"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--branch",
+                    "description": "Import changes into <ref> instead of refs/remotes/p4/master",
+                    "args": {
+                        "name": "branch"
+                    }
+                },
+                {
+                    "name": "--changes-block-size",
+                    "description": "Internal block size for converting revision specifiers",
+                    "args": {
+                        "name": "changes-block-size"
+                    }
+                },
+                {
+                    "name": "--changesfile",
+                    "description": "Import exactly the p4 change numbers listed in file",
+                    "args": {
+                        "name": "changesfile",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--detect-branches",
+                    "description": "Use branch detection algorithm to find new paths in p4"
+                },
+                {
+                    "name": "--detect-labels",
+                    "description": "Query p4 for labels associated with the depot paths"
+                },
+                {
+                    "name": "--import-labels",
+                    "description": "Import labels from p4 into Git"
+                },
+                {
+                    "name": "--import-local",
+                    "description": "Put p4 branches in refs/heads/p4/ instead of refs/remotes/p4/"
+                },
+                {
+                    "name": "--keep-path",
+                    "description": "Retain full p4 depot path in Git"
+                },
+                {
+                    "name": "--max-changes",
+                    "description": "Import at most n changes",
+                    "args": {
+                        "name": "max-changes"
+                    }
+                },
+                {
+                    "name": "--silent",
+                    "description": "Do not print any progress information"
+                },
+                {
+                    "name": "--use-client-spec",
+                    "description": "Use a client spec to find the list of interesting files"
+                }
+            ]
+        },
+        {
+            "name": "unshelve",
+            "description": "Unshelve a shelved P4 changelist into a git commit",
+            "options": [
+                {
+                    "name": "--origin",
+                    "description": "Sets the git refspec against which the shelved P4 changelist is compared",
+                    "args": {
+                        "name": "origin"
+                    }
+                }
+            ]
+        }
+    ],
+    "options": [
+        {
+            "name": "--git-dir",
+            "description": "Set the GIT_DIR environment variable",
+            "args": {
+                "name": "git-dir",
+                "template": "folders"
+            }
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "Provide more progress information"
+        }
+    ]
+}

@@ -1,0 +1,42 @@
+{
+    "name": "watchgnupg",
+    "description": "Read and print logs from a socket",
+    "options": [
+        {
+            "name": "--clock",
+            "description": "print only a millisecond timestamp"
+        },
+        {
+            "name": "--force",
+            "description": "delete an already existing socket file"
+        },
+        {
+            "name": "--help",
+            "description": "display this help and exit"
+        },
+        {
+            "name": "--homedir",
+            "description": "use DIR for gpgconf's --homedir option",
+            "args": {
+                "name": "homedir",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "--tcp",
+            "description": "listen on a TCP port and optionally on a local socket"
+        },
+        {
+            "name": "--time-only",
+            "description": "print only the time; not a full timestamp"
+        },
+        {
+            "name": "--verbose",
+            "description": "enable extra informational output"
+        },
+        {
+            "name": "--version",
+            "description": "print version of the program and exit"
+        }
+    ]
+}

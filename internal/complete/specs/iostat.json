@@ -1,0 +1,55 @@
+{
+    "name": "iostat",
+    "description": "report I/O statistics",
+    "options": [
+        {
+            "name": "-C",
+            "description": "Display CPU statistics"
+        },
+        {
+            "name": "-I",
+            "description": "Display total statistics for a given time period"
+        },
+        {
+            "name": "-K",
+            "description": "Display block count in kilobytes"
+        },
+        {
+            "name": "-T",
+            "description": "Display TTY statistics"
+        },
+        {
+            "name": "-U",
+            "description": "Display system load averages"
+        },
+        {
+            "name": "-c",
+            "description": "Repeat the display count times",
+            "args": {
+                "name": "c"
+            }
+        },
+        {
+            "name": "-d",
+            "description": "Display only device statistics"
+        },
+        {
+            "name": "-n",
+            "description": "Display up to devs number of devices",
+            "args": {
+                "name": "n"
+            }
+        },
+        {
+            "name": "-o",
+            "description": "Display old-style iostat device statistics"
+        },
+        {
+            "name": "-w",
+            "description": "Wait interval",
+            "args": {
+                "name": "w"
+            }
+        }
+    ]
+}

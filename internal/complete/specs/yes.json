@@ -1,0 +1,14 @@
+{
+    "name": "yes",
+    "description": "output a string repeatedly until killed",
+    "options": [
+        {
+            "name": "--help",
+            "description": "display this help and exit"
+        },
+        {
+            "name": "--version",
+            "description": "output version information and exit"
+        }
+    ]
+}

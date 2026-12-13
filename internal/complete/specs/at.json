@@ -1,0 +1,56 @@
+{
+    "name": "at",
+    "description": "queue, examine or delete jobs for later execution",
+    "options": [
+        {
+            "name": "-b",
+            "description": "Alias for batch"
+        },
+        {
+            "name": "-c",
+            "description": "Cat jobs to stdout"
+        },
+        {
+            "name": "-d",
+            "description": "Alias for atrm (deprecated)"
+        },
+        {
+            "name": "-f",
+            "description": "Read job from file",
+            "args": {
+                "name": "f",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-l",
+            "description": "List jobs"
+        },
+        {
+            "name": "-m",
+            "description": "Send mail on completion"
+        },
+        {
+            "name": "-q",
+            "description": "Use specified queue",
+            "args": {
+                "name": "q"
+            }
+        },
+        {
+            "name": "-r",
+            "description": "Remove specified jobs"
+        },
+        {
+            "name": "-t",
+            "description": "POSIX time format",
+            "args": {
+                "name": "t"
+            }
+        },
+        {
+            "name": "-v",
+            "description": "Show completed jobs"
+        }
+    ]
+}

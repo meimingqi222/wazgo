@@ -1,0 +1,4757 @@
+{
+    "name": "waypoint",
+    "description": "Easy application deployment for Kubernetes and Amazon ECS",
+    "subcommands": [
+        {
+            "name": "artifact",
+            "description": "Artifact and build management",
+            "subcommands": [
+                {
+                    "name": "build",
+                    "description": "Build a new versioned artifact from source",
+                    "options": [
+                        {
+                            "name": [
+                                "-a",
+                                "--app"
+                            ],
+                            "description": "App to target.",
+                            "args": {
+                                "name": "app"
+                            }
+                        },
+                        {
+                            "name": "--label",
+                            "description": "Labels to set for this operation.",
+                            "args": {
+                                "name": "label"
+                            }
+                        },
+                        {
+                            "name": "--plain",
+                            "description": "Plain output"
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--project"
+                            ],
+                            "description": "Project to target.",
+                            "args": {
+                                "name": "project"
+                            }
+                        },
+                        {
+                            "name": "--push",
+                            "description": "Push the artifact to the configured registry."
+                        },
+                        {
+                            "name": "--remote",
+                            "description": "True to use a remote runner to execute."
+                        },
+                        {
+                            "name": "--remote-source",
+                            "description": "Override configurations for how remote runners source data.",
+                            "args": {
+                                "name": "remote-source"
+                            }
+                        },
+                        {
+                            "name": "--var",
+                            "description": "Variable value to set for this operation.",
+                            "args": {
+                                "name": "var"
+                            }
+                        },
+                        {
+                            "name": "--var-file",
+                            "description": "HCL or JSON file containing variable values to set for this operation.",
+                            "args": {
+                                "name": "var-file",
+                                "template": "filepaths"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-w",
+                                "--workspace"
+                            ],
+                            "description": "Workspace to operate in.",
+                            "args": {
+                                "name": "workspace"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "list",
+                    "description": "List pushed artifacts",
+                    "options": [
+                        {
+                            "name": [
+                                "-a",
+                                "--app"
+                            ],
+                            "description": "App to target.",
+                            "args": {
+                                "name": "app"
+                            }
+                        },
+                        {
+                            "name": "--desc",
+                            "description": "Sort the values in descending order."
+                        },
+                        {
+                            "name": "--json",
+                            "description": "Output the deployment information as JSON."
+                        },
+                        {
+                            "name": "--limit",
+                            "description": "How many values to show.",
+                            "args": {
+                                "name": "limit"
+                            }
+                        },
+                        {
+                            "name": "--long-ids",
+                            "description": "Show long identifiers rather than sequence numbers."
+                        },
+                        {
+                            "name": "--order-by",
+                            "description": "Order the values by which field.",
+                            "args": {
+                                "name": "order-by"
+                            }
+                        },
+                        {
+                            "name": "--physical-state",
+                            "description": "Show values in the given physical states.",
+                            "args": {
+                                "name": "physical-state"
+                            }
+                        },
+                        {
+                            "name": "--plain",
+                            "description": "Plain output"
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--project"
+                            ],
+                            "description": "Project to target.",
+                            "args": {
+                                "name": "project"
+                            }
+                        },
+                        {
+                            "name": "--state",
+                            "description": "Filter values to have the given status.",
+                            "args": {
+                                "name": "state"
+                            }
+                        },
+                        {
+                            "name": "--verbose",
+                            "description": "Display more details about each deployment."
+                        },
+                        {
+                            "name": [
+                                "-w",
+                                "--workspace"
+                            ],
+                            "description": "Workspace to operate in.",
+                            "args": {
+                                "name": "workspace"
+                            }
+                        },
+                        {
+                            "name": "--workspace-all",
+                            "description": "List builds in all workspaces for this project and application."
+                        }
+                    ]
+                },
+                {
+                    "name": "list-builds",
+                    "description": "List builds",
+                    "options": [
+                        {
+                            "name": [
+                                "-a",
+                                "--app"
+                            ],
+                            "description": "App to target.",
+                            "args": {
+                                "name": "app"
+                            }
+                        },
+                        {
+                            "name": "--long-ids",
+                            "description": "Show long identifiers rather than sequence numbers."
+                        },
+                        {
+                            "name": "--plain",
+                            "description": "Plain output"
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--project"
+                            ],
+                            "description": "Project to target.",
+                            "args": {
+                                "name": "project"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-w",
+                                "--workspace"
+                            ],
+                            "description": "Workspace to operate in.",
+                            "args": {
+                                "name": "workspace"
+                            }
+                        },
+                        {
+                            "name": "--workspace-all",
+                            "description": "List builds in all workspaces for this project and application."
+                        }
+                    ]
+                },
+                {
+                    "name": "push",
+                    "description": "Push a build's artifact to a registry",
+                    "options": [
+                        {
+                            "name": [
+                                "-a",
+                                "--app"
+                            ],
+                            "description": "App to target.",
+                            "args": {
+                                "name": "app"
+                            }
+                        },
+                        {
+                            "name": "--label",
+                            "description": "Labels to set for this operation.",
+                            "args": {
+                                "name": "label"
+                            }
+                        },
+                        {
+                            "name": "--plain",
+                            "description": "Plain output"
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--project"
+                            ],
+                            "description": "Project to target.",
+                            "args": {
+                                "name": "project"
+                            }
+                        },
+                        {
+                            "name": "--remote",
+                            "description": "True to use a remote runner to execute."
+                        },
+                        {
+                            "name": "--remote-source",
+                            "description": "Override configurations for how remote runners source data.",
+                            "args": {
+                                "name": "remote-source"
+                            }
+                        },
+                        {
+                            "name": "--var",
+                            "description": "Variable value to set for this operation.",
+                            "args": {
+                                "name": "var"
+                            }
+                        },
+                        {
+                            "name": "--var-file",
+                            "description": "HCL or JSON file containing variable values to set for this operation.",
+                            "args": {
+                                "name": "var-file",
+                                "template": "filepaths"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-w",
+                                "--workspace"
+                            ],
+                            "description": "Workspace to operate in.",
+                            "args": {
+                                "name": "workspace"
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "auth-method",
+            "description": "Auth method management",
+            "subcommands": [
+                {
+                    "name": "delete",
+                    "description": "Delete a previously configured auth method"
+                },
+                {
+                    "name": "inspect",
+                    "description": "Show detailed information about a configured auth method"
+                },
+                {
+                    "name": "list",
+                    "description": "List all configured auth methods"
+                },
+                {
+                    "name": "set",
+                    "description": "Create or update an auth method",
+                    "subcommands": [
+                        {
+                            "name": "oidc",
+                            "description": "Configure an OIDC auth method",
+                            "options": [
+                                {
+                                    "name": "--access-selector",
+                                    "description": "Selector expression to control access based on claims.",
+                                    "args": {
+                                        "name": "access-selector"
+                                    }
+                                },
+                                {
+                                    "name": "--allowed-redirect-uri",
+                                    "description": "Allowed URI for auth redirection.",
+                                    "args": {
+                                        "name": "allowed-redirect-uri"
+                                    }
+                                },
+                                {
+                                    "name": [
+                                        "-a",
+                                        "--app"
+                                    ],
+                                    "description": "App to target.",
+                                    "args": {
+                                        "name": "app"
+                                    }
+                                },
+                                {
+                                    "name": "--claim-mapping",
+                                    "description": "Mapping of a claim to a variable value for the access selector.",
+                                    "args": {
+                                        "name": "claim-mapping"
+                                    }
+                                },
+                                {
+                                    "name": "--claim-scope",
+                                    "description": "The optional claims scope requested.",
+                                    "args": {
+                                        "name": "claim-scope"
+                                    }
+                                },
+                                {
+                                    "name": "--client-id",
+                                    "description": "The OAuth 2.0 Client Identifier.",
+                                    "args": {
+                                        "name": "client-id"
+                                    }
+                                },
+                                {
+                                    "name": "--client-secret",
+                                    "description": "The client secret corresponding with the client ID.",
+                                    "args": {
+                                        "name": "client-secret"
+                                    }
+                                },
+                                {
+                                    "name": "--description",
+                                    "description": "Short description of this auth method",
+                                    "args": {
+                                        "name": "description"
+                                    }
+                                },
+                                {
+                                    "name": "--display-name",
+                                    "description": "Display name for the UI",
+                                    "args": {
+                                        "name": "display-name"
+                                    }
+                                },
+                                {
+                                    "name": "--issuer",
+                                    "description": "Discovery URL of the OIDC provider.",
+                                    "args": {
+                                        "name": "issuer"
+                                    }
+                                },
+                                {
+                                    "name": "--issuer-ca-pem",
+                                    "description": "PEM-encoded certificates for connecting to the issuer.",
+                                    "args": {
+                                        "name": "issuer-ca-pem"
+                                    }
+                                },
+                                {
+                                    "name": "--list-claim-mapping",
+                                    "description": "Same as claim-mapping but for list values.",
+                                    "args": {
+                                        "name": "list-claim-mapping"
+                                    }
+                                },
+                                {
+                                    "name": "--plain",
+                                    "description": "Plain output"
+                                },
+                                {
+                                    "name": [
+                                        "-p",
+                                        "--project"
+                                    ],
+                                    "description": "Project to target.",
+                                    "args": {
+                                        "name": "project"
+                                    }
+                                },
+                                {
+                                    "name": "--signing-algorithm",
+                                    "description": "The allowed signing algorithm.",
+                                    "args": {
+                                        "name": "signing-algorithm"
+                                    }
+                                },
+                                {
+                                    "name": [
+                                        "-w",
+                                        "--workspace"
+                                    ],
+                                    "description": "Workspace to operate in.",
+                                    "args": {
+                                        "name": "workspace"
+                                    }
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "build",
+            "description": "Build a new versioned artifact from source",
+            "options": [
+                {
+                    "name": [
+                        "-a",
+                        "--app"
+                    ],
+                    "description": "App to target.",
+                    "args": {
+                        "name": "app"
+                    }
+                },
+                {
+                    "name": "--label",
+                    "description": "Labels to set for this operation.",
+                    "args": {
+                        "name": "label"
+                    }
+                },
+                {
+                    "name": "--plain",
+                    "description": "Plain output"
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--project"
+                    ],
+                    "description": "Project to target.",
+                    "args": {
+                        "name": "project"
+                    }
+                },
+                {
+                    "name": "--push",
+                    "description": "Push the artifact to the configured registry."
+                },
+                {
+                    "name": "--remote",
+                    "description": "True to use a remote runner to execute."
+                },
+                {
+                    "name": "--remote-source",
+                    "description": "Override configurations for how remote runners source data.",
+                    "args": {
+                        "name": "remote-source"
+                    }
+                },
+                {
+                    "name": "--var",
+                    "description": "Variable value to set for this operation.",
+                    "args": {
+                        "name": "var"
+                    }
+                },
+                {
+                    "name": "--var-file",
+                    "description": "HCL or JSON file containing variable values to set for this operation.",
+                    "args": {
+                        "name": "var-file",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-w",
+                        "--workspace"
+                    ],
+                    "description": "Workspace to operate in.",
+                    "args": {
+                        "name": "workspace"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "config",
+            "description": "Application configuration management",
+            "subcommands": [
+                {
+                    "name": "get",
+                    "description": "Get config variables",
+                    "options": [
+                        {
+                            "name": [
+                                "-a",
+                                "--app"
+                            ],
+                            "description": "App to target.",
+                            "args": {
+                                "name": "app"
+                            }
+                        },
+                        {
+                            "name": "--json",
+                            "description": "Output in JSON The default is false."
+                        },
+                        {
+                            "name": "--label",
+                            "description": "Labels to set for this operation.",
+                            "args": {
+                                "name": "label"
+                            }
+                        },
+                        {
+                            "name": "--plain",
+                            "description": "Plain output"
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--project"
+                            ],
+                            "description": "Project to target.",
+                            "args": {
+                                "name": "project"
+                            }
+                        },
+                        {
+                            "name": "--raw",
+                            "description": "Output in key=val The default is false."
+                        },
+                        {
+                            "name": "--runner",
+                            "description": "Show configuration that is set on runners."
+                        },
+                        {
+                            "name": [
+                                "-w",
+                                "--workspace"
+                            ],
+                            "description": "Workspace to operate in.",
+                            "args": {
+                                "name": "workspace"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "set",
+                    "description": "Set a config variable",
+                    "options": [
+                        {
+                            "name": [
+                                "-a",
+                                "--app"
+                            ],
+                            "description": "App to target.",
+                            "args": {
+                                "name": "app"
+                            }
+                        },
+                        {
+                            "name": "--label-scope",
+                            "description": "Only set if the deployment or operation has a matching label set.",
+                            "args": {
+                                "name": "label-scope"
+                            }
+                        },
+                        {
+                            "name": "--plain",
+                            "description": "Plain output"
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--project"
+                            ],
+                            "description": "Project to target.",
+                            "args": {
+                                "name": "project"
+                            }
+                        },
+                        {
+                            "name": "--runner",
+                            "description": "Expose this configuration on runners."
+                        },
+                        {
+                            "name": "--scope",
+                            "description": "The scope for this configuration.",
+                            "args": {
+                                "name": "scope"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-w",
+                                "--workspace"
+                            ],
+                            "description": "Workspace to operate in.",
+                            "args": {
+                                "name": "workspace"
+                            }
+                        },
+                        {
+                            "name": "--workspace-scope",
+                            "description": "Specify that the configuration is only available within a specific workspace.",
+                            "args": {
+                                "name": "workspace-scope"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "source-get",
+                    "description": "Get the configuration for a dynamic source plugin",
+                    "options": [
+                        {
+                            "name": [
+                                "-a",
+                                "--app"
+                            ],
+                            "description": "App to target.",
+                            "args": {
+                                "name": "app"
+                            }
+                        },
+                        {
+                            "name": "--plain",
+                            "description": "Plain output"
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--project"
+                            ],
+                            "description": "Project to target.",
+                            "args": {
+                                "name": "project"
+                            }
+                        },
+                        {
+                            "name": "--type",
+                            "description": "Dynamic source type to look up, such as 'vault'.",
+                            "args": {
+                                "name": "type"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-w",
+                                "--workspace"
+                            ],
+                            "description": "Workspace to operate in.",
+                            "args": {
+                                "name": "workspace"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "source-set",
+                    "description": "Set the configuration for a dynamic source plugin",
+                    "options": [
+                        {
+                            "name": [
+                                "-a",
+                                "--app"
+                            ],
+                            "description": "App to target.",
+                            "args": {
+                                "name": "app"
+                            }
+                        },
+                        {
+                            "name": "--config",
+                            "description": "Configuration for the dynamic source type.",
+                            "args": {
+                                "name": "config"
+                            }
+                        },
+                        {
+                            "name": "--delete",
+                            "description": "Delete the configuration for this source type."
+                        },
+                        {
+                            "name": "--plain",
+                            "description": "Plain output"
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--project"
+                            ],
+                            "description": "Project to target.",
+                            "args": {
+                                "name": "project"
+                            }
+                        },
+                        {
+                            "name": "--type",
+                            "description": "Dynamic source type to configure, such as 'vault'.",
+                            "args": {
+                                "name": "type"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-w",
+                                "--workspace"
+                            ],
+                            "description": "Workspace to operate in.",
+                            "args": {
+                                "name": "workspace"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "sync",
+                    "description": "Synchronize declared variables in waypoint.hcl",
+                    "options": [
+                        {
+                            "name": [
+                                "-a",
+                                "--app"
+                            ],
+                            "description": "App to target.",
+                            "args": {
+                                "name": "app"
+                            }
+                        },
+                        {
+                            "name": "--plain",
+                            "description": "Plain output"
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--project"
+                            ],
+                            "description": "Project to target.",
+                            "args": {
+                                "name": "project"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-w",
+                                "--workspace"
+                            ],
+                            "description": "Workspace to operate in.",
+                            "args": {
+                                "name": "workspace"
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "context",
+            "description": "Server access configurations",
+            "subcommands": [
+                {
+                    "name": "clear",
+                    "description": "Unset the default context",
+                    "options": [
+                        {
+                            "name": [
+                                "-a",
+                                "--app"
+                            ],
+                            "description": "App to target.",
+                            "args": {
+                                "name": "app"
+                            }
+                        },
+                        {
+                            "name": "--plain",
+                            "description": "Plain output"
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--project"
+                            ],
+                            "description": "Project to target.",
+                            "args": {
+                                "name": "project"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-w",
+                                "--workspace"
+                            ],
+                            "description": "Workspace to operate in.",
+                            "args": {
+                                "name": "workspace"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "create",
+                    "description": "Create a context",
+                    "options": [
+                        {
+                            "name": [
+                                "-a",
+                                "--app"
+                            ],
+                            "description": "App to target.",
+                            "args": {
+                                "name": "app"
+                            }
+                        },
+                        {
+                            "name": "--plain",
+                            "description": "Plain output"
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--project"
+                            ],
+                            "description": "Project to target.",
+                            "args": {
+                                "name": "project"
+                            }
+                        },
+                        {
+                            "name": "--server-addr",
+                            "description": "Address for the server.",
+                            "args": {
+                                "name": "server-addr"
+                            }
+                        },
+                        {
+                            "name": "--server-auth-token",
+                            "description": "Authentication token to use to connect to the server.",
+                            "args": {
+                                "name": "server-auth-token"
+                            }
+                        },
+                        {
+                            "name": "--server-require-auth",
+                            "description": "If true, will send authentication details."
+                        },
+                        {
+                            "name": "--server-tls",
+                            "description": "If true, will connect to the server over TLS."
+                        },
+                        {
+                            "name": "--server-tls-skip-verify",
+                            "description": "If true, will not validate TLS cert presented by the server."
+                        },
+                        {
+                            "name": "--set-default",
+                            "description": "Set this context as the new default for the CLI. The default is false."
+                        },
+                        {
+                            "name": [
+                                "-w",
+                                "--workspace"
+                            ],
+                            "description": "Workspace to operate in.",
+                            "args": {
+                                "name": "workspace"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "delete",
+                    "description": "Delete a context",
+                    "options": [
+                        {
+                            "name": "--all",
+                            "description": "Delete all contexts."
+                        },
+                        {
+                            "name": [
+                                "-a",
+                                "--app"
+                            ],
+                            "description": "App to target.",
+                            "args": {
+                                "name": "app"
+                            }
+                        },
+                        {
+                            "name": "--plain",
+                            "description": "Plain output"
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--project"
+                            ],
+                            "description": "Project to target.",
+                            "args": {
+                                "name": "project"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-w",
+                                "--workspace"
+                            ],
+                            "description": "Workspace to operate in.",
+                            "args": {
+                                "name": "workspace"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "inspect",
+                    "description": "Output context info",
+                    "options": [
+                        {
+                            "name": [
+                                "-a",
+                                "--app"
+                            ],
+                            "description": "App to target.",
+                            "args": {
+                                "name": "app"
+                            }
+                        },
+                        {
+                            "name": "--json",
+                            "description": "Output information in JSON format The default is false."
+                        },
+                        {
+                            "name": "--plain",
+                            "description": "Plain output"
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--project"
+                            ],
+                            "description": "Project to target.",
+                            "args": {
+                                "name": "project"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-w",
+                                "--workspace"
+                            ],
+                            "description": "Workspace to operate in.",
+                            "args": {
+                                "name": "workspace"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "list",
+                    "description": "List contexts",
+                    "options": [
+                        {
+                            "name": [
+                                "-a",
+                                "--app"
+                            ],
+                            "description": "App to target.",
+                            "args": {
+                                "name": "app"
+                            }
+                        },
+                        {
+                            "name": "--plain",
+                            "description": "Plain output"
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--project"
+                            ],
+                            "description": "Project to target.",
+                            "args": {
+                                "name": "project"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-w",
+                                "--workspace"
+                            ],
+                            "description": "Workspace to operate in.",
+                            "args": {
+                                "name": "workspace"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "rename",
+                    "description": "Rename a context",
+                    "options": [
+                        {
+                            "name": [
+                                "-a",
+                                "--app"
+                            ],
+                            "description": "App to target.",
+                            "args": {
+                                "name": "app"
+                            }
+                        },
+                        {
+                            "name": "--plain",
+                            "description": "Plain output"
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--project"
+                            ],
+                            "description": "Project to target.",
+                            "args": {
+                                "name": "project"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-w",
+                                "--workspace"
+                            ],
+                            "description": "Workspace to operate in.",
+                            "args": {
+                                "name": "workspace"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "set",
+                    "description": "Set a property of the current context",
+                    "options": [
+                        {
+                            "name": [
+                                "-a",
+                                "--app"
+                            ],
+                            "description": "App to target.",
+                            "args": {
+                                "name": "app"
+                            }
+                        },
+                        {
+                            "name": "--plain",
+                            "description": "Plain output"
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--project"
+                            ],
+                            "description": "Project to target.",
+                            "args": {
+                                "name": "project"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-w",
+                                "--workspace"
+                            ],
+                            "description": "Workspace to operate in.",
+                            "args": {
+                                "name": "workspace"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "use",
+                    "description": "Set the default context",
+                    "options": [
+                        {
+                            "name": [
+                                "-a",
+                                "--app"
+                            ],
+                            "description": "App to target.",
+                            "args": {
+                                "name": "app"
+                            }
+                        },
+                        {
+                            "name": "--plain",
+                            "description": "Plain output"
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--project"
+                            ],
+                            "description": "Project to target.",
+                            "args": {
+                                "name": "project"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-w",
+                                "--workspace"
+                            ],
+                            "description": "Workspace to operate in.",
+                            "args": {
+                                "name": "workspace"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "verify",
+                    "description": "Verify server access with a context",
+                    "options": [
+                        {
+                            "name": [
+                                "-a",
+                                "--app"
+                            ],
+                            "description": "App to target.",
+                            "args": {
+                                "name": "app"
+                            }
+                        },
+                        {
+                            "name": "--plain",
+                            "description": "Plain output"
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--project"
+                            ],
+                            "description": "Project to target.",
+                            "args": {
+                                "name": "project"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-w",
+                                "--workspace"
+                            ],
+                            "description": "Workspace to operate in.",
+                            "args": {
+                                "name": "workspace"
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "deploy",
+            "description": "Deploy an application",
+            "options": [
+                {
+                    "name": [
+                        "-a",
+                        "--app"
+                    ],
+                    "description": "App to target.",
+                    "args": {
+                        "name": "app"
+                    }
+                },
+                {
+                    "name": "--label",
+                    "description": "Labels to set for this operation.",
+                    "args": {
+                        "name": "label"
+                    }
+                },
+                {
+                    "name": "--plain",
+                    "description": "Plain output"
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--project"
+                    ],
+                    "description": "Project to target.",
+                    "args": {
+                        "name": "project"
+                    }
+                },
+                {
+                    "name": "--release",
+                    "description": "Release this deployment immediately."
+                },
+                {
+                    "name": "--remote",
+                    "description": "True to use a remote runner to execute."
+                },
+                {
+                    "name": "--remote-source",
+                    "description": "Override configurations for how remote runners source data.",
+                    "args": {
+                        "name": "remote-source"
+                    }
+                },
+                {
+                    "name": "--var",
+                    "description": "Variable value to set for this operation.",
+                    "args": {
+                        "name": "var"
+                    }
+                },
+                {
+                    "name": "--var-file",
+                    "description": "HCL or JSON file containing variable values to set for this operation.",
+                    "args": {
+                        "name": "var-file",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-w",
+                        "--workspace"
+                    ],
+                    "description": "Workspace to operate in.",
+                    "args": {
+                        "name": "workspace"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "deployment",
+            "description": "Deployment creation and management",
+            "subcommands": [
+                {
+                    "name": "deploy",
+                    "description": "Deploy a pushed artifact",
+                    "options": [
+                        {
+                            "name": [
+                                "-a",
+                                "--app"
+                            ],
+                            "description": "App to target.",
+                            "args": {
+                                "name": "app"
+                            }
+                        },
+                        {
+                            "name": "--label",
+                            "description": "Labels to set for this operation.",
+                            "args": {
+                                "name": "label"
+                            }
+                        },
+                        {
+                            "name": "--plain",
+                            "description": "Plain output"
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--project"
+                            ],
+                            "description": "Project to target.",
+                            "args": {
+                                "name": "project"
+                            }
+                        },
+                        {
+                            "name": "--release",
+                            "description": "Release this deployment immediately."
+                        },
+                        {
+                            "name": "--remote",
+                            "description": "True to use a remote runner to execute."
+                        },
+                        {
+                            "name": "--remote-source",
+                            "description": "Override configurations for how remote runners source data.",
+                            "args": {
+                                "name": "remote-source"
+                            }
+                        },
+                        {
+                            "name": "--var",
+                            "description": "Variable value to set for this operation.",
+                            "args": {
+                                "name": "var"
+                            }
+                        },
+                        {
+                            "name": "--var-file",
+                            "description": "HCL or JSON file containing variable values to set for this operation.",
+                            "args": {
+                                "name": "var-file",
+                                "template": "filepaths"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-w",
+                                "--workspace"
+                            ],
+                            "description": "Workspace to operate in.",
+                            "args": {
+                                "name": "workspace"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "destroy",
+                    "description": "estroy one or more deployments",
+                    "options": [
+                        {
+                            "name": "--all",
+                            "description": "Delete ALL deployments, including released."
+                        },
+                        {
+                            "name": [
+                                "-a",
+                                "--app"
+                            ],
+                            "description": "App to target.",
+                            "args": {
+                                "name": "app"
+                            }
+                        },
+                        {
+                            "name": "--force",
+                            "description": "Yes to all confirmations."
+                        },
+                        {
+                            "name": "--label",
+                            "description": "Labels to set for this operation.",
+                            "args": {
+                                "name": "label"
+                            }
+                        },
+                        {
+                            "name": "--plain",
+                            "description": "Plain output"
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--project"
+                            ],
+                            "description": "Project to target.",
+                            "args": {
+                                "name": "project"
+                            }
+                        },
+                        {
+                            "name": "--remote",
+                            "description": "True to use a remote runner to execute."
+                        },
+                        {
+                            "name": "--remote-source",
+                            "description": "Override configurations for how remote runners source data.",
+                            "args": {
+                                "name": "remote-source"
+                            }
+                        },
+                        {
+                            "name": "--var",
+                            "description": "Variable value to set for this operation.",
+                            "args": {
+                                "name": "var"
+                            }
+                        },
+                        {
+                            "name": "--var-file",
+                            "description": "HCL or JSON file containing variable values to set for this operation.",
+                            "args": {
+                                "name": "var-file",
+                                "template": "filepaths"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-w",
+                                "--workspace"
+                            ],
+                            "description": "Workspace to operate in.",
+                            "args": {
+                                "name": "workspace"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "list",
+                    "description": "List deployments",
+                    "options": [
+                        {
+                            "name": [
+                                "-a",
+                                "--app"
+                            ],
+                            "description": "App to target.",
+                            "args": {
+                                "name": "app"
+                            }
+                        },
+                        {
+                            "name": "--desc",
+                            "description": "Sort the values in descending order."
+                        },
+                        {
+                            "name": "--json",
+                            "description": "Output the deployment information as JSON."
+                        },
+                        {
+                            "name": "--limit",
+                            "description": "How many values to show.",
+                            "args": {
+                                "name": "limit"
+                            }
+                        },
+                        {
+                            "name": "--long-ids",
+                            "description": "Show long identifiers rather than sequence numbers."
+                        },
+                        {
+                            "name": "--order-by",
+                            "description": "Order the values by which field.",
+                            "args": {
+                                "name": "order-by"
+                            }
+                        },
+                        {
+                            "name": "--physical-state",
+                            "description": "Show values in the given physical states.",
+                            "args": {
+                                "name": "physical-state"
+                            }
+                        },
+                        {
+                            "name": "--plain",
+                            "description": "Plain output"
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--project"
+                            ],
+                            "description": "Project to target.",
+                            "args": {
+                                "name": "project"
+                            }
+                        },
+                        {
+                            "name": "--state",
+                            "description": "Filter values to have the given status.",
+                            "args": {
+                                "name": "state"
+                            }
+                        },
+                        {
+                            "name": "--url",
+                            "description": "Display deployment URL."
+                        },
+                        {
+                            "name": "--verbose",
+                            "description": "Display more details about each deployment."
+                        },
+                        {
+                            "name": [
+                                "-w",
+                                "--workspace"
+                            ],
+                            "description": "Workspace to operate in.",
+                            "args": {
+                                "name": "workspace"
+                            }
+                        },
+                        {
+                            "name": "--workspace-all",
+                            "description": "List builds in all workspaces for this project and application."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "destroy",
+            "description": "Delete all the resources created",
+            "options": [
+                {
+                    "name": [
+                        "-a",
+                        "--app"
+                    ],
+                    "description": "App to target.",
+                    "args": {
+                        "name": "app"
+                    }
+                },
+                {
+                    "name": "--auto-approve",
+                    "description": "Confirm destroying all resources."
+                },
+                {
+                    "name": "--label",
+                    "description": "Labels to set for this operation.",
+                    "args": {
+                        "name": "label"
+                    }
+                },
+                {
+                    "name": "--plain",
+                    "description": "Plain output"
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--project"
+                    ],
+                    "description": "Project to target.",
+                    "args": {
+                        "name": "project"
+                    }
+                },
+                {
+                    "name": "--remote",
+                    "description": "True to use a remote runner to execute."
+                },
+                {
+                    "name": "--remote-source",
+                    "description": "Override configurations for how remote runners source data.",
+                    "args": {
+                        "name": "remote-source"
+                    }
+                },
+                {
+                    "name": "--var",
+                    "description": "Variable value to set for this operation.",
+                    "args": {
+                        "name": "var"
+                    }
+                },
+                {
+                    "name": "--var-file",
+                    "description": "HCL or JSON file containing variable values to set for this operation.",
+                    "args": {
+                        "name": "var-file",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-w",
+                        "--workspace"
+                    ],
+                    "description": "Workspace to operate in.",
+                    "args": {
+                        "name": "workspace"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "docs",
+            "description": "Show documentation for components",
+            "options": [
+                {
+                    "name": [
+                        "-a",
+                        "--app"
+                    ],
+                    "description": "App to target.",
+                    "args": {
+                        "name": "app"
+                    }
+                },
+                {
+                    "name": "--builtin",
+                    "description": "Show documentation on all builtin plugins The default is false."
+                },
+                {
+                    "name": "--label",
+                    "description": "Labels to set for this operation.",
+                    "args": {
+                        "name": "label"
+                    }
+                },
+                {
+                    "name": "--markdown",
+                    "description": "Show documentation in markdown format The default is false."
+                },
+                {
+                    "name": "--plain",
+                    "description": "Plain output"
+                },
+                {
+                    "name": "--plugin",
+                    "description": "Only show documentation for plugins with this name",
+                    "args": {
+                        "name": "plugin"
+                    }
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--project"
+                    ],
+                    "description": "Project to target.",
+                    "args": {
+                        "name": "project"
+                    }
+                },
+                {
+                    "name": "--remote",
+                    "description": "True to use a remote runner to execute."
+                },
+                {
+                    "name": "--remote-source",
+                    "description": "Override configurations for how remote runners source data.",
+                    "args": {
+                        "name": "remote-source"
+                    }
+                },
+                {
+                    "name": "--type",
+                    "description": "Only show documentation for this type of plugin",
+                    "args": {
+                        "name": "type"
+                    }
+                },
+                {
+                    "name": "--var",
+                    "description": "Variable value to set for this operation.",
+                    "args": {
+                        "name": "var"
+                    }
+                },
+                {
+                    "name": "--var-file",
+                    "description": "HCL or JSON file containing variable values to set for this operation.",
+                    "args": {
+                        "name": "var-file",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-w",
+                        "--workspace"
+                    ],
+                    "description": "Workspace to operate in.",
+                    "args": {
+                        "name": "workspace"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "exec",
+            "description": "Execute a command in the context of a running application instance",
+            "options": [
+                {
+                    "name": [
+                        "-a",
+                        "--app"
+                    ],
+                    "description": "App to target.",
+                    "args": {
+                        "name": "app"
+                    }
+                },
+                {
+                    "name": "--instance",
+                    "description": "Start an exec session on this specific instance",
+                    "args": {
+                        "name": "instance"
+                    }
+                },
+                {
+                    "name": "--plain",
+                    "description": "Plain output"
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--project"
+                    ],
+                    "description": "Project to target.",
+                    "args": {
+                        "name": "project"
+                    }
+                },
+                {
+                    "name": [
+                        "-w",
+                        "--workspace"
+                    ],
+                    "description": "Workspace to operate in.",
+                    "args": {
+                        "name": "workspace"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "fmt",
+            "description": "Rewrite waypoint.hcl configuration to a canonical format",
+            "options": [
+                {
+                    "name": [
+                        "-a",
+                        "--app"
+                    ],
+                    "description": "App to target.",
+                    "args": {
+                        "name": "app"
+                    }
+                },
+                {
+                    "name": "--plain",
+                    "description": "Plain output"
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--project"
+                    ],
+                    "description": "Project to target.",
+                    "args": {
+                        "name": "project"
+                    }
+                },
+                {
+                    "name": [
+                        "-w",
+                        "--workspace"
+                    ],
+                    "description": "Workspace to operate in.",
+                    "args": {
+                        "name": "workspace"
+                    }
+                },
+                {
+                    "name": "--write",
+                    "description": "Overwrite the input file."
+                }
+            ]
+        },
+        {
+            "name": "hostname",
+            "description": "Application URLs",
+            "subcommands": [
+                {
+                    "name": "delete",
+                    "description": "Delete a previously registered hostname",
+                    "options": [
+                        {
+                            "name": [
+                                "-a",
+                                "--app"
+                            ],
+                            "description": "App to target.",
+                            "args": {
+                                "name": "app"
+                            }
+                        },
+                        {
+                            "name": "--plain",
+                            "description": "Plain output"
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--project"
+                            ],
+                            "description": "Project to target.",
+                            "args": {
+                                "name": "project"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-w",
+                                "--workspace"
+                            ],
+                            "description": "Workspace to operate in.",
+                            "args": {
+                                "name": "workspace"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "list",
+                    "description": "List all registered hostnames",
+                    "options": [
+                        {
+                            "name": [
+                                "-a",
+                                "--app"
+                            ],
+                            "description": "App to target.",
+                            "args": {
+                                "name": "app"
+                            }
+                        },
+                        {
+                            "name": "--plain",
+                            "description": "Plain output"
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--project"
+                            ],
+                            "description": "Project to target.",
+                            "args": {
+                                "name": "project"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-w",
+                                "--workspace"
+                            ],
+                            "description": "Workspace to operate in.",
+                            "args": {
+                                "name": "workspace"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "register",
+                    "description": "Register a hostname to route to your apps",
+                    "options": [
+                        {
+                            "name": [
+                                "-a",
+                                "--app"
+                            ],
+                            "description": "App to target.",
+                            "args": {
+                                "name": "app"
+                            }
+                        },
+                        {
+                            "name": "--plain",
+                            "description": "Plain output"
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--project"
+                            ],
+                            "description": "Project to target.",
+                            "args": {
+                                "name": "project"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-w",
+                                "--workspace"
+                            ],
+                            "description": "Workspace to operate in.",
+                            "args": {
+                                "name": "workspace"
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "init",
+            "description": "Initialize and validate a project",
+            "options": [
+                {
+                    "name": [
+                        "-a",
+                        "--app"
+                    ],
+                    "description": "App to target.",
+                    "args": {
+                        "name": "app"
+                    }
+                },
+                {
+                    "name": "--from-project",
+                    "description": "Create a new application by fetching the given application from a remote source.",
+                    "args": {
+                        "name": "from-project"
+                    }
+                },
+                {
+                    "name": "--into",
+                    "description": "Where to write the application fetched via -from-project",
+                    "args": {
+                        "name": "into"
+                    }
+                },
+                {
+                    "name": "--plain",
+                    "description": "Plain output"
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--project"
+                    ],
+                    "description": "Project to target.",
+                    "args": {
+                        "name": "project"
+                    }
+                },
+                {
+                    "name": "--update",
+                    "description": "Update the project configuration if it already exists."
+                },
+                {
+                    "name": [
+                        "-w",
+                        "--workspace"
+                    ],
+                    "description": "Workspace to operate in.",
+                    "args": {
+                        "name": "workspace"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "install",
+            "description": "Install the Waypoint server to Kubernetes, Nomad, ECS, or Docker",
+            "options": [
+                {
+                    "name": "--accept-tos",
+                    "description": "Pass to accept the Terms of Service and Privacy Policy."
+                },
+                {
+                    "name": [
+                        "-a",
+                        "--app"
+                    ],
+                    "description": "App to target.",
+                    "args": {
+                        "name": "app"
+                    }
+                },
+                {
+                    "name": "--context-create",
+                    "description": "Create a context with connection information for this installation.",
+                    "args": {
+                        "name": "context-create"
+                    }
+                },
+                {
+                    "name": "--context-set-default",
+                    "description": "Set the newly installed server as the default CLI context."
+                },
+                {
+                    "name": "--docker-odr-image",
+                    "description": "Docker image for the Waypoint On-Demand Runners",
+                    "args": {
+                        "name": "docker-odr-image"
+                    }
+                },
+                {
+                    "name": "--docker-server-image",
+                    "description": "Docker image for the Waypoint server.",
+                    "args": {
+                        "name": "docker-server-image"
+                    }
+                },
+                {
+                    "name": "--ecs-cluster",
+                    "description": "Configures the Cluster to install into.",
+                    "args": {
+                        "name": "ecs-cluster"
+                    }
+                },
+                {
+                    "name": "--ecs-cpu",
+                    "description": "Configures the requested CPU amount for the Waypoint server task in ECS.",
+                    "args": {
+                        "name": "ecs-cpu"
+                    }
+                },
+                {
+                    "name": "--ecs-execution-role-name",
+                    "description": "Configures the IAM Execution role name to use.",
+                    "args": {
+                        "name": "ecs-execution-role-name"
+                    }
+                },
+                {
+                    "name": "--ecs-mem",
+                    "description": "Configures the requested memory amount for the Waypoint server task in ECS.",
+                    "args": {
+                        "name": "ecs-mem"
+                    }
+                },
+                {
+                    "name": "--ecs-odr-cpu",
+                    "description": "Configures the requested CPU amount for the Waypoint On-Demand runner in ECS.",
+                    "args": {
+                        "name": "ecs-odr-cpu"
+                    }
+                },
+                {
+                    "name": "--ecs-odr-image",
+                    "description": "Docker image for the Waypoint On-Demand Runners.",
+                    "args": {
+                        "name": "ecs-odr-image"
+                    }
+                },
+                {
+                    "name": "--ecs-odr-mem",
+                    "description": "Configures the requested memory amount for the Waypoint On-Demand runner in ECS.",
+                    "args": {
+                        "name": "ecs-odr-mem"
+                    }
+                },
+                {
+                    "name": "--ecs-region",
+                    "description": "Configures which AWS region to install into.",
+                    "args": {
+                        "name": "ecs-region"
+                    }
+                },
+                {
+                    "name": "--ecs-server-image",
+                    "description": "Docker image for the Waypoint server.",
+                    "args": {
+                        "name": "ecs-server-image"
+                    }
+                },
+                {
+                    "name": "--ecs-subnets",
+                    "description": "Subnets to install server into.",
+                    "args": {
+                        "name": "ecs-subnets"
+                    }
+                },
+                {
+                    "name": "--ecs-task-role-name",
+                    "description": "IAM Execution Role to assign to the on-demand runner.",
+                    "args": {
+                        "name": "ecs-task-role-name"
+                    }
+                },
+                {
+                    "name": "--k8s-advertise-internal",
+                    "description": "Advertise the internal service address rather than the external."
+                },
+                {
+                    "name": "--k8s-annotate-service",
+                    "description": "Annotations for the Service generated.",
+                    "args": {
+                        "name": "k8s-annotate-service"
+                    }
+                },
+                {
+                    "name": "--k8s-context",
+                    "description": "The Kubernetes context to install the Waypoint server to.",
+                    "args": {
+                        "name": "k8s-context"
+                    }
+                },
+                {
+                    "name": "--k8s-cpu-request",
+                    "description": "Configures the requested CPU amount for the Waypoint server in Kubernetes.",
+                    "args": {
+                        "name": "k8s-cpu-request"
+                    }
+                },
+                {
+                    "name": "--k8s-mem-request",
+                    "description": "Configures the requested memory amount for the Waypoint server in Kubernetes.",
+                    "args": {
+                        "name": "k8s-mem-request"
+                    }
+                },
+                {
+                    "name": "--k8s-namespace",
+                    "description": "Namespace to install the Waypoint server into for Kubernetes.",
+                    "args": {
+                        "name": "k8s-namespace"
+                    }
+                },
+                {
+                    "name": "--k8s-odr-image",
+                    "description": "Docker image for the Waypoint On-Demand Runners",
+                    "args": {
+                        "name": "k8s-odr-image"
+                    }
+                },
+                {
+                    "name": "--k8s-openshift",
+                    "description": "Enables installing the Waypoint server on Kubernetes on Red Hat OpenShift."
+                },
+                {
+                    "name": "--k8s-pull-policy",
+                    "description": "Set the pull policy for the Waypoint server image.",
+                    "args": {
+                        "name": "k8s-pull-policy"
+                    }
+                },
+                {
+                    "name": "--k8s-pull-secret",
+                    "description": "Secret to use to access the Waypoint server image on Kubernetes.",
+                    "args": {
+                        "name": "k8s-pull-secret"
+                    }
+                },
+                {
+                    "name": "--k8s-runner-service-account",
+                    "description": "Service account to assign to the on-demand runner.",
+                    "args": {
+                        "name": "k8s-runner-service-account"
+                    }
+                },
+                {
+                    "name": "--k8s-runner-service-account-init",
+                    "description": "Create the service account if it does not exist."
+                },
+                {
+                    "name": "--k8s-secret-file",
+                    "description": "Use the Kubernetes Secret in the given path to access the Waypoint server image.",
+                    "args": {
+                        "name": "k8s-secret-file",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--k8s-server-image",
+                    "description": "Docker image for the Waypoint server.",
+                    "args": {
+                        "name": "k8s-server-image"
+                    }
+                },
+                {
+                    "name": "--k8s-storage-request",
+                    "description": "Configures the requested persistent volume size for the Waypoint server in Kubernetes.",
+                    "args": {
+                        "name": "k8s-storage-request"
+                    }
+                },
+                {
+                    "name": "--k8s-storageclassname",
+                    "description": "Name of the StorageClass required by the volume claim to install the Waypoint server image to.",
+                    "args": {
+                        "name": "k8s-storageclassname"
+                    }
+                },
+                {
+                    "name": "--nomad-annotate-service",
+                    "description": "Annotations for the Service generated.",
+                    "args": {
+                        "name": "nomad-annotate-service"
+                    }
+                },
+                {
+                    "name": "--nomad-auth-soft-fail",
+                    "description": "Don't fail the Nomad task on an auth failure obtaining server image container."
+                },
+                {
+                    "name": "--nomad-consul-datacenter",
+                    "description": "The datacenter where Consul is located.",
+                    "args": {
+                        "name": "nomad-consul-datacenter"
+                    }
+                },
+                {
+                    "name": "--nomad-consul-domain",
+                    "description": "The domain where Consul is located.",
+                    "args": {
+                        "name": "nomad-consul-domain"
+                    }
+                },
+                {
+                    "name": "--nomad-consul-service",
+                    "description": "Create service for Waypoint UI and Server in Consul."
+                },
+                {
+                    "name": "--nomad-consul-service-backend-tags",
+                    "description": "Tags for the Waypoint backend service generated in Consul.",
+                    "args": {
+                        "name": "nomad-consul-service-backend-tags"
+                    }
+                },
+                {
+                    "name": "--nomad-consul-service-hostname",
+                    "description": "If set, will use this hostname for Consul DNS rather than the default.",
+                    "args": {
+                        "name": "nomad-consul-service-hostname"
+                    }
+                },
+                {
+                    "name": "--nomad-consul-service-ui-tags",
+                    "description": "Tags for the Waypoint UI service generated in Consul.",
+                    "args": {
+                        "name": "nomad-consul-service-ui-tags"
+                    }
+                },
+                {
+                    "name": "--nomad-csi-fs",
+                    "description": "Nomad CSI volume mount option file system. The default is xfs.",
+                    "args": {
+                        "name": "nomad-csi-fs",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--nomad-csi-volume-capacity-max",
+                    "description": "Nomad CSI volume capacity maximum, in bytes.",
+                    "args": {
+                        "name": "nomad-csi-volume-capacity-max"
+                    }
+                },
+                {
+                    "name": "--nomad-csi-volume-capacity-min",
+                    "description": "Nomad CSI volume capacity minimum, in bytes.",
+                    "args": {
+                        "name": "nomad-csi-volume-capacity-min"
+                    }
+                },
+                {
+                    "name": "--nomad-csi-volume-provider",
+                    "description": "Nomad CSI volume provider, required for volume type 'csi'.",
+                    "args": {
+                        "name": "nomad-csi-volume-provider"
+                    }
+                },
+                {
+                    "name": "--nomad-dc",
+                    "description": "Datacenters to install to for Nomad. The default is dc1.",
+                    "args": {
+                        "name": "nomad-dc"
+                    }
+                },
+                {
+                    "name": "--nomad-host",
+                    "description": "Hostname of the Nomad server to use, like for launching on-demand tasks.",
+                    "args": {
+                        "name": "nomad-host"
+                    }
+                },
+                {
+                    "name": "--nomad-host-volume",
+                    "description": "Nomad host volume name, required for volume type 'host'.",
+                    "args": {
+                        "name": "nomad-host-volume"
+                    }
+                },
+                {
+                    "name": "--nomad-namespace",
+                    "description": "Namespace to install the Waypoint server into for Nomad.",
+                    "args": {
+                        "name": "nomad-namespace"
+                    }
+                },
+                {
+                    "name": "--nomad-odr-image",
+                    "description": "Docker image for the on-demand runners.",
+                    "args": {
+                        "name": "nomad-odr-image"
+                    }
+                },
+                {
+                    "name": "--nomad-policy-override",
+                    "description": "Override the Nomad sentinel policy for enterprise Nomad."
+                },
+                {
+                    "name": "--nomad-region",
+                    "description": "Region to install to for Nomad.",
+                    "args": {
+                        "name": "nomad-region"
+                    }
+                },
+                {
+                    "name": "--nomad-runner-cpu",
+                    "description": "CPU required to run this task in MHz.",
+                    "args": {
+                        "name": "nomad-runner-cpu"
+                    }
+                },
+                {
+                    "name": "--nomad-runner-memory",
+                    "description": "MB of Memory to allocate to the runner job task.",
+                    "args": {
+                        "name": "nomad-runner-memory"
+                    }
+                },
+                {
+                    "name": "--nomad-server-cpu",
+                    "description": "CPU required to run this task in MHz.",
+                    "args": {
+                        "name": "nomad-server-cpu"
+                    }
+                },
+                {
+                    "name": "--nomad-server-image",
+                    "description": "Docker image for the Waypoint server.",
+                    "args": {
+                        "name": "nomad-server-image"
+                    }
+                },
+                {
+                    "name": "--nomad-server-memory",
+                    "description": "MB of Memory to allocate to the Server job task.",
+                    "args": {
+                        "name": "nomad-server-memory"
+                    }
+                },
+                {
+                    "name": "--plain",
+                    "description": "Plain output"
+                },
+                {
+                    "name": "--platform",
+                    "description": "Platform to install the Waypoint server into.",
+                    "args": {
+                        "name": "platform"
+                    }
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--project"
+                    ],
+                    "description": "Project to target.",
+                    "args": {
+                        "name": "project"
+                    }
+                },
+                {
+                    "name": [
+                        "-w",
+                        "--workspace"
+                    ],
+                    "description": "Workspace to operate in.",
+                    "args": {
+                        "name": "workspace"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "login",
+            "description": "Log in to a Waypoint server",
+            "options": [
+                {
+                    "name": [
+                        "-a",
+                        "--app"
+                    ],
+                    "description": "App to target.",
+                    "args": {
+                        "name": "app"
+                    }
+                },
+                {
+                    "name": "--auth-method",
+                    "description": "Auth method to use for login.",
+                    "args": {
+                        "name": "auth-method"
+                    }
+                },
+                {
+                    "name": "--from-kubernetes",
+                    "description": "Perform the initial authentication after Waypoint is installed to Kubernetes."
+                },
+                {
+                    "name": "--from-kubernetes-namespace",
+                    "description": "The name of the Kubernetes namespace that has the Waypoint token.",
+                    "args": {
+                        "name": "from-kubernetes-namespace"
+                    }
+                },
+                {
+                    "name": "--from-kubernetes-secret",
+                    "description": "The name of the Kubernetes secret that has the Waypoint token.",
+                    "args": {
+                        "name": "from-kubernetes-secret"
+                    }
+                },
+                {
+                    "name": "--from-kubernetes-service",
+                    "description": "The name of the Kubernetes service to get the server address from.",
+                    "args": {
+                        "name": "from-kubernetes-service"
+                    }
+                },
+                {
+                    "name": "--plain",
+                    "description": "Plain output"
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--project"
+                    ],
+                    "description": "Project to target.",
+                    "args": {
+                        "name": "project"
+                    }
+                },
+                {
+                    "name": "--server-addr",
+                    "description": "Address for the server.",
+                    "args": {
+                        "name": "server-addr"
+                    }
+                },
+                {
+                    "name": "--server-tls",
+                    "description": "Connected to via TLS."
+                },
+                {
+                    "name": "--server-tls-skip-verify",
+                    "description": "Skip verification of the TLS certificate advertised by the server."
+                },
+                {
+                    "name": "--token",
+                    "description": "Auth with a token.",
+                    "args": {
+                        "name": "token"
+                    }
+                },
+                {
+                    "name": [
+                        "-w",
+                        "--workspace"
+                    ],
+                    "description": "Workspace to operate in.",
+                    "args": {
+                        "name": "workspace"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "logs",
+            "description": "Show log output from an application's current deployment",
+            "options": [
+                {
+                    "name": [
+                        "-a",
+                        "--app"
+                    ],
+                    "description": "App to target.",
+                    "args": {
+                        "name": "app"
+                    }
+                },
+                {
+                    "name": "--plain",
+                    "description": "Plain output"
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--project"
+                    ],
+                    "description": "Project to target.",
+                    "args": {
+                        "name": "project"
+                    }
+                },
+                {
+                    "name": [
+                        "-w",
+                        "--workspace"
+                    ],
+                    "description": "Workspace to operate in.",
+                    "args": {
+                        "name": "workspace"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "project",
+            "description": "Project management",
+            "subcommands": [
+                {
+                    "name": "apply",
+                    "description": "Create or update a project",
+                    "options": [
+                        {
+                            "name": [
+                                "-a",
+                                "--app"
+                            ],
+                            "description": "App to target.",
+                            "args": {
+                                "name": "app"
+                            }
+                        },
+                        {
+                            "name": "--app-status-poll",
+                            "description": "Enable polling to continuously generate status reports for apps."
+                        },
+                        {
+                            "name": "--app-status-poll-interval",
+                            "description": "Interval between polling to generate status reports if polling is enabled.",
+                            "args": {
+                                "name": "app-status-poll-interval"
+                            }
+                        },
+                        {
+                            "name": "--data-source",
+                            "description": "The data source type to use.",
+                            "args": {
+                                "name": "data-source"
+                            }
+                        },
+                        {
+                            "name": "--from-waypoint-hcl",
+                            "description": "waypoint.hcl formatted file to load settings from.",
+                            "args": {
+                                "name": "from-waypoint-hcl",
+                                "template": "filepaths"
+                            }
+                        },
+                        {
+                            "name": "--git-auth-type",
+                            "description": "Authentication type for Git.",
+                            "args": {
+                                "name": "git-auth-type"
+                            }
+                        },
+                        {
+                            "name": "--git-password",
+                            "description": "Password for authentication when git-auth-type is 'basic'.",
+                            "args": {
+                                "name": "git-password"
+                            }
+                        },
+                        {
+                            "name": "--git-path",
+                            "description": "Path is a subdirectory within the checked out repository to go into for the project's configuration.",
+                            "args": {
+                                "name": "git-path",
+                                "template": "filepaths"
+                            }
+                        },
+                        {
+                            "name": "--git-private-key-password",
+                            "description": "Password for the private key specified by git-private-key-path.",
+                            "args": {
+                                "name": "git-private-key-password",
+                                "template": "filepaths"
+                            }
+                        },
+                        {
+                            "name": "--git-private-key-path",
+                            "description": "Path to a PEM-encoded private key for 'ssh'-based auth.",
+                            "args": {
+                                "name": "git-private-key-path",
+                                "template": "filepaths"
+                            }
+                        },
+                        {
+                            "name": "--git-ref",
+                            "description": "Git ref to clone on new operations.",
+                            "args": {
+                                "name": "git-ref"
+                            }
+                        },
+                        {
+                            "name": "--git-url",
+                            "description": "URL of the Git repository to clone.",
+                            "args": {
+                                "name": "git-url"
+                            }
+                        },
+                        {
+                            "name": "--git-username",
+                            "description": "Username for authentication when git-auth-type is 'basic'.",
+                            "args": {
+                                "name": "git-username"
+                            }
+                        },
+                        {
+                            "name": "--plain",
+                            "description": "Plain output"
+                        },
+                        {
+                            "name": "--poll",
+                            "description": "Enable polling."
+                        },
+                        {
+                            "name": "--poll-interval",
+                            "description": "Interval between polling if polling is enabled.",
+                            "args": {
+                                "name": "poll-interval"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--project"
+                            ],
+                            "description": "Project to target.",
+                            "args": {
+                                "name": "project"
+                            }
+                        },
+                        {
+                            "name": "--runner-profile",
+                            "description": "Name of a runner profile to be used for this project",
+                            "args": {
+                                "name": "runner-profile"
+                            }
+                        },
+                        {
+                            "name": "--waypoint-hcl",
+                            "description": "Path to a waypoint.hcl file to associate with this project.",
+                            "args": {
+                                "name": "waypoint-hcl",
+                                "template": "filepaths"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-w",
+                                "--workspace"
+                            ],
+                            "description": "Workspace to operate in.",
+                            "args": {
+                                "name": "workspace"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "inspect",
+                    "description": "Inspect the details of a project",
+                    "options": [
+                        {
+                            "name": [
+                                "-a",
+                                "--app"
+                            ],
+                            "description": "App to target.",
+                            "args": {
+                                "name": "app"
+                            }
+                        },
+                        {
+                            "name": "--json",
+                            "description": "Output project information as JSON."
+                        },
+                        {
+                            "name": "--plain",
+                            "description": "Plain output"
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--project"
+                            ],
+                            "description": "Project to target.",
+                            "args": {
+                                "name": "project"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-w",
+                                "--workspace"
+                            ],
+                            "description": "Workspace to operate in.",
+                            "args": {
+                                "name": "workspace"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "list",
+                    "description": "List all registered projects"
+                }
+            ]
+        },
+        {
+            "name": "release",
+            "description": "Open a deployment to traffic",
+            "subcommands": [
+                {
+                    "name": "list",
+                    "description": "List releases",
+                    "options": [
+                        {
+                            "name": "--desc",
+                            "description": "Sort the values in descending order."
+                        },
+                        {
+                            "name": "--json",
+                            "description": "Output the release information as JSON."
+                        },
+                        {
+                            "name": "--limit",
+                            "description": "How many values to show.",
+                            "args": {
+                                "name": "limit"
+                            }
+                        },
+                        {
+                            "name": "--long-ids",
+                            "description": "Show long identifiers rather than sequence numbers."
+                        },
+                        {
+                            "name": "--order-by",
+                            "description": "Order the values by which field.",
+                            "args": {
+                                "name": "order-by"
+                            }
+                        },
+                        {
+                            "name": "--physical-state",
+                            "description": "Show values in the given physical states.",
+                            "args": {
+                                "name": "physical-state"
+                            }
+                        },
+                        {
+                            "name": "--state",
+                            "description": "Filter values to have the given status.",
+                            "args": {
+                                "name": "state"
+                            }
+                        },
+                        {
+                            "name": "--url",
+                            "description": "Display release URL."
+                        },
+                        {
+                            "name": "--verbose",
+                            "description": "Display more details about each release."
+                        },
+                        {
+                            "name": "--workspace-all",
+                            "description": "List builds in all workspaces for this project and application."
+                        }
+                    ]
+                }
+            ],
+            "options": [
+                {
+                    "name": [
+                        "-a",
+                        "--app"
+                    ],
+                    "description": "App to target.",
+                    "args": {
+                        "name": "app"
+                    }
+                },
+                {
+                    "name": "--deployment",
+                    "description": "Release the specified deployment.",
+                    "args": {
+                        "name": "deployment"
+                    }
+                },
+                {
+                    "name": "--label",
+                    "description": "Labels to set for this operation.",
+                    "args": {
+                        "name": "label"
+                    }
+                },
+                {
+                    "name": "--plain",
+                    "description": "Plain output"
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--project"
+                    ],
+                    "description": "Project to target.",
+                    "args": {
+                        "name": "project"
+                    }
+                },
+                {
+                    "name": "--prune",
+                    "description": "Prune old unreleased deployments."
+                },
+                {
+                    "name": "--prune-retain",
+                    "description": "The number of unreleased deployments to keep.",
+                    "args": {
+                        "name": "prune-retain"
+                    }
+                },
+                {
+                    "name": "--remote",
+                    "description": "True to use a remote runner to execute."
+                },
+                {
+                    "name": "--remote-source",
+                    "description": "Override configurations for how remote runners source data.",
+                    "args": {
+                        "name": "remote-source"
+                    }
+                },
+                {
+                    "name": "--repeat",
+                    "description": "Re-release if deploy is already released."
+                },
+                {
+                    "name": "--var",
+                    "description": "Variable value to set for this operation.",
+                    "args": {
+                        "name": "var"
+                    }
+                },
+                {
+                    "name": "--var-file",
+                    "description": "HCL or JSON file containing variable values to set for this operation.",
+                    "args": {
+                        "name": "var-file",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-w",
+                        "--workspace"
+                    ],
+                    "description": "Workspace to operate in.",
+                    "args": {
+                        "name": "workspace"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "runner",
+            "description": "Runner management",
+            "subcommands": [
+                {
+                    "name": "agent",
+                    "description": "Run a runner for executing remote operations",
+                    "options": [
+                        {
+                            "name": [
+                                "-a",
+                                "--app"
+                            ],
+                            "description": "App to target.",
+                            "args": {
+                                "name": "app"
+                            }
+                        },
+                        {
+                            "name": "--enable-dynamic-config",
+                            "description": "Allow dynamic config to be created when an exec plugin is used."
+                        },
+                        {
+                            "name": "--id",
+                            "description": "If this is set, the runner will use the specified id.",
+                            "args": {
+                                "name": "id"
+                            }
+                        },
+                        {
+                            "name": "--liveness-tcp-addr",
+                            "description": "Open a TCP listener on this address when it is running.",
+                            "args": {
+                                "name": "liveness-tcp-addr"
+                            }
+                        },
+                        {
+                            "name": "--odr",
+                            "description": "Indicates to the runner it's operating as an on-demand runner."
+                        },
+                        {
+                            "name": "--plain",
+                            "description": "Plain output"
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--project"
+                            ],
+                            "description": "Project to target.",
+                            "args": {
+                                "name": "project"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-w",
+                                "--workspace"
+                            ],
+                            "description": "Workspace to operate in.",
+                            "args": {
+                                "name": "workspace"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "profile",
+                    "description": "Manage runner profiles",
+                    "subcommands": [
+                        {
+                            "name": "inspect",
+                            "description": "Show detailed information about a runner profile"
+                        },
+                        {
+                            "name": "list",
+                            "description": "List all registered runner profiles"
+                        },
+                        {
+                            "name": "set",
+                            "description": "Create or update a runner profile",
+                            "options": [
+                                {
+                                    "name": [
+                                        "-a",
+                                        "--app"
+                                    ],
+                                    "description": "App to target.",
+                                    "args": {
+                                        "name": "app"
+                                    }
+                                },
+                                {
+                                    "name": "--default",
+                                    "description": "Indicates that this on-demand runner should be used as default."
+                                },
+                                {
+                                    "name": "--env-vars",
+                                    "description": "Environment variable to expose to the on-demand runner.",
+                                    "args": {
+                                        "name": "env-vars"
+                                    }
+                                },
+                                {
+                                    "name": "--name",
+                                    "description": "The name of an existing runner profile to update.",
+                                    "args": {
+                                        "name": "name"
+                                    }
+                                },
+                                {
+                                    "name": "--oci-url",
+                                    "description": "The url for the OCI image to launch for the on-demand runner.",
+                                    "args": {
+                                        "name": "oci-url"
+                                    }
+                                },
+                                {
+                                    "name": "--plain",
+                                    "description": "Plain output"
+                                },
+                                {
+                                    "name": "--plugin-config",
+                                    "description": "Path to an hcl file that contains the configuration for the plugin.",
+                                    "args": {
+                                        "name": "plugin-config",
+                                        "template": "filepaths"
+                                    }
+                                },
+                                {
+                                    "name": "--plugin-type",
+                                    "description": "The type of the plugin to launch for the on-demand runner.",
+                                    "args": {
+                                        "name": "plugin-type"
+                                    }
+                                },
+                                {
+                                    "name": [
+                                        "-p",
+                                        "--project"
+                                    ],
+                                    "description": "Project to target.",
+                                    "args": {
+                                        "name": "project"
+                                    }
+                                },
+                                {
+                                    "name": [
+                                        "-w",
+                                        "--workspace"
+                                    ],
+                                    "description": "Workspace to operate in.",
+                                    "args": {
+                                        "name": "workspace"
+                                    }
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "server",
+            "description": "Server management",
+            "subcommands": [
+                {
+                    "name": "bootstrap",
+                    "description": "Bootstrap the server and retrieve the initial auth token",
+                    "options": [
+                        {
+                            "name": [
+                                "-a",
+                                "--app"
+                            ],
+                            "description": "App to target.",
+                            "args": {
+                                "name": "app"
+                            }
+                        },
+                        {
+                            "name": "--context-create",
+                            "description": "Create a CLI context for this bootstrapped server.",
+                            "args": {
+                                "name": "context-create"
+                            }
+                        },
+                        {
+                            "name": "--context-set-default",
+                            "description": "Set the newly bootstrapped server as the default CLI context."
+                        },
+                        {
+                            "name": "--plain",
+                            "description": "Plain output"
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--project"
+                            ],
+                            "description": "Project to target.",
+                            "args": {
+                                "name": "project"
+                            }
+                        },
+                        {
+                            "name": "--server-addr",
+                            "description": "Address for the server.",
+                            "args": {
+                                "name": "server-addr"
+                            }
+                        },
+                        {
+                            "name": "--server-tls",
+                            "description": "Connected to via TLS."
+                        },
+                        {
+                            "name": "--server-tls-skip-verify",
+                            "description": "Skip verification of the TLS certificate advertised by the server."
+                        },
+                        {
+                            "name": [
+                                "-w",
+                                "--workspace"
+                            ],
+                            "description": "Workspace to operate in.",
+                            "args": {
+                                "name": "workspace"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "config-set",
+                    "description": "Set the server online configuration",
+                    "options": [
+                        {
+                            "name": "--advertise-addr",
+                            "description": "Address to advertise for the server.",
+                            "args": {
+                                "name": "advertise-addr"
+                            }
+                        },
+                        {
+                            "name": "--advertise-tls",
+                            "description": "If true, the advertised address should be connected to with TLS."
+                        },
+                        {
+                            "name": "--advertise-tls-skip-verify",
+                            "description": "Do not verify the TLS certificate presented by the server. "
+                        },
+                        {
+                            "name": [
+                                "-a",
+                                "--app"
+                            ],
+                            "description": "App to target.",
+                            "args": {
+                                "name": "app"
+                            }
+                        },
+                        {
+                            "name": "--plain",
+                            "description": "Plain output"
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--project"
+                            ],
+                            "description": "Project to target.",
+                            "args": {
+                                "name": "project"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-w",
+                                "--workspace"
+                            ],
+                            "description": "Workspace to operate in.",
+                            "args": {
+                                "name": "workspace"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "install",
+                    "description": "Install the Waypoint server to Kubernetes, Nomad, ECS, or Docker",
+                    "options": [
+                        {
+                            "name": "--accept-tos",
+                            "description": "Pass to accept the Terms of Service and Privacy Policy."
+                        },
+                        {
+                            "name": [
+                                "-a",
+                                "--app"
+                            ],
+                            "description": "App to target.",
+                            "args": {
+                                "name": "app"
+                            }
+                        },
+                        {
+                            "name": "--context-create",
+                            "description": "Create a context with connection information for this installation.",
+                            "args": {
+                                "name": "context-create"
+                            }
+                        },
+                        {
+                            "name": "--context-set-default",
+                            "description": "Set the newly installed server as the default CLI context."
+                        },
+                        {
+                            "name": "--docker-odr-image",
+                            "description": "Docker image for the Waypoint On-Demand Runners",
+                            "args": {
+                                "name": "docker-odr-image"
+                            }
+                        },
+                        {
+                            "name": "--docker-server-image",
+                            "description": "Docker image for the Waypoint server.",
+                            "args": {
+                                "name": "docker-server-image"
+                            }
+                        },
+                        {
+                            "name": "--ecs-cluster",
+                            "description": "Configures the Cluster to install into.",
+                            "args": {
+                                "name": "ecs-cluster"
+                            }
+                        },
+                        {
+                            "name": "--ecs-cpu",
+                            "description": "Configures the requested CPU amount for the Waypoint server task in ECS.",
+                            "args": {
+                                "name": "ecs-cpu"
+                            }
+                        },
+                        {
+                            "name": "--ecs-execution-role-name",
+                            "description": "Configures the IAM Execution role name to use.",
+                            "args": {
+                                "name": "ecs-execution-role-name"
+                            }
+                        },
+                        {
+                            "name": "--ecs-mem",
+                            "description": "Configures the requested memory amount for the Waypoint server task in ECS.",
+                            "args": {
+                                "name": "ecs-mem"
+                            }
+                        },
+                        {
+                            "name": "--ecs-odr-cpu",
+                            "description": "Configures the requested CPU amount for the Waypoint On-Demand runner in ECS.",
+                            "args": {
+                                "name": "ecs-odr-cpu"
+                            }
+                        },
+                        {
+                            "name": "--ecs-odr-image",
+                            "description": "Docker image for the Waypoint On-Demand Runners.",
+                            "args": {
+                                "name": "ecs-odr-image"
+                            }
+                        },
+                        {
+                            "name": "--ecs-odr-mem",
+                            "description": "Configures the requested memory amount for the Waypoint On-Demand runner in ECS.",
+                            "args": {
+                                "name": "ecs-odr-mem"
+                            }
+                        },
+                        {
+                            "name": "--ecs-region",
+                            "description": "Configures which AWS region to install into.",
+                            "args": {
+                                "name": "ecs-region"
+                            }
+                        },
+                        {
+                            "name": "--ecs-server-image",
+                            "description": "Docker image for the Waypoint server.",
+                            "args": {
+                                "name": "ecs-server-image"
+                            }
+                        },
+                        {
+                            "name": "--ecs-subnets",
+                            "description": "Subnets to install server into.",
+                            "args": {
+                                "name": "ecs-subnets"
+                            }
+                        },
+                        {
+                            "name": "--ecs-task-role-name",
+                            "description": "IAM Execution Role to assign to the on-demand runner.",
+                            "args": {
+                                "name": "ecs-task-role-name"
+                            }
+                        },
+                        {
+                            "name": "--k8s-advertise-internal",
+                            "description": "Advertise the internal service address rather than the external."
+                        },
+                        {
+                            "name": "--k8s-annotate-service",
+                            "description": "Annotations for the Service generated.",
+                            "args": {
+                                "name": "k8s-annotate-service"
+                            }
+                        },
+                        {
+                            "name": "--k8s-context",
+                            "description": "The Kubernetes context to install the Waypoint server to.",
+                            "args": {
+                                "name": "k8s-context"
+                            }
+                        },
+                        {
+                            "name": "--k8s-cpu-request",
+                            "description": "Configures the requested CPU amount for the Waypoint server in Kubernetes.",
+                            "args": {
+                                "name": "k8s-cpu-request"
+                            }
+                        },
+                        {
+                            "name": "--k8s-mem-request",
+                            "description": "Configures the requested memory amount for the Waypoint server in Kubernetes.",
+                            "args": {
+                                "name": "k8s-mem-request"
+                            }
+                        },
+                        {
+                            "name": "--k8s-namespace",
+                            "description": "Namespace to install the Waypoint server into for Kubernetes.",
+                            "args": {
+                                "name": "k8s-namespace"
+                            }
+                        },
+                        {
+                            "name": "--k8s-odr-image",
+                            "description": "Docker image for the Waypoint On-Demand Runners",
+                            "args": {
+                                "name": "k8s-odr-image"
+                            }
+                        },
+                        {
+                            "name": "--k8s-openshift",
+                            "description": "Enables installing the Waypoint server on Kubernetes on Red Hat OpenShift."
+                        },
+                        {
+                            "name": "--k8s-pull-policy",
+                            "description": "Set the pull policy for the Waypoint server image.",
+                            "args": {
+                                "name": "k8s-pull-policy"
+                            }
+                        },
+                        {
+                            "name": "--k8s-pull-secret",
+                            "description": "Secret to use to access the Waypoint server image on Kubernetes.",
+                            "args": {
+                                "name": "k8s-pull-secret"
+                            }
+                        },
+                        {
+                            "name": "--k8s-runner-service-account",
+                            "description": "Service account to assign to the on-demand runner.",
+                            "args": {
+                                "name": "k8s-runner-service-account"
+                            }
+                        },
+                        {
+                            "name": "--k8s-runner-service-account-init",
+                            "description": "Create the service account if it does not exist."
+                        },
+                        {
+                            "name": "--k8s-secret-file",
+                            "description": "Use the Kubernetes Secret in the given path to access the Waypoint server image.",
+                            "args": {
+                                "name": "k8s-secret-file",
+                                "template": "filepaths"
+                            }
+                        },
+                        {
+                            "name": "--k8s-server-image",
+                            "description": "Docker image for the Waypoint server.",
+                            "args": {
+                                "name": "k8s-server-image"
+                            }
+                        },
+                        {
+                            "name": "--k8s-storage-request",
+                            "description": "Configures the requested persistent volume size for the Waypoint server in Kubernetes.",
+                            "args": {
+                                "name": "k8s-storage-request"
+                            }
+                        },
+                        {
+                            "name": "--k8s-storageclassname",
+                            "description": "Name of the StorageClass required by the volume claim to install the Waypoint server image to.",
+                            "args": {
+                                "name": "k8s-storageclassname"
+                            }
+                        },
+                        {
+                            "name": "--nomad-annotate-service",
+                            "description": "Annotations for the Service generated.",
+                            "args": {
+                                "name": "nomad-annotate-service"
+                            }
+                        },
+                        {
+                            "name": "--nomad-auth-soft-fail",
+                            "description": "Don't fail the Nomad task on an auth failure obtaining server image container."
+                        },
+                        {
+                            "name": "--nomad-consul-datacenter",
+                            "description": "The datacenter where Consul is located.",
+                            "args": {
+                                "name": "nomad-consul-datacenter"
+                            }
+                        },
+                        {
+                            "name": "--nomad-consul-domain",
+                            "description": "The domain where Consul is located.",
+                            "args": {
+                                "name": "nomad-consul-domain"
+                            }
+                        },
+                        {
+                            "name": "--nomad-consul-service",
+                            "description": "Create service for Waypoint UI and Server in Consul."
+                        },
+                        {
+                            "name": "--nomad-consul-service-backend-tags",
+                            "description": "Tags for the Waypoint backend service generated in Consul.",
+                            "args": {
+                                "name": "nomad-consul-service-backend-tags"
+                            }
+                        },
+                        {
+                            "name": "--nomad-consul-service-hostname",
+                            "description": "If set, will use this hostname for Consul DNS rather than the default.",
+                            "args": {
+                                "name": "nomad-consul-service-hostname"
+                            }
+                        },
+                        {
+                            "name": "--nomad-consul-service-ui-tags",
+                            "description": "Tags for the Waypoint UI service generated in Consul.",
+                            "args": {
+                                "name": "nomad-consul-service-ui-tags"
+                            }
+                        },
+                        {
+                            "name": "--nomad-csi-fs",
+                            "description": "Nomad CSI volume mount option file system. The default is xfs.",
+                            "args": {
+                                "name": "nomad-csi-fs",
+                                "template": "filepaths"
+                            }
+                        },
+                        {
+                            "name": "--nomad-csi-volume-capacity-max",
+                            "description": "Nomad CSI volume capacity maximum, in bytes.",
+                            "args": {
+                                "name": "nomad-csi-volume-capacity-max"
+                            }
+                        },
+                        {
+                            "name": "--nomad-csi-volume-capacity-min",
+                            "description": "Nomad CSI volume capacity minimum, in bytes.",
+                            "args": {
+                                "name": "nomad-csi-volume-capacity-min"
+                            }
+                        },
+                        {
+                            "name": "--nomad-csi-volume-provider",
+                            "description": "Nomad CSI volume provider, required for volume type 'csi'.",
+                            "args": {
+                                "name": "nomad-csi-volume-provider"
+                            }
+                        },
+                        {
+                            "name": "--nomad-dc",
+                            "description": "Datacenters to install to for Nomad. The default is dc1.",
+                            "args": {
+                                "name": "nomad-dc"
+                            }
+                        },
+                        {
+                            "name": "--nomad-host",
+                            "description": "Hostname of the Nomad server to use, like for launching on-demand tasks.",
+                            "args": {
+                                "name": "nomad-host"
+                            }
+                        },
+                        {
+                            "name": "--nomad-host-volume",
+                            "description": "Nomad host volume name, required for volume type 'host'.",
+                            "args": {
+                                "name": "nomad-host-volume"
+                            }
+                        },
+                        {
+                            "name": "--nomad-namespace",
+                            "description": "Namespace to install the Waypoint server into for Nomad.",
+                            "args": {
+                                "name": "nomad-namespace"
+                            }
+                        },
+                        {
+                            "name": "--nomad-odr-image",
+                            "description": "Docker image for the on-demand runners.",
+                            "args": {
+                                "name": "nomad-odr-image"
+                            }
+                        },
+                        {
+                            "name": "--nomad-policy-override",
+                            "description": "Override the Nomad sentinel policy for enterprise Nomad."
+                        },
+                        {
+                            "name": "--nomad-region",
+                            "description": "Region to install to for Nomad.",
+                            "args": {
+                                "name": "nomad-region"
+                            }
+                        },
+                        {
+                            "name": "--nomad-runner-cpu",
+                            "description": "CPU required to run this task in MHz.",
+                            "args": {
+                                "name": "nomad-runner-cpu"
+                            }
+                        },
+                        {
+                            "name": "--nomad-runner-memory",
+                            "description": "MB of Memory to allocate to the runner job task.",
+                            "args": {
+                                "name": "nomad-runner-memory"
+                            }
+                        },
+                        {
+                            "name": "--nomad-server-cpu",
+                            "description": "CPU required to run this task in MHz.",
+                            "args": {
+                                "name": "nomad-server-cpu"
+                            }
+                        },
+                        {
+                            "name": "--nomad-server-image",
+                            "description": "Docker image for the Waypoint server.",
+                            "args": {
+                                "name": "nomad-server-image"
+                            }
+                        },
+                        {
+                            "name": "--nomad-server-memory",
+                            "description": "MB of Memory to allocate to the Server job task.",
+                            "args": {
+                                "name": "nomad-server-memory"
+                            }
+                        },
+                        {
+                            "name": "--plain",
+                            "description": "Plain output"
+                        },
+                        {
+                            "name": "--platform",
+                            "description": "Platform to install the Waypoint server into.",
+                            "args": {
+                                "name": "platform"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--project"
+                            ],
+                            "description": "Project to target.",
+                            "args": {
+                                "name": "project"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-w",
+                                "--workspace"
+                            ],
+                            "description": "Workspace to operate in.",
+                            "args": {
+                                "name": "workspace"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "restore",
+                    "description": "Stage a snapshot on the current server for data restoration",
+                    "options": [
+                        {
+                            "name": "--exit",
+                            "description": "After restoring, the server should exit so it can be restarted."
+                        }
+                    ]
+                },
+                {
+                    "name": "run",
+                    "description": "Manually run the builtin server",
+                    "options": [
+                        {
+                            "name": "--accept-tos",
+                            "description": "Pass to accept the Terms of Service and Privacy Policy to use the Waypoint URL Service."
+                        },
+                        {
+                            "name": "--advertise-addr",
+                            "description": "Address to advertise for the server.",
+                            "args": {
+                                "name": "advertise-addr"
+                            }
+                        },
+                        {
+                            "name": "--advertise-tls",
+                            "description": "If true, the advertised address should be connected to with TLS"
+                        },
+                        {
+                            "name": "--advertise-tls-skip-verify",
+                            "description": "Do not verify the TLS certificate presented by the server."
+                        },
+                        {
+                            "name": [
+                                "-a",
+                                "--app"
+                            ],
+                            "description": "App to target.",
+                            "args": {
+                                "name": "app"
+                            }
+                        },
+                        {
+                            "name": "--db",
+                            "description": "Path to the database file.",
+                            "args": {
+                                "name": "db",
+                                "template": "filepaths"
+                            }
+                        },
+                        {
+                            "name": "--disable-ui",
+                            "description": "Disable the embedded web interface The default is false."
+                        },
+                        {
+                            "name": "--listen-grpc",
+                            "description": "Address to bind to for gRPC connections.",
+                            "args": {
+                                "name": "listen-grpc"
+                            }
+                        },
+                        {
+                            "name": "--listen-http",
+                            "description": "Address to bind to for HTTP connections.",
+                            "args": {
+                                "name": "listen-http"
+                            }
+                        },
+                        {
+                            "name": "--listen-http-insecure",
+                            "description": "Address to bind to for insecure HTTP connections.",
+                            "args": {
+                                "name": "listen-http-insecure"
+                            }
+                        },
+                        {
+                            "name": "--plain",
+                            "description": "Plain output"
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--project"
+                            ],
+                            "description": "Project to target.",
+                            "args": {
+                                "name": "project"
+                            }
+                        },
+                        {
+                            "name": "--telemetry-dd-trace-addr",
+                            "description": "Address of a DataDog agent available to accept traces.",
+                            "args": {
+                                "name": "telemetry-dd-trace-addr"
+                            }
+                        },
+                        {
+                            "name": "--telemetry-oc-agent-addr",
+                            "description": "Address of an OpenCensus agent or collector.",
+                            "args": {
+                                "name": "telemetry-oc-agent-addr"
+                            }
+                        },
+                        {
+                            "name": "--telemetry-oc-agent-insecure",
+                            "description": "Disables client transport security for the OpenCensus agent exporter's gRPC connection."
+                        },
+                        {
+                            "name": "--telemetry-oc-zpages-addr",
+                            "description": "If set, Waypoint will run an OpenCensus zPages server at this address.",
+                            "args": {
+                                "name": "telemetry-oc-zpages-addr"
+                            }
+                        },
+                        {
+                            "name": "--tls-cert-file",
+                            "description": "Path to a PEM-encoded certificate file for TLS.",
+                            "args": {
+                                "name": "tls-cert-file",
+                                "template": "filepaths"
+                            }
+                        },
+                        {
+                            "name": "--tls-key-file",
+                            "description": "Path to a PEM-encoded private key file for the TLS certificate specified with -tls-cert-file.",
+                            "args": {
+                                "name": "tls-key-file",
+                                "template": "filepaths"
+                            }
+                        },
+                        {
+                            "name": "--url-api-addr",
+                            "description": "Address to Waypoint URL service API.",
+                            "args": {
+                                "name": "url-api-addr"
+                            }
+                        },
+                        {
+                            "name": "--url-api-insecure",
+                            "description": "True if TLS is not enabled for the Waypoint URL service API."
+                        },
+                        {
+                            "name": "--url-auto-app-hostname",
+                            "description": "Whether apps automatically get a hostname on deploy."
+                        },
+                        {
+                            "name": "--url-control-addr",
+                            "description": "Address to Waypoint URL service control API.",
+                            "args": {
+                                "name": "url-control-addr"
+                            }
+                        },
+                        {
+                            "name": "--url-control-token",
+                            "description": "Token for the Waypoint URL server control API.",
+                            "args": {
+                                "name": "url-control-token"
+                            }
+                        },
+                        {
+                            "name": "--url-enabled",
+                            "description": "Enable the URL service."
+                        },
+                        {
+                            "name": [
+                                "-w",
+                                "--workspace"
+                            ],
+                            "description": "Workspace to operate in.",
+                            "args": {
+                                "name": "workspace"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "snapshot",
+                    "description": "Write a backup of the server data",
+                    "options": [
+                        {
+                            "name": [
+                                "-a",
+                                "--app"
+                            ],
+                            "description": "App to target.",
+                            "args": {
+                                "name": "app"
+                            }
+                        },
+                        {
+                            "name": "--plain",
+                            "description": "Plain output"
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--project"
+                            ],
+                            "description": "Project to target.",
+                            "args": {
+                                "name": "project"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-w",
+                                "--workspace"
+                            ],
+                            "description": "Workspace to operate in.",
+                            "args": {
+                                "name": "workspace"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "uninstall",
+                    "description": "Uninstall the Waypoint server",
+                    "options": [
+                        {
+                            "name": [
+                                "-a",
+                                "--app"
+                            ],
+                            "description": "App to target.",
+                            "args": {
+                                "name": "app"
+                            }
+                        },
+                        {
+                            "name": "--auto-approve",
+                            "description": "Auto-approve server uninstallation."
+                        },
+                        {
+                            "name": "--delete-context",
+                            "description": "Delete the context for the server once it's uninstalled."
+                        },
+                        {
+                            "name": "--ecs-cluster",
+                            "description": "Configures the Cluster to uninstall.",
+                            "args": {
+                                "name": "ecs-cluster"
+                            }
+                        },
+                        {
+                            "name": "--ecs-region",
+                            "description": "Configures which AWS region to uninstall from.",
+                            "args": {
+                                "name": "ecs-region"
+                            }
+                        },
+                        {
+                            "name": "--ignore-runner-error",
+                            "description": "Ignore any errors encountered while uninstalling runners."
+                        },
+                        {
+                            "name": "--k8s-context",
+                            "description": "The Kubernetes context to unisntall the Waypoint server from.",
+                            "args": {
+                                "name": "k8s-context"
+                            }
+                        },
+                        {
+                            "name": "--k8s-namespace",
+                            "description": "Namespace in Kubernetes to uninstall the Waypoint server from.",
+                            "args": {
+                                "name": "k8s-namespace"
+                            }
+                        },
+                        {
+                            "name": "--plain",
+                            "description": "Plain output"
+                        },
+                        {
+                            "name": "--platform",
+                            "description": "Platform to uninstall the Waypoint server from.",
+                            "args": {
+                                "name": "platform"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--project"
+                            ],
+                            "description": "Project to target.",
+                            "args": {
+                                "name": "project"
+                            }
+                        },
+                        {
+                            "name": "--snapshot",
+                            "description": "Enable or disable taking a snapshot of Waypoint server prior to uninstall."
+                        },
+                        {
+                            "name": "--snapshot-name",
+                            "description": "Filename to write the snapshot to.",
+                            "args": {
+                                "name": "snapshot-name",
+                                "template": "filepaths"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-w",
+                                "--workspace"
+                            ],
+                            "description": "Workspace to operate in.",
+                            "args": {
+                                "name": "workspace"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "upgrade",
+                    "description": "Upgrades Waypoint server in the current context to the latest version",
+                    "options": [
+                        {
+                            "name": [
+                                "-a",
+                                "--app"
+                            ],
+                            "description": "App to target.",
+                            "args": {
+                                "name": "app"
+                            }
+                        },
+                        {
+                            "name": "--auto-approve",
+                            "description": "Confirm server upgrade."
+                        },
+                        {
+                            "name": "--context-name",
+                            "description": "Waypoint server context to upgrade.",
+                            "args": {
+                                "name": "context-name"
+                            }
+                        },
+                        {
+                            "name": "--docker-odr-image",
+                            "description": "Docker image for the Waypoint On-Demand Runners.",
+                            "args": {
+                                "name": "docker-odr-image"
+                            }
+                        },
+                        {
+                            "name": "--docker-server-image",
+                            "description": "Docker image for the Waypoint server.",
+                            "args": {
+                                "name": "docker-server-image"
+                            }
+                        },
+                        {
+                            "name": "--ecs-cluster",
+                            "description": "Configures the Cluster to upgrade.",
+                            "args": {
+                                "name": "ecs-cluster"
+                            }
+                        },
+                        {
+                            "name": "--ecs-cpu",
+                            "description": "Configures the requested CPU amount for the Waypoint server task in ECS.",
+                            "args": {
+                                "name": "ecs-cpu"
+                            }
+                        },
+                        {
+                            "name": "--ecs-mem",
+                            "description": "Configures the requested memory amount for the Waypoint server task in ECS.",
+                            "args": {
+                                "name": "ecs-mem"
+                            }
+                        },
+                        {
+                            "name": "--ecs-odr-cpu",
+                            "description": "Configures the requested CPU amount for the Waypoint On-Demand runner in ECS.",
+                            "args": {
+                                "name": "ecs-odr-cpu"
+                            }
+                        },
+                        {
+                            "name": "--ecs-odr-image",
+                            "description": "Docker image for the Waypoint On-Demand Runners.",
+                            "args": {
+                                "name": "ecs-odr-image"
+                            }
+                        },
+                        {
+                            "name": "--ecs-odr-mem",
+                            "description": "Configures the requested memory amount for the Waypoint On-Demand runner in ECS.",
+                            "args": {
+                                "name": "ecs-odr-mem"
+                            }
+                        },
+                        {
+                            "name": "--ecs-region",
+                            "description": "Configures which AWS region to install into.",
+                            "args": {
+                                "name": "ecs-region"
+                            }
+                        },
+                        {
+                            "name": "--ecs-server-image",
+                            "description": "Docker image for the Waypoint server.",
+                            "args": {
+                                "name": "ecs-server-image"
+                            }
+                        },
+                        {
+                            "name": "--ecs-task-role-name",
+                            "description": "IAM Execution Role to assign to the on-demand runner.",
+                            "args": {
+                                "name": "ecs-task-role-name"
+                            }
+                        },
+                        {
+                            "name": "--k8s-advertise-internal",
+                            "description": "Advertise the internal service address rather than the external."
+                        },
+                        {
+                            "name": "--k8s-context",
+                            "description": "The Kubernetes context to upgrade the Waypoint server to.",
+                            "args": {
+                                "name": "k8s-context"
+                            }
+                        },
+                        {
+                            "name": "--k8s-namespace",
+                            "description": "Namespace to install the Waypoint server into for Kubernetes.",
+                            "args": {
+                                "name": "k8s-namespace"
+                            }
+                        },
+                        {
+                            "name": "--k8s-odr-image",
+                            "description": "Docker image for the Waypoint On-Demand Runners",
+                            "args": {
+                                "name": "k8s-odr-image"
+                            }
+                        },
+                        {
+                            "name": "--k8s-openshift",
+                            "description": "Enables installing the Waypoint server on Kubernetes on Red Hat OpenShift."
+                        },
+                        {
+                            "name": "--k8s-runner-service-account",
+                            "description": "Service account to assign to the on-demand runner.",
+                            "args": {
+                                "name": "k8s-runner-service-account"
+                            }
+                        },
+                        {
+                            "name": "--k8s-runner-service-account-init",
+                            "description": "Create the service account if it does not exist."
+                        },
+                        {
+                            "name": "--k8s-server-image",
+                            "description": "Docker image for the Waypoint server.",
+                            "args": {
+                                "name": "k8s-server-image"
+                            }
+                        },
+                        {
+                            "name": "--nomad-annotate-service",
+                            "description": "Annotations for the Service generated.",
+                            "args": {
+                                "name": "nomad-annotate-service"
+                            }
+                        },
+                        {
+                            "name": "--nomad-auth-soft-fail",
+                            "description": "Don't fail the Nomad task on an auth failure obtaining server image container."
+                        },
+                        {
+                            "name": "--nomad-consul-datacenter",
+                            "description": "The datacenter where Consul is located.",
+                            "args": {
+                                "name": "nomad-consul-datacenter"
+                            }
+                        },
+                        {
+                            "name": "--nomad-consul-domain",
+                            "description": "The domain where Consul is located. The default is consul.",
+                            "args": {
+                                "name": "nomad-consul-domain"
+                            }
+                        },
+                        {
+                            "name": "--nomad-consul-service",
+                            "description": "Create service for Waypoint UI and Server in Consul."
+                        },
+                        {
+                            "name": "--nomad-consul-service-backend-tags",
+                            "description": "Tags for the Waypoint backend service generated in Consul.",
+                            "args": {
+                                "name": "nomad-consul-service-backend-tags"
+                            }
+                        },
+                        {
+                            "name": "--nomad-consul-service-hostname",
+                            "description": "If set, will use this hostname for Consul DNS rather than the default.",
+                            "args": {
+                                "name": "nomad-consul-service-hostname"
+                            }
+                        },
+                        {
+                            "name": "--nomad-consul-service-ui-tags",
+                            "description": "Tags for the Waypoint UI service generated in Consul.",
+                            "args": {
+                                "name": "nomad-consul-service-ui-tags"
+                            }
+                        },
+                        {
+                            "name": "--nomad-dc",
+                            "description": "Datacenters to install to for Nomad. The default is dc1.",
+                            "args": {
+                                "name": "nomad-dc"
+                            }
+                        },
+                        {
+                            "name": "--nomad-host",
+                            "description": "Hostname of the Nomad server to use.",
+                            "args": {
+                                "name": "nomad-host"
+                            }
+                        },
+                        {
+                            "name": "--nomad-host-volume",
+                            "description": "Nomad host volume name.",
+                            "args": {
+                                "name": "nomad-host-volume"
+                            }
+                        },
+                        {
+                            "name": "--nomad-namespace",
+                            "description": "Namespace to install the Waypoint server into for Nomad.",
+                            "args": {
+                                "name": "nomad-namespace"
+                            }
+                        },
+                        {
+                            "name": "--nomad-odr-image",
+                            "description": "Docker image for the on-demand runners.",
+                            "args": {
+                                "name": "nomad-odr-image"
+                            }
+                        },
+                        {
+                            "name": "--nomad-policy-override",
+                            "description": "Override the Nomad sentinel policy for enterprise Nomad."
+                        },
+                        {
+                            "name": "--nomad-region",
+                            "description": "Region to install to for Nomad.",
+                            "args": {
+                                "name": "nomad-region"
+                            }
+                        },
+                        {
+                            "name": "--nomad-runner-cpu",
+                            "description": "CPU required to run this task in MHz.",
+                            "args": {
+                                "name": "nomad-runner-cpu"
+                            }
+                        },
+                        {
+                            "name": "--nomad-runner-memory",
+                            "description": "MB of Memory to allocate to the runner job task.",
+                            "args": {
+                                "name": "nomad-runner-memory"
+                            }
+                        },
+                        {
+                            "name": "--nomad-server-cpu",
+                            "description": "CPU required to run this task in MHz.",
+                            "args": {
+                                "name": "nomad-server-cpu"
+                            }
+                        },
+                        {
+                            "name": "--nomad-server-image",
+                            "description": "Docker image for the Waypoint server.",
+                            "args": {
+                                "name": "nomad-server-image"
+                            }
+                        },
+                        {
+                            "name": "--nomad-server-memory",
+                            "description": "MB of Memory to allocate to the server job task.",
+                            "args": {
+                                "name": "nomad-server-memory"
+                            }
+                        },
+                        {
+                            "name": "--plain",
+                            "description": "Plain output"
+                        },
+                        {
+                            "name": "--platform",
+                            "description": "Platform to upgrade the Waypoint server from.",
+                            "args": {
+                                "name": "platform"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--project"
+                            ],
+                            "description": "Project to target.",
+                            "args": {
+                                "name": "project"
+                            }
+                        },
+                        {
+                            "name": "--snapshot",
+                            "description": "Enable or disable taking a snapshot of Waypoint server prior to upgrades."
+                        },
+                        {
+                            "name": "--snapshot-name",
+                            "description": "Filename to write the snapshot to.",
+                            "args": {
+                                "name": "snapshot-name",
+                                "template": "filepaths"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-w",
+                                "--workspace"
+                            ],
+                            "description": "Workspace to operate in.",
+                            "args": {
+                                "name": "workspace"
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "status",
+            "description": "List and refresh application statuses",
+            "options": [
+                {
+                    "name": "--all-projects",
+                    "description": "Output status about every project in a workspace."
+                },
+                {
+                    "name": [
+                        "-a",
+                        "--app"
+                    ],
+                    "description": "App to target.",
+                    "args": {
+                        "name": "app"
+                    }
+                },
+                {
+                    "name": "--json",
+                    "description": "Output the status information as JSON."
+                },
+                {
+                    "name": "--plain",
+                    "description": "Plain output"
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--project"
+                    ],
+                    "description": "Project to target.",
+                    "args": {
+                        "name": "project"
+                    }
+                },
+                {
+                    "name": "--refresh",
+                    "description": "Refresh application status for the requested app or apps in a project."
+                },
+                {
+                    "name": "--verbose",
+                    "description": "Display more details."
+                },
+                {
+                    "name": [
+                        "-w",
+                        "--workspace"
+                    ],
+                    "description": "Workspace to operate in.",
+                    "args": {
+                        "name": "workspace"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "ui",
+            "description": "Open the web UI",
+            "options": [
+                {
+                    "name": [
+                        "-a",
+                        "--app"
+                    ],
+                    "description": "App to target.",
+                    "args": {
+                        "name": "app"
+                    }
+                },
+                {
+                    "name": "--authenticate",
+                    "description": "Creates a new invite token and passes it to the UI for authorization."
+                },
+                {
+                    "name": "--plain",
+                    "description": "Plain output"
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--project"
+                    ],
+                    "description": "Project to target.",
+                    "args": {
+                        "name": "project"
+                    }
+                },
+                {
+                    "name": [
+                        "-w",
+                        "--workspace"
+                    ],
+                    "description": "Workspace to operate in.",
+                    "args": {
+                        "name": "workspace"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "up",
+            "description": "Perform the build, deploy, and release steps",
+            "options": [
+                {
+                    "name": [
+                        "-a",
+                        "--app"
+                    ],
+                    "description": "App to target.",
+                    "args": {
+                        "name": "app"
+                    }
+                },
+                {
+                    "name": "--label",
+                    "description": "Labels to set for this operation.",
+                    "args": {
+                        "name": "label"
+                    }
+                },
+                {
+                    "name": "--plain",
+                    "description": "Plain output"
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--project"
+                    ],
+                    "description": "Project to target.",
+                    "args": {
+                        "name": "project"
+                    }
+                },
+                {
+                    "name": "--prune",
+                    "description": "Prune old unreleased deployments."
+                },
+                {
+                    "name": "--prune-retain",
+                    "description": "The number of unreleased deployments to keep.",
+                    "args": {
+                        "name": "prune-retain"
+                    }
+                },
+                {
+                    "name": "--remote",
+                    "description": "True to use a remote runner to execute."
+                },
+                {
+                    "name": "--remote-source",
+                    "description": "Override configurations for how remote runners source data.",
+                    "args": {
+                        "name": "remote-source"
+                    }
+                },
+                {
+                    "name": "--var",
+                    "description": "Variable value to set for this operation.",
+                    "args": {
+                        "name": "var"
+                    }
+                },
+                {
+                    "name": "--var-file",
+                    "description": "HCL or JSON file containing variable values to set for this operation.",
+                    "args": {
+                        "name": "var-file",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-w",
+                        "--workspace"
+                    ],
+                    "description": "Workspace to operate in.",
+                    "args": {
+                        "name": "workspace"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "user",
+            "description": "User information and management",
+            "subcommands": [
+                {
+                    "name": "inspect",
+                    "description": "Show details about a single user",
+                    "options": [
+                        {
+                            "name": [
+                                "-a",
+                                "--app"
+                            ],
+                            "description": "App to target.",
+                            "args": {
+                                "name": "app"
+                            }
+                        },
+                        {
+                            "name": "--plain",
+                            "description": "Plain output"
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--project"
+                            ],
+                            "description": "Project to target.",
+                            "args": {
+                                "name": "project"
+                            }
+                        },
+                        {
+                            "name": "--username",
+                            "description": "The user to lookup.",
+                            "args": {
+                                "name": "username"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-w",
+                                "--workspace"
+                            ],
+                            "description": "Workspace to operate in.",
+                            "args": {
+                                "name": "workspace"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "invite",
+                    "description": "Invite a user to join the Waypoint server",
+                    "options": [
+                        {
+                            "name": [
+                                "-a",
+                                "--app"
+                            ],
+                            "description": "App to target.",
+                            "args": {
+                                "name": "app"
+                            }
+                        },
+                        {
+                            "name": "--expires-in",
+                            "description": "The duration until the token expires.",
+                            "args": {
+                                "name": "expires-in"
+                            }
+                        },
+                        {
+                            "name": "--plain",
+                            "description": "Plain output"
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--project"
+                            ],
+                            "description": "Project to target.",
+                            "args": {
+                                "name": "project"
+                            }
+                        },
+                        {
+                            "name": "--username",
+                            "description": "Invite a new user and provide a username hint.",
+                            "args": {
+                                "name": "username"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-w",
+                                "--workspace"
+                            ],
+                            "description": "Workspace to operate in.",
+                            "args": {
+                                "name": "workspace"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "modify",
+                    "description": "Modify details about a user",
+                    "options": [
+                        {
+                            "name": [
+                                "-a",
+                                "--app"
+                            ],
+                            "description": "App to target.",
+                            "args": {
+                                "name": "app"
+                            }
+                        },
+                        {
+                            "name": "--display-name",
+                            "description": "The display name for a user.",
+                            "args": {
+                                "name": "display-name"
+                            }
+                        },
+                        {
+                            "name": "--new-username",
+                            "description": "Set a new username for this user.",
+                            "args": {
+                                "name": "new-username"
+                            }
+                        },
+                        {
+                            "name": "--plain",
+                            "description": "Plain output"
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--project"
+                            ],
+                            "description": "Project to target.",
+                            "args": {
+                                "name": "project"
+                            }
+                        },
+                        {
+                            "name": "--username",
+                            "description": "The user to modify.",
+                            "args": {
+                                "name": "username"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-w",
+                                "--workspace"
+                            ],
+                            "description": "Workspace to operate in.",
+                            "args": {
+                                "name": "workspace"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "token",
+                    "description": "Request a new token to access the server",
+                    "options": [
+                        {
+                            "name": [
+                                "-a",
+                                "--app"
+                            ],
+                            "description": "App to target.",
+                            "args": {
+                                "name": "app"
+                            }
+                        },
+                        {
+                            "name": "--expires-in",
+                            "description": "The duration until the token expires.",
+                            "args": {
+                                "name": "expires-in"
+                            }
+                        },
+                        {
+                            "name": "--plain",
+                            "description": "Plain output"
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--project"
+                            ],
+                            "description": "Project to target.",
+                            "args": {
+                                "name": "project"
+                            }
+                        },
+                        {
+                            "name": "--username",
+                            "description": "Username to generate the login token for.",
+                            "args": {
+                                "name": "username"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-w",
+                                "--workspace"
+                            ],
+                            "description": "Workspace to operate in.",
+                            "args": {
+                                "name": "workspace"
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "version",
+            "description": "Prints the version of this Waypoint CLI"
+        },
+        {
+            "name": "workspace",
+            "description": "Manage workspaces",
+            "subcommands": [
+                {
+                    "name": "inspect",
+                    "description": "Output information for a given Workspace",
+                    "options": [
+                        {
+                            "name": [
+                                "-a",
+                                "--app"
+                            ],
+                            "description": "App to target.",
+                            "args": {
+                                "name": "app"
+                            }
+                        },
+                        {
+                            "name": "--plain",
+                            "description": "Plain output"
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--project"
+                            ],
+                            "description": "Project to target.",
+                            "args": {
+                                "name": "project"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-w",
+                                "--workspace"
+                            ],
+                            "description": "Workspace to operate in.",
+                            "args": {
+                                "name": "workspace"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "list",
+                    "description": "List workspaces for the current context",
+                    "options": [
+                        {
+                            "name": [
+                                "-a",
+                                "--app"
+                            ],
+                            "description": "App to target.",
+                            "args": {
+                                "name": "app"
+                            }
+                        },
+                        {
+                            "name": "--plain",
+                            "description": "Plain output"
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--project"
+                            ],
+                            "description": "Project to target.",
+                            "args": {
+                                "name": "project"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-w",
+                                "--workspace"
+                            ],
+                            "description": "Workspace to operate in.",
+                            "args": {
+                                "name": "workspace"
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "options": [
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "show help",
+            "isPersistent": true
+        },
+        {
+            "name": "--autocomplete-install",
+            "description": "show version"
+        },
+        {
+            "name": "--autocomplete-uninstall",
+            "description": "show version"
+        },
+        {
+            "name": "--version",
+            "description": "show version"
+        }
+    ]
+}

@@ -1,0 +1,63 @@
+{
+    "name": "vmmap",
+    "description": "Print virtual memory map of a process",
+    "options": [
+        {
+            "name": "--allSplitLibs",
+            "description": "Show all split library regions"
+        },
+        {
+            "name": "--attributes",
+            "description": "Show region attributes"
+        },
+        {
+            "name": "--forkCorpse",
+            "description": "Create a corpse for the process"
+        },
+        {
+            "name": "--fullStacks",
+            "description": "Show full stack backtraces"
+        },
+        {
+            "name": "--interleaved",
+            "description": "Show interleaved output"
+        },
+        {
+            "name": "--noCoalesce",
+            "description": "Do not coalesce regions"
+        },
+        {
+            "name": "--pages",
+            "description": "Show pages breakdown"
+        },
+        {
+            "name": [
+                "-s",
+                "--sortBySize"
+            ],
+            "description": "Sort regions by size"
+        },
+        {
+            "name": "--stacks",
+            "description": "Show stack backtraces"
+        },
+        {
+            "name": "--summary",
+            "description": "Show summary only"
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "Verbose output"
+        },
+        {
+            "name": [
+                "-w",
+                "--wide"
+            ],
+            "description": "Wide output"
+        }
+    ]
+}

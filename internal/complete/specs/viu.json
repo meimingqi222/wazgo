@@ -1,0 +1,110 @@
+{
+    "name": "viu",
+    "description": "View images right from the terminal",
+    "options": [
+        {
+            "name": [
+                "-a",
+                "--absolute-offset"
+            ],
+            "description": "Make the x and y offset be relative to the top left terminal corner"
+        },
+        {
+            "name": [
+                "-b",
+                "--blocks"
+            ],
+            "description": "Force block output"
+        },
+        {
+            "name": [
+                "-c",
+                "--caption"
+            ],
+            "description": "Output the name of the file after displaying"
+        },
+        {
+            "name": [
+                "-f",
+                "--frame-rate"
+            ],
+            "description": "Play gif at the given frame rate",
+            "args": {
+                "name": "frame-rate"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--height"
+            ],
+            "description": "Resize the image to a provided height",
+            "args": {
+                "name": "height"
+            }
+        },
+        {
+            "name": "--help",
+            "description": "Prints help information"
+        },
+        {
+            "name": [
+                "-m",
+                "--mirror"
+            ],
+            "description": "Display a mirror of the original image"
+        },
+        {
+            "name": [
+                "-n",
+                "--name"
+            ],
+            "description": "Output the name of the file before displaying"
+        },
+        {
+            "name": [
+                "-1",
+                "--once"
+            ],
+            "description": "Only loop once through the animation"
+        },
+        {
+            "name": [
+                "-r",
+                "--recursive"
+            ],
+            "description": "Recurse down directories if passed one"
+        },
+        {
+            "name": [
+                "-s",
+                "--static"
+            ],
+            "description": "Show only first frame of gif"
+        },
+        {
+            "name": [
+                "-t",
+                "--transparent"
+            ],
+            "description": "Display transparent image with transparent background"
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "Prints version information"
+        },
+        {
+            "name": [
+                "-w",
+                "--width"
+            ],
+            "description": "Resize the image to a provided width",
+            "args": {
+                "name": "width"
+            }
+        }
+    ]
+}

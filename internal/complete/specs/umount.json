@@ -1,0 +1,54 @@
+{
+    "name": "umount",
+    "description": "unmount filesystems",
+    "options": [
+        {
+            "name": [
+                "-a",
+                "--all"
+            ],
+            "description": "unmount all filesystems mentioned in fstab"
+        },
+        {
+            "name": [
+                "-A",
+                "--all-mounted"
+            ],
+            "description": "unmount all currently mounted filesystems except the root"
+        },
+        {
+            "name": [
+                "-f",
+                "--force"
+            ],
+            "description": "forcibly unmount the filesystem"
+        },
+        {
+            "name": [
+                "-h",
+                "--host"
+            ],
+            "description": "only unmount filesystems mounted from the specified host",
+            "args": {
+                "name": "host"
+            }
+        },
+        {
+            "name": [
+                "-t",
+                "--types"
+            ],
+            "description": "limit the set of filesystem types",
+            "args": {
+                "name": "types"
+            }
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "verbose mode"
+        }
+    ]
+}

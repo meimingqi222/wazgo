@@ -1,0 +1,73 @@
+{
+    "name": "csplit",
+    "description": "split a file into sections determined by context lines",
+    "options": [
+        {
+            "name": [
+                "-n",
+                "--digits"
+            ],
+            "description": "use specified number of digits instead of 2",
+            "args": {
+                "name": "digits"
+            }
+        },
+        {
+            "name": [
+                "-z",
+                "--elide-empty-files"
+            ],
+            "description": "remove empty output files"
+        },
+        {
+            "name": "--help",
+            "description": "display this help and exit"
+        },
+        {
+            "name": [
+                "-k",
+                "--keep-files"
+            ],
+            "description": "do not remove output files on errors"
+        },
+        {
+            "name": [
+                "-f",
+                "--prefix"
+            ],
+            "description": "use PREFIX instead of 'xx'",
+            "args": {
+                "name": "prefix"
+            }
+        },
+        {
+            "name": [
+                "-s",
+                "--quiet"
+            ],
+            "description": "do not print counts of output file sizes"
+        },
+        {
+            "name": "--silent",
+            "description": "do not print counts of output file sizes"
+        },
+        {
+            "name": [
+                "-b",
+                "--suffix-format"
+            ],
+            "description": "use sprintf FORMAT instead of %02d",
+            "args": {
+                "name": "suffix-format"
+            }
+        },
+        {
+            "name": "--suppress-matched",
+            "description": "suppress the lines matching PATTERN"
+        },
+        {
+            "name": "--version",
+            "description": "output version information and exit"
+        }
+    ]
+}

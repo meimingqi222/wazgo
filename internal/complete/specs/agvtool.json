@@ -1,0 +1,89 @@
+{
+    "name": "agvtool",
+    "description": "Apple Generic Versioning tool",
+    "subcommands": [
+        {
+            "name": "new-marketing-version",
+            "description": "Set the marketing version"
+        },
+        {
+            "name": "new-version",
+            "description": "Set a new version number"
+        },
+        {
+            "name": "next-version",
+            "description": "Increment version number to the next highest integral value",
+            "options": [
+                {
+                    "name": "--all",
+                    "description": "Also update CFBundleVersion in Info.plist"
+                }
+            ]
+        },
+        {
+            "name": "tag",
+            "description": "Create a tag with the current version number",
+            "options": [
+                {
+                    "name": [
+                        "-F",
+                        "--force"
+                    ],
+                    "description": "Force tagging even if there are uncommitted changes"
+                },
+                {
+                    "name": [
+                        "-Q",
+                        "--noupdatecheck"
+                    ],
+                    "description": "Skip the update check"
+                }
+            ]
+        },
+        {
+            "name": "what-marketing-version",
+            "description": "Print the marketing version",
+            "options": [
+                {
+                    "name": "--terse",
+                    "description": "Print only the version number"
+                },
+                {
+                    "name": "--terse1",
+                    "description": "Print only the first version found"
+                }
+            ]
+        },
+        {
+            "name": "what-version",
+            "description": "Print the current project version number",
+            "options": [
+                {
+                    "name": "--terse",
+                    "description": "Print only the version number"
+                }
+            ]
+        }
+    ],
+    "options": [
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Display usage information"
+        },
+        {
+            "name": "--noscm",
+            "description": "Do not use source control"
+        },
+        {
+            "name": "--usecvs",
+            "description": "Use CVS for source control"
+        },
+        {
+            "name": "--usesvn",
+            "description": "Use Subversion for source control"
+        }
+    ]
+}

@@ -1,0 +1,100 @@
+{
+    "name": "mousepad",
+    "description": "Mousepad is a simple text editor for the Xfce desktop environment",
+    "options": [
+        {
+            "name": [
+                "-c",
+                "--column"
+            ],
+            "description": "Column number the cursor to position to (COLUMN >= 0 from start, COLUMN < 0 from end)",
+            "args": {
+                "name": "column"
+            }
+        },
+        {
+            "name": "--disable-server",
+            "description": "Do not register with the D-BUS session message bus"
+        },
+        {
+            "name": "--display",
+            "description": "X display to use",
+            "args": {
+                "name": "display"
+            }
+        },
+        {
+            "name": [
+                "-e",
+                "--encoding"
+            ],
+            "description": "Encoding to be used to open files (leave empty to open files in the encoding dialog)",
+            "args": {
+                "name": "encoding",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Show help options"
+        },
+        {
+            "name": "--help-all",
+            "description": "Show all help options"
+        },
+        {
+            "name": "--help-gapplication",
+            "description": "Show GApplication options"
+        },
+        {
+            "name": "--help-gtk",
+            "description": "Show GTK+ Options"
+        },
+        {
+            "name": [
+                "-l",
+                "--line"
+            ],
+            "description": "Line number the cursor to position to (LINE > 0 from top, LINE < 0 from bottom)",
+            "args": {
+                "name": "line"
+            }
+        },
+        {
+            "name": "--list-encodings",
+            "description": "Display a list of possible encodings to open files"
+        },
+        {
+            "name": [
+                "-o",
+                "--opening-mode"
+            ],
+            "description": "File opening mode: \"tab\", \"window\" or \"mixed\" (open tabs in a new window)",
+            "args": {
+                "name": "opening-mode",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--preferences",
+            "description": "Open the preferences dialog"
+        },
+        {
+            "name": [
+                "-q",
+                "--quit"
+            ],
+            "description": "Quit a running Mousepad primary instance"
+        },
+        {
+            "name": [
+                "-v",
+                "--version"
+            ],
+            "description": "Print version information and exit"
+        }
+    ]
+}

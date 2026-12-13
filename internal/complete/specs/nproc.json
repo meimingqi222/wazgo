@@ -1,0 +1,25 @@
+{
+    "name": "nproc",
+    "description": "print the number of processing units available",
+    "options": [
+        {
+            "name": "--all",
+            "description": "print the number of installed processors"
+        },
+        {
+            "name": "--help",
+            "description": "display this help and exit"
+        },
+        {
+            "name": "--ignore",
+            "description": "if possible, exclude N processing units",
+            "args": {
+                "name": "ignore"
+            }
+        },
+        {
+            "name": "--version",
+            "description": "output version information and exit"
+        }
+    ]
+}

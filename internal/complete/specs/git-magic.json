@@ -1,0 +1,33 @@
+{
+    "name": "git-magic",
+    "description": "Automate add/commit/push routines",
+    "options": [
+        {
+            "name": "-a",
+            "description": "Add everything including untracked"
+        },
+        {
+            "name": "-e",
+            "description": "Edit generated commit message"
+        },
+        {
+            "name": "-f",
+            "description": "Force push with lease"
+        },
+        {
+            "name": "--help",
+            "description": "show help"
+        },
+        {
+            "name": "-m",
+            "description": "Commit message",
+            "args": {
+                "name": "m"
+            }
+        },
+        {
+            "name": "-p",
+            "description": "Push after commit"
+        }
+    ]
+}

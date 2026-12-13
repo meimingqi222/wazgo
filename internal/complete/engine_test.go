@@ -516,3 +516,50 @@ func TestFuzzyMatch(t *testing.T) {
 		t.Fatal("expected no match")
 	}
 }
+
+func TestCommandNamesOutsidePowerShellRequireRunnableCommand(t *testing.T) {
+	reg := &Registry{}
+	for _, js := range []string{`{"name":"zzinstalled"}`, `{"name":"zzcmdlet-only"}`, `{"name":"cd"}`} {
+		spec, err := parseSpec([]byte(js))
+		if err != nil {
+			t.Fatal(err)
+		}
+		reg.Register(spec)
+	}
+	eng := NewEngine(reg)
+	eng.DisableCache = true
+	eng.ExtraCommands = []string{"zzinstalled", "zzpathonly"}
+
+	zsh := eng.Complete(Request{Line: "zz", Shell: "zsh"})
+	if !containsValue(zsh, "zzinstalled") || !containsValue(zsh, "zzpathonly") || containsValue(zsh, "zzcmdlet-only") {
+		t.Fatalf("zsh command names = %v, want installed spec and PATH entry but not the uninstalled spec", values(zsh))
+	}
+	if got := eng.Complete(Request{Line: "c", Shell: "zsh"}); !containsValue(got, "cd") {
+		t.Fatalf("builtin cd missing from zsh command names: %v", values(got))
+	}
+	if got := eng.Complete(Request{Line: "zz", Shell: "pwsh"}); !containsValue(got, "zzcmdlet-only") {
+		t.Fatalf("pwsh command names = %v, want every spec", values(got))
+	}
+}
+
+func TestScriptArgCompletesPaths(t *testing.T) {
+	dir := t.TempDir()
+	if err := os.Mkdir(filepath.Join(dir, "cmd"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(dir, "main.go"), nil, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	spec, err := parseSpec([]byte(`{"name":"gox","subcommands":[{"name":"run","args":{"name":"package","isScript":true}}]}`))
+	if err != nil {
+		t.Fatal(err)
+	}
+	reg := &Registry{}
+	reg.Register(spec)
+	eng := NewEngine(reg)
+	eng.DisableCache = true
+	got := eng.Complete(Request{Line: "gox run ./", Cwd: dir, Shell: "zsh"})
+	if !containsValue(got, "./cmd/") || !containsValue(got, "./main.go") {
+		t.Fatalf("isScript arg should complete paths, got %v", values(got))
+	}
+}

@@ -1,0 +1,1466 @@
+{
+    "name": "yt-dlp",
+    "description": "A youtube-dl fork with additional features and fixes",
+    "options": [
+        {
+            "name": "--abort-on-error",
+            "description": "Abort downloading of further videos if an error occurs"
+        },
+        {
+            "name": "--abort-on-unavailable-fragments",
+            "description": "Abort download if a fragment is unavailable"
+        },
+        {
+            "name": "--add-headers",
+            "description": "Specify a custom HTTP header and its value",
+            "args": {
+                "name": "add-headers"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--age-limit",
+            "description": "Download only videos suitable for the given age",
+            "args": {
+                "name": "age-limit"
+            }
+        },
+        {
+            "name": "--alias",
+            "description": "Create aliases for an option string",
+            "args": {
+                "name": "alias"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--allow-dynamic-mpd",
+            "description": "Process dynamic DASH manifests"
+        },
+        {
+            "name": "--ap-list-mso",
+            "description": "List all supported multiple-system operators"
+        },
+        {
+            "name": "--ap-mso",
+            "description": "Adobe Pass multiple-system operator",
+            "args": {
+                "name": "ap-mso"
+            }
+        },
+        {
+            "name": "--ap-password",
+            "description": "Multiple-system operator account password",
+            "args": {
+                "name": "ap-password"
+            }
+        },
+        {
+            "name": "--ap-username",
+            "description": "Multiple-system operator account login",
+            "args": {
+                "name": "ap-username"
+            }
+        },
+        {
+            "name": "--audio-format",
+            "description": "Format to convert the audio to when -x is used",
+            "args": {
+                "name": "audio-format"
+            }
+        },
+        {
+            "name": "--audio-multistreams",
+            "description": "Allow multiple audio streams to be merged into a single file"
+        },
+        {
+            "name": "--audio-quality",
+            "description": "Specify ffmpeg audio quality to use when converting the audio with -x",
+            "args": {
+                "name": "audio-quality"
+            }
+        },
+        {
+            "name": [
+                "-a",
+                "--batch-file"
+            ],
+            "description": "File containing URLs to download",
+            "args": {
+                "name": "batch-file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--bidi-workaround",
+            "description": "Work around terminals that lack bidirectional text support"
+        },
+        {
+            "name": "--break-match-filters",
+            "description": "Same as \"--match-filters\" but stops the download process when a video is rejected",
+            "args": {
+                "name": "break-match-filters"
+            }
+        },
+        {
+            "name": "--break-on-existing",
+            "description": "Stop the download process when encountering a file that is in the archive"
+        },
+        {
+            "name": "--break-per-input",
+            "description": "Reset per input URL"
+        },
+        {
+            "name": "--buffer-size",
+            "description": "Size of download buffer",
+            "args": {
+                "name": "buffer-size"
+            }
+        },
+        {
+            "name": "--cache-dir",
+            "description": "Location in the filesystem where yt-dlp can store some downloaded information",
+            "args": {
+                "name": "cache-dir",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "--check-all-formats",
+            "description": "Check all formats for whether they are actually downloadable"
+        },
+        {
+            "name": "--check-formats",
+            "description": "Make sure formats are selected only from those that are actually downloadable"
+        },
+        {
+            "name": "--clean-info-json",
+            "description": "Remove some private fields such as filenames from the infojson"
+        },
+        {
+            "name": "--client-certificate",
+            "description": "Path to client certificate file in PEM format",
+            "args": {
+                "name": "client-certificate",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--client-certificate-key",
+            "description": "Path to private key file for client certificate",
+            "args": {
+                "name": "client-certificate-key",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--client-certificate-password",
+            "description": "Password for client certificate private key",
+            "args": {
+                "name": "client-certificate-password"
+            }
+        },
+        {
+            "name": "--color",
+            "description": "Whether to emit color codes in output",
+            "args": {
+                "name": "color"
+            }
+        },
+        {
+            "name": "--compat-options",
+            "description": "Options that can help keep compatibility with youtube-dl or youtube-dlc",
+            "args": {
+                "name": "compat-options"
+            }
+        },
+        {
+            "name": "--concat-playlist",
+            "description": "Concatenate videos in a playlist",
+            "args": {
+                "name": "concat-playlist"
+            }
+        },
+        {
+            "name": [
+                "-N",
+                "--concurrent-fragments"
+            ],
+            "description": "Number of fragments of a dash/hlsnative video that should be downloaded concurrently",
+            "args": {
+                "name": "concurrent-fragments"
+            }
+        },
+        {
+            "name": "--config-locations",
+            "description": "Location of the main configuration file",
+            "args": {
+                "name": "config-locations",
+                "template": "filepaths"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--console-title",
+            "description": "Display progress in console titlebar"
+        },
+        {
+            "name": [
+                "-c",
+                "--continue"
+            ],
+            "description": "Resume partially downloaded files/fragments"
+        },
+        {
+            "name": "--convert-subs",
+            "description": "Convert the subtitles to another format",
+            "args": {
+                "name": "convert-subs"
+            }
+        },
+        {
+            "name": "--convert-thumbnails",
+            "description": "Convert the thumbnails to another format",
+            "args": {
+                "name": "convert-thumbnails"
+            }
+        },
+        {
+            "name": "--cookies",
+            "description": "Netscape formatted file to read cookies from and dump cookie jar in",
+            "args": {
+                "name": "cookies",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--cookies-from-browser",
+            "description": "The name of the browser to load cookies from",
+            "args": {
+                "name": "cookies-from-browser"
+            }
+        },
+        {
+            "name": "--date",
+            "description": "Download only videos uploaded on this date",
+            "args": {
+                "name": "date"
+            }
+        },
+        {
+            "name": "--dateafter",
+            "description": "Download only videos uploaded on or after this date",
+            "args": {
+                "name": "dateafter"
+            }
+        },
+        {
+            "name": "--datebefore",
+            "description": "Download only videos uploaded on or before this date",
+            "args": {
+                "name": "datebefore"
+            }
+        },
+        {
+            "name": "--default-search",
+            "description": "Use this prefix for unqualified URLs",
+            "args": {
+                "name": "default-search"
+            }
+        },
+        {
+            "name": "--download-archive",
+            "description": "Download only videos not listed in the archive file",
+            "args": {
+                "name": "download-archive",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--download-sections",
+            "description": "Download only chapters whose title matches the given regular expression",
+            "args": {
+                "name": "download-sections"
+            }
+        },
+        {
+            "name": "--downloader",
+            "description": "Name or path of the external downloader to use",
+            "args": {
+                "name": "downloader",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--downloader-args",
+            "description": "Give these arguments to the external downloader",
+            "args": {
+                "name": "downloader-args"
+            }
+        },
+        {
+            "name": [
+                "-j",
+                "--dump-json"
+            ],
+            "description": "Quiet, but print JSON information for each video"
+        },
+        {
+            "name": "--dump-pages",
+            "description": "Print downloaded pages encoded using base64 to debug problems"
+        },
+        {
+            "name": [
+                "-J",
+                "--dump-single-json"
+            ],
+            "description": "Quiet, but print JSON information for each url or infojson passed"
+        },
+        {
+            "name": "--dump-user-agent",
+            "description": "Display the current user-agent and exit"
+        },
+        {
+            "name": "--embed-chapters",
+            "description": "Add chapter markers to the video file"
+        },
+        {
+            "name": "--embed-info-json",
+            "description": "Embed the infojson as an attachment to mkv/mka video files"
+        },
+        {
+            "name": "--embed-metadata",
+            "description": "Embed metadata to the video file"
+        },
+        {
+            "name": "--embed-subs",
+            "description": "Embed subtitles in the video"
+        },
+        {
+            "name": "--embed-thumbnail",
+            "description": "Embed thumbnail in the video as cover art"
+        },
+        {
+            "name": "--enable-file-urls",
+            "description": "Enable file:// URLs"
+        },
+        {
+            "name": "--encoding",
+            "description": "Force the specified encoding",
+            "args": {
+                "name": "encoding"
+            }
+        },
+        {
+            "name": "--exec",
+            "description": "Execute a command",
+            "args": {
+                "name": "exec"
+            }
+        },
+        {
+            "name": "--external-downloader",
+            "description": "Use the specified external downloader",
+            "args": {
+                "name": "external-downloader"
+            }
+        },
+        {
+            "name": "--external-downloader-args",
+            "description": "Give these arguments to the external downloader",
+            "args": {
+                "name": "external-downloader-args"
+            }
+        },
+        {
+            "name": [
+                "-x",
+                "--extract-audio"
+            ],
+            "description": "Convert video files to audio-only files"
+        },
+        {
+            "name": "--extractor-args",
+            "description": "Pass ARGS arguments to the IE_KEY extractor",
+            "args": {
+                "name": "extractor-args"
+            }
+        },
+        {
+            "name": "--extractor-descriptions",
+            "description": "Output descriptions of all supported extractors and exit"
+        },
+        {
+            "name": "--extractor-retries",
+            "description": "Number of retries for known extractor errors",
+            "args": {
+                "name": "extractor-retries"
+            }
+        },
+        {
+            "name": "--ffmpeg-location",
+            "description": "Location of the ffmpeg binary",
+            "args": {
+                "name": "ffmpeg-location"
+            }
+        },
+        {
+            "name": "--file-access-retries",
+            "description": "Number of times to retry on file access error",
+            "args": {
+                "name": "file-access-retries",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--fixup",
+            "description": "Automatically correct known faults of the file",
+            "args": {
+                "name": "fixup",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--flat-playlist",
+            "description": "Do not extract the videos of a playlist, only list them"
+        },
+        {
+            "name": "--force-download-archive",
+            "description": "Force the download archive to be written to the given path"
+        },
+        {
+            "name": [
+                "-4",
+                "--force-ipv4"
+            ],
+            "description": "Make all connections via IPv4"
+        },
+        {
+            "name": [
+                "-6",
+                "--force-ipv6"
+            ],
+            "description": "Make all connections via IPv6"
+        },
+        {
+            "name": "--force-keyframes-at-cuts",
+            "description": "Force keyframes at cuts when downloading/splitting/removing sections"
+        },
+        {
+            "name": "--force-overwrites",
+            "description": "Overwrite all video and metadata files"
+        },
+        {
+            "name": "--force-write-archive",
+            "description": "Force download archive entries to be written as far as no errors occur"
+        },
+        {
+            "name": [
+                "-f",
+                "--format"
+            ],
+            "description": "Video format code",
+            "args": {
+                "name": "format"
+            }
+        },
+        {
+            "name": [
+                "-S",
+                "--format-sort"
+            ],
+            "description": "Sort the formats by the fields given",
+            "args": {
+                "name": "format-sort"
+            }
+        },
+        {
+            "name": "--format-sort-force",
+            "description": "Force user specified sort order to have precedence over all fields"
+        },
+        {
+            "name": "--format-sort-reset",
+            "description": "Disregard previous user specified sort order and reset to the default"
+        },
+        {
+            "name": "--fragment-retries",
+            "description": "Number of retries for a fragment",
+            "args": {
+                "name": "fragment-retries"
+            }
+        },
+        {
+            "name": "--geo-bypass",
+            "description": "Bypass geographic restriction via faking X-Forwarded-For HTTP header"
+        },
+        {
+            "name": "--geo-bypass-country",
+            "description": "Force bypass geographic restriction with explicitly provided two-letter ISO 3166-2 country code",
+            "args": {
+                "name": "geo-bypass-country"
+            }
+        },
+        {
+            "name": "--geo-bypass-ip-block",
+            "description": "Force bypass geographic restriction with explicitly provided IP block in CIDR notation",
+            "args": {
+                "name": "geo-bypass-ip-block"
+            }
+        },
+        {
+            "name": "--geo-verification-proxy",
+            "description": "Use this proxy to verify the IP address for some geo-restricted sites",
+            "args": {
+                "name": "geo-verification-proxy"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Print this help text and exit"
+        },
+        {
+            "name": "--hls-split-discontinuity",
+            "description": "Split HLS playlists to different formats at discontinuities such as ad breaks"
+        },
+        {
+            "name": "--hls-use-mpegts",
+            "description": "Use the mpegts container for HLS videos"
+        },
+        {
+            "name": "--http-chunk-size",
+            "description": "Size of a chunk for chunk-based HTTP downloading",
+            "args": {
+                "name": "http-chunk-size"
+            }
+        },
+        {
+            "name": "--ignore-config",
+            "description": "Don't load any more configuration files"
+        },
+        {
+            "name": "--ignore-dynamic-mpd",
+            "description": "Do not process dynamic DASH manifests"
+        },
+        {
+            "name": [
+                "-i",
+                "--ignore-errors"
+            ],
+            "description": "Ignore download and postprocessing errors"
+        },
+        {
+            "name": "--ignore-no-formats-error",
+            "description": "Ignore \"No video formats\" error"
+        },
+        {
+            "name": "--impersonate",
+            "description": "Client to impersonate for requests",
+            "args": {
+                "name": "impersonate"
+            }
+        },
+        {
+            "name": "--js-runtimes",
+            "description": "Additional JavaScript runtime to enable",
+            "args": {
+                "name": "js-runtimes"
+            }
+        },
+        {
+            "name": "--keep-fragments",
+            "description": "Keep downloaded fragments on disk after downloading is finished"
+        },
+        {
+            "name": [
+                "-k",
+                "--keep-video"
+            ],
+            "description": "Keep the intermediate video file on disk after post-processing"
+        },
+        {
+            "name": "--lazy-playlist",
+            "description": "Process entries in the playlist as they are received"
+        },
+        {
+            "name": "--legacy-server-connect",
+            "description": "Explicitly allow HTTPS connection to servers"
+        },
+        {
+            "name": [
+                "-r",
+                "--limit-rate"
+            ],
+            "description": "Maximum download rate in bytes per second",
+            "args": {
+                "name": "limit-rate"
+            }
+        },
+        {
+            "name": "--list-extractors",
+            "description": "List all supported extractors and exit"
+        },
+        {
+            "name": [
+                "-F",
+                "--list-formats"
+            ],
+            "description": "List available formats of each video"
+        },
+        {
+            "name": "--list-impersonate-targets",
+            "description": "List available clients to impersonate"
+        },
+        {
+            "name": "--list-subs",
+            "description": "List available subtitles of each video"
+        },
+        {
+            "name": "--list-thumbnails",
+            "description": "List available thumbnails of each video"
+        },
+        {
+            "name": "--live-from-start",
+            "description": "Download livestreams from the start"
+        },
+        {
+            "name": "--load-info-json",
+            "description": "JSON file containing the video information",
+            "args": {
+                "name": "load-info-json",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--mark-watched",
+            "description": "Mark videos watched"
+        },
+        {
+            "name": "--match-filters",
+            "description": "Generic video filter",
+            "args": {
+                "name": "match-filters"
+            }
+        },
+        {
+            "name": "--max-downloads",
+            "description": "Abort after downloading NUMBER files",
+            "args": {
+                "name": "max-downloads",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--max-filesize",
+            "description": "Abort download if filesize is larger than SIZE",
+            "args": {
+                "name": "max-filesize"
+            }
+        },
+        {
+            "name": "--max-sleep-interval",
+            "description": "Maximum number of seconds to sleep",
+            "args": {
+                "name": "max-sleep-interval"
+            }
+        },
+        {
+            "name": "--merge-output-format",
+            "description": "Containers that may be used when merging formats",
+            "args": {
+                "name": "merge-output-format"
+            }
+        },
+        {
+            "name": "--min-filesize",
+            "description": "Abort download if filesize is smaller than SIZE",
+            "args": {
+                "name": "min-filesize"
+            }
+        },
+        {
+            "name": "--mtime",
+            "description": "Use the Last-modified header to set the file modification time"
+        },
+        {
+            "name": [
+                "-n",
+                "--netrc"
+            ],
+            "description": "Use .netrc authentication data"
+        },
+        {
+            "name": "--netrc-cmd",
+            "description": "Command to execute to get the credentials for an extractor",
+            "args": {
+                "name": "netrc-cmd"
+            }
+        },
+        {
+            "name": "--netrc-location",
+            "description": "Location of .netrc authentication data",
+            "args": {
+                "name": "netrc-location"
+            }
+        },
+        {
+            "name": "--newline",
+            "description": "Output progress bar as new lines"
+        },
+        {
+            "name": "--no-abort-on-error",
+            "description": "Continue with next video on download errors"
+        },
+        {
+            "name": "--no-add-chapters",
+            "description": "Do not add chapter markers to the video file"
+        },
+        {
+            "name": "--no-audio-multistreams",
+            "description": "Only one audio stream is downloaded for each output file"
+        },
+        {
+            "name": "--no-batch-file",
+            "description": "Do not read URLs from batch file"
+        },
+        {
+            "name": "--no-break-match-filters",
+            "description": "Do not use any --break-match-filters"
+        },
+        {
+            "name": "--no-break-on-existing",
+            "description": "Do not stop the download process when encountering a file that is in the archive"
+        },
+        {
+            "name": "--no-break-per-input",
+            "description": "--break-on-existing and similar options terminates the entire download queue"
+        },
+        {
+            "name": "--no-cache-dir",
+            "description": "Disable filesystem caching"
+        },
+        {
+            "name": "--no-check-certificates",
+            "description": "Suppress HTTPS certificate validation"
+        },
+        {
+            "name": "--no-check-formats",
+            "description": "Do not check that the formats are actually downloadable"
+        },
+        {
+            "name": "--no-clean-info-json",
+            "description": "Write all fields to the infojson"
+        },
+        {
+            "name": "--no-colors",
+            "description": "Do not emit color codes in output"
+        },
+        {
+            "name": "--no-config-locations",
+            "description": "Do not load any custom configuration files"
+        },
+        {
+            "name": "--no-continue",
+            "description": "Do not resume partially downloaded fragments"
+        },
+        {
+            "name": "--no-cookies",
+            "description": "Do not read/dump cookies from/to file"
+        },
+        {
+            "name": "--no-cookies-from-browser",
+            "description": "Do not load cookies from browser"
+        },
+        {
+            "name": "--no-download-archive",
+            "description": "Do not use archive file"
+        },
+        {
+            "name": "--no-embed-chapters",
+            "description": "Do not add chapter markers"
+        },
+        {
+            "name": "--no-embed-info-json",
+            "description": "Do not embed the infojson as an attachment to the video file"
+        },
+        {
+            "name": "--no-embed-metadata",
+            "description": "Do not add metadata to file"
+        },
+        {
+            "name": "--no-embed-subs",
+            "description": "Do not embed subtitles"
+        },
+        {
+            "name": "--no-embed-thumbnail",
+            "description": "Do not embed thumbnail"
+        },
+        {
+            "name": "--no-exec",
+            "description": "Remove any previously defined --exec"
+        },
+        {
+            "name": "--no-flat-playlist",
+            "description": "Extract the videos of a playlist"
+        },
+        {
+            "name": "--no-force-keyframes-at-cuts",
+            "description": "Do not force keyframes around the chapters when cutting/splitting"
+        },
+        {
+            "name": "--no-force-overwrites",
+            "description": "Do not overwrite the video, but overwrite related files"
+        },
+        {
+            "name": "--no-format-sort-force",
+            "description": "Some fields have precedence over the user specified sort order"
+        },
+        {
+            "name": "--no-geo-bypass",
+            "description": "Do not bypass geographic restriction via faking X-Forwarded-For"
+        },
+        {
+            "name": "--no-hls-split-discontinuity",
+            "description": "Do not split HLS playlists to different formats at discontinuities such as ad breaks"
+        },
+        {
+            "name": "--no-hls-use-mpegts",
+            "description": "Do not use the mpegts container for HLS videos"
+        },
+        {
+            "name": "--no-ignore-no-formats-error",
+            "description": "Throw error when no downloadable video formats are found"
+        },
+        {
+            "name": "--no-keep-fragments",
+            "description": "Delete downloaded fragments after downloading is finished"
+        },
+        {
+            "name": "--no-keep-video",
+            "description": "Delete the intermediate video file after post-processing"
+        },
+        {
+            "name": "--no-lazy-playlist",
+            "description": "Process videos in the playlist only after the entire playlist is parsed"
+        },
+        {
+            "name": "--no-live-from-start",
+            "description": "Download livestreams from the current time"
+        },
+        {
+            "name": "--no-mark-watched",
+            "description": "Do not mark videos watched"
+        },
+        {
+            "name": "--no-match-filter",
+            "description": "Do not use any --match-filter"
+        },
+        {
+            "name": "--no-match-filters",
+            "description": "Do not use any --match-filters (default)"
+        },
+        {
+            "name": "--no-mtime",
+            "description": "Do not use the Last-modified header to set the file modification time"
+        },
+        {
+            "name": [
+                "-w",
+                "--no-overwrites"
+            ],
+            "description": "Do not overwrite any files"
+        },
+        {
+            "name": "--no-part",
+            "description": "Do not use .part files - write directly into output file"
+        },
+        {
+            "name": "--no-playlist",
+            "description": "Download only the video"
+        },
+        {
+            "name": "--no-plugin-dirs",
+            "description": "Clear plugin directories to search"
+        },
+        {
+            "name": "--no-post-overwrites",
+            "description": "Do not overwrite post-processed files"
+        },
+        {
+            "name": "--no-prefer-free-formats",
+            "description": "Don't give any special preference to free containers"
+        },
+        {
+            "name": "--no-progress",
+            "description": "Do not print progress bar"
+        },
+        {
+            "name": "--no-quiet",
+            "description": "Deactivate quiet mode"
+        },
+        {
+            "name": "--no-remote-components",
+            "description": "Disallow fetching of all remote components"
+        },
+        {
+            "name": "--no-remove-chapters",
+            "description": "Do not remove any chapters from the file"
+        },
+        {
+            "name": "--no-resize-buffer",
+            "description": "Do not automatically adjust the buffer size"
+        },
+        {
+            "name": "--no-restrict-filenames",
+            "description": "Allow Unicode characters"
+        },
+        {
+            "name": "--no-simulate",
+            "description": "Download the video even if printing/listing options are used"
+        },
+        {
+            "name": "--no-split-chapters",
+            "description": "Do not split video based on chapters"
+        },
+        {
+            "name": "--no-sponsorblock",
+            "description": "Disable both --sponsorblock-mark and --sponsorblock-remove"
+        },
+        {
+            "name": "--no-update",
+            "description": "Do not check for updates"
+        },
+        {
+            "name": "--no-video-multistreams",
+            "description": "Only one video stream is downloaded for each output file"
+        },
+        {
+            "name": "--no-wait-for-video",
+            "description": "Do not wait for scheduled streams"
+        },
+        {
+            "name": "--no-warnings",
+            "description": "Ignore warnings"
+        },
+        {
+            "name": "--no-windows-filenames",
+            "description": "Make filenames Windows-compatible only if using Windows"
+        },
+        {
+            "name": "--no-write-auto-subs",
+            "description": "Do not write auto-generated subtitles"
+        },
+        {
+            "name": "--no-write-comments",
+            "description": "Do not retrieve video comments unless the extraction is known to be quick"
+        },
+        {
+            "name": "--no-write-description",
+            "description": "Do not write video description"
+        },
+        {
+            "name": "--no-write-info-json",
+            "description": "Do not write video metadata"
+        },
+        {
+            "name": "--no-write-playlist-metafiles",
+            "description": "Do not write playlist metadata"
+        },
+        {
+            "name": "--no-write-subs",
+            "description": "Do not write subtitle file"
+        },
+        {
+            "name": "--no-write-thumbnail",
+            "description": "Do not write thumbnail image to disk"
+        },
+        {
+            "name": [
+                "-o",
+                "--output"
+            ],
+            "description": "Output filename template",
+            "args": {
+                "name": "output",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--output-na-placeholder",
+            "description": "Placeholder for unavailable fields in \"OUTPUT TEMPLATE\"",
+            "args": {
+                "name": "output-na-placeholder"
+            }
+        },
+        {
+            "name": "--parse-metadata",
+            "description": "Parse additional metadata like title/artist from other fields",
+            "args": {
+                "name": "parse-metadata"
+            }
+        },
+        {
+            "name": "--part",
+            "description": "Use .part files instead of writing directly into output file"
+        },
+        {
+            "name": [
+                "-p",
+                "--password"
+            ],
+            "description": "Account password",
+            "args": {
+                "name": "password"
+            }
+        },
+        {
+            "name": [
+                "-P",
+                "--paths"
+            ],
+            "description": "The paths where the files should be downloaded",
+            "args": {
+                "name": "paths",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-I",
+                "--playlist-items"
+            ],
+            "description": "Comma separated playlist_index of the items to download",
+            "args": {
+                "name": "playlist-items"
+            }
+        },
+        {
+            "name": "--playlist-random",
+            "description": "Download playlist videos in random order"
+        },
+        {
+            "name": "--plugin-dirs",
+            "description": "Path to an additional directory to search for plugins",
+            "args": {
+                "name": "plugin-dirs",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "--post-overwrites",
+            "description": "Overwrite post-processed files"
+        },
+        {
+            "name": "--postprocessor-args",
+            "description": "Give these arguments to the postprocessors",
+            "args": {
+                "name": "postprocessor-args"
+            }
+        },
+        {
+            "name": "--prefer-free-formats",
+            "description": "Prefer video formats with free containers over non-free ones of same quality"
+        },
+        {
+            "name": "--prefer-insecure",
+            "description": "Use an unencrypted connection to retrieve information about the video"
+        },
+        {
+            "name": "--preset-alias",
+            "description": "Alias for a preset configuration",
+            "args": {
+                "name": "preset-alias"
+            }
+        },
+        {
+            "name": [
+                "-O",
+                "--print"
+            ],
+            "description": "Field name or output template to print to screen",
+            "args": {
+                "name": "print"
+            }
+        },
+        {
+            "name": "--print-to-file",
+            "description": "Append given template to the file",
+            "args": {
+                "name": "print-to-file",
+                "template": "filepaths"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--print-traffic",
+            "description": "Display sent and read HTTP traffic"
+        },
+        {
+            "name": "--progress",
+            "description": "Show progress bar, even if in quiet mode"
+        },
+        {
+            "name": "--progress-delta",
+            "description": "Time between progress output (default: 0)",
+            "args": {
+                "name": "progress-delta"
+            }
+        },
+        {
+            "name": "--progress-template",
+            "description": "Template for progress outputs",
+            "args": {
+                "name": "progress-template"
+            }
+        },
+        {
+            "name": "--proxy",
+            "description": "Use the specified HTTP/HTTPS/SOCKS proxy",
+            "args": {
+                "name": "proxy"
+            }
+        },
+        {
+            "name": [
+                "-q",
+                "--quiet"
+            ],
+            "description": "Activate quiet mode"
+        },
+        {
+            "name": "--recode-video",
+            "description": "Re-encode the video into another format if necessary",
+            "args": {
+                "name": "recode-video"
+            }
+        },
+        {
+            "name": "--remote-components",
+            "description": "Remote components to allow yt-dlp to fetch when required"
+        },
+        {
+            "name": "--remove-chapters",
+            "description": "Remove chapters whose title matches the given regular expression",
+            "args": {
+                "name": "remove-chapters"
+            }
+        },
+        {
+            "name": "--remux-video",
+            "description": "Remux the video into another container if necessary",
+            "args": {
+                "name": "remux-video"
+            }
+        },
+        {
+            "name": "--replace-in-metadata",
+            "description": "Replace text in a metadata field using the given regex",
+            "args": {
+                "name": "replace-in-metadata"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--resize-buffer",
+            "description": "The buffer size is automatically resized from an initial value"
+        },
+        {
+            "name": "--restrict-filenames",
+            "description": "Restrict filenames to only ASCII characters"
+        },
+        {
+            "name": [
+                "-R",
+                "--retries"
+            ],
+            "description": "Number of retries",
+            "args": {
+                "name": "retries"
+            }
+        },
+        {
+            "name": "--retry-sleep",
+            "description": "Time to sleep between retries in seconds",
+            "args": {
+                "name": "retry-sleep"
+            }
+        },
+        {
+            "name": "--rm-cache-dir",
+            "description": "Delete all filesystem cache files"
+        },
+        {
+            "name": [
+                "-s",
+                "--simulate"
+            ],
+            "description": "Do not download the video and do not write anything to disk"
+        },
+        {
+            "name": "--skip-download",
+            "description": "Do not download the video but write all related files"
+        },
+        {
+            "name": "--skip-playlist-after-errors",
+            "description": "Number of allowed failures until the rest of the playlist is skipped",
+            "args": {
+                "name": "skip-playlist-after-errors"
+            }
+        },
+        {
+            "name": "--skip-unavailable-fragments",
+            "description": "Skip unavailable fragments for DASH, hlsnative and ISM downloads"
+        },
+        {
+            "name": "--sleep-interval",
+            "description": "Number of seconds to sleep before each download",
+            "args": {
+                "name": "sleep-interval"
+            }
+        },
+        {
+            "name": "--sleep-requests",
+            "description": "Number of seconds to sleep between requests during data extraction",
+            "args": {
+                "name": "sleep-requests"
+            }
+        },
+        {
+            "name": "--sleep-subtitles",
+            "description": "Number of seconds to sleep before each subtitle download",
+            "args": {
+                "name": "sleep-subtitles"
+            }
+        },
+        {
+            "name": "--socket-timeout",
+            "description": "Time to wait before giving up, in seconds",
+            "args": {
+                "name": "socket-timeout"
+            }
+        },
+        {
+            "name": "--source-address",
+            "description": "Client-side IP address to bind to",
+            "args": {
+                "name": "source-address"
+            }
+        },
+        {
+            "name": "--split-chapters",
+            "description": "Split video into multiple files based on internal chapters"
+        },
+        {
+            "name": "--sponsorblock-api",
+            "description": "SponsorBlock API location",
+            "args": {
+                "name": "sponsorblock-api"
+            }
+        },
+        {
+            "name": "--sponsorblock-chapter-title",
+            "description": "An output template for the title of the SponsorBlock chapters",
+            "args": {
+                "name": "sponsorblock-chapter-title"
+            }
+        },
+        {
+            "name": "--sponsorblock-mark",
+            "description": "SponsorBlock categories to create chapters for",
+            "args": {
+                "name": "sponsorblock-mark"
+            }
+        },
+        {
+            "name": "--sponsorblock-remove",
+            "description": "SponsorBlock categories to be removed from the video file",
+            "args": {
+                "name": "sponsorblock-remove",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--sub-format",
+            "description": "Subtitle format",
+            "args": {
+                "name": "sub-format"
+            }
+        },
+        {
+            "name": "--sub-langs",
+            "description": "Languages of the subtitles to download",
+            "args": {
+                "name": "sub-langs"
+            }
+        },
+        {
+            "name": "--throttled-rate",
+            "description": "Minimum download rate in bytes per second",
+            "args": {
+                "name": "throttled-rate"
+            }
+        },
+        {
+            "name": "--trim-filenames",
+            "description": "Limit the filename length",
+            "args": {
+                "name": "trim-filenames",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-2",
+                "--twofactor"
+            ],
+            "description": "Two-factor authentication code",
+            "args": {
+                "name": "twofactor"
+            }
+        },
+        {
+            "name": [
+                "-U",
+                "--update"
+            ],
+            "description": "Check if updates are available"
+        },
+        {
+            "name": "--update-to",
+            "description": "Upgrade/downgrade to a specific version",
+            "args": {
+                "name": "update-to"
+            }
+        },
+        {
+            "name": "--use-extractors",
+            "description": "Extractor names to use separated by commas",
+            "args": {
+                "name": "use-extractors"
+            }
+        },
+        {
+            "name": "--use-postprocessor",
+            "description": "The (case sensitive) name of plugin postprocessors to be enabled",
+            "args": {
+                "name": "use-postprocessor"
+            }
+        },
+        {
+            "name": [
+                "-u",
+                "--username"
+            ],
+            "description": "Login with this account ID",
+            "args": {
+                "name": "username"
+            }
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "Print various debugging information"
+        },
+        {
+            "name": "--version",
+            "description": "Print program version and exit"
+        },
+        {
+            "name": "--video-multistreams",
+            "description": "Allow multiple video streams to be merged into a single file"
+        },
+        {
+            "name": "--video-password",
+            "description": "Video password",
+            "args": {
+                "name": "video-password"
+            }
+        },
+        {
+            "name": "--wait-for-video",
+            "description": "Wait for scheduled streams to become available",
+            "args": {
+                "name": "wait-for-video"
+            }
+        },
+        {
+            "name": "--windows-filenames",
+            "description": "Force filenames to be Windows-compatible"
+        },
+        {
+            "name": "--write-all-thumbnails",
+            "description": "Write all thumbnail image formats to disk"
+        },
+        {
+            "name": "--write-auto-subs",
+            "description": "Write automatically generated subtitle file"
+        },
+        {
+            "name": "--write-comments",
+            "description": "Retrieve video comments to be placed in the infojson"
+        },
+        {
+            "name": "--write-description",
+            "description": "Write video description to a .description file"
+        },
+        {
+            "name": "--write-desktop-link",
+            "description": "Write a .desktop Linux internet shortcut"
+        },
+        {
+            "name": "--write-info-json",
+            "description": "Write video metadata to a .info.json file"
+        },
+        {
+            "name": "--write-link",
+            "description": "Write an internet shortcut file"
+        },
+        {
+            "name": "--write-pages",
+            "description": "Write downloaded intermediary pages to files in the current directory"
+        },
+        {
+            "name": "--write-playlist-metafiles",
+            "description": "Write playlist metadata in addition to the video metadata"
+        },
+        {
+            "name": "--write-subs",
+            "description": "Write subtitle file"
+        },
+        {
+            "name": "--write-thumbnail",
+            "description": "Write thumbnail image to disk"
+        },
+        {
+            "name": "--write-url-link",
+            "description": "Write a .url Windows internet shortcut"
+        },
+        {
+            "name": "--write-webloc-link",
+            "description": "Write a .webloc macOS internet shortcut"
+        },
+        {
+            "name": "--xattr-set-filesize",
+            "description": "Set file xattribute ytdl.filesize with expected file size"
+        },
+        {
+            "name": "--xattrs",
+            "description": "Write metadata to the video file's xattrs"
+        },
+        {
+            "name": "--xff",
+            "description": "How to fake X-Forwarded-For HTTP header to try bypassing geographic restriction",
+            "args": {
+                "name": "xff"
+            }
+        },
+        {
+            "name": "--yes-playlist",
+            "description": "Download the playlist"
+        }
+    ]
+}

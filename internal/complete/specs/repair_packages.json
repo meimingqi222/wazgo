@@ -1,0 +1,47 @@
+{
+    "name": "repair_packages",
+    "description": "Verify or repair filesystem permissions and flags for installed packages",
+    "options": [
+        {
+            "name": "--list-standard-pkgs",
+            "description": "output the list of standard package-id strings"
+        },
+        {
+            "name": "--no-fscompression",
+            "description": "don't use filesystem compression (undocumented)"
+        },
+        {
+            "name": "--output-format",
+            "description": "use a special output format (selected by a number)",
+            "args": {
+                "name": "output-format"
+            }
+        },
+        {
+            "name": "--pkg",
+            "description": "add a specific package by its package identifier",
+            "args": {
+                "name": "pkg"
+            }
+        },
+        {
+            "name": "--repair",
+            "description": "repair the permissions/flags of the specified package(s)"
+        },
+        {
+            "name": "--standard-pkgs",
+            "description": "add the standard built-in Apple packages to the list"
+        },
+        {
+            "name": "--verify",
+            "description": "verify the permissions/flags of the specified package(s)"
+        },
+        {
+            "name": "--volume",
+            "description": "perform all operations on the specified volume",
+            "args": {
+                "name": "volume"
+            }
+        }
+    ]
+}

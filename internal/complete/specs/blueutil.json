@@ -1,0 +1,158 @@
+{
+    "name": "blueutil",
+    "description": "Bluetooth control utility",
+    "options": [
+        {
+            "name": "--add-favorite",
+            "description": "add device to favourites",
+            "args": {
+                "name": "add-favorite"
+            }
+        },
+        {
+            "name": "--add-favourite",
+            "description": "add device to favourites",
+            "args": {
+                "name": "add-favourite"
+            }
+        },
+        {
+            "name": "--connect",
+            "description": "create a connection to a device",
+            "args": {
+                "name": "connect"
+            }
+        },
+        {
+            "name": "--connected",
+            "description": "list connected devices"
+        },
+        {
+            "name": [
+                "-d",
+                "--discoverable"
+            ],
+            "description": "output or set discoverable state",
+            "args": {
+                "name": "discoverable"
+            }
+        },
+        {
+            "name": "--favorites",
+            "description": "list favourite devices"
+        },
+        {
+            "name": "--favourites",
+            "description": "list favourite devices"
+        },
+        {
+            "name": "--format",
+            "description": "change output format of info and listing commands",
+            "args": {
+                "name": "format"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "show help"
+        },
+        {
+            "name": "--info",
+            "description": "show information about a device",
+            "args": {
+                "name": "info"
+            }
+        },
+        {
+            "name": "--inquiry",
+            "description": "inquiry devices in range for T seconds",
+            "args": {
+                "name": "inquiry"
+            }
+        },
+        {
+            "name": "--is-connected",
+            "description": "output connected state of device as 1 or 0",
+            "args": {
+                "name": "is-connected"
+            }
+        },
+        {
+            "name": "--pair",
+            "description": "pair with a device (optional PIN)",
+            "args": {
+                "name": "pair"
+            }
+        },
+        {
+            "name": "--paired",
+            "description": "list paired devices"
+        },
+        {
+            "name": [
+                "-p",
+                "--power"
+            ],
+            "description": "output or set power state",
+            "args": {
+                "name": "power"
+            }
+        },
+        {
+            "name": "--recent",
+            "description": "list recently used devices"
+        },
+        {
+            "name": "--remove-favorite",
+            "description": "remove device from favourites",
+            "args": {
+                "name": "remove-favorite"
+            }
+        },
+        {
+            "name": "--remove-favourite",
+            "description": "remove device from favourites",
+            "args": {
+                "name": "remove-favourite"
+            }
+        },
+        {
+            "name": "--unpair",
+            "description": "unpair a device",
+            "args": {
+                "name": "unpair"
+            }
+        },
+        {
+            "name": [
+                "-v",
+                "--version"
+            ],
+            "description": "show version"
+        },
+        {
+            "name": "--wait-connect",
+            "description": "wait for device to connect",
+            "args": {
+                "name": "wait-connect"
+            }
+        },
+        {
+            "name": "--wait-disconnect",
+            "description": "wait for device to disconnect",
+            "args": {
+                "name": "wait-disconnect"
+            }
+        },
+        {
+            "name": "--wait-rssi",
+            "description": "wait for device RSSI value",
+            "args": {
+                "name": "wait-rssi"
+            }
+        }
+    ]
+}

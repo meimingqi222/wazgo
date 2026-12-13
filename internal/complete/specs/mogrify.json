@@ -1,0 +1,4 @@
+{
+    "name": "mogrify",
+    "description": "resize an image, blur, crop, despeckle, dither, draw on, flip, join, re-sample, and much more"
+}

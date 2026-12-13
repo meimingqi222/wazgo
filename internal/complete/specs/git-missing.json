@@ -1,0 +1,10 @@
+{
+    "name": "git-missing",
+    "description": "Show commits on one branch or the other but not both",
+    "options": [
+        {
+            "name": "--help",
+            "description": "show help"
+        }
+    ]
+}

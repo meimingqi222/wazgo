@@ -1,0 +1,153 @@
+{
+    "name": "nfpm",
+    "description": "Packages apps on RPM, Deb and APK formats based on a YAML configuration file",
+    "subcommands": [
+        {
+            "name": "completion",
+            "description": "Generate the autocompletion script for the specified shell",
+            "subcommands": [
+                {
+                    "name": "bash",
+                    "description": "Generate the autocompletion script for bash",
+                    "options": [
+                        {
+                            "name": "--no-descriptions",
+                            "description": "disable completion descriptions"
+                        }
+                    ]
+                },
+                {
+                    "name": "fish",
+                    "description": "Generate the autocompletion script for fish",
+                    "options": [
+                        {
+                            "name": "--no-descriptions",
+                            "description": "disable completion descriptions"
+                        }
+                    ]
+                },
+                {
+                    "name": "powershell",
+                    "description": "Generate the autocompletion script for powershell",
+                    "options": [
+                        {
+                            "name": "--no-descriptions",
+                            "description": "disable completion descriptions"
+                        }
+                    ]
+                },
+                {
+                    "name": "zsh",
+                    "description": "Generate the autocompletion script for zsh",
+                    "options": [
+                        {
+                            "name": "--no-descriptions",
+                            "description": "disable completion descriptions"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "help",
+            "description": "Help about any command"
+        },
+        {
+            "name": [
+                "init",
+                "i"
+            ],
+            "description": "Creates a sample nfpm.yaml config file",
+            "options": [
+                {
+                    "name": [
+                        "-f",
+                        "--config"
+                    ],
+                    "description": "path to the to-be-created config file",
+                    "args": {
+                        "name": "config",
+                        "template": "filepaths"
+                    }
+                }
+            ]
+        },
+        {
+            "name": [
+                "jsonschema",
+                "schema"
+            ],
+            "description": "Outputs nFPM's JSON schema",
+            "options": [
+                {
+                    "name": [
+                        "-o",
+                        "--output"
+                    ],
+                    "description": "where to save the json schema",
+                    "args": {
+                        "name": "output"
+                    }
+                }
+            ]
+        },
+        {
+            "name": [
+                "package",
+                "pkg",
+                "p"
+            ],
+            "description": "Creates a package based on the given the given config file and flags",
+            "options": [
+                {
+                    "name": [
+                        "-f",
+                        "--config"
+                    ],
+                    "description": "config file to be used",
+                    "args": {
+                        "name": "config",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--packager"
+                    ],
+                    "description": "which packager implementation to use [apk|deb|rpm]",
+                    "args": {
+                        "name": "packager"
+                    }
+                },
+                {
+                    "name": [
+                        "-t",
+                        "--target"
+                    ],
+                    "description": "where to save the generated package (filename, folder or empty for current folder)",
+                    "args": {
+                        "name": "target",
+                        "template": "folders"
+                    }
+                }
+            ]
+        }
+    ],
+    "options": [
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "help for nfpm"
+        },
+        {
+            "name": [
+                "-v",
+                "--version"
+            ],
+            "description": "version for nfpm"
+        }
+    ]
+}

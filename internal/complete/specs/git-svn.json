@@ -1,0 +1,1831 @@
+{
+    "name": "git-svn",
+    "description": "Bidirectional operation between a Subversion repository and Git",
+    "subcommands": [
+        {
+            "name": "blame",
+            "description": "Show what revision and author last modified each line of a file",
+            "options": [
+                {
+                    "name": "--git-format",
+                    "description": "Produce output in git blame format with SVN revision numbers"
+                }
+            ]
+        },
+        {
+            "name": "branch",
+            "description": "Create a branch in the SVN repository",
+            "options": [
+                {
+                    "name": "--commit-url",
+                    "description": "Use the specified URL to connect to the destination SVN repository",
+                    "args": {
+                        "name": "commit-url"
+                    }
+                },
+                {
+                    "name": [
+                        "-d",
+                        "--destination"
+                    ],
+                    "description": "Location of the branch in the SVN repository",
+                    "args": {
+                        "name": "destination"
+                    }
+                },
+                {
+                    "name": [
+                        "-n",
+                        "--dry-run"
+                    ],
+                    "description": "Dry run"
+                },
+                {
+                    "name": [
+                        "-m",
+                        "--message"
+                    ],
+                    "description": "Commit message",
+                    "args": {
+                        "name": "message"
+                    }
+                },
+                {
+                    "name": "--parents",
+                    "description": "Create parent folders"
+                },
+                {
+                    "name": [
+                        "-t",
+                        "--tag"
+                    ],
+                    "description": "Create a tag instead of a branch"
+                },
+                {
+                    "name": "--username",
+                    "description": "SVN username to perform the commit as",
+                    "args": {
+                        "name": "username"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "clone",
+            "description": "Initialize and fetch revisions",
+            "options": [
+                {
+                    "name": "--add-author-from",
+                    "description": "Add author from"
+                },
+                {
+                    "name": [
+                        "-A",
+                        "--authors-file"
+                    ],
+                    "description": "Authors file",
+                    "args": {
+                        "name": "authors-file",
+                        "template": "filepaths"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--authors-prog",
+                    "description": "Authors program",
+                    "args": {
+                        "name": "authors-prog"
+                    }
+                },
+                {
+                    "name": [
+                        "-b",
+                        "--branches"
+                    ],
+                    "description": "Branches path",
+                    "args": {
+                        "name": "branches",
+                        "template": "filepaths"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--config-dir",
+                    "description": "SVN configuration directory",
+                    "args": {
+                        "name": "config-dir",
+                        "template": "folders"
+                    }
+                },
+                {
+                    "name": "--follow-parent",
+                    "description": "Follow parent"
+                },
+                {
+                    "name": "--ignore-paths",
+                    "description": "Regex of paths to ignore",
+                    "args": {
+                        "name": "ignore-paths"
+                    }
+                },
+                {
+                    "name": "--ignore-refs",
+                    "description": "Regex of SVN refs to ignore",
+                    "args": {
+                        "name": "ignore-refs"
+                    }
+                },
+                {
+                    "name": "--include-paths",
+                    "description": "Regex of paths to include",
+                    "args": {
+                        "name": "include-paths"
+                    }
+                },
+                {
+                    "name": "--localtime",
+                    "description": "Store Git commit times in local time zone"
+                },
+                {
+                    "name": "--log-window-size",
+                    "description": "Log window size",
+                    "args": {
+                        "name": "log-window-size"
+                    }
+                },
+                {
+                    "name": [
+                        "-m",
+                        "--minimize-url"
+                    ],
+                    "description": "Minimize URL"
+                },
+                {
+                    "name": "--no-auth-cache",
+                    "description": "Disable SVN authentication caching"
+                },
+                {
+                    "name": "--no-checkout",
+                    "description": "No checkout"
+                },
+                {
+                    "name": "--no-metadata",
+                    "description": "Disable metadata"
+                },
+                {
+                    "name": "--no-minimize-url",
+                    "description": "Do not minimize URL"
+                },
+                {
+                    "name": "--noMetadata",
+                    "description": "Disable metadata"
+                },
+                {
+                    "name": "--placeholder-filename",
+                    "description": "Placeholder filename",
+                    "args": {
+                        "name": "placeholder-filename",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--prefix",
+                    "description": "Remote ref prefix",
+                    "args": {
+                        "name": "prefix"
+                    }
+                },
+                {
+                    "name": "--preserve-empty-dirs",
+                    "description": "Preserve empty directories"
+                },
+                {
+                    "name": [
+                        "-q",
+                        "--quiet"
+                    ],
+                    "description": "Quiet"
+                },
+                {
+                    "name": "--repack",
+                    "description": "Repack interval",
+                    "args": {
+                        "name": "repack"
+                    }
+                },
+                {
+                    "name": "--repack-flags",
+                    "description": "Flags to pass to repack",
+                    "args": {
+                        "name": "repack-flags"
+                    }
+                },
+                {
+                    "name": [
+                        "-r",
+                        "--revision"
+                    ],
+                    "description": "Revision range",
+                    "args": {
+                        "name": "revision"
+                    }
+                },
+                {
+                    "name": "--shared",
+                    "description": "Shared repository",
+                    "args": {
+                        "name": "shared"
+                    }
+                },
+                {
+                    "name": [
+                        "-s",
+                        "--stdlayout"
+                    ],
+                    "description": "Use standard layout"
+                },
+                {
+                    "name": [
+                        "-t",
+                        "--tags"
+                    ],
+                    "description": "Tags path",
+                    "args": {
+                        "name": "tags",
+                        "template": "filepaths"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--template",
+                    "description": "Git template directory",
+                    "args": {
+                        "name": "template",
+                        "template": "folders"
+                    }
+                },
+                {
+                    "name": [
+                        "-T",
+                        "--trunk"
+                    ],
+                    "description": "Trunk path",
+                    "args": {
+                        "name": "trunk",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--use-log-author",
+                    "description": "Use log author"
+                },
+                {
+                    "name": "--use-svm-props",
+                    "description": "Use SVM properties"
+                },
+                {
+                    "name": "--use-svnsync-props",
+                    "description": "Use SVNSync properties"
+                },
+                {
+                    "name": "--useSvmProps",
+                    "description": "Use SVM properties"
+                },
+                {
+                    "name": "--useSvnsyncProps",
+                    "description": "Use SVNSync properties"
+                },
+                {
+                    "name": "--username",
+                    "description": "SVN username",
+                    "args": {
+                        "name": "username"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "commit-diff",
+            "description": "Commit a diff between two trees",
+            "options": [
+                {
+                    "name": [
+                        "-C",
+                        "--copy-similarity"
+                    ],
+                    "description": "Copy similarity threshold",
+                    "args": {
+                        "name": "copy-similarity"
+                    }
+                },
+                {
+                    "name": [
+                        "-e",
+                        "--edit"
+                    ],
+                    "description": "Edit commit message"
+                },
+                {
+                    "name": [
+                        "-F",
+                        "--file"
+                    ],
+                    "description": "Take commit message from file",
+                    "args": {
+                        "name": "file",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--find-copies-harder",
+                    "description": "Find copies harder"
+                },
+                {
+                    "name": "-l",
+                    "description": "Rename limit",
+                    "args": {
+                        "name": "l"
+                    }
+                },
+                {
+                    "name": [
+                        "-m",
+                        "--message"
+                    ],
+                    "description": "Commit message",
+                    "args": {
+                        "name": "message"
+                    }
+                },
+                {
+                    "name": [
+                        "-r",
+                        "--revision"
+                    ],
+                    "description": "SVN revision (required)",
+                    "args": {
+                        "name": "revision"
+                    }
+                },
+                {
+                    "name": "--rmdir",
+                    "description": "Remove empty directories"
+                }
+            ]
+        },
+        {
+            "name": "create-ignore",
+            "description": "Create a .gitignore per directory with SVN ignore properties",
+            "options": [
+                {
+                    "name": [
+                        "-r",
+                        "--revision"
+                    ],
+                    "description": "Refer to a specific revision",
+                    "args": {
+                        "name": "revision"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "dcommit",
+            "description": "Commit several diffs to merge with upstream",
+            "options": [
+                {
+                    "name": "--add-author-from",
+                    "description": "Add author from"
+                },
+                {
+                    "name": "--all",
+                    "description": "Fetch from all SVN remotes"
+                },
+                {
+                    "name": [
+                        "-A",
+                        "--authors-file"
+                    ],
+                    "description": "Authors file",
+                    "args": {
+                        "name": "authors-file",
+                        "template": "filepaths"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--authors-prog",
+                    "description": "Authors program",
+                    "args": {
+                        "name": "authors-prog"
+                    }
+                },
+                {
+                    "name": "--commit-url",
+                    "description": "Commit to this SVN URL",
+                    "args": {
+                        "name": "commit-url"
+                    }
+                },
+                {
+                    "name": "--config-dir",
+                    "description": "SVN configuration directory",
+                    "args": {
+                        "name": "config-dir",
+                        "template": "folders"
+                    }
+                },
+                {
+                    "name": [
+                        "-C",
+                        "--copy-similarity"
+                    ],
+                    "description": "Copy similarity threshold",
+                    "args": {
+                        "name": "copy-similarity"
+                    }
+                },
+                {
+                    "name": [
+                        "-n",
+                        "--dry-run"
+                    ],
+                    "description": "Dry run"
+                },
+                {
+                    "name": [
+                        "-e",
+                        "--edit"
+                    ],
+                    "description": "Edit commit message"
+                },
+                {
+                    "name": "--find-copies-harder",
+                    "description": "Find copies harder"
+                },
+                {
+                    "name": "--follow-parent",
+                    "description": "Follow parent"
+                },
+                {
+                    "name": "--ignore-paths",
+                    "description": "Regex of paths to ignore",
+                    "args": {
+                        "name": "ignore-paths"
+                    }
+                },
+                {
+                    "name": "--ignore-refs",
+                    "description": "Regex of SVN refs to ignore",
+                    "args": {
+                        "name": "ignore-refs"
+                    }
+                },
+                {
+                    "name": "--include-paths",
+                    "description": "Regex of paths to include",
+                    "args": {
+                        "name": "include-paths"
+                    }
+                },
+                {
+                    "name": "--interactive",
+                    "description": "Interactive"
+                },
+                {
+                    "name": "-l",
+                    "description": "Rename limit",
+                    "args": {
+                        "name": "l"
+                    }
+                },
+                {
+                    "name": "--localtime",
+                    "description": "Store Git commit times in local time zone"
+                },
+                {
+                    "name": "--log-window-size",
+                    "description": "Log window size",
+                    "args": {
+                        "name": "log-window-size"
+                    }
+                },
+                {
+                    "name": [
+                        "-m",
+                        "--merge"
+                    ],
+                    "description": "Merge"
+                },
+                {
+                    "name": "--mergeinfo",
+                    "description": "Merge information",
+                    "args": {
+                        "name": "mergeinfo"
+                    }
+                },
+                {
+                    "name": "--no-auth-cache",
+                    "description": "Disable SVN authentication caching"
+                },
+                {
+                    "name": "--no-checkout",
+                    "description": "No checkout"
+                },
+                {
+                    "name": "--no-rebase",
+                    "description": "After committing, do not rebase or reset"
+                },
+                {
+                    "name": "--noMetadata",
+                    "description": "Disable metadata"
+                },
+                {
+                    "name": [
+                        "-q",
+                        "--quiet"
+                    ],
+                    "description": "Quiet"
+                },
+                {
+                    "name": [
+                        "-r",
+                        "--revision"
+                    ],
+                    "description": "Revision to commit to",
+                    "args": {
+                        "name": "revision"
+                    }
+                },
+                {
+                    "name": "--rmdir",
+                    "description": "Remove empty directories"
+                },
+                {
+                    "name": "--set-svn-props",
+                    "description": "Set SVN properties",
+                    "args": {
+                        "name": "set-svn-props"
+                    }
+                },
+                {
+                    "name": [
+                        "-s",
+                        "--strategy"
+                    ],
+                    "description": "Rebase strategy",
+                    "args": {
+                        "name": "strategy"
+                    }
+                },
+                {
+                    "name": "--use-log-author",
+                    "description": "Use log author"
+                },
+                {
+                    "name": "--useSvmProps",
+                    "description": "Use SVM properties"
+                },
+                {
+                    "name": "--useSvnsyncProps",
+                    "description": "Use SVNSync properties"
+                },
+                {
+                    "name": "--username",
+                    "description": "SVN username",
+                    "args": {
+                        "name": "username"
+                    }
+                },
+                {
+                    "name": [
+                        "-v",
+                        "--verbose"
+                    ],
+                    "description": "Verbose"
+                }
+            ]
+        },
+        {
+            "name": "fetch",
+            "description": "Download new revisions from SVN",
+            "options": [
+                {
+                    "name": "--add-author-from",
+                    "description": "Add author from"
+                },
+                {
+                    "name": "--all",
+                    "description": "Fetch from all SVN remotes"
+                },
+                {
+                    "name": [
+                        "-A",
+                        "--authors-file"
+                    ],
+                    "description": "Authors file",
+                    "args": {
+                        "name": "authors-file",
+                        "template": "filepaths"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--authors-prog",
+                    "description": "Authors program",
+                    "args": {
+                        "name": "authors-prog"
+                    }
+                },
+                {
+                    "name": "--config-dir",
+                    "description": "SVN configuration directory",
+                    "args": {
+                        "name": "config-dir",
+                        "template": "folders"
+                    }
+                },
+                {
+                    "name": "--follow-parent",
+                    "description": "Follow parent"
+                },
+                {
+                    "name": "--ignore-paths",
+                    "description": "Regex of paths to ignore",
+                    "args": {
+                        "name": "ignore-paths"
+                    }
+                },
+                {
+                    "name": "--ignore-refs",
+                    "description": "Regex of SVN refs to ignore",
+                    "args": {
+                        "name": "ignore-refs"
+                    }
+                },
+                {
+                    "name": "--include-paths",
+                    "description": "Regex of paths to include",
+                    "args": {
+                        "name": "include-paths"
+                    }
+                },
+                {
+                    "name": "--localtime",
+                    "description": "Store Git commit times in local time zone"
+                },
+                {
+                    "name": "--log-window-size",
+                    "description": "Log window size",
+                    "args": {
+                        "name": "log-window-size"
+                    }
+                },
+                {
+                    "name": "--no-auth-cache",
+                    "description": "Disable SVN authentication caching"
+                },
+                {
+                    "name": "--no-checkout",
+                    "description": "No checkout"
+                },
+                {
+                    "name": "--noMetadata",
+                    "description": "Disable metadata"
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--parent"
+                    ],
+                    "description": "Fetch only from the SVN parent of the current HEAD"
+                },
+                {
+                    "name": [
+                        "-q",
+                        "--quiet"
+                    ],
+                    "description": "Quiet"
+                },
+                {
+                    "name": "--repack",
+                    "description": "Repack interval",
+                    "args": {
+                        "name": "repack"
+                    }
+                },
+                {
+                    "name": "--repack-flags",
+                    "description": "Flags to pass to repack",
+                    "args": {
+                        "name": "repack-flags"
+                    }
+                },
+                {
+                    "name": [
+                        "-r",
+                        "--revision"
+                    ],
+                    "description": "Revision range",
+                    "args": {
+                        "name": "revision"
+                    }
+                },
+                {
+                    "name": "--use-log-author",
+                    "description": "Use log author"
+                },
+                {
+                    "name": "--useSvmProps",
+                    "description": "Use SVM properties"
+                },
+                {
+                    "name": "--useSvnsyncProps",
+                    "description": "Use SVNSync properties"
+                },
+                {
+                    "name": "--username",
+                    "description": "SVN username",
+                    "args": {
+                        "name": "username"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "find-rev",
+            "description": "Translate between SVN revision numbers and tree-ish",
+            "options": [
+                {
+                    "name": [
+                        "-A",
+                        "--after"
+                    ],
+                    "description": "Find closest match searching forward in history"
+                },
+                {
+                    "name": [
+                        "-B",
+                        "--before"
+                    ],
+                    "description": "Find commit corresponding to state at specified revision"
+                }
+            ]
+        },
+        {
+            "name": "gc",
+            "description": "Compress unhandled.log files in .git/svn and remove index files in .git/svn"
+        },
+        {
+            "name": "info",
+            "description": "Show info about the latest SVN revision on the current branch",
+            "options": [
+                {
+                    "name": "--url",
+                    "description": "Output only the value of the URL field"
+                }
+            ]
+        },
+        {
+            "name": "init",
+            "description": "Initialize a repo for tracking (requires URL argument)",
+            "options": [
+                {
+                    "name": [
+                        "-b",
+                        "--branches"
+                    ],
+                    "description": "Branches path",
+                    "args": {
+                        "name": "branches",
+                        "template": "filepaths"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--config-dir",
+                    "description": "SVN configuration directory",
+                    "args": {
+                        "name": "config-dir",
+                        "template": "folders"
+                    }
+                },
+                {
+                    "name": "--ignore-paths",
+                    "description": "Regex of paths to ignore",
+                    "args": {
+                        "name": "ignore-paths"
+                    }
+                },
+                {
+                    "name": "--ignore-refs",
+                    "description": "Regex of SVN refs to ignore",
+                    "args": {
+                        "name": "ignore-refs"
+                    }
+                },
+                {
+                    "name": "--include-paths",
+                    "description": "Regex of paths to include",
+                    "args": {
+                        "name": "include-paths"
+                    }
+                },
+                {
+                    "name": [
+                        "-m",
+                        "--minimize-url"
+                    ],
+                    "description": "Minimize URL"
+                },
+                {
+                    "name": "--no-auth-cache",
+                    "description": "Disable SVN authentication caching"
+                },
+                {
+                    "name": "--no-metadata",
+                    "description": "Disable metadata"
+                },
+                {
+                    "name": "--no-minimize-url",
+                    "description": "Do not minimize URL"
+                },
+                {
+                    "name": "--prefix",
+                    "description": "Remote ref prefix",
+                    "args": {
+                        "name": "prefix"
+                    }
+                },
+                {
+                    "name": "--rewrite-root",
+                    "description": "Rewrite root URL",
+                    "args": {
+                        "name": "rewrite-root"
+                    }
+                },
+                {
+                    "name": "--rewrite-uuid",
+                    "description": "Rewrite UUID",
+                    "args": {
+                        "name": "rewrite-uuid"
+                    }
+                },
+                {
+                    "name": "--shared",
+                    "description": "Shared repository",
+                    "args": {
+                        "name": "shared"
+                    }
+                },
+                {
+                    "name": [
+                        "-s",
+                        "--stdlayout"
+                    ],
+                    "description": "Use standard layout"
+                },
+                {
+                    "name": [
+                        "-t",
+                        "--tags"
+                    ],
+                    "description": "Tags path",
+                    "args": {
+                        "name": "tags",
+                        "template": "filepaths"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--template",
+                    "description": "Git template directory",
+                    "args": {
+                        "name": "template",
+                        "template": "folders"
+                    }
+                },
+                {
+                    "name": [
+                        "-T",
+                        "--trunk"
+                    ],
+                    "description": "Trunk path",
+                    "args": {
+                        "name": "trunk",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--use-svm-props",
+                    "description": "Use SVM properties"
+                },
+                {
+                    "name": "--use-svnsync-props",
+                    "description": "Use SVNSync properties"
+                },
+                {
+                    "name": "--username",
+                    "description": "SVN username",
+                    "args": {
+                        "name": "username"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "log",
+            "description": "Show commit logs",
+            "options": [
+                {
+                    "name": [
+                        "-A",
+                        "--authors-file"
+                    ],
+                    "description": "Authors file",
+                    "args": {
+                        "name": "authors-file",
+                        "template": "filepaths"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--color",
+                    "description": "Color output"
+                },
+                {
+                    "name": "--incremental",
+                    "description": "Incremental output"
+                },
+                {
+                    "name": "--limit",
+                    "description": "Limit number of log entries",
+                    "args": {
+                        "name": "limit"
+                    }
+                },
+                {
+                    "name": "--non-recursive",
+                    "description": "Non-recursive"
+                },
+                {
+                    "name": "--oneline",
+                    "description": "One line per commit"
+                },
+                {
+                    "name": "--pager",
+                    "description": "Pager to use",
+                    "args": {
+                        "name": "pager"
+                    }
+                },
+                {
+                    "name": [
+                        "-r",
+                        "--revision"
+                    ],
+                    "description": "Revision range",
+                    "args": {
+                        "name": "revision"
+                    }
+                },
+                {
+                    "name": "--show-commit",
+                    "description": "Show the Git commit sha1"
+                },
+                {
+                    "name": [
+                        "-v",
+                        "--verbose"
+                    ],
+                    "description": "Verbose"
+                }
+            ]
+        },
+        {
+            "name": "migrate",
+            "description": "Migrate configuration/metadata/layout from previous versions of git-svn",
+            "options": [
+                {
+                    "name": "--minimize",
+                    "description": "Minimize configuration"
+                }
+            ]
+        },
+        {
+            "name": "mkdirs",
+            "description": "Recreate empty directories after a checkout",
+            "options": [
+                {
+                    "name": [
+                        "-r",
+                        "--revision"
+                    ],
+                    "description": "Refer to a specific revision",
+                    "args": {
+                        "name": "revision"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "multi-fetch",
+            "description": "Deprecated alias for 'git svn fetch --all'",
+            "options": [
+                {
+                    "name": "--add-author-from",
+                    "description": "Add author from"
+                },
+                {
+                    "name": [
+                        "-A",
+                        "--authors-file"
+                    ],
+                    "description": "Authors file",
+                    "args": {
+                        "name": "authors-file",
+                        "template": "filepaths"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--authors-prog",
+                    "description": "Authors program",
+                    "args": {
+                        "name": "authors-prog"
+                    }
+                },
+                {
+                    "name": "--config-dir",
+                    "description": "SVN configuration directory",
+                    "args": {
+                        "name": "config-dir",
+                        "template": "folders"
+                    }
+                },
+                {
+                    "name": "--follow-parent",
+                    "description": "Follow parent"
+                },
+                {
+                    "name": "--ignore-paths",
+                    "description": "Regex of paths to ignore",
+                    "args": {
+                        "name": "ignore-paths"
+                    }
+                },
+                {
+                    "name": "--ignore-refs",
+                    "description": "Regex of SVN refs to ignore",
+                    "args": {
+                        "name": "ignore-refs"
+                    }
+                },
+                {
+                    "name": "--include-paths",
+                    "description": "Regex of paths to include",
+                    "args": {
+                        "name": "include-paths"
+                    }
+                },
+                {
+                    "name": "--localtime",
+                    "description": "Store Git commit times in local time zone"
+                },
+                {
+                    "name": "--log-window-size",
+                    "description": "Log window size",
+                    "args": {
+                        "name": "log-window-size"
+                    }
+                },
+                {
+                    "name": "--no-auth-cache",
+                    "description": "Disable SVN authentication caching"
+                },
+                {
+                    "name": "--no-checkout",
+                    "description": "No checkout"
+                },
+                {
+                    "name": "--noMetadata",
+                    "description": "Disable metadata"
+                },
+                {
+                    "name": [
+                        "-q",
+                        "--quiet"
+                    ],
+                    "description": "Quiet"
+                },
+                {
+                    "name": "--repack",
+                    "description": "Repack interval",
+                    "args": {
+                        "name": "repack"
+                    }
+                },
+                {
+                    "name": "--repack-flags",
+                    "description": "Flags to pass to repack",
+                    "args": {
+                        "name": "repack-flags"
+                    }
+                },
+                {
+                    "name": [
+                        "-r",
+                        "--revision"
+                    ],
+                    "description": "Revision range",
+                    "args": {
+                        "name": "revision"
+                    }
+                },
+                {
+                    "name": "--use-log-author",
+                    "description": "Use log author"
+                },
+                {
+                    "name": "--useSvmProps",
+                    "description": "Use SVM properties"
+                },
+                {
+                    "name": "--useSvnsyncProps",
+                    "description": "Use SVNSync properties"
+                },
+                {
+                    "name": "--username",
+                    "description": "SVN username",
+                    "args": {
+                        "name": "username"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "multi-init",
+            "description": "Deprecated alias for 'git svn init -T<trunk> -b<branches> -t<tags>'",
+            "options": [
+                {
+                    "name": [
+                        "-b",
+                        "--branches"
+                    ],
+                    "description": "Branches path",
+                    "args": {
+                        "name": "branches",
+                        "template": "filepaths"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--config-dir",
+                    "description": "SVN configuration directory",
+                    "args": {
+                        "name": "config-dir",
+                        "template": "folders"
+                    }
+                },
+                {
+                    "name": "--ignore-paths",
+                    "description": "Regex of paths to ignore",
+                    "args": {
+                        "name": "ignore-paths"
+                    }
+                },
+                {
+                    "name": "--ignore-refs",
+                    "description": "Regex of SVN refs to ignore",
+                    "args": {
+                        "name": "ignore-refs"
+                    }
+                },
+                {
+                    "name": "--include-paths",
+                    "description": "Regex of paths to include",
+                    "args": {
+                        "name": "include-paths"
+                    }
+                },
+                {
+                    "name": [
+                        "-m",
+                        "--minimize-url"
+                    ],
+                    "description": "Minimize URL"
+                },
+                {
+                    "name": "--no-auth-cache",
+                    "description": "Disable SVN authentication caching"
+                },
+                {
+                    "name": "--no-metadata",
+                    "description": "Disable metadata"
+                },
+                {
+                    "name": "--no-minimize-url",
+                    "description": "Do not minimize URL"
+                },
+                {
+                    "name": "--prefix",
+                    "description": "Remote ref prefix",
+                    "args": {
+                        "name": "prefix"
+                    }
+                },
+                {
+                    "name": "--rewrite-root",
+                    "description": "Rewrite root URL",
+                    "args": {
+                        "name": "rewrite-root"
+                    }
+                },
+                {
+                    "name": "--rewrite-uuid",
+                    "description": "Rewrite UUID",
+                    "args": {
+                        "name": "rewrite-uuid"
+                    }
+                },
+                {
+                    "name": "--shared",
+                    "description": "Shared repository",
+                    "args": {
+                        "name": "shared"
+                    }
+                },
+                {
+                    "name": [
+                        "-s",
+                        "--stdlayout"
+                    ],
+                    "description": "Use standard layout"
+                },
+                {
+                    "name": [
+                        "-t",
+                        "--tags"
+                    ],
+                    "description": "Tags path",
+                    "args": {
+                        "name": "tags",
+                        "template": "filepaths"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--template",
+                    "description": "Git template directory",
+                    "args": {
+                        "name": "template",
+                        "template": "folders"
+                    }
+                },
+                {
+                    "name": [
+                        "-T",
+                        "--trunk"
+                    ],
+                    "description": "Trunk path",
+                    "args": {
+                        "name": "trunk",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--use-svm-props",
+                    "description": "Use SVM properties"
+                },
+                {
+                    "name": "--use-svnsync-props",
+                    "description": "Use SVNSync properties"
+                },
+                {
+                    "name": "--username",
+                    "description": "SVN username",
+                    "args": {
+                        "name": "username"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "propget",
+            "description": "Print the value of a property on a file or directory",
+            "options": [
+                {
+                    "name": [
+                        "-r",
+                        "--revision"
+                    ],
+                    "description": "Refer to a specific revision",
+                    "args": {
+                        "name": "revision"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "proplist",
+            "description": "List all properties of a file or directory",
+            "options": [
+                {
+                    "name": [
+                        "-r",
+                        "--revision"
+                    ],
+                    "description": "Refer to a specific revision",
+                    "args": {
+                        "name": "revision"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "propset",
+            "description": "Set the value of a property on a file or directory"
+        },
+        {
+            "name": "rebase",
+            "description": "Fetch and rebase your working directory",
+            "options": [
+                {
+                    "name": "--add-author-from",
+                    "description": "Add author from"
+                },
+                {
+                    "name": "--all",
+                    "description": "Fetch from all SVN remotes"
+                },
+                {
+                    "name": [
+                        "-A",
+                        "--authors-file"
+                    ],
+                    "description": "Authors file",
+                    "args": {
+                        "name": "authors-file",
+                        "template": "filepaths"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--authors-prog",
+                    "description": "Authors program",
+                    "args": {
+                        "name": "authors-prog"
+                    }
+                },
+                {
+                    "name": "--config-dir",
+                    "description": "SVN configuration directory",
+                    "args": {
+                        "name": "config-dir",
+                        "template": "folders"
+                    }
+                },
+                {
+                    "name": [
+                        "-n",
+                        "--dry-run"
+                    ],
+                    "description": "Dry run"
+                },
+                {
+                    "name": "--follow-parent",
+                    "description": "Follow parent"
+                },
+                {
+                    "name": "--ignore-paths",
+                    "description": "Regex of paths to ignore",
+                    "args": {
+                        "name": "ignore-paths"
+                    }
+                },
+                {
+                    "name": "--ignore-refs",
+                    "description": "Regex of SVN refs to ignore",
+                    "args": {
+                        "name": "ignore-refs"
+                    }
+                },
+                {
+                    "name": "--include-paths",
+                    "description": "Regex of paths to include",
+                    "args": {
+                        "name": "include-paths"
+                    }
+                },
+                {
+                    "name": [
+                        "-l",
+                        "--local"
+                    ],
+                    "description": "Do not fetch remotely; only run git rebase"
+                },
+                {
+                    "name": "--localtime",
+                    "description": "Store Git commit times in local time zone"
+                },
+                {
+                    "name": "--log-window-size",
+                    "description": "Log window size",
+                    "args": {
+                        "name": "log-window-size"
+                    }
+                },
+                {
+                    "name": [
+                        "-m",
+                        "--merge"
+                    ],
+                    "description": "Merge"
+                },
+                {
+                    "name": "--no-auth-cache",
+                    "description": "Disable SVN authentication caching"
+                },
+                {
+                    "name": "--no-checkout",
+                    "description": "No checkout"
+                },
+                {
+                    "name": "--noMetadata",
+                    "description": "Disable metadata"
+                },
+                {
+                    "name": [
+                        "-q",
+                        "--quiet"
+                    ],
+                    "description": "Quiet"
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--rebase-merges"
+                    ],
+                    "description": "Rebase merges"
+                },
+                {
+                    "name": "--repack",
+                    "description": "Repack interval",
+                    "args": {
+                        "name": "repack"
+                    }
+                },
+                {
+                    "name": "--repack-flags",
+                    "description": "Flags to pass to repack",
+                    "args": {
+                        "name": "repack-flags"
+                    }
+                },
+                {
+                    "name": [
+                        "-s",
+                        "--strategy"
+                    ],
+                    "description": "Rebase strategy",
+                    "args": {
+                        "name": "strategy"
+                    }
+                },
+                {
+                    "name": "--use-log-author",
+                    "description": "Use log author"
+                },
+                {
+                    "name": "--useSvmProps",
+                    "description": "Use SVM properties"
+                },
+                {
+                    "name": "--useSvnsyncProps",
+                    "description": "Use SVNSync properties"
+                },
+                {
+                    "name": "--username",
+                    "description": "SVN username",
+                    "args": {
+                        "name": "username"
+                    }
+                },
+                {
+                    "name": [
+                        "-v",
+                        "--verbose"
+                    ],
+                    "description": "Verbose"
+                }
+            ]
+        },
+        {
+            "name": "reset",
+            "description": "Undo fetches back to the specified SVN revision",
+            "options": [
+                {
+                    "name": [
+                        "-p",
+                        "--parent"
+                    ],
+                    "description": "Discard the specified revision, keeping nearest parent"
+                },
+                {
+                    "name": [
+                        "-r",
+                        "--revision"
+                    ],
+                    "description": "Most recent revision to keep",
+                    "args": {
+                        "name": "revision"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "set-tree",
+            "description": "Set an SVN repository to a git tree-ish",
+            "options": [
+                {
+                    "name": "--add-author-from",
+                    "description": "Add author from"
+                },
+                {
+                    "name": [
+                        "-A",
+                        "--authors-file"
+                    ],
+                    "description": "Authors file",
+                    "args": {
+                        "name": "authors-file",
+                        "template": "filepaths"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--authors-prog",
+                    "description": "Authors program",
+                    "args": {
+                        "name": "authors-prog"
+                    }
+                },
+                {
+                    "name": "--config-dir",
+                    "description": "SVN configuration directory",
+                    "args": {
+                        "name": "config-dir",
+                        "template": "folders"
+                    }
+                },
+                {
+                    "name": [
+                        "-C",
+                        "--copy-similarity"
+                    ],
+                    "description": "Copy similarity threshold",
+                    "args": {
+                        "name": "copy-similarity"
+                    }
+                },
+                {
+                    "name": [
+                        "-e",
+                        "--edit"
+                    ],
+                    "description": "Edit commit message"
+                },
+                {
+                    "name": "--find-copies-harder",
+                    "description": "Find copies harder"
+                },
+                {
+                    "name": "--follow-parent",
+                    "description": "Follow parent"
+                },
+                {
+                    "name": "--ignore-paths",
+                    "description": "Regex of paths to ignore",
+                    "args": {
+                        "name": "ignore-paths"
+                    }
+                },
+                {
+                    "name": "--ignore-refs",
+                    "description": "Regex of SVN refs to ignore",
+                    "args": {
+                        "name": "ignore-refs"
+                    }
+                },
+                {
+                    "name": "--include-paths",
+                    "description": "Regex of paths to include",
+                    "args": {
+                        "name": "include-paths"
+                    }
+                },
+                {
+                    "name": "-l",
+                    "description": "Rename limit",
+                    "args": {
+                        "name": "l"
+                    }
+                },
+                {
+                    "name": "--localtime",
+                    "description": "Store Git commit times in local time zone"
+                },
+                {
+                    "name": "--log-window-size",
+                    "description": "Log window size",
+                    "args": {
+                        "name": "log-window-size"
+                    }
+                },
+                {
+                    "name": "--no-auth-cache",
+                    "description": "Disable SVN authentication caching"
+                },
+                {
+                    "name": "--no-checkout",
+                    "description": "No checkout"
+                },
+                {
+                    "name": "--noMetadata",
+                    "description": "Disable metadata"
+                },
+                {
+                    "name": [
+                        "-q",
+                        "--quiet"
+                    ],
+                    "description": "Quiet"
+                },
+                {
+                    "name": "--repack",
+                    "description": "Repack interval",
+                    "args": {
+                        "name": "repack"
+                    }
+                },
+                {
+                    "name": "--repack-flags",
+                    "description": "Flags to pass to repack",
+                    "args": {
+                        "name": "repack-flags"
+                    }
+                },
+                {
+                    "name": "--rmdir",
+                    "description": "Remove empty directories"
+                },
+                {
+                    "name": "--stdin",
+                    "description": "Read a list of commits from stdin"
+                },
+                {
+                    "name": "--use-log-author",
+                    "description": "Use log author"
+                },
+                {
+                    "name": "--useSvmProps",
+                    "description": "Use SVM properties"
+                },
+                {
+                    "name": "--useSvnsyncProps",
+                    "description": "Use SVNSync properties"
+                },
+                {
+                    "name": "--username",
+                    "description": "SVN username",
+                    "args": {
+                        "name": "username"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "show-externals",
+            "description": "Show svn:externals listings",
+            "options": [
+                {
+                    "name": [
+                        "-r",
+                        "--revision"
+                    ],
+                    "description": "Refer to a specific revision",
+                    "args": {
+                        "name": "revision"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "show-ignore",
+            "description": "Show .gitignore patterns from SVN ignore properties",
+            "options": [
+                {
+                    "name": [
+                        "-r",
+                        "--revision"
+                    ],
+                    "description": "Refer to a specific revision",
+                    "args": {
+                        "name": "revision"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "tag",
+            "description": "Create a tag in the SVN repository",
+            "options": [
+                {
+                    "name": "--commit-url",
+                    "description": "Use the specified URL to connect to the destination SVN repository",
+                    "args": {
+                        "name": "commit-url"
+                    }
+                },
+                {
+                    "name": [
+                        "-d",
+                        "--destination"
+                    ],
+                    "description": "Location of the tag in the SVN repository",
+                    "args": {
+                        "name": "destination"
+                    }
+                },
+                {
+                    "name": [
+                        "-n",
+                        "--dry-run"
+                    ],
+                    "description": "Dry run"
+                },
+                {
+                    "name": [
+                        "-m",
+                        "--message"
+                    ],
+                    "description": "Commit message",
+                    "args": {
+                        "name": "message"
+                    }
+                },
+                {
+                    "name": "--parents",
+                    "description": "Create parent folders"
+                },
+                {
+                    "name": "--username",
+                    "description": "SVN username to perform the commit as",
+                    "args": {
+                        "name": "username"
+                    }
+                }
+            ]
+        }
+    ],
+    "options": [
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Show help"
+        },
+        {
+            "name": [
+                "-i",
+                "--id"
+            ],
+            "description": "Set GIT_SVN_ID",
+            "args": {
+                "name": "id"
+            }
+        },
+        {
+            "name": "--minimize-connections",
+            "description": "Minimize SVN connections"
+        },
+        {
+            "name": [
+                "-R",
+                "--svn-remote"
+            ],
+            "description": "SVN remote to use",
+            "args": {
+                "name": "svn-remote"
+            }
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "Show version"
+        }
+    ]
+}

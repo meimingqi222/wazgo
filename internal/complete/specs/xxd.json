@@ -1,0 +1,137 @@
+{
+    "name": "xxd",
+    "description": "make a hex dump or do the reverse",
+    "options": [
+        {
+            "name": "--C",
+            "description": "Capitalize variable names in C include style"
+        },
+        {
+            "name": "--E",
+            "description": "Change character encoding to EBCDIC"
+        },
+        {
+            "name": "--R",
+            "description": "When to revert operation",
+            "args": {
+                "name": "R"
+            }
+        },
+        {
+            "name": "--autoskip",
+            "description": "Toggle autoskip: a single '*' replaces NUL-lines"
+        },
+        {
+            "name": [
+                "-b",
+                "--bits"
+            ],
+            "description": "Switch to bits (binary digits) dump"
+        },
+        {
+            "name": [
+                "-c",
+                "--cols"
+            ],
+            "description": "Format octets per line",
+            "args": {
+                "name": "cols"
+            }
+        },
+        {
+            "name": "--d",
+            "description": "Show offset in decimal instead of hex"
+        },
+        {
+            "name": "--e",
+            "description": "Switch to little-endian hex dump"
+        },
+        {
+            "name": [
+                "-g",
+                "--groupsize"
+            ],
+            "description": "Separate output by bytes",
+            "args": {
+                "name": "groupsize"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Print a summary of available commands"
+        },
+        {
+            "name": [
+                "-i",
+                "--include"
+            ],
+            "description": "Output in C include file style"
+        },
+        {
+            "name": [
+                "-l",
+                "--len"
+            ],
+            "description": "Stop after writing len octets",
+            "args": {
+                "name": "len"
+            }
+        },
+        {
+            "name": [
+                "-n",
+                "--name"
+            ],
+            "description": "Override the variable name output when -i is used",
+            "args": {
+                "name": "name"
+            }
+        },
+        {
+            "name": [
+                "-o",
+                "--offset"
+            ],
+            "description": "Add offset to the displayed file position",
+            "args": {
+                "name": "offset",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-p",
+                "--plain"
+            ],
+            "description": "Output in PostScript continuous hex dump style"
+        },
+        {
+            "name": [
+                "-r",
+                "--revert"
+            ],
+            "description": "Reverse operation: convert hex dump into binary"
+        },
+        {
+            "name": [
+                "-s",
+                "--seek"
+            ],
+            "description": "Skip to the specified offset",
+            "args": {
+                "name": "seek"
+            }
+        },
+        {
+            "name": "--u",
+            "description": "Use upper case hex letters"
+        },
+        {
+            "name": "--v",
+            "description": "Print version information"
+        }
+    ]
+}

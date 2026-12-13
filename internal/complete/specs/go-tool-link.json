@@ -1,0 +1,370 @@
+{
+    "name": "go-tool-link",
+    "description": "go linker",
+    "options": [
+        {
+            "name": "-B",
+            "description": "add an ELF NT_GNU_BUILD_ID note when using ELF",
+            "args": {
+                "name": "B"
+            }
+        },
+        {
+            "name": "-D",
+            "description": "set the start address of data symbols",
+            "args": {
+                "name": "D"
+            }
+        },
+        {
+            "name": "-E",
+            "description": "set entry symbol name",
+            "args": {
+                "name": "E"
+            }
+        },
+        {
+            "name": "-H",
+            "description": "set header type",
+            "args": {
+                "name": "H"
+            }
+        },
+        {
+            "name": "-I",
+            "description": "use linker as ELF dynamic linker",
+            "args": {
+                "name": "I"
+            }
+        },
+        {
+            "name": "-L",
+            "description": "add specified directory to library path",
+            "args": {
+                "name": "L",
+                "template": "folders"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "-R",
+            "description": "set address rounding quantum",
+            "args": {
+                "name": "R"
+            }
+        },
+        {
+            "name": "-T",
+            "description": "set the start address of text symbols",
+            "args": {
+                "name": "T"
+            }
+        },
+        {
+            "name": "-V",
+            "description": "print version and exit"
+        },
+        {
+            "name": "-X",
+            "description": "add string value definition of the form importpath.name=value",
+            "args": {
+                "name": "X"
+            }
+        },
+        {
+            "name": "-a",
+            "description": "no-op (deprecated)"
+        },
+        {
+            "name": "-asan",
+            "description": "enable ASan interface"
+        },
+        {
+            "name": "-aslr",
+            "description": "enable ASLR for buildmode=c-shared on windows"
+        },
+        {
+            "name": "-benchmark",
+            "description": "set to 'mem' or 'cpu' to enable phase benchmarking",
+            "args": {
+                "name": "benchmark"
+            }
+        },
+        {
+            "name": "-benchmarkprofile",
+            "description": "emit phase profiles to base_phase.{cpu,mem}prof",
+            "args": {
+                "name": "benchmarkprofile"
+            }
+        },
+        {
+            "name": "-bindnow",
+            "description": "mark a dynamically linked ELF object for immediate function binding"
+        },
+        {
+            "name": "-buildid",
+            "description": "record id as Go toolchain build id",
+            "args": {
+                "name": "buildid"
+            }
+        },
+        {
+            "name": "-buildmode",
+            "description": "set build mode",
+            "args": {
+                "name": "buildmode"
+            }
+        },
+        {
+            "name": "-c",
+            "description": "dump call graph"
+        },
+        {
+            "name": "-capturehostobjs",
+            "description": "capture host object files loaded during internal linking to specified dir",
+            "args": {
+                "name": "capturehostobjs",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "-checklinkname",
+            "description": "check linkname symbol references"
+        },
+        {
+            "name": "-compressdwarf",
+            "description": "compress DWARF if possible"
+        },
+        {
+            "name": "-cpuprofile",
+            "description": "write cpu profile to file",
+            "args": {
+                "name": "cpuprofile",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-d",
+            "description": "disable dynamic executable"
+        },
+        {
+            "name": "-debugnosplit",
+            "description": "dump nosplit call graph"
+        },
+        {
+            "name": "-debugtextsize",
+            "description": "debug text section max size",
+            "args": {
+                "name": "debugtextsize"
+            }
+        },
+        {
+            "name": "-debugtramp",
+            "description": "debug trampolines",
+            "args": {
+                "name": "debugtramp"
+            }
+        },
+        {
+            "name": "-dumpdep",
+            "description": "dump symbol dependency graph"
+        },
+        {
+            "name": "-e",
+            "description": "no limit on number of errors reported"
+        },
+        {
+            "name": "-extar",
+            "description": "archive program for buildmode=c-archive",
+            "args": {
+                "name": "extar"
+            }
+        },
+        {
+            "name": "-extld",
+            "description": "use linker when linking in external mode",
+            "args": {
+                "name": "extld"
+            }
+        },
+        {
+            "name": "-extldflags",
+            "description": "pass flags to external linker",
+            "args": {
+                "name": "extldflags"
+            }
+        },
+        {
+            "name": "-f",
+            "description": "ignore version mismatch"
+        },
+        {
+            "name": "-fipso",
+            "description": "write fips module to file",
+            "args": {
+                "name": "fipso",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-funcalign",
+            "description": "set function align to N bytes",
+            "args": {
+                "name": "funcalign"
+            }
+        },
+        {
+            "name": "-g",
+            "description": "disable go package data checks"
+        },
+        {
+            "name": "-h",
+            "description": "halt on error"
+        },
+        {
+            "name": "-importcfg",
+            "description": "read import configuration from file",
+            "args": {
+                "name": "importcfg",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-installsuffix",
+            "description": "set package directory suffix",
+            "args": {
+                "name": "installsuffix",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "-k",
+            "description": "set field tracking symbol",
+            "args": {
+                "name": "k"
+            }
+        },
+        {
+            "name": "-libgcc",
+            "description": "compiler support lib for internal linking",
+            "args": {
+                "name": "libgcc"
+            }
+        },
+        {
+            "name": "-linkmode",
+            "description": "set link mode",
+            "args": {
+                "name": "linkmode"
+            }
+        },
+        {
+            "name": "-linkshared",
+            "description": "link against installed Go shared libraries"
+        },
+        {
+            "name": "-macos",
+            "description": "mac OS version to write in build info",
+            "args": {
+                "name": "macos"
+            }
+        },
+        {
+            "name": "-macsdk",
+            "description": "mac SDK version to write in build info",
+            "args": {
+                "name": "macsdk"
+            }
+        },
+        {
+            "name": "-memprofile",
+            "description": "write memory profile to file",
+            "args": {
+                "name": "memprofile",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-memprofilerate",
+            "description": "set runtime.MemProfileRate to rate",
+            "args": {
+                "name": "memprofilerate"
+            }
+        },
+        {
+            "name": "-msan",
+            "description": "enable MSan interface"
+        },
+        {
+            "name": "-n",
+            "description": "no-op (deprecated)"
+        },
+        {
+            "name": "-o",
+            "description": "write output to file",
+            "args": {
+                "name": "o",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-pluginpath",
+            "description": "full path name for plugin",
+            "args": {
+                "name": "pluginpath",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-pruneweakmap",
+            "description": "prune weak mapinit refs"
+        },
+        {
+            "name": "-r",
+            "description": "set the ELF dynamic linker search path to dir1:dir2:...",
+            "args": {
+                "name": "r",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-race",
+            "description": "enable race detector"
+        },
+        {
+            "name": "-randlayout",
+            "description": "randomize function layout",
+            "args": {
+                "name": "randlayout"
+            }
+        },
+        {
+            "name": "-s",
+            "description": "disable symbol table"
+        },
+        {
+            "name": "-strictdups",
+            "description": "sanity check duplicate symbol contents during object file reading (1=warn 2=err)",
+            "args": {
+                "name": "strictdups",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-tmpdir",
+            "description": "use directory for temporary files",
+            "args": {
+                "name": "tmpdir",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "-v",
+            "description": "print link trace"
+        },
+        {
+            "name": "-w",
+            "description": "disable DWARF generation"
+        }
+    ]
+}

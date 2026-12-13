@@ -1,0 +1,17 @@
+{
+    "name": "git-pr",
+    "description": "Check out a pull request from GitHub",
+    "options": [
+        {
+            "name": "--help",
+            "description": "show help"
+        },
+        {
+            "name": [
+                "-m",
+                "--merge"
+            ],
+            "description": "Checkout the merge commit instead of the PR head"
+        }
+    ]
+}

@@ -1,0 +1,43 @@
+{
+    "name": "ipcrm",
+    "description": "remove a System V interprocess communication facility",
+    "options": [
+        {
+            "name": "-M",
+            "description": "Remove shared memory identifier",
+            "args": {
+                "name": "M"
+            }
+        },
+        {
+            "name": "-Q",
+            "description": "Remove message queue identifier",
+            "args": {
+                "name": "Q"
+            }
+        },
+        {
+            "name": "-S",
+            "description": "Remove semaphore identifier",
+            "args": {
+                "name": "S"
+            }
+        },
+        {
+            "name": "-m",
+            "description": "Remove shared memory"
+        },
+        {
+            "name": "-q",
+            "description": "Remove message queue"
+        },
+        {
+            "name": "-s",
+            "description": "Remove semaphore"
+        },
+        {
+            "name": "-z",
+            "description": "Remove all"
+        }
+    ]
+}

@@ -1,0 +1,278 @@
+{
+    "name": "toit.lsp",
+    "description": "start the lsp server",
+    "subcommands": [
+        {
+            "name": "analyze",
+            "description": "Analyze toit files",
+            "options": [
+                {
+                    "name": "--sdk",
+                    "description": "the default SDK path to use",
+                    "args": {
+                        "name": "sdk",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--toitc",
+                    "description": "the default toit compiler to use",
+                    "args": {
+                        "name": "toitc"
+                    }
+                },
+                {
+                    "name": [
+                        "-v",
+                        "--verbose"
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "archive",
+            "description": "archive a set of entrypoints into a toit archive file",
+            "options": [
+                {
+                    "name": "--include-sdk",
+                    "description": "if set, will include the used SDK files in the archive file"
+                },
+                {
+                    "name": "--out",
+                    "description": "the output file. Use: '-' for stdout",
+                    "args": {
+                        "name": "out",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--sdk",
+                    "description": "the default SDK path to use",
+                    "args": {
+                        "name": "sdk",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--toitc",
+                    "description": "the default toit compiler to use",
+                    "args": {
+                        "name": "toitc"
+                    }
+                },
+                {
+                    "name": [
+                        "-v",
+                        "--verbose"
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "completion",
+            "description": "Generate the autocompletion script for the specified shell",
+            "subcommands": [
+                {
+                    "name": "bash",
+                    "description": "Generate the autocompletion script for bash",
+                    "options": [
+                        {
+                            "name": "--no-descriptions",
+                            "description": "disable completion descriptions"
+                        }
+                    ]
+                },
+                {
+                    "name": "fish",
+                    "description": "Generate the autocompletion script for fish",
+                    "options": [
+                        {
+                            "name": "--no-descriptions",
+                            "description": "disable completion descriptions"
+                        }
+                    ]
+                },
+                {
+                    "name": "powershell",
+                    "description": "Generate the autocompletion script for powershell",
+                    "options": [
+                        {
+                            "name": "--no-descriptions",
+                            "description": "disable completion descriptions"
+                        }
+                    ]
+                },
+                {
+                    "name": "zsh",
+                    "description": "Generate the autocompletion script for zsh",
+                    "options": [
+                        {
+                            "name": "--no-descriptions",
+                            "description": "disable completion descriptions"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "help",
+            "description": "Help about any command"
+        },
+        {
+            "name": "repro",
+            "subcommands": [
+                {
+                    "name": "serve",
+                    "options": [
+                        {
+                            "name": "--json",
+                            "description": "output format as json"
+                        },
+                        {
+                            "name": "--port",
+                            "description": "port to use for file-server",
+                            "args": {
+                                "name": "port",
+                                "template": "filepaths"
+                            }
+                        }
+                    ]
+                }
+            ],
+            "options": [
+                {
+                    "name": "--sdk-path",
+                    "description": "override the sdk path to use",
+                    "args": {
+                        "name": "sdk-path",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--timeout",
+                    "description": "timeout to use",
+                    "args": {
+                        "name": "timeout"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "toitdoc",
+            "description": "Generates a toitdoc json file",
+            "options": [
+                {
+                    "name": "--exclude-sdk",
+                    "description": "if set, will remove the sdk libraries from the toitdoc"
+                },
+                {
+                    "name": "--include-private",
+                    "description": "if set, will include private toitdoc for private elements"
+                },
+                {
+                    "name": "--out",
+                    "description": "the output file",
+                    "args": {
+                        "name": "out",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--parallel"
+                    ],
+                    "description": "parallelism",
+                    "args": {
+                        "name": "parallel"
+                    }
+                },
+                {
+                    "name": "--root-path",
+                    "description": "root path to build paths from",
+                    "args": {
+                        "name": "root-path",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--sdk",
+                    "description": "the SDK path to use",
+                    "args": {
+                        "name": "sdk",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--toitc",
+                    "description": "the toit compiler to use",
+                    "args": {
+                        "name": "toitc"
+                    }
+                },
+                {
+                    "name": [
+                        "-v",
+                        "--verbose"
+                    ]
+                },
+                {
+                    "name": "--version",
+                    "description": "version of the package to build toitdoc for",
+                    "args": {
+                        "name": "version"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "version"
+        }
+    ],
+    "options": [
+        {
+            "name": "--cpuprofile",
+            "description": "write cpu profile to `file`",
+            "args": {
+                "name": "cpuprofile",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "help for toitlsp"
+        },
+        {
+            "name": "--memprofile",
+            "description": "write mem profile to `file`",
+            "args": {
+                "name": "memprofile",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--sdk",
+            "description": "the default SDK path to use",
+            "args": {
+                "name": "sdk",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--toitc",
+            "description": "the default toit compiler to use",
+            "args": {
+                "name": "toitc"
+            }
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ]
+        }
+    ]
+}

@@ -1,0 +1,13 @@
+{
+    "name": "swiftc",
+    "description": "Swift compiler",
+    "options": [
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Display usage information"
+        }
+    ]
+}

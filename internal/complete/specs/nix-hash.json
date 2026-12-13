@@ -1,0 +1,162 @@
+{
+    "name": "nix-hash",
+    "description": "compute the cryptographic hash of a path",
+    "options": [
+        {
+            "name": "--base16",
+            "description": "Print hash in hexadecimal representation"
+        },
+        {
+            "name": "--base32",
+            "description": "Print hash in base-32 representation"
+        },
+        {
+            "name": "--base64",
+            "description": "Print hash in base-64 representation"
+        },
+        {
+            "name": "--cores",
+            "description": "Maximum number of CPU cores to use inside a build",
+            "args": {
+                "name": "cores"
+            }
+        },
+        {
+            "name": "--debug",
+            "description": "Set the logging verbosity level to 'debug'"
+        },
+        {
+            "name": "--fallback",
+            "description": "Build from source if substitution fails"
+        },
+        {
+            "name": "--flat",
+            "description": "Hash each regular file directly"
+        },
+        {
+            "name": "--help",
+            "description": "Show usage information"
+        },
+        {
+            "name": [
+                "-K",
+                "--keep-failed"
+            ],
+            "description": "Keep temporary directories of failed builds"
+        },
+        {
+            "name": [
+                "-k",
+                "--keep-going"
+            ],
+            "description": "Keep going after a build fails"
+        },
+        {
+            "name": "--log-format",
+            "description": "Set the format of log output",
+            "args": {
+                "name": "log-format"
+            }
+        },
+        {
+            "name": [
+                "-j",
+                "--max-jobs"
+            ],
+            "description": "Maximum number of parallel builds",
+            "args": {
+                "name": "max-jobs"
+            }
+        },
+        {
+            "name": "--max-silent-time",
+            "description": "Number of seconds of silence before a build is killed",
+            "args": {
+                "name": "max-silent-time"
+            }
+        },
+        {
+            "name": [
+                "-Q",
+                "--no-build-output"
+            ],
+            "description": "Do not show build output"
+        },
+        {
+            "name": "--no-gc-warning",
+            "description": "Disable warnings about not using --add-root"
+        },
+        {
+            "name": "--option",
+            "description": "Set the Nix configuration setting name to value",
+            "args": {
+                "name": "option"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--quiet",
+            "description": "Decrease the logging verbosity level"
+        },
+        {
+            "name": "--readonly-mode",
+            "description": "Do not write to the Nix store"
+        },
+        {
+            "name": "--sri",
+            "description": "Print hash in SRI format"
+        },
+        {
+            "name": "--store",
+            "description": "The URL of the Nix store to use",
+            "args": {
+                "name": "store"
+            }
+        },
+        {
+            "name": "--timeout",
+            "description": "Number of seconds before a build is killed",
+            "args": {
+                "name": "timeout"
+            }
+        },
+        {
+            "name": "--to-base16",
+            "description": "Convert base-32 hash to hexadecimal"
+        },
+        {
+            "name": "--to-base32",
+            "description": "Convert hexadecimal hash to base-32"
+        },
+        {
+            "name": "--to-base64",
+            "description": "Convert hexadecimal hash to base-64"
+        },
+        {
+            "name": "--to-sri",
+            "description": "Convert hexadecimal hash to SRI format"
+        },
+        {
+            "name": "--truncate",
+            "description": "Truncate hashes longer than 160 bits"
+        },
+        {
+            "name": "--type",
+            "description": "Hash algorithm to use",
+            "args": {
+                "name": "type"
+            }
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "Increase the logging verbosity level"
+        },
+        {
+            "name": "--version",
+            "description": "Show version information"
+        }
+    ]
+}

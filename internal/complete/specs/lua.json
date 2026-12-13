@@ -1,0 +1,36 @@
+{
+    "name": "lua",
+    "description": "Lua interpreter",
+    "options": [
+        {
+            "name": "-E",
+            "description": "ignore environment variables"
+        },
+        {
+            "name": "-W",
+            "description": "turn warnings on"
+        },
+        {
+            "name": "-e",
+            "description": "execute string 'stat'",
+            "args": {
+                "name": "e"
+            }
+        },
+        {
+            "name": "-i",
+            "description": "enter interactive mode after executing 'script'"
+        },
+        {
+            "name": "-l",
+            "description": "require library 'name' into global 'name'",
+            "args": {
+                "name": "l"
+            }
+        },
+        {
+            "name": "-v",
+            "description": "show version information"
+        }
+    ]
+}

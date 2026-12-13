@@ -1,0 +1,96 @@
+{
+    "name": "kak",
+    "description": "a vim-inspired, selection oriented code editor",
+    "options": [
+        {
+            "name": "-E",
+            "description": "execute argument on server initialisation",
+            "args": {
+                "name": "E"
+            }
+        },
+        {
+            "name": "-c",
+            "description": "connect to given session",
+            "args": {
+                "name": "c"
+            }
+        },
+        {
+            "name": "-clear",
+            "description": "clear dead sessions"
+        },
+        {
+            "name": "-d",
+            "description": "run as a headless session (requires -s)"
+        },
+        {
+            "name": "-e",
+            "description": "execute argument on client initialisation",
+            "args": {
+                "name": "e"
+            }
+        },
+        {
+            "name": "-f",
+            "description": "filter: for each file, select the entire buffer and execute the given keys",
+            "args": {
+                "name": "f",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-help",
+            "description": "display a help message and quit"
+        },
+        {
+            "name": "-i",
+            "description": "backup the files on which a filter is applied using the given suffix",
+            "args": {
+                "name": "i",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-l",
+            "description": "list existing sessions"
+        },
+        {
+            "name": "-n",
+            "description": "do not source kakrc files on startup"
+        },
+        {
+            "name": "-p",
+            "description": "just send stdin as commands to the given session",
+            "args": {
+                "name": "p"
+            }
+        },
+        {
+            "name": "-q",
+            "description": "in filter mode, be quiet about errors applying keys"
+        },
+        {
+            "name": "-ro",
+            "description": "readonly mode"
+        },
+        {
+            "name": "-s",
+            "description": "set session name",
+            "args": {
+                "name": "s"
+            }
+        },
+        {
+            "name": "-ui",
+            "description": "set the type of user interface to use (terminal, dummy, or json)",
+            "args": {
+                "name": "ui"
+            }
+        },
+        {
+            "name": "-version",
+            "description": "display kakoune version and exit"
+        }
+    ]
+}

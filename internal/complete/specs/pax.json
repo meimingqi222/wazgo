@@ -1,0 +1,177 @@
+{
+    "name": "pax",
+    "description": "read and write file archives and copy directory hierarchies",
+    "options": [
+        {
+            "name": "-0",
+            "description": "Use NUL as pathname terminator"
+        },
+        {
+            "name": "-B",
+            "description": "Number of bytes written to a single volume",
+            "args": {
+                "name": "B"
+            }
+        },
+        {
+            "name": "-E",
+            "description": "Limit for read errors",
+            "args": {
+                "name": "E"
+            }
+        },
+        {
+            "name": "-G",
+            "description": "Select files based on group",
+            "args": {
+                "name": "G",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-H",
+            "description": "Follow only command line symbolic links"
+        },
+        {
+            "name": "-L",
+            "description": "Follow all symbolic links"
+        },
+        {
+            "name": "-O",
+            "description": "Force the archive to be one volume"
+        },
+        {
+            "name": "-P",
+            "description": "Do not follow symbolic links"
+        },
+        {
+            "name": "-T",
+            "description": "Select files based on modification time",
+            "args": {
+                "name": "T",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-U",
+            "description": "Select files based on user",
+            "args": {
+                "name": "U",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-X",
+            "description": "Do not traverse past mount points"
+        },
+        {
+            "name": "-Y",
+            "description": "Same as -D"
+        },
+        {
+            "name": "-Z",
+            "description": "Same as -u"
+        },
+        {
+            "name": "-a",
+            "description": "Append files to the end of an archive"
+        },
+        {
+            "name": "-b",
+            "description": "Blocksize",
+            "args": {
+                "name": "b"
+            }
+        },
+        {
+            "name": "-c",
+            "description": "Match all files except those specified"
+        },
+        {
+            "name": "-d",
+            "description": "Cause files of type directory to be archived"
+        },
+        {
+            "name": "-f",
+            "description": "Archive file",
+            "args": {
+                "name": "f",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-i",
+            "description": "Interactively rename files"
+        },
+        {
+            "name": "-j",
+            "description": "Use bzip2 compression"
+        },
+        {
+            "name": "-k",
+            "description": "Do not overwrite existing files"
+        },
+        {
+            "name": "-l",
+            "description": "Link files"
+        },
+        {
+            "name": "-n",
+            "description": "Select the first archive member that matches"
+        },
+        {
+            "name": "-o",
+            "description": "Archive format options",
+            "args": {
+                "name": "o"
+            }
+        },
+        {
+            "name": "-p",
+            "description": "File mode and ownership options",
+            "args": {
+                "name": "p",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-r",
+            "description": "Read an archive file"
+        },
+        {
+            "name": "-s",
+            "description": "Modify file or archive member names",
+            "args": {
+                "name": "s",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-t",
+            "description": "Reset access times"
+        },
+        {
+            "name": "-u",
+            "description": "Ignore files that are older"
+        },
+        {
+            "name": "-v",
+            "description": "Verbose"
+        },
+        {
+            "name": "-w",
+            "description": "Write an archive file"
+        },
+        {
+            "name": "-x",
+            "description": "Archive format",
+            "args": {
+                "name": "x"
+            }
+        },
+        {
+            "name": "-z",
+            "description": "Use gzip compression"
+        }
+    ]
+}

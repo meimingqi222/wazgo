@@ -1,0 +1,29 @@
+{
+    "name": "cmus",
+    "description": "Curses based music player",
+    "options": [
+        {
+            "name": "--help",
+            "description": "display this help and exit"
+        },
+        {
+            "name": "--listen",
+            "description": "listen on ADDR instead of $CMUS_SOCKET or $XDG_RUNTIME_DIR/cmus-socket",
+            "args": {
+                "name": "listen"
+            }
+        },
+        {
+            "name": "--plugins",
+            "description": "list available plugins and exit"
+        },
+        {
+            "name": "--show-cursor",
+            "description": "always visible cursor"
+        },
+        {
+            "name": "--version",
+            "description": "show version"
+        }
+    ]
+}

@@ -1,0 +1,46 @@
+{
+    "name": "wishlist",
+    "description": "The SSH Directory",
+    "subcommands": [
+        {
+            "name": "help",
+            "description": "Help about any command"
+        },
+        {
+            "name": [
+                "serve",
+                "server",
+                "s"
+            ],
+            "description": "Serve the TUI over SSH."
+        }
+    ],
+    "options": [
+        {
+            "name": [
+                "-c",
+                "--config"
+            ],
+            "description": "Path to the config file to use",
+            "args": {
+                "name": "config",
+                "template": "filepaths"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "help for wishlist"
+        },
+        {
+            "name": [
+                "-v",
+                "--version"
+            ],
+            "description": "version for wishlist"
+        }
+    ]
+}

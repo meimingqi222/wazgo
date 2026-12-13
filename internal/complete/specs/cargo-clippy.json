@@ -1,0 +1,55 @@
+{
+    "name": "cargo-clippy",
+    "description": "Checks a package to catch common mistakes and improve your Rust code",
+    "options": [
+        {
+            "name": "--explain",
+            "description": "Print the documentation for a given lint",
+            "args": {
+                "name": "explain"
+            }
+        },
+        {
+            "name": "--fix",
+            "description": "Automatically apply lint suggestions. This flag implies `--no-deps`"
+        },
+        {
+            "name": "--frozen",
+            "description": "Require Cargo.lock and cache are up to date"
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Print this message"
+        },
+        {
+            "name": "--locked",
+            "description": "Require Cargo.lock is up to date"
+        },
+        {
+            "name": "--manifest-path",
+            "description": "Path to Cargo.toml",
+            "args": {
+                "name": "manifest-path",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--no-deps",
+            "description": "Run Clippy only on the given crate, without linting the dependencies"
+        },
+        {
+            "name": "--offline",
+            "description": "Run without accessing the network"
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "Print version info and exit"
+        }
+    ]
+}

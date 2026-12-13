@@ -1,0 +1,264 @@
+{
+    "name": "d2",
+    "description": "compiles and renders d2 diagrams into svgs",
+    "subcommands": [
+        {
+            "name": "fmt",
+            "description": "Format all passed files"
+        },
+        {
+            "name": "layout",
+            "description": "Lists available layout engine options with short help"
+        },
+        {
+            "name": "play",
+            "description": "Opens the file in playground, an online web viewer"
+        },
+        {
+            "name": "themes",
+            "description": "Lists available themes"
+        },
+        {
+            "name": "validate",
+            "description": "Validates file.d2"
+        }
+    ],
+    "options": [
+        {
+            "name": "--animate-interval",
+            "description": "multiple boards are packaged as 1 SVG",
+            "args": {
+                "name": "animate-interval"
+            }
+        },
+        {
+            "name": "--ascii-mode",
+            "description": "ASCII rendering mode for text outputs",
+            "args": {
+                "name": "ascii-mode"
+            }
+        },
+        {
+            "name": "--browser",
+            "description": "browser executable that watch opens",
+            "args": {
+                "name": "browser"
+            }
+        },
+        {
+            "name": [
+                "-b",
+                "--bundle"
+            ],
+            "description": "bundle all assets and layers into the output file"
+        },
+        {
+            "name": [
+                "-c",
+                "--center"
+            ],
+            "description": "center the SVG in the containing viewbox"
+        },
+        {
+            "name": "--check",
+            "description": "check that the specified files are formatted correctly"
+        },
+        {
+            "name": "--dark-theme",
+            "description": "the theme to use when the viewer's browser is in dark mode",
+            "args": {
+                "name": "dark-theme"
+            }
+        },
+        {
+            "name": [
+                "-d",
+                "--debug"
+            ],
+            "description": "print debug logs"
+        },
+        {
+            "name": "--font-bold",
+            "description": "path to .ttf file to use for the bold font",
+            "args": {
+                "name": "font-bold",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--font-italic",
+            "description": "path to .ttf file to use for the italic font",
+            "args": {
+                "name": "font-italic",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--font-mono",
+            "description": "path to .ttf file to use for the monospace font",
+            "args": {
+                "name": "font-mono",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--font-mono-bold",
+            "description": "path to .ttf file to use for the monospace bold font",
+            "args": {
+                "name": "font-mono-bold",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--font-mono-italic",
+            "description": "path to .ttf file to use for the monospace italic font",
+            "args": {
+                "name": "font-mono-italic",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--font-mono-semibold",
+            "description": "path to .ttf file to use for the monospace semibold font",
+            "args": {
+                "name": "font-mono-semibold",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--font-regular",
+            "description": "path to .ttf file to use for the regular font",
+            "args": {
+                "name": "font-regular",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--font-semibold",
+            "description": "path to .ttf file to use for the semibold font",
+            "args": {
+                "name": "font-semibold",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--force-appendix",
+            "description": "add an appendix to SVG exports"
+        },
+        {
+            "name": [
+                "-h",
+                "--host"
+            ],
+            "description": "host listening address when used with watch",
+            "args": {
+                "name": "host"
+            }
+        },
+        {
+            "name": "--img-cache",
+            "description": "images used in icons are cached for subsequent compilations"
+        },
+        {
+            "name": [
+                "-l",
+                "--layout"
+            ],
+            "description": "the layout engine used",
+            "args": {
+                "name": "layout"
+            }
+        },
+        {
+            "name": "--no-xml-tag",
+            "description": "omit XML tag (<?xml ...?>) from output SVG files"
+        },
+        {
+            "name": "--omit-version",
+            "description": "omit D2 version from generated image"
+        },
+        {
+            "name": "--pad",
+            "description": "pixels padded around the rendered diagram",
+            "args": {
+                "name": "pad"
+            }
+        },
+        {
+            "name": [
+                "-p",
+                "--port"
+            ],
+            "description": "port listening address when used with watch",
+            "args": {
+                "name": "port"
+            }
+        },
+        {
+            "name": "--salt",
+            "description": "Add a salt value to ensure the output uses unique IDs",
+            "args": {
+                "name": "salt"
+            }
+        },
+        {
+            "name": "--scale",
+            "description": "scale the output",
+            "args": {
+                "name": "scale"
+            }
+        },
+        {
+            "name": [
+                "-s",
+                "--sketch"
+            ],
+            "description": "render the diagram to look like it was sketched by hand"
+        },
+        {
+            "name": "--stdout-format",
+            "description": "output format when writing to stdout",
+            "args": {
+                "name": "stdout-format"
+            }
+        },
+        {
+            "name": "--target",
+            "description": "target board to render",
+            "args": {
+                "name": "target"
+            }
+        },
+        {
+            "name": [
+                "-t",
+                "--theme"
+            ],
+            "description": "the diagram theme ID",
+            "args": {
+                "name": "theme"
+            }
+        },
+        {
+            "name": "--timeout",
+            "description": "the maximum number of seconds that D2 runs",
+            "args": {
+                "name": "timeout"
+            }
+        },
+        {
+            "name": [
+                "-v",
+                "--version"
+            ],
+            "description": "get the version"
+        },
+        {
+            "name": [
+                "-w",
+                "--watch"
+            ],
+            "description": "watch for changes to input and live reload"
+        }
+    ]
+}

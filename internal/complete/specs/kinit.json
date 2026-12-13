@@ -1,0 +1,111 @@
+{
+    "name": "kinit",
+    "description": "obtain and cache Kerberos ticket-granting ticket",
+    "options": [
+        {
+            "name": "-A",
+            "description": "No addresses"
+        },
+        {
+            "name": "-R",
+            "description": "Renew"
+        },
+        {
+            "name": "-S",
+            "description": "Server principal",
+            "args": {
+                "name": "S"
+            }
+        },
+        {
+            "name": "-a",
+            "description": "Extra addresses"
+        },
+        {
+            "name": "-c",
+            "description": "Cache name",
+            "args": {
+                "name": "c"
+            }
+        },
+        {
+            "name": "--canonicalize",
+            "description": "Canonicalize"
+        },
+        {
+            "name": "-e",
+            "description": "Encryption types",
+            "args": {
+                "name": "e"
+            }
+        },
+        {
+            "name": "-f",
+            "description": "Forwardable"
+        },
+        {
+            "name": "--fcache-version",
+            "description": "File cache version",
+            "args": {
+                "name": "fcache-version",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-k",
+            "description": "Use keytab"
+        },
+        {
+            "name": "-l",
+            "description": "Lifetime",
+            "args": {
+                "name": "l"
+            }
+        },
+        {
+            "name": "--no-forwardable",
+            "description": "Do not forwardable"
+        },
+        {
+            "name": "-p",
+            "description": "Proxiable"
+        },
+        {
+            "name": "--password-file",
+            "description": "Password file",
+            "args": {
+                "name": "password-file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-r",
+            "description": "Renewable life",
+            "args": {
+                "name": "r"
+            }
+        },
+        {
+            "name": "--renewable",
+            "description": "Renewable"
+        },
+        {
+            "name": "-s",
+            "description": "Start time",
+            "args": {
+                "name": "s"
+            }
+        },
+        {
+            "name": "-t",
+            "description": "Keytab name",
+            "args": {
+                "name": "t"
+            }
+        },
+        {
+            "name": "-v",
+            "description": "Validate"
+        }
+    ]
+}

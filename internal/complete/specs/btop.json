@@ -1,0 +1,102 @@
+{
+    "name": "btop",
+    "description": "A monitor of resources",
+    "options": [
+        {
+            "name": [
+                "-c",
+                "--config"
+            ],
+            "description": "Path to a config file",
+            "args": {
+                "name": "config",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-d",
+                "--debug"
+            ],
+            "description": "Start in debug mode with additional logs and metrics"
+        },
+        {
+            "name": "--default-config",
+            "description": "Print default config to standard output"
+        },
+        {
+            "name": [
+                "-f",
+                "--filter"
+            ],
+            "description": "Set an initial process filter",
+            "args": {
+                "name": "filter"
+            }
+        },
+        {
+            "name": "--force-utf",
+            "description": "Override automatic UTF locale detection"
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Show this help message and exit"
+        },
+        {
+            "name": [
+                "-l",
+                "--low-color"
+            ],
+            "description": "Disable true color, 256 colors only"
+        },
+        {
+            "name": "--no-tty",
+            "description": "Force disable tty mode"
+        },
+        {
+            "name": [
+                "-p",
+                "--preset"
+            ],
+            "description": "Start with a preset (0-9)",
+            "args": {
+                "name": "preset"
+            }
+        },
+        {
+            "name": "--themes-dir",
+            "description": "Path to a custom themes directory",
+            "args": {
+                "name": "themes-dir",
+                "template": "folders"
+            }
+        },
+        {
+            "name": [
+                "-t",
+                "--tty"
+            ],
+            "description": "Force tty mode with ANSI graph symbols and 16 colors only"
+        },
+        {
+            "name": [
+                "-u",
+                "--update"
+            ],
+            "description": "Set an initial update rate in milliseconds",
+            "args": {
+                "name": "update"
+            }
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "Show a version message and exit (more with --version)"
+        }
+    ]
+}

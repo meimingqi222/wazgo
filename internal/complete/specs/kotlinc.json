@@ -1,0 +1,153 @@
+{
+    "name": "kotlinc",
+    "description": "Kotlin command-line compiler",
+    "options": [
+        {
+            "name": "-J",
+            "description": "Pass an option directly to JVM"
+        },
+        {
+            "name": "-P",
+            "description": "Pass an option to a plugin",
+            "args": {
+                "name": "P"
+            }
+        },
+        {
+            "name": "-Werror",
+            "description": "Report an error if there are any warnings"
+        },
+        {
+            "name": "-X",
+            "description": "Print a synopsis of advanced options"
+        },
+        {
+            "name": "-api-version",
+            "description": "Allow using declarations only from the specified version of bundled libraries",
+            "args": {
+                "name": "api-version"
+            }
+        },
+        {
+            "name": "-classpath",
+            "description": "List of directories and JAR/ZIP archives to search for user class files",
+            "args": {
+                "name": "classpath",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-d",
+            "description": "Destination for generated class files",
+            "args": {
+                "name": "d",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-e",
+                "--expression"
+            ],
+            "description": "Evaluate the given string as a Kotlin script"
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Print a synopsis of standard options"
+        },
+        {
+            "name": "-include-runtime",
+            "description": "Include Kotlin runtime into the resulting JAR"
+        },
+        {
+            "name": "-java-parameters",
+            "description": "Generate metadata for Java 1.8 reflection on method parameters"
+        },
+        {
+            "name": "-jdk-home",
+            "description": "Include a custom JDK from the specified location into the classpath",
+            "args": {
+                "name": "jdk-home"
+            }
+        },
+        {
+            "name": "-jvm-target",
+            "description": "Target version of the generated JVM bytecode",
+            "args": {
+                "name": "jvm-target"
+            }
+        },
+        {
+            "name": "-kotlin-home",
+            "description": "Path to the home directory of Kotlin compiler used for discovery of runtime libraries",
+            "args": {
+                "name": "kotlin-home",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "-language-version",
+            "description": "Provide source compatibility with the specified version of Kotlin",
+            "args": {
+                "name": "language-version"
+            }
+        },
+        {
+            "name": "-module-name",
+            "description": "Name of the generated .kotlin_module file",
+            "args": {
+                "name": "module-name",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-no-jdk",
+            "description": "Don't automatically include the Java runtime into the classpath"
+        },
+        {
+            "name": "-no-reflect",
+            "description": "Don't automatically include Kotlin reflection into the classpath"
+        },
+        {
+            "name": "-no-stdlib",
+            "description": "Don't automatically include the Kotlin/JVM stdlib and Kotlin reflection into the classpath"
+        },
+        {
+            "name": "-nowarn",
+            "description": "Generate no warnings"
+        },
+        {
+            "name": "-opt-in",
+            "description": "Enable usages of API that requires opt-in with an opt-in requirement marker with the given fully qualified name",
+            "args": {
+                "name": "opt-in"
+            }
+        },
+        {
+            "name": "-progressive",
+            "description": "Enable progressive compiler mode."
+        },
+        {
+            "name": "-script",
+            "description": "Evaluate the given Kotlin script (*.kts) file"
+        },
+        {
+            "name": "-script-templates",
+            "description": "Script definition template classes",
+            "args": {
+                "name": "script-templates"
+            }
+        },
+        {
+            "name": "-verbose",
+            "description": "Enable verbose logging output"
+        },
+        {
+            "name": "-version",
+            "description": "Display compiler version"
+        }
+    ]
+}

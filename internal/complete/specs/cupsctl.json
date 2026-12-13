@@ -1,0 +1,64 @@
+{
+    "name": "cupsctl",
+    "description": "configure cupsd.conf options",
+    "options": [
+        {
+            "name": "--E",
+            "description": "Enable encryption on the connection"
+        },
+        {
+            "name": "--U",
+            "description": "Specify an alternate username for authentication",
+            "args": {
+                "name": "U"
+            }
+        },
+        {
+            "name": "--debug-logging",
+            "description": "Enable debug logging to the error_log file"
+        },
+        {
+            "name": "--h",
+            "description": "Specify the server address",
+            "args": {
+                "name": "h"
+            }
+        },
+        {
+            "name": "--no-debug-logging",
+            "description": "Disable debug logging"
+        },
+        {
+            "name": "--no-remote-admin",
+            "description": "Disable remote administration"
+        },
+        {
+            "name": "--no-remote-any",
+            "description": "Disable printing from any address"
+        },
+        {
+            "name": "--no-share-printers",
+            "description": "Disable sharing of local printers"
+        },
+        {
+            "name": "--no-user-cancel-any",
+            "description": "Prevent users from cancelling jobs owned by others"
+        },
+        {
+            "name": "--remote-admin",
+            "description": "Enable remote administration"
+        },
+        {
+            "name": "--remote-any",
+            "description": "Enable printing from any address"
+        },
+        {
+            "name": "--share-printers",
+            "description": "Enable sharing of local printers"
+        },
+        {
+            "name": "--user-cancel-any",
+            "description": "Allow users to cancel jobs owned by others"
+        }
+    ]
+}

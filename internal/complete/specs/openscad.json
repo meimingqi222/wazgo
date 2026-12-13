@@ -1,0 +1,184 @@
+{
+    "name": "openscad",
+    "description": "script file based graphical CAD environment",
+    "options": [
+        {
+            "name": [
+                "-D",
+                "--D"
+            ],
+            "description": "pre-define variables",
+            "args": {
+                "name": "D"
+            }
+        },
+        {
+            "name": [
+                "-P",
+                "--P"
+            ],
+            "description": "customizer parameter set",
+            "args": {
+                "name": "P"
+            }
+        },
+        {
+            "name": "--autocenter",
+            "description": "adjust camera to look at object's center"
+        },
+        {
+            "name": "--camera",
+            "description": "camera parameters when exporting png: ",
+            "args": {
+                "name": "camera"
+            }
+        },
+        {
+            "name": "--check-parameter-ranges",
+            "description": "configure the parameter range check for builtin modules",
+            "args": {
+                "name": "check-parameter-ranges"
+            }
+        },
+        {
+            "name": "--check-parameters",
+            "description": "configure the parameter check for user modules and functions",
+            "args": {
+                "name": "check-parameters"
+            }
+        },
+        {
+            "name": "--colorscheme",
+            "description": "colorscheme",
+            "args": {
+                "name": "colorscheme"
+            }
+        },
+        {
+            "name": "--csglimit",
+            "description": "stop rendering at n CSG elements",
+            "args": {
+                "name": "csglimit"
+            }
+        },
+        {
+            "name": [
+                "-d",
+                "--d"
+            ],
+            "description": "generate a dependency file for make",
+            "args": {
+                "name": "d",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--debug",
+            "description": "special debug info",
+            "args": {
+                "name": "debug"
+            }
+        },
+        {
+            "name": "--hardwarnings",
+            "description": "Stop on the first warning"
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "print this help message and exit"
+        },
+        {
+            "name": "--imgsize",
+            "description": "width,height of exported png",
+            "args": {
+                "name": "imgsize"
+            }
+        },
+        {
+            "name": "--info",
+            "description": "print information about the build process"
+        },
+        {
+            "name": [
+                "-m",
+                "--m"
+            ],
+            "description": "runs make_cmd file if file is missing",
+            "args": {
+                "name": "m",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-o",
+                "--o"
+            ],
+            "description": "output specified file instead of running the GUI",
+            "args": {
+                "name": "o",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-p",
+                "--p"
+            ],
+            "description": "customizer parameter file",
+            "args": {
+                "name": "p",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--preview",
+            "description": "preview ",
+            "args": {
+                "name": "preview"
+            }
+        },
+        {
+            "name": "--projection",
+            "description": "=(o)rtho or (p)erspective when exporting png",
+            "args": {
+                "name": "projection"
+            }
+        },
+        {
+            "name": [
+                "-q",
+                "--quiet"
+            ],
+            "description": "quiet mode"
+        },
+        {
+            "name": "--render",
+            "description": "for full geometry evaluation when exporting png",
+            "args": {
+                "name": "render"
+            }
+        },
+        {
+            "name": [
+                "-v",
+                "--version"
+            ],
+            "description": "print the version"
+        },
+        {
+            "name": "--view",
+            "description": "view option",
+            "args": {
+                "name": "view"
+            }
+        },
+        {
+            "name": "--viewall",
+            "description": "adjust camera to fit object"
+        }
+    ]
+}

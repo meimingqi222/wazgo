@@ -1,0 +1,45 @@
+{
+    "name": "nvram",
+    "description": "manipulate firmware variables",
+    "options": [
+        {
+            "name": [
+                "-c",
+                "--clear"
+            ],
+            "description": "Clear all firmware variables"
+        },
+        {
+            "name": [
+                "-d",
+                "--delete"
+            ],
+            "description": "Delete the specified variable"
+        },
+        {
+            "name": [
+                "-f",
+                "--file"
+            ],
+            "description": "Use the specified file for input/output",
+            "args": {
+                "name": "file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-p",
+                "--print"
+            ],
+            "description": "Print all firmware variables"
+        },
+        {
+            "name": [
+                "-x",
+                "--xml"
+            ],
+            "description": "Print in XML format"
+        }
+    ]
+}

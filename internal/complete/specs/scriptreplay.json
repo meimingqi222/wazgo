@@ -1,0 +1,128 @@
+{
+    "name": "scriptreplay",
+    "description": "play back typescripts, using timing information",
+    "options": [
+        {
+            "name": [
+                "-c",
+                "--cr-mode"
+            ],
+            "description": "CR char mode",
+            "args": {
+                "name": "cr-mode"
+            }
+        },
+        {
+            "name": [
+                "-d",
+                "--divisor"
+            ],
+            "description": "speed up or slow down execution with time divisor",
+            "args": {
+                "name": "divisor"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "display this help"
+        },
+        {
+            "name": [
+                "-I",
+                "--log-in"
+            ],
+            "description": "script stdin log file",
+            "args": {
+                "name": "log-in",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-B",
+                "--log-io"
+            ],
+            "description": "script stdin and stdout log file",
+            "args": {
+                "name": "log-io",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-O",
+                "--log-out"
+            ],
+            "description": "script stdout log file (default)",
+            "args": {
+                "name": "log-out",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-T",
+                "--log-timing"
+            ],
+            "description": "alias to -t",
+            "args": {
+                "name": "log-timing"
+            }
+        },
+        {
+            "name": [
+                "-m",
+                "--maxdelay"
+            ],
+            "description": "wait at most this many seconds between updates",
+            "args": {
+                "name": "maxdelay"
+            }
+        },
+        {
+            "name": [
+                "-x",
+                "--stream"
+            ],
+            "description": "stream type",
+            "args": {
+                "name": "stream"
+            }
+        },
+        {
+            "name": "--summary",
+            "description": "display overview about recorded session and exit"
+        },
+        {
+            "name": [
+                "-t",
+                "--timing"
+            ],
+            "description": "script timing log file",
+            "args": {
+                "name": "timing",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-s",
+                "--typescript"
+            ],
+            "description": "deprecated alias to -O",
+            "args": {
+                "name": "typescript"
+            }
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "display version"
+        }
+    ]
+}

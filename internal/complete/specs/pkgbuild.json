@@ -1,0 +1,34 @@
+{
+    "name": "pkgbuild",
+    "description": "build a macOS Installer component package",
+    "options": [
+        {
+            "name": "--analyze",
+            "description": "Analyze mode"
+        },
+        {
+            "name": "--component",
+            "description": "Component path",
+            "args": {
+                "name": "component",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--component-plist",
+            "description": "Component plist path",
+            "args": {
+                "name": "component-plist",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--root",
+            "description": "Root path",
+            "args": {
+                "name": "root",
+                "template": "filepaths"
+            }
+        }
+    ]
+}

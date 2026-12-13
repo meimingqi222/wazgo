@@ -1,0 +1,134 @@
+{
+    "name": "patool",
+    "description": "An archive file manager",
+    "subcommands": [
+        {
+            "name": "create",
+            "description": "create an archive",
+            "options": [
+                {
+                    "name": "--password",
+                    "description": "password to encrypt files",
+                    "args": {
+                        "name": "password",
+                        "template": "filepaths"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "diff",
+            "description": "show differences between two archives"
+        },
+        {
+            "name": "extract",
+            "description": "extract one or more archives",
+            "options": [
+                {
+                    "name": "--outdir",
+                    "description": "output directory to extract to",
+                    "args": {
+                        "name": "outdir",
+                        "template": "folders"
+                    }
+                },
+                {
+                    "name": "--password",
+                    "description": "password for encrypted files",
+                    "args": {
+                        "name": "password",
+                        "template": "filepaths"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "formats",
+            "description": "show supported archive formats"
+        },
+        {
+            "name": "list",
+            "description": "list members or one or more archives",
+            "options": [
+                {
+                    "name": "--password",
+                    "description": "password for encrypted files",
+                    "args": {
+                        "name": "password",
+                        "template": "filepaths"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "recompress",
+            "description": "recompress an archive"
+        },
+        {
+            "name": "repack",
+            "description": "repack an archive to a different format"
+        },
+        {
+            "name": "search",
+            "description": "search contents of archive members",
+            "options": [
+                {
+                    "name": "--password",
+                    "description": "password for encrypted files",
+                    "args": {
+                        "name": "password",
+                        "template": "filepaths"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "test",
+            "description": "test an archive",
+            "options": [
+                {
+                    "name": "--password",
+                    "description": "password for encrypted files",
+                    "args": {
+                        "name": "password",
+                        "template": "filepaths"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "version",
+            "description": "print version information"
+        }
+    ],
+    "options": [
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "show this help message and exit",
+            "isPersistent": true
+        },
+        {
+            "name": "--non-interactive",
+            "description": "don't query for user input"
+        },
+        {
+            "name": [
+                "-q",
+                "--quiet"
+            ],
+            "description": "quiet operation",
+            "isRepeatable": true
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "verbose operation",
+            "isRepeatable": true
+        }
+    ]
+}

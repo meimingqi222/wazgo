@@ -1,0 +1,36 @@
+{
+    "name": "gocyclo",
+    "description": "Calculate cyclomatic complexities of Go functions",
+    "options": [
+        {
+            "name": "-avg",
+            "description": "show the average complexity over all functions"
+        },
+        {
+            "name": "-avg-short",
+            "description": "show the average complexity over all functions without a label"
+        },
+        {
+            "name": "-ignore",
+            "description": "exclude files matching the given regular expression",
+            "args": {
+                "name": "ignore",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-over",
+            "description": "show functions with complexity > N only",
+            "args": {
+                "name": "over"
+            }
+        },
+        {
+            "name": "-top",
+            "description": "show the top N most complex functions only",
+            "args": {
+                "name": "top"
+            }
+        }
+    ]
+}

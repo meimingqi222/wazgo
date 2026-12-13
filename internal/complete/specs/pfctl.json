@@ -1,0 +1,180 @@
+{
+    "name": "pfctl",
+    "description": "control the packet filter and network address translation device",
+    "options": [
+        {
+            "name": "-A",
+            "description": "Load only queue rules"
+        },
+        {
+            "name": "-D",
+            "description": "Define macro=value",
+            "args": {
+                "name": "D"
+            }
+        },
+        {
+            "name": "-E",
+            "description": "Enable packet filter and increment reference count"
+        },
+        {
+            "name": "-F",
+            "description": "Flush modifier",
+            "args": {
+                "name": "F"
+            }
+        },
+        {
+            "name": "-K",
+            "description": "Kill host/network states",
+            "args": {
+                "name": "K"
+            }
+        },
+        {
+            "name": "-M",
+            "description": "Enable port to name translation"
+        },
+        {
+            "name": "-N",
+            "description": "Load only NAT rules"
+        },
+        {
+            "name": "-O",
+            "description": "Load only options"
+        },
+        {
+            "name": "-R",
+            "description": "Load only filter rules"
+        },
+        {
+            "name": "-T",
+            "description": "Table command",
+            "args": {
+                "name": "T"
+            }
+        },
+        {
+            "name": "-X",
+            "description": "Release pf enable token",
+            "args": {
+                "name": "X"
+            }
+        },
+        {
+            "name": "-a",
+            "description": "Anchor",
+            "args": {
+                "name": "a"
+            }
+        },
+        {
+            "name": "-d",
+            "description": "Disable packet filter"
+        },
+        {
+            "name": "-e",
+            "description": "Enable packet filter"
+        },
+        {
+            "name": "-f",
+            "description": "Load rules from file",
+            "args": {
+                "name": "f",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-g",
+            "description": "Include debugging output"
+        },
+        {
+            "name": "-h",
+            "description": "Help"
+        },
+        {
+            "name": "-i",
+            "description": "Interface",
+            "args": {
+                "name": "i"
+            }
+        },
+        {
+            "name": "-k",
+            "description": "Kill host/network states",
+            "args": {
+                "name": "k"
+            }
+        },
+        {
+            "name": "-l",
+            "description": "Use local protocol database"
+        },
+        {
+            "name": "-m",
+            "description": "Merge options without resetting"
+        },
+        {
+            "name": "-n",
+            "description": "Only parse rules, do not load"
+        },
+        {
+            "name": "-o",
+            "description": "Output level",
+            "args": {
+                "name": "o"
+            }
+        },
+        {
+            "name": "-p",
+            "description": "Device",
+            "args": {
+                "name": "p"
+            }
+        },
+        {
+            "name": "-q",
+            "description": "Only print errors and warnings"
+        },
+        {
+            "name": "-r",
+            "description": "Reverse DNS lookups on states"
+        },
+        {
+            "name": "-s",
+            "description": "Show modifier",
+            "args": {
+                "name": "s"
+            }
+        },
+        {
+            "name": "-t",
+            "description": "Table",
+            "args": {
+                "name": "t"
+            }
+        },
+        {
+            "name": "-v",
+            "description": "Verbose output"
+        },
+        {
+            "name": "-w",
+            "description": "Wait",
+            "args": {
+                "name": "w"
+            }
+        },
+        {
+            "name": "-x",
+            "description": "Debug level",
+            "args": {
+                "name": "x"
+            }
+        },
+        {
+            "name": "-z",
+            "description": "Clear per-rule statistics"
+        }
+    ]
+}

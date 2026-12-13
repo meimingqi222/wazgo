@@ -1,0 +1,69 @@
+{
+    "name": "rename",
+    "description": "rename files",
+    "options": [
+        {
+            "name": [
+                "-a",
+                "--all"
+            ],
+            "description": "replace all occurrences"
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "display this help"
+        },
+        {
+            "name": [
+                "-i",
+                "--interactive"
+            ],
+            "description": "prompt before overwrite"
+        },
+        {
+            "name": [
+                "-l",
+                "--last"
+            ],
+            "description": "replace only the last occurrence"
+        },
+        {
+            "name": [
+                "-n",
+                "--no-act"
+            ],
+            "description": "do not make any changes"
+        },
+        {
+            "name": [
+                "-o",
+                "--no-overwrite"
+            ],
+            "description": "don't overwrite existing files"
+        },
+        {
+            "name": [
+                "-s",
+                "--symlink"
+            ],
+            "description": "act on the target of symlinks"
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "explain what is being done"
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "display version"
+        }
+    ]
+}

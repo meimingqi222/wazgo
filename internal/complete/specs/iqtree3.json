@@ -1,0 +1,1165 @@
+{
+    "name": "iqtree3",
+    "description": "efficient phylogenomic software by maximum likelihood",
+    "options": [
+        {
+            "name": [
+                "-Q",
+                "--Q"
+            ],
+            "description": "Like -p but edge-unlinked partition model",
+            "args": {
+                "name": "Q"
+            }
+        },
+        {
+            "name": [
+                "-S",
+                "--S"
+            ],
+            "description": "Like -p but separate tree inference",
+            "args": {
+                "name": "S"
+            }
+        },
+        {
+            "name": [
+                "-T",
+                "--T"
+            ],
+            "description": "No. cores/threads or AUTO-detect (default: 1)",
+            "args": {
+                "name": "T"
+            }
+        },
+        {
+            "name": "--abayes",
+            "description": "Approximate Bayes test (Anisimova et al. 2011)"
+        },
+        {
+            "name": "--af",
+            "description": "AliSim output format (default: phylip)",
+            "args": {
+                "name": "af"
+            }
+        },
+        {
+            "name": "--alisim",
+            "description": "Activate AliSim and specify the output alignment filename",
+            "args": {
+                "name": "alisim",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--allnni",
+            "description": "Perform more thorough NNI search (default: OFF)"
+        },
+        {
+            "name": "--alninfo",
+            "description": "Print alignment sites statistics to .alninfo"
+        },
+        {
+            "name": "--alpha-min",
+            "description": "Min Gamma shape parameter for site rates (default: 0.02)",
+            "args": {
+                "name": "alpha-min"
+            }
+        },
+        {
+            "name": "--alrt",
+            "description": "Replicates for SH approximate likelihood ratio test (0 for parametric aLRT)",
+            "args": {
+                "name": "alrt"
+            }
+        },
+        {
+            "name": "--ancestral",
+            "description": "Ancestral state reconstruction by empirical Bayes"
+        },
+        {
+            "name": "--asr-min",
+            "description": "Min probability of ancestral state (default: equil freq)",
+            "args": {
+                "name": "asr-min"
+            }
+        },
+        {
+            "name": "--au-epsilon",
+            "description": "Epsilon for AU test (default: 0.001)",
+            "args": {
+                "name": "au-epsilon"
+            }
+        },
+        {
+            "name": "--bcon",
+            "description": "Replicates for bootstrap + consensus tree",
+            "args": {
+                "name": "bcon"
+            }
+        },
+        {
+            "name": "--bcor",
+            "description": "Minimum correlation coefficient (default: 0.99)",
+            "args": {
+                "name": "bcor"
+            }
+        },
+        {
+            "name": "--beps",
+            "description": "RELL epsilon to break tie (default: 0.5)",
+            "args": {
+                "name": "beps"
+            }
+        },
+        {
+            "name": "--blfix",
+            "description": "Fix branch lengths of user tree passed via -te"
+        },
+        {
+            "name": "--blmax",
+            "description": "Max branch length for optimization (default 100)",
+            "args": {
+                "name": "blmax"
+            }
+        },
+        {
+            "name": "--blmin",
+            "description": "Min branch length for optimization (default 0.000001)",
+            "args": {
+                "name": "blmin"
+            }
+        },
+        {
+            "name": "--blscale",
+            "description": "Scale branch lengths of user tree passed via -t"
+        },
+        {
+            "name": "--bnni",
+            "description": "Optimize UFBoot trees by NNI on bootstrap alignment"
+        },
+        {
+            "name": "--bonly",
+            "description": "Replicates for bootstrap only",
+            "args": {
+                "name": "bonly"
+            }
+        },
+        {
+            "name": [
+                "-b",
+                "--boot"
+            ],
+            "description": "Replicates for bootstrap + ML tree + consensus tree",
+            "args": {
+                "name": "boot"
+            }
+        },
+        {
+            "name": "--boot-trees",
+            "description": "Write bootstrap trees to .ufboot file (default: none)"
+        },
+        {
+            "name": "--branch-distribution",
+            "description": "Distribution to randomly generate and override branch lengths",
+            "args": {
+                "name": "branch-distribution"
+            }
+        },
+        {
+            "name": "--branch-scale",
+            "description": "Value to scale all branch lengths",
+            "args": {
+                "name": "branch-scale"
+            }
+        },
+        {
+            "name": "--burnin",
+            "description": "Burnin number of trees to ignore",
+            "args": {
+                "name": "burnin"
+            }
+        },
+        {
+            "name": "--cf-quartet",
+            "description": "Write sCF for all resampled quartets to .cf.quartet"
+        },
+        {
+            "name": "--cf-verbose",
+            "description": "Write CF per tree/locus to cf.stat_tree/_loci"
+        },
+        {
+            "name": "--clock-sd",
+            "description": "Std-dev for lognormal relaxed clock (default: 0.2)",
+            "args": {
+                "name": "clock-sd"
+            }
+        },
+        {
+            "name": "--cmax",
+            "description": "Max categories for FreeRate model [+R] (default: 10)",
+            "args": {
+                "name": "cmax"
+            }
+        },
+        {
+            "name": "--cmin",
+            "description": "Min categories for FreeRate model [+R] (default: 2)",
+            "args": {
+                "name": "cmin"
+            }
+        },
+        {
+            "name": "--con-net",
+            "description": "Compute consensus network to .nex file"
+        },
+        {
+            "name": "--con-tree",
+            "description": "Compute consensus tree to .contree file"
+        },
+        {
+            "name": "--cptime",
+            "description": "Minimum checkpoint interval (default: 60 sec and adapt)",
+            "args": {
+                "name": "cptime"
+            }
+        },
+        {
+            "name": "--date",
+            "description": "File containing dates of tips/ancestral nodes, or TAXNAME to extract from taxon names",
+            "args": {
+                "name": "date",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--date-ci",
+            "description": "Number of replicates to compute confidence interval",
+            "args": {
+                "name": "date-ci"
+            }
+        },
+        {
+            "name": "--date-no-outgroup",
+            "description": "Exclude outgroup from time tree"
+        },
+        {
+            "name": "--date-options",
+            "description": "Extra options passing directly to LSD2",
+            "args": {
+                "name": "date-options"
+            }
+        },
+        {
+            "name": "--date-outlier",
+            "description": "Z-score cutoff to remove outlier tips/nodes (e.g. 3)",
+            "args": {
+                "name": "date-outlier"
+            }
+        },
+        {
+            "name": "--date-root",
+            "description": "Root date as a real number or YYYY-MM-DD",
+            "args": {
+                "name": "date-root"
+            }
+        },
+        {
+            "name": "--date-tip",
+            "description": "Tip dates as a real number or YYYY-MM-DD",
+            "args": {
+                "name": "date-tip"
+            }
+        },
+        {
+            "name": "--dating",
+            "description": "Dating method: LSD for least square dating (default)",
+            "args": {
+                "name": "dating"
+            }
+        },
+        {
+            "name": "--df-tree",
+            "description": "Write discordant trees associated with gDF1"
+        },
+        {
+            "name": "--distribution",
+            "description": "Definition file of distributions for random model parameters",
+            "args": {
+                "name": "distribution",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--eigenlib",
+            "description": "Use Eigen3 library"
+        },
+        {
+            "name": "--epsilon",
+            "description": "Likelihood epsilon for parameter estimate (default 0.01)",
+            "args": {
+                "name": "epsilon"
+            }
+        },
+        {
+            "name": "--fast",
+            "description": "Fast search to resemble FastTree"
+        },
+        {
+            "name": "--fconst",
+            "description": "Add constant patterns into alignment (N=no. states)",
+            "args": {
+                "name": "fconst"
+            }
+        },
+        {
+            "name": "--freq-max",
+            "description": "Posterior maximum instead of mean approximation"
+        },
+        {
+            "name": "--fundi",
+            "description": "List of taxa and Rho (Fundi weight) for FunDi model",
+            "args": {
+                "name": "fundi"
+            }
+        },
+        {
+            "name": [
+                "-g",
+                "--g"
+            ],
+            "description": "Multifurcating topological constraint tree file",
+            "args": {
+                "name": "g",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--g_non_stop",
+            "description": "Turn off all stopping rules"
+        },
+        {
+            "name": "--g_print",
+            "description": "Write all generated species-trees (may be millions)"
+        },
+        {
+            "name": "--g_print_induced",
+            "description": "Write induced partition subtrees"
+        },
+        {
+            "name": "--g_print_lim",
+            "description": "Limit on the number of species-trees to be written",
+            "args": {
+                "name": "g_print_lim"
+            }
+        },
+        {
+            "name": "--g_print_m",
+            "description": "Write presence-absence matrix"
+        },
+        {
+            "name": "--g_query",
+            "description": "Species-trees to test for identical set of subtrees",
+            "args": {
+                "name": "g_query"
+            }
+        },
+        {
+            "name": "--g_rm_leaves",
+            "description": "Invoke reverse analysis for complex datasets",
+            "args": {
+                "name": "g_rm_leaves"
+            }
+        },
+        {
+            "name": "--g_stop_h",
+            "description": "Stop after NUM hours CPU time (0 to turn off, default: 7 days)",
+            "args": {
+                "name": "g_stop_h"
+            }
+        },
+        {
+            "name": "--g_stop_i",
+            "description": "Stop after NUM intermediate trees (0 to turn off, default: 10MLN)",
+            "args": {
+                "name": "g_stop_i"
+            }
+        },
+        {
+            "name": "--g_stop_t",
+            "description": "Stop after NUM species-trees (0 to turn off, default: 1MLN)",
+            "args": {
+                "name": "g_stop_t"
+            }
+        },
+        {
+            "name": "--gamma-median",
+            "description": "Median approximation for +G site rates (default: mean)"
+        },
+        {
+            "name": "--gcf",
+            "description": "Set of source trees for gene concordance factor (gCF)",
+            "args": {
+                "name": "gcf"
+            }
+        },
+        {
+            "name": "--gentrius",
+            "description": "File with a single species-tree or a set of subtrees for Gentrius",
+            "args": {
+                "name": "gentrius",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--gz",
+            "description": "Enable AliSim output compression (longer runtime)"
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Print (more) help usages"
+        },
+        {
+            "name": "--indel",
+            "description": "Insertion and deletion rate of the indel model, relative to substitution rate",
+            "args": {
+                "name": "indel"
+            }
+        },
+        {
+            "name": "--indel-size",
+            "description": "Insertion and deletion size distributions for the indel model",
+            "args": {
+                "name": "indel-size"
+            }
+        },
+        {
+            "name": [
+                "-j",
+                "--jack"
+            ],
+            "description": "Replicates for jackknife + ML tree + consensus tree",
+            "args": {
+                "name": "jack"
+            }
+        },
+        {
+            "name": "--jack-prop",
+            "description": "Subsampling proportion for jackknife (default: 0.5)",
+            "args": {
+                "name": "jack-prop"
+            }
+        },
+        {
+            "name": "--keep-ident",
+            "description": "Keep identical sequences (default: remove & finally add)"
+        },
+        {
+            "name": "--lbp",
+            "description": "Replicates for fast local bootstrap probabilities",
+            "args": {
+                "name": "lbp"
+            }
+        },
+        {
+            "name": "--length",
+            "description": "Length of the root sequence (AliSim)",
+            "args": {
+                "name": "length"
+            }
+        },
+        {
+            "name": "--lmap",
+            "description": "Number of quartets for likelihood mapping analysis",
+            "args": {
+                "name": "lmap"
+            }
+        },
+        {
+            "name": "--lmclust",
+            "description": "NEXUS file containing clusters for likelihood mapping",
+            "args": {
+                "name": "lmclust",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-m",
+                "--m"
+            ],
+            "description": "Model name string (e.g. GTR+F+I+G)",
+            "args": {
+                "name": "m"
+            }
+        },
+        {
+            "name": "--madd",
+            "description": "Comma-separated list of mixture models to consider",
+            "args": {
+                "name": "madd"
+            }
+        },
+        {
+            "name": "--mdef",
+            "description": "Model definition NEXUS file (see Manual)",
+            "args": {
+                "name": "mdef",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--mem",
+            "description": "Maximal RAM usage in GB | MB | %",
+            "args": {
+                "name": "mem"
+            }
+        },
+        {
+            "name": "--merge",
+            "description": "Merge partitions to increase model fit (greedy|rcluster|rclusterf)",
+            "args": {
+                "name": "merge"
+            }
+        },
+        {
+            "name": "--merge-model",
+            "description": "Use only 1 or all models for merging (default: 1)",
+            "args": {
+                "name": "merge-model"
+            }
+        },
+        {
+            "name": "--merge-rate",
+            "description": "Use only 1 or all rate heterogeneity for merging (default: 1)",
+            "args": {
+                "name": "merge-rate"
+            }
+        },
+        {
+            "name": "--merit",
+            "description": "Akaike|Bayesian information criterion (default: BIC)",
+            "args": {
+                "name": "merit"
+            }
+        },
+        {
+            "name": "--mfreq",
+            "description": "Comma-separated list of state frequencies",
+            "args": {
+                "name": "mfreq"
+            }
+        },
+        {
+            "name": "--mix-opt",
+            "description": "Optimize mixture weights (default: detect)"
+        },
+        {
+            "name": "--mlrate",
+            "description": "Write maximum likelihood site rates to .mlrate file"
+        },
+        {
+            "name": "--modelomatic",
+            "description": "Find best codon/protein/DNA models (Whelan et al. 2015)"
+        },
+        {
+            "name": "--mrate",
+            "description": "Comma-separated list of rate heterogeneity among sites",
+            "args": {
+                "name": "mrate"
+            }
+        },
+        {
+            "name": "--mrbayes",
+            "description": "Output a MrBayes block file as a template for future analysis"
+        },
+        {
+            "name": "--mset",
+            "description": "Restrict search to models supported by other programs",
+            "args": {
+                "name": "mset"
+            }
+        },
+        {
+            "name": "--msub",
+            "description": "Amino-acid model source",
+            "args": {
+                "name": "msub"
+            }
+        },
+        {
+            "name": "--mtree",
+            "description": "Perform full tree search for every model"
+        },
+        {
+            "name": [
+                "-n",
+                "--n"
+            ],
+            "description": "Fix number of iterations to stop (default: OFF)",
+            "args": {
+                "name": "n"
+            }
+        },
+        {
+            "name": "--nbest",
+            "description": "Number of best trees retained during search (default: 5)",
+            "args": {
+                "name": "nbest"
+            }
+        },
+        {
+            "name": "--ninit",
+            "description": "Number of initial parsimony trees (default: 100)",
+            "args": {
+                "name": "ninit"
+            }
+        },
+        {
+            "name": "--nmax",
+            "description": "Maximum number of iterations (default: 1000)",
+            "args": {
+                "name": "nmax"
+            }
+        },
+        {
+            "name": "--nn-path-model",
+            "description": "Neural network file for substitution model (onnx format)",
+            "args": {
+                "name": "nn-path-model",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--nn-path-rates",
+            "description": "Neural network file for alpha value (onnx format)",
+            "args": {
+                "name": "nn-path-rates",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--no-copy-gaps",
+            "description": "Disable copying gaps from input alignment (default: false)"
+        },
+        {
+            "name": "--no-outfiles",
+            "description": "Suppress printing output files"
+        },
+        {
+            "name": "--no-unaligned",
+            "description": "Disable outputting unaligned sequences file with indel models"
+        },
+        {
+            "name": "--nstep",
+            "description": "Iterations for UFBoot stopping rule (default: 100)",
+            "args": {
+                "name": "nstep"
+            }
+        },
+        {
+            "name": "--nstop",
+            "description": "Number of unsuccessful iterations to stop (default: 100)",
+            "args": {
+                "name": "nstop"
+            }
+        },
+        {
+            "name": "--ntop",
+            "description": "Number of top initial trees (default: 20)",
+            "args": {
+                "name": "ntop"
+            }
+        },
+        {
+            "name": "--num-alignments",
+            "description": "Number of output datasets (AliSim)",
+            "args": {
+                "name": "num-alignments"
+            }
+        },
+        {
+            "name": [
+                "-o",
+                "--o"
+            ],
+            "description": "Outgroup taxon (list) for writing .treefile",
+            "args": {
+                "name": "o"
+            }
+        },
+        {
+            "name": [
+                "-p",
+                "--p"
+            ],
+            "description": "NEXUS/RAxML partition file or directory with alignments",
+            "args": {
+                "name": "p",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "--partlh",
+            "description": "Write partition log-likelihoods to .partlh file"
+        },
+        {
+            "name": "--pathogen",
+            "description": "Apply CMAPLE tree search if sequence divergence is low, else IQ-TREE"
+        },
+        {
+            "name": "--pathogen-force",
+            "description": "Apply CMAPLE tree search regardless of sequence divergence"
+        },
+        {
+            "name": "--perturb",
+            "description": "Perturbation strength for randomized NNI (default: 0.5)",
+            "args": {
+                "name": "perturb"
+            }
+        },
+        {
+            "name": "--polytomy",
+            "description": "Collapse near-zero branches into polytomy"
+        },
+        {
+            "name": "--pr_ab_matrix",
+            "description": "Presence-absence matrix of loci coverage",
+            "args": {
+                "name": "pr_ab_matrix"
+            }
+        },
+        {
+            "name": "--prefix",
+            "description": "Prefix for all output files (default: aln/partition)",
+            "args": {
+                "name": "prefix",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-q",
+                "--q"
+            ],
+            "description": "Like -p but edge-linked equal partition model",
+            "args": {
+                "name": "q"
+            }
+        },
+        {
+            "name": "--quartetlh",
+            "description": "Print quartet log-likelihoods to .quartetlh file"
+        },
+        {
+            "name": "--quiet",
+            "description": "Quiet mode, suppress printing to screen (stdout)"
+        },
+        {
+            "name": [
+                "-r",
+                "--r"
+            ],
+            "description": "No. taxa for Yule-Harding random tree",
+            "args": {
+                "name": "r"
+            }
+        },
+        {
+            "name": "--radius",
+            "description": "Radius for parsimony SPR search (default: 6)",
+            "args": {
+                "name": "radius"
+            }
+        },
+        {
+            "name": "--rand",
+            "description": "UNIform | CATerpillar | BALanced random tree",
+            "args": {
+                "name": "rand"
+            }
+        },
+        {
+            "name": "--rate",
+            "description": "Write empirical Bayesian site rates to .rate file"
+        },
+        {
+            "name": "--rcluster",
+            "description": "Percentage of partition pairs for rcluster algorithm",
+            "args": {
+                "name": "rcluster"
+            }
+        },
+        {
+            "name": "--rcluster-max",
+            "description": "Max number of partition pairs (default: 10*partitions)",
+            "args": {
+                "name": "rcluster-max"
+            }
+        },
+        {
+            "name": "--rclusterf",
+            "description": "Percentage of partition pairs for rclusterf algorithm",
+            "args": {
+                "name": "rclusterf"
+            }
+        },
+        {
+            "name": "--redo",
+            "description": "Redo both ModelFinder and tree search"
+        },
+        {
+            "name": "--redo-tree",
+            "description": "Restore ModelFinder and only redo tree search"
+        },
+        {
+            "name": "--rlen",
+            "description": "min, mean and max random branch lengths",
+            "args": {
+                "name": "rlen"
+            }
+        },
+        {
+            "name": "--root-seq",
+            "description": "Specify the root sequence from an alignment (FILE,SEQ_NAME)",
+            "args": {
+                "name": "root-seq",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--runs",
+            "description": "Number of independent runs (default: 1)",
+            "args": {
+                "name": "runs"
+            }
+        },
+        {
+            "name": [
+                "-s",
+                "--s"
+            ],
+            "description": "PHYLIP/FASTA/NEXUS/CLUSTAL/MSF alignment file(s) or directory",
+            "args": {
+                "name": "s",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "--safe",
+            "description": "Safe likelihood kernel to avoid numerical underflow"
+        },
+        {
+            "name": "--sampling",
+            "description": "GENE|GENESITE resampling for partitions (default: SITE)",
+            "args": {
+                "name": "sampling"
+            }
+        },
+        {
+            "name": "--scf",
+            "description": "Number of quartets for site concordance factor (sCF)",
+            "args": {
+                "name": "scf"
+            }
+        },
+        {
+            "name": "--scfl",
+            "description": "Like --scf but using likelihood (recommended)",
+            "args": {
+                "name": "scfl"
+            }
+        },
+        {
+            "name": "--seed",
+            "description": "Random seed number, normally used for debugging purpose",
+            "args": {
+                "name": "seed"
+            }
+        },
+        {
+            "name": "--seqtype",
+            "description": "BIN, DNA, AA, NT2AA, CODON, MORPH (default: auto-detect)",
+            "args": {
+                "name": "seqtype"
+            }
+        },
+        {
+            "name": "--show-lh",
+            "description": "Compute tree likelihood without optimisation"
+        },
+        {
+            "name": "--single-output",
+            "description": "Output all alignments into a single file (AliSim)"
+        },
+        {
+            "name": "--site-freq",
+            "description": "Input site frequency model file",
+            "args": {
+                "name": "site-freq",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--site-rate",
+            "description": "Option to mimic discrete rate heterogeneity (MEAN|SAMPLING|MODEL)",
+            "args": {
+                "name": "site-rate"
+            }
+        },
+        {
+            "name": "--sitelh",
+            "description": "Write site log-likelihoods to .sitelh file"
+        },
+        {
+            "name": "--sprta",
+            "description": "Compute SPRTA (DeMaio et al., 2024) branch supports"
+        },
+        {
+            "name": "--sprta-other-places",
+            "description": "Output alternative SPRs and their SPRTA supports"
+        },
+        {
+            "name": "--sprta-zero-branch",
+            "description": "Compute SPRTA supports for zero-length branches"
+        },
+        {
+            "name": "--sub-level-mixture",
+            "description": "Enable substitution-level mixture model simulation"
+        },
+        {
+            "name": "--subsample",
+            "description": "Randomly sub-sample partitions (negative for complement)",
+            "args": {
+                "name": "subsample"
+            }
+        },
+        {
+            "name": "--subsample-seed",
+            "description": "Random number seed for --subsample",
+            "args": {
+                "name": "subsample-seed"
+            }
+        },
+        {
+            "name": "--sup-min",
+            "description": "Min split support, 0.5 for majority-rule consensus (default: 0)",
+            "args": {
+                "name": "sup-min"
+            }
+        },
+        {
+            "name": "--support",
+            "description": "Assign support values into this tree from -t trees",
+            "args": {
+                "name": "support"
+            }
+        },
+        {
+            "name": "--suptag",
+            "description": "Node name (or ALL) to assign tree IDs where node occurs",
+            "args": {
+                "name": "suptag"
+            }
+        },
+        {
+            "name": "--symtest",
+            "description": "Perform three tests of symmetry"
+        },
+        {
+            "name": "--symtest-keep-zero",
+            "description": "Keep NAs in the tests"
+        },
+        {
+            "name": "--symtest-only",
+            "description": "Do --symtest then exit"
+        },
+        {
+            "name": "--symtest-pval",
+            "description": "P-value cutoff (default: 0.05)",
+            "args": {
+                "name": "symtest-pval"
+            }
+        },
+        {
+            "name": "--symtest-remove-bad",
+            "description": "Do --symtest and remove bad partitions"
+        },
+        {
+            "name": "--symtest-remove-good",
+            "description": "Do --symtest and remove good partitions"
+        },
+        {
+            "name": "--symtest-type",
+            "description": "Use MARginal/INTernal test when removing partitions",
+            "args": {
+                "name": "symtest-type"
+            }
+        },
+        {
+            "name": [
+                "-t",
+                "--t"
+            ],
+            "description": "Starting tree (FILE|PARS|RAND, default: 99 parsimony and BIONJ)",
+            "args": {
+                "name": "t",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--tbe",
+            "description": "Transfer bootstrap expectation"
+        },
+        {
+            "name": "--te",
+            "description": "Evaluate/fix the user tree",
+            "args": {
+                "name": "te"
+            }
+        },
+        {
+            "name": "--terrace",
+            "description": "Check if the tree lies on a phylogenetic terrace"
+        },
+        {
+            "name": "--test",
+            "description": "Replicates for topology test",
+            "args": {
+                "name": "test"
+            }
+        },
+        {
+            "name": "--test-au",
+            "description": "Approximately unbiased (AU) test (Shimodaira 2002)"
+        },
+        {
+            "name": "--test-weight",
+            "description": "Perform weighted KH and SH tests"
+        },
+        {
+            "name": "--threads-max",
+            "description": "Max number of threads for -T AUTO (default: all cores)",
+            "args": {
+                "name": "threads-max"
+            }
+        },
+        {
+            "name": "--tree-dist",
+            "description": "Compute RF distances between -t trees and this set",
+            "args": {
+                "name": "tree-dist"
+            }
+        },
+        {
+            "name": "--tree-dist-all",
+            "description": "Compute all-to-all RF distances for -t trees"
+        },
+        {
+            "name": "--tree-dist2",
+            "description": "Compute RF distances between -t trees and this set (unequal taxon sets)",
+            "args": {
+                "name": "tree-dist2"
+            }
+        },
+        {
+            "name": "--tree-fix",
+            "description": "Fix -t tree (no tree search performed)"
+        },
+        {
+            "name": "--tree-freq",
+            "description": "Input tree to infer site frequency model",
+            "args": {
+                "name": "tree-freq"
+            }
+        },
+        {
+            "name": "--treels",
+            "description": "Write locally optimal trees into .treels file"
+        },
+        {
+            "name": "--trees",
+            "description": "Set of trees to evaluate log-likelihoods",
+            "args": {
+                "name": "trees"
+            }
+        },
+        {
+            "name": [
+                "-B",
+                "--ufboot"
+            ],
+            "description": "Replicates for ultrafast bootstrap (>=1000)",
+            "args": {
+                "name": "ufboot"
+            }
+        },
+        {
+            "name": [
+                "-J",
+                "--ufjack"
+            ],
+            "description": "Replicates for ultrafast jackknife (>=1000)",
+            "args": {
+                "name": "ufjack"
+            }
+        },
+        {
+            "name": "--undo",
+            "description": "Revoke finished run, used when changing some options"
+        },
+        {
+            "name": "--use-nn-model",
+            "description": "Use neural network for tree inference"
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "Verbose mode, printing more messages to screen"
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "Display version number"
+        },
+        {
+            "name": "--wbtl",
+            "description": "Like --boot-trees but also writing branch lengths"
+        },
+        {
+            "name": "--write-all",
+            "description": "Enable outputting internal sequences (AliSim)"
+        },
+        {
+            "name": "--wslm",
+            "description": "Write site log-likelihoods per mixture class"
+        },
+        {
+            "name": "--wslmr",
+            "description": "Write site log-likelihoods per mixture+rate class"
+        },
+        {
+            "name": "--wslr",
+            "description": "Write site log-likelihoods per rate category"
+        },
+        {
+            "name": "--wspm",
+            "description": "Write site probabilities per mixture class"
+        },
+        {
+            "name": "--wspmr",
+            "description": "Write site probabilities per mixture+rate class"
+        },
+        {
+            "name": "--wspr",
+            "description": "Write site probabilities per rate category"
+        }
+    ]
+}

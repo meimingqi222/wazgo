@@ -1,0 +1,412 @@
+{
+    "name": "tshark",
+    "description": "Dump and analyze network traffic",
+    "options": [
+        {
+            "name": "-2",
+            "description": "perform a two-pass analysis"
+        },
+        {
+            "name": "-C",
+            "description": "start with specified configuration profile",
+            "args": {
+                "name": "C"
+            }
+        },
+        {
+            "name": "-E",
+            "description": "set options for output",
+            "args": {
+                "name": "E"
+            }
+        },
+        {
+            "name": "-F",
+            "description": "set the output file type",
+            "args": {
+                "name": "F",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-G",
+            "description": "dump one of several available reports and exit",
+            "args": {
+                "name": "G"
+            }
+        },
+        {
+            "name": "-H",
+            "description": "read a list of entries from a hosts file",
+            "args": {
+                "name": "H",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-J",
+            "description": "top level protocol filter",
+            "args": {
+                "name": "J"
+            }
+        },
+        {
+            "name": "-K",
+            "description": "keytab file to use for kerberos decryption",
+            "args": {
+                "name": "K",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-M",
+            "description": "perform session auto reset",
+            "args": {
+                "name": "M"
+            }
+        },
+        {
+            "name": "-N",
+            "description": "enable specific name resolution",
+            "args": {
+                "name": "N"
+            }
+        },
+        {
+            "name": "-O",
+            "description": "Only show packet details of these protocols",
+            "args": {
+                "name": "O"
+            }
+        },
+        {
+            "name": "-Q",
+            "description": "only log true errors to stderr"
+        },
+        {
+            "name": "-S",
+            "description": "the line separator to print between packets",
+            "args": {
+                "name": "S"
+            }
+        },
+        {
+            "name": "-T",
+            "description": "format of text output",
+            "args": {
+                "name": "T"
+            }
+        },
+        {
+            "name": "-U",
+            "description": "PDUs export mode, see the man page for details",
+            "args": {
+                "name": "U"
+            }
+        },
+        {
+            "name": "-V",
+            "description": "add output of packet tree"
+        },
+        {
+            "name": "-W",
+            "description": "Save extra information in the file, if supported.",
+            "args": {
+                "name": "W",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-X",
+            "description": "eXtension options, see the man page for details",
+            "args": {
+                "name": "X"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": [
+                "-a",
+                "--autostop"
+            ],
+            "description": "specify stop criterion ",
+            "args": {
+                "name": "autostop"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": [
+                "-B",
+                "--buffer-size"
+            ],
+            "description": "size of kernel buffer",
+            "args": {
+                "name": "buffer-size"
+            }
+        },
+        {
+            "name": "-c",
+            "description": "stop after n packets (def: infinite)",
+            "args": {
+                "name": "c"
+            }
+        },
+        {
+            "name": "--capture-comment",
+            "description": "set the capture file comment",
+            "args": {
+                "name": "capture-comment",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--color",
+            "description": "color output text similarly to the Wireshark GUI"
+        },
+        {
+            "name": "-d",
+            "description": "specify layer type dissection",
+            "args": {
+                "name": "d"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--disable-heuristic",
+            "description": "disable dissection of heuristic protocol",
+            "args": {
+                "name": "disable-heuristic"
+            }
+        },
+        {
+            "name": "--disable-protocol",
+            "description": "disable dissection of proto_name",
+            "args": {
+                "name": "disable-protocol"
+            }
+        },
+        {
+            "name": "-e",
+            "description": "field to print",
+            "args": {
+                "name": "e"
+            }
+        },
+        {
+            "name": "--elastic-mapping-filter",
+            "description": "put only the specified protocols within the mapping file",
+            "args": {
+                "name": "elastic-mapping-filter",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--enable-heuristic",
+            "description": "enable dissection of heuristic protocol",
+            "args": {
+                "name": "enable-heuristic"
+            }
+        },
+        {
+            "name": "--enable-protocol",
+            "description": "<proto_name>   enable dissection of proto_name"
+        },
+        {
+            "name": "--export-objects",
+            "description": "save exported objects for a protocol to a directory",
+            "args": {
+                "name": "export-objects",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "-f",
+            "description": "packet filter in libpcap filter syntax",
+            "args": {
+                "name": "f"
+            }
+        },
+        {
+            "name": "-g",
+            "description": "enable group read access on the output file(s)"
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "display this help and exit"
+        },
+        {
+            "name": [
+                "-i",
+                "--interface"
+            ],
+            "description": "name or idx of interface",
+            "args": {
+                "name": "interface"
+            }
+        },
+        {
+            "name": "-j",
+            "description": "protocols layers filter",
+            "args": {
+                "name": "j"
+            }
+        },
+        {
+            "name": "-l",
+            "description": "flush standard output after each packet"
+        },
+        {
+            "name": [
+                "-y",
+                "--linktype"
+            ],
+            "description": "link layer type",
+            "args": {
+                "name": "linktype"
+            }
+        },
+        {
+            "name": [
+                "-L",
+                "--list-data-link-types"
+            ],
+            "description": "print list of link-layer types of iface and exit"
+        },
+        {
+            "name": [
+                "-D",
+                "--list-interfaces"
+            ],
+            "description": "print list of interfaces and exit"
+        },
+        {
+            "name": "--list-time-stamp-types",
+            "description": "print list of timestamp types for iface and exit"
+        },
+        {
+            "name": [
+                "-I",
+                "--monitor-mode"
+            ],
+            "description": "capture in monitor mode, if available"
+        },
+        {
+            "name": "-n",
+            "description": "disable all name resolutions (def: all enabled)"
+        },
+        {
+            "name": "--no-duplicate-keys",
+            "description": "merge duplicate keys in an object into a single key"
+        },
+        {
+            "name": [
+                "-p",
+                "--no-promiscuous-mode"
+            ],
+            "description": "don't capture in promiscuous mode"
+        },
+        {
+            "name": "-o",
+            "description": "override preference setting",
+            "args": {
+                "name": "o"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": [
+                "-P",
+                "--print"
+            ],
+            "description": "print packet summary even when writing to a file"
+        },
+        {
+            "name": "-q",
+            "description": "be more quiet on stdout"
+        },
+        {
+            "name": [
+                "-r",
+                "--read-file"
+            ],
+            "description": "set the filename to read from",
+            "args": {
+                "name": "read-file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-b",
+                "--ring-buffer"
+            ],
+            "description": "run in 'multiple files' mode",
+            "args": {
+                "name": "ring-buffer",
+                "template": "filepaths"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": [
+                "-s",
+                "--snapshot-length"
+            ],
+            "description": "packet snapshot length",
+            "args": {
+                "name": "snapshot-length"
+            }
+        },
+        {
+            "name": "-t",
+            "description": "output format of time stamps",
+            "args": {
+                "name": "t"
+            }
+        },
+        {
+            "name": "--time-stamp-type",
+            "description": "timestamp method for interface",
+            "args": {
+                "name": "time-stamp-type"
+            }
+        },
+        {
+            "name": "-u",
+            "description": "output format of seconds",
+            "args": {
+                "name": "u"
+            }
+        },
+        {
+            "name": [
+                "-v",
+                "--version"
+            ],
+            "description": "display version info and exit"
+        },
+        {
+            "name": "-w",
+            "description": "write packets to a pcapng-format file named \"outfile\"",
+            "args": {
+                "name": "w",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-x",
+            "description": "add output of hex and ASCII dump (Packet Bytes)"
+        },
+        {
+            "name": "-z",
+            "description": "various statistics, see the man page for details",
+            "args": {
+                "name": "z"
+            }
+        }
+    ]
+}

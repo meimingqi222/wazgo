@@ -1,0 +1,112 @@
+{
+    "name": "mdimport",
+    "description": "import files into Spotlight index",
+    "options": [
+        {
+            "name": [
+                "-d",
+                "--debug-level"
+            ],
+            "description": "Debug level (1-3) for test-import output",
+            "args": {
+                "name": "debug-level"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Display usage information"
+        },
+        {
+            "name": [
+                "-A",
+                "--list"
+            ],
+            "description": "List all installed metadata importers"
+        },
+        {
+            "name": [
+                "-L",
+                "--list-plugins"
+            ],
+            "description": "List known plug-ins"
+        },
+        {
+            "name": [
+                "-m",
+                "--modern-importers"
+            ],
+            "description": "Import using modern importers"
+        },
+        {
+            "name": [
+                "-o",
+                "--outfile"
+            ],
+            "description": "Save test-import attributes to file",
+            "args": {
+                "name": "outfile",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-p",
+                "--performance"
+            ],
+            "description": "Print performance information"
+        },
+        {
+            "name": [
+                "-r",
+                "--reimport"
+            ],
+            "description": "Reimport files for UTIs claimed by plug-in"
+        },
+        {
+            "name": [
+                "-t",
+                "--test"
+            ],
+            "description": "Test the metadata importer"
+        },
+        {
+            "name": [
+                "-y",
+                "--type"
+            ],
+            "description": "File type for modern importers",
+            "args": {
+                "name": "type",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-u",
+                "--urls"
+            ],
+            "description": "URLs for files (requires -m)",
+            "args": {
+                "name": "urls",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "Verbose mode"
+        },
+        {
+            "name": [
+                "-X",
+                "--xml"
+            ],
+            "description": "Print the schema file"
+        }
+    ]
+}

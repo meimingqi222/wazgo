@@ -1,0 +1,35 @@
+{
+    "name": "eslogger",
+    "description": "log Endpoint Security events",
+    "options": [
+        {
+            "name": "--format",
+            "description": "Log format to use",
+            "args": {
+                "name": "format"
+            }
+        },
+        {
+            "name": "--list-events",
+            "description": "List supported events and exit"
+        },
+        {
+            "name": "--oslog",
+            "description": "Emit event data to unified logging system"
+        },
+        {
+            "name": "--oslog-category",
+            "description": "Log category to use with --oslog",
+            "args": {
+                "name": "oslog-category"
+            }
+        },
+        {
+            "name": "--oslog-subsystem",
+            "description": "Log subsystem to use with --oslog",
+            "args": {
+                "name": "oslog-subsystem"
+            }
+        }
+    ]
+}

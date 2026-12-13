@@ -1,0 +1,300 @@
+{
+    "name": "wireshark",
+    "description": "Interactively dump and analyze network traffic",
+    "options": [
+        {
+            "name": "-C",
+            "description": "start with specified configuration profile",
+            "args": {
+                "name": "C"
+            }
+        },
+        {
+            "name": "-H",
+            "description": "hide the capture info dialog during packet capture"
+        },
+        {
+            "name": "-J",
+            "description": "jump to the first packet matching the (display) filter",
+            "args": {
+                "name": "J"
+            }
+        },
+        {
+            "name": "-K",
+            "description": "keytab file to use for kerberos decryption",
+            "args": {
+                "name": "K",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-N",
+            "description": "enable specific name resolution",
+            "args": {
+                "name": "N"
+            }
+        },
+        {
+            "name": "-P",
+            "description": "personal files",
+            "args": {
+                "name": "P",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-S",
+            "description": "update packet display when new packets are captured"
+        },
+        {
+            "name": "-X",
+            "description": "eXtension options",
+            "args": {
+                "name": "X"
+            }
+        },
+        {
+            "name": [
+                "-a",
+                "--autostop"
+            ],
+            "description": "specify stop criterion",
+            "args": {
+                "name": "autostop"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--capture-comment",
+            "description": "set the capture file comment, if supported",
+            "args": {
+                "name": "capture-comment",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-d",
+            "description": "specify layer type dissection",
+            "args": {
+                "name": "d"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--disable-heuristic",
+            "description": "disable dissection of heuristic protocol",
+            "args": {
+                "name": "disable-heuristic"
+            }
+        },
+        {
+            "name": "--disable-protocol",
+            "description": "disable dissection of proto_name",
+            "args": {
+                "name": "disable-protocol"
+            }
+        },
+        {
+            "name": "--display",
+            "description": "X display to use",
+            "args": {
+                "name": "display"
+            }
+        },
+        {
+            "name": [
+                "-Y",
+                "--display-filter"
+            ],
+            "description": "start with the given display filter",
+            "args": {
+                "name": "display-filter"
+            }
+        },
+        {
+            "name": "--enable-heuristic",
+            "description": "enable dissection of heuristic protocol",
+            "args": {
+                "name": "enable-heuristic"
+            }
+        },
+        {
+            "name": "--enable-protocol",
+            "description": "enable dissection of proto_name",
+            "args": {
+                "name": "enable-protocol"
+            }
+        },
+        {
+            "name": "--fullscreen",
+            "description": "start Wireshark in full screen"
+        },
+        {
+            "name": "-g",
+            "description": "go to specified packet number after \"-r\"",
+            "args": {
+                "name": "g"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "display this help and exit"
+        },
+        {
+            "name": [
+                "-i",
+                "--interface"
+            ],
+            "description": "name or idx of interface",
+            "args": {
+                "name": "interface"
+            }
+        },
+        {
+            "name": "-j",
+            "description": "search backwards for a matching packet after \"-J\""
+        },
+        {
+            "name": "-k",
+            "description": "start capturing immediately"
+        },
+        {
+            "name": "-l",
+            "description": "turn on automatic scrolling while -S is in use"
+        },
+        {
+            "name": [
+                "-L",
+                "--list-data-link-types"
+            ],
+            "description": "print list of link-layer types of iface and exit"
+        },
+        {
+            "name": [
+                "-D",
+                "--list-interfaces"
+            ],
+            "description": "print list of interfaces and exit"
+        },
+        {
+            "name": "--list-time-stamp-types",
+            "description": "print list of timestamp types for iface and exit"
+        },
+        {
+            "name": [
+                "-I",
+                "--monitor-mode"
+            ],
+            "description": "capture in monitor mode, if available"
+        },
+        {
+            "name": "-n",
+            "description": "disable all name resolutions"
+        },
+        {
+            "name": [
+                "-p",
+                "--no-promiscuous-mode"
+            ],
+            "description": "don't capture in promiscuous mode"
+        },
+        {
+            "name": "-o",
+            "description": "override preference or recent setting",
+            "args": {
+                "name": "o"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": [
+                "-r",
+                "--read-file"
+            ],
+            "description": "set the filename to read from",
+            "args": {
+                "name": "read-file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-R",
+                "--read-filter"
+            ],
+            "description": "packet filter in Wireshark display filter syntax",
+            "args": {
+                "name": "read-filter"
+            }
+        },
+        {
+            "name": [
+                "-b",
+                "--ring-buffer"
+            ],
+            "description": "run in 'multiple files' mode",
+            "args": {
+                "name": "ring-buffer",
+                "template": "filepaths"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": [
+                "-s",
+                "--snapshot-length"
+            ],
+            "description": "packet snapshot length",
+            "args": {
+                "name": "snapshot-length"
+            }
+        },
+        {
+            "name": "-t",
+            "description": "format of time stamps",
+            "args": {
+                "name": "t"
+            }
+        },
+        {
+            "name": "--time-stamp-type",
+            "description": "timestamp method for interface",
+            "args": {
+                "name": "time-stamp-type"
+            }
+        },
+        {
+            "name": "-u",
+            "description": "output format of seconds",
+            "args": {
+                "name": "u"
+            }
+        },
+        {
+            "name": [
+                "-v",
+                "--version"
+            ],
+            "description": "display version info and exit"
+        },
+        {
+            "name": "-w",
+            "description": "set the output filename",
+            "args": {
+                "name": "w",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-z",
+            "description": "show various statistics",
+            "args": {
+                "name": "z"
+            }
+        }
+    ]
+}

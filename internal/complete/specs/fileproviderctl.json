@@ -1,0 +1,35 @@
+{
+    "name": "fileproviderctl",
+    "description": "introspect file provider extensions",
+    "subcommands": [
+        {
+            "name": "dump",
+            "description": "dump the state of the file provider subsystem"
+        },
+        {
+            "name": "enumerate",
+            "description": "run an interactive enumeration of the specified provider"
+        },
+        {
+            "name": "ls",
+            "description": "run an interactive enumeration of the specified provider"
+        },
+        {
+            "name": "materialize",
+            "description": "cause the specified item to be written on disk"
+        },
+        {
+            "name": "validate",
+            "description": "run the validation suite against the specified provider"
+        }
+    ],
+    "options": [
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Display a friendly help message"
+        }
+    ]
+}

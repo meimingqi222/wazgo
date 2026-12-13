@@ -1,0 +1,1032 @@
+{
+    "name": "nixops",
+    "description": "NixOps deployment tool",
+    "subcommands": [
+        {
+            "name": "backup",
+            "description": "make snapshots of persistent disks",
+            "options": [
+                {
+                    "name": "--devices",
+                    "description": "Only backup the specified devices",
+                    "args": {
+                        "name": "devices"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--exclude",
+                    "description": "Do not perform backup actions on the specified machines",
+                    "args": {
+                        "name": "exclude"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--force",
+                    "description": "Start new backup even if previous is still running"
+                },
+                {
+                    "name": "--freeze",
+                    "description": "Freeze filesystems for non-root filesystems that support this"
+                },
+                {
+                    "name": "--include",
+                    "description": "Perform backup actions on the specified machines only",
+                    "args": {
+                        "name": "include"
+                    },
+                    "isRepeatable": true
+                }
+            ]
+        },
+        {
+            "name": "backup-status",
+            "description": "get status of backups",
+            "options": [
+                {
+                    "name": "--exclude",
+                    "description": "Do not perform backup actions on the specified machines",
+                    "args": {
+                        "name": "exclude"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--include",
+                    "description": "Perform backup actions on the specified machines only",
+                    "args": {
+                        "name": "include"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--latest",
+                    "description": "Show status of latest backup only"
+                },
+                {
+                    "name": "--wait",
+                    "description": "Wait until backup is finished"
+                }
+            ]
+        },
+        {
+            "name": "check",
+            "description": "check the state of machines",
+            "options": [
+                {
+                    "name": "--all",
+                    "description": "Check all deployments"
+                },
+                {
+                    "name": "--exclude",
+                    "description": "Check all except the specified machines",
+                    "args": {
+                        "name": "exclude"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--include",
+                    "description": "Check only the specified machines",
+                    "args": {
+                        "name": "include"
+                    },
+                    "isRepeatable": true
+                }
+            ]
+        },
+        {
+            "name": "clean-backups",
+            "description": "clean up old backups",
+            "options": [
+                {
+                    "name": "--keep",
+                    "description": "Number of backups to keep around",
+                    "args": {
+                        "name": "keep"
+                    }
+                },
+                {
+                    "name": "--keep-days",
+                    "description": "Keep backups newer than N days",
+                    "args": {
+                        "name": "keep-days"
+                    }
+                },
+                {
+                    "name": "--keep-physical",
+                    "description": "Only remove backups from nixops state"
+                }
+            ]
+        },
+        {
+            "name": "clone",
+            "description": "clone an existing deployment",
+            "options": [
+                {
+                    "name": [
+                        "-n",
+                        "--name"
+                    ],
+                    "description": "Symbolic name of the cloned deployment",
+                    "args": {
+                        "name": "name"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "copy-closure",
+            "description": "copy closure to a target machine"
+        },
+        {
+            "name": "create",
+            "description": "Create a new deployment",
+            "options": [
+                {
+                    "name": [
+                        "-n",
+                        "--name"
+                    ],
+                    "description": "Obsolete, use --deployment instead",
+                    "args": {
+                        "name": "name"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "delete",
+            "description": "delete a deployment",
+            "options": [
+                {
+                    "name": "--all",
+                    "description": "Delete all deployments"
+                },
+                {
+                    "name": "--force",
+                    "description": "Force deletion even if resources still exist"
+                }
+            ]
+        },
+        {
+            "name": "delete-generation",
+            "description": "delete a previous configuration",
+            "options": [
+                {
+                    "name": "--allow-reboot",
+                    "description": "Allow NixOps to reboot the instance if necessary"
+                },
+                {
+                    "name": "--check",
+                    "description": "Verify current deployment state"
+                },
+                {
+                    "name": "--exclude",
+                    "description": "Operate on all machines except the specified ones",
+                    "args": {
+                        "name": "exclude"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--force-reboot",
+                    "description": "Reboot to activate the new configuration"
+                },
+                {
+                    "name": "--include",
+                    "description": "Only operate on the specified machines",
+                    "args": {
+                        "name": "include"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--max-concurrent-activate",
+                    "description": "Max concurrent machine activations",
+                    "args": {
+                        "name": "max-concurrent-activate"
+                    }
+                },
+                {
+                    "name": "--max-concurrent-copy",
+                    "description": "Max concurrent nix-copy-closure processes",
+                    "args": {
+                        "name": "max-concurrent-copy"
+                    }
+                },
+                {
+                    "name": "--no-sync",
+                    "description": "Do not flush buffers to disk"
+                }
+            ]
+        },
+        {
+            "name": "delete-resources",
+            "description": "delete resources from the state file",
+            "options": [
+                {
+                    "name": "--exclude",
+                    "description": "Delete all resources except the specified resources",
+                    "args": {
+                        "name": "exclude"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--include",
+                    "description": "Delete only the specified resources",
+                    "args": {
+                        "name": "include"
+                    },
+                    "isRepeatable": true
+                }
+            ]
+        },
+        {
+            "name": "deploy",
+            "description": "Deploy machines",
+            "options": [
+                {
+                    "name": "--allow-reboot",
+                    "description": "Allow NixOps to reboot the instance if necessary"
+                },
+                {
+                    "name": "--allow-recreate",
+                    "description": "Recreate resources that have disappeared"
+                },
+                {
+                    "name": "--always-activate",
+                    "description": "Activate unchanged configurations as well"
+                },
+                {
+                    "name": "--boot",
+                    "description": "Build and enable the new configuration in the bootloader without activating it"
+                },
+                {
+                    "name": "--build-only",
+                    "description": "Just build the configuration locally"
+                },
+                {
+                    "name": "--check",
+                    "description": "Verify current deployment state"
+                },
+                {
+                    "name": "--copy-only",
+                    "description": "Exit after building and copying closures"
+                },
+                {
+                    "name": "--create-only",
+                    "description": "Exit after creating missing machines"
+                },
+                {
+                    "name": "--dry-activate",
+                    "description": "Show what would be activated"
+                },
+                {
+                    "name": "--dry-run",
+                    "description": "Show what would be done without actually doing it"
+                },
+                {
+                    "name": "--evaluate-only",
+                    "description": "Only evaluate the deployment and exit"
+                },
+                {
+                    "name": "--exclude",
+                    "description": "Operate on all machines except the specified ones",
+                    "args": {
+                        "name": "exclude"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--force-reboot",
+                    "description": "Reboot to activate the new configuration"
+                },
+                {
+                    "name": "--include",
+                    "description": "Only operate on the specified machines",
+                    "args": {
+                        "name": "include"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-k",
+                        "--kill-obsolete"
+                    ],
+                    "description": "Destroy virtual machines that are no longer in the spec"
+                },
+                {
+                    "name": "--max-concurrent-activate",
+                    "description": "Max concurrent machine activations",
+                    "args": {
+                        "name": "max-concurrent-activate"
+                    }
+                },
+                {
+                    "name": "--max-concurrent-copy",
+                    "description": "Max concurrent nix-copy-closure processes",
+                    "args": {
+                        "name": "max-concurrent-copy"
+                    }
+                },
+                {
+                    "name": "--no-sync",
+                    "description": "Do not flush buffers to disk"
+                },
+                {
+                    "name": "--plan-only",
+                    "description": "Show the diff between configuration and state and exit"
+                },
+                {
+                    "name": "--repair",
+                    "description": "Use --repair when calling nix-build"
+                },
+                {
+                    "name": "--test",
+                    "description": "Activate the new configuration without enabling it in the bootloader"
+                }
+            ]
+        },
+        {
+            "name": "destroy",
+            "description": "destroy all resources in the deployment",
+            "options": [
+                {
+                    "name": "--all",
+                    "description": "Destroy all deployments"
+                },
+                {
+                    "name": "--exclude",
+                    "description": "Destroy all except the specified machines",
+                    "args": {
+                        "name": "exclude"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--include",
+                    "description": "Destroy only the specified machines",
+                    "args": {
+                        "name": "include"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--wipe",
+                    "description": "Securely wipe data on the machines"
+                }
+            ]
+        },
+        {
+            "name": "dump-nix-paths",
+            "description": "dump Nix paths referenced in deployments",
+            "options": [
+                {
+                    "name": "--all",
+                    "description": "Dump Nix paths for all deployments"
+                },
+                {
+                    "name": "--allow-reboot",
+                    "description": "Allow NixOps to reboot the instance if necessary"
+                },
+                {
+                    "name": "--check",
+                    "description": "Verify current deployment state"
+                },
+                {
+                    "name": "--exclude",
+                    "description": "Operate on all machines except the specified ones",
+                    "args": {
+                        "name": "exclude"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--force-reboot",
+                    "description": "Reboot to activate the new configuration"
+                },
+                {
+                    "name": "--include",
+                    "description": "Only operate on the specified machines",
+                    "args": {
+                        "name": "include"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--max-concurrent-activate",
+                    "description": "Max concurrent machine activations",
+                    "args": {
+                        "name": "max-concurrent-activate"
+                    }
+                },
+                {
+                    "name": "--max-concurrent-copy",
+                    "description": "Max concurrent nix-copy-closure processes",
+                    "args": {
+                        "name": "max-concurrent-copy"
+                    }
+                },
+                {
+                    "name": "--no-sync",
+                    "description": "Do not flush buffers to disk"
+                }
+            ]
+        },
+        {
+            "name": "edit",
+            "description": "open the deployment spec in $EDITOR"
+        },
+        {
+            "name": "export",
+            "description": "export the state of a deployment",
+            "options": [
+                {
+                    "name": "--all",
+                    "description": "Export all deployments"
+                }
+            ]
+        },
+        {
+            "name": "import",
+            "description": "import deployments into the state file",
+            "options": [
+                {
+                    "name": "--include-keys",
+                    "description": "Import public SSH host keys to .ssh/known_hosts"
+                }
+            ]
+        },
+        {
+            "name": "info",
+            "description": "show the state of the deployment",
+            "options": [
+                {
+                    "name": "--all",
+                    "description": "Show all deployments"
+                },
+                {
+                    "name": "--no-eval",
+                    "description": "Do not evaluate the deployment specification"
+                },
+                {
+                    "name": "--plain",
+                    "description": "Do not pretty-print the output"
+                }
+            ]
+        },
+        {
+            "name": "list",
+            "description": "list all known deployments"
+        },
+        {
+            "name": "list-generations",
+            "description": "list previous configurations for rollback"
+        },
+        {
+            "name": "list-plugins",
+            "description": "list available nixops plugins",
+            "options": [
+                {
+                    "name": "--debug",
+                    "description": "Enable debug output"
+                },
+                {
+                    "name": [
+                        "-v",
+                        "--verbose"
+                    ],
+                    "description": "Provide extra plugin information"
+                }
+            ]
+        },
+        {
+            "name": "modify",
+            "description": "modify an existing deployment",
+            "options": [
+                {
+                    "name": [
+                        "-n",
+                        "--name"
+                    ],
+                    "description": "New symbolic name of deployment",
+                    "args": {
+                        "name": "name"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "mount",
+            "description": "mount a directory from a machine via SSHFS",
+            "options": [
+                {
+                    "name": [
+                        "-o",
+                        "--sshfs-option"
+                    ],
+                    "description": "Mount options passed to sshfs",
+                    "args": {
+                        "name": "sshfs-option"
+                    },
+                    "isRepeatable": true
+                }
+            ]
+        },
+        {
+            "name": "reboot",
+            "description": "reboot all machines in the deployment",
+            "options": [
+                {
+                    "name": "--exclude",
+                    "description": "Reboot all except the specified machines",
+                    "args": {
+                        "name": "exclude"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--hard",
+                    "description": "Send a hard reset to the machines"
+                },
+                {
+                    "name": "--include",
+                    "description": "Reboot only the specified machines",
+                    "args": {
+                        "name": "include"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--no-wait",
+                    "description": "Do not wait until the machines are up again"
+                },
+                {
+                    "name": "--rescue",
+                    "description": "Reboot machines into the rescue system"
+                }
+            ]
+        },
+        {
+            "name": "remove-backup",
+            "description": "remove a given backup",
+            "options": [
+                {
+                    "name": "--keep-physical",
+                    "description": "Only remove backups from nixops state"
+                }
+            ]
+        },
+        {
+            "name": "rename",
+            "description": "rename a machine in the network"
+        },
+        {
+            "name": "restore",
+            "description": "restore machines from snapshots",
+            "options": [
+                {
+                    "name": "--backup-id",
+                    "description": "Use specified backup instead of latest",
+                    "args": {
+                        "name": "backup-id"
+                    }
+                },
+                {
+                    "name": "--devices",
+                    "description": "Only restore the specified devices",
+                    "args": {
+                        "name": "devices"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--exclude",
+                    "description": "Do not perform backup actions on the specified machines",
+                    "args": {
+                        "name": "exclude"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--include",
+                    "description": "Perform backup actions on the specified machines only",
+                    "args": {
+                        "name": "include"
+                    },
+                    "isRepeatable": true
+                }
+            ]
+        },
+        {
+            "name": "rollback",
+            "description": "roll back to a previous configuration",
+            "options": [
+                {
+                    "name": "--allow-reboot",
+                    "description": "Allow NixOps to reboot the instance if necessary"
+                },
+                {
+                    "name": "--check",
+                    "description": "Verify current deployment state"
+                },
+                {
+                    "name": "--exclude",
+                    "description": "Operate on all machines except the specified ones",
+                    "args": {
+                        "name": "exclude"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--force-reboot",
+                    "description": "Reboot to activate the new configuration"
+                },
+                {
+                    "name": "--include",
+                    "description": "Only operate on the specified machines",
+                    "args": {
+                        "name": "include"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--max-concurrent-activate",
+                    "description": "Max concurrent machine activations",
+                    "args": {
+                        "name": "max-concurrent-activate"
+                    }
+                },
+                {
+                    "name": "--max-concurrent-copy",
+                    "description": "Max concurrent nix-copy-closure processes",
+                    "args": {
+                        "name": "max-concurrent-copy"
+                    }
+                },
+                {
+                    "name": "--no-sync",
+                    "description": "Do not flush buffers to disk"
+                }
+            ]
+        },
+        {
+            "name": "scp",
+            "description": "copy files to or from a machine via SCP",
+            "options": [
+                {
+                    "name": "--from",
+                    "description": "Copy a file from specified machine"
+                },
+                {
+                    "name": "--to",
+                    "description": "Copy a file to specified machine"
+                }
+            ]
+        },
+        {
+            "name": "send-keys",
+            "description": "send encryption keys",
+            "options": [
+                {
+                    "name": "--exclude",
+                    "description": "Send keys to all except the specified machines",
+                    "args": {
+                        "name": "exclude"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--include",
+                    "description": "Send keys only to the specified machines",
+                    "args": {
+                        "name": "include"
+                    },
+                    "isRepeatable": true
+                }
+            ]
+        },
+        {
+            "name": "set-args",
+            "description": "persistently set deployment arguments",
+            "options": [
+                {
+                    "name": "--arg",
+                    "description": "Pass a Nix expression value",
+                    "args": {
+                        "name": "arg"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--argstr",
+                    "description": "Pass a string value",
+                    "args": {
+                        "name": "argstr"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--unset",
+                    "description": "Unset previously set argument",
+                    "args": {
+                        "name": "unset"
+                    },
+                    "isRepeatable": true
+                }
+            ]
+        },
+        {
+            "name": "show-arguments",
+            "description": "print the arguments to the network expressions"
+        },
+        {
+            "name": "show-console-output",
+            "description": "print the machine console output",
+            "options": [
+                {
+                    "name": "--allow-reboot",
+                    "description": "Allow NixOps to reboot the instance if necessary"
+                },
+                {
+                    "name": "--check",
+                    "description": "Verify current deployment state"
+                },
+                {
+                    "name": "--exclude",
+                    "description": "Operate on all machines except the specified ones",
+                    "args": {
+                        "name": "exclude"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--force-reboot",
+                    "description": "Reboot to activate the new configuration"
+                },
+                {
+                    "name": "--include",
+                    "description": "Only operate on the specified machines",
+                    "args": {
+                        "name": "include"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--max-concurrent-activate",
+                    "description": "Max concurrent machine activations",
+                    "args": {
+                        "name": "max-concurrent-activate"
+                    }
+                },
+                {
+                    "name": "--max-concurrent-copy",
+                    "description": "Max concurrent nix-copy-closure processes",
+                    "args": {
+                        "name": "max-concurrent-copy"
+                    }
+                },
+                {
+                    "name": "--no-sync",
+                    "description": "Do not flush buffers to disk"
+                }
+            ]
+        },
+        {
+            "name": "show-option",
+            "description": "print the value of a configuration option",
+            "options": [
+                {
+                    "name": "--include-physical",
+                    "description": "Include the physical specification in the evaluation"
+                }
+            ]
+        },
+        {
+            "name": "show-physical",
+            "description": "print the physical network expression",
+            "options": [
+                {
+                    "name": "--backup",
+                    "description": "Print physical network expression for given backup id",
+                    "args": {
+                        "name": "backup"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "ssh",
+            "description": "login on a machine via SSH",
+            "options": [
+                {
+                    "name": "--now",
+                    "description": "Do not acquire a lock before fetching the state"
+                }
+            ]
+        },
+        {
+            "name": "ssh-for-each",
+            "description": "execute a command on each machine via SSH",
+            "options": [
+                {
+                    "name": "--all",
+                    "description": "Run ssh-for-each for all deployments"
+                },
+                {
+                    "name": "--exclude",
+                    "description": "Run command on all except the specified machines",
+                    "args": {
+                        "name": "exclude"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--include",
+                    "description": "Run command only on the specified machines",
+                    "args": {
+                        "name": "include"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--parallel"
+                    ],
+                    "description": "Run in parallel"
+                }
+            ]
+        },
+        {
+            "name": "start",
+            "description": "start all machines in the deployment",
+            "options": [
+                {
+                    "name": "--exclude",
+                    "description": "Start all except the specified machines",
+                    "args": {
+                        "name": "exclude"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--include",
+                    "description": "Start only the specified machines",
+                    "args": {
+                        "name": "include"
+                    },
+                    "isRepeatable": true
+                }
+            ]
+        },
+        {
+            "name": "stop",
+            "description": "stop all machines in the deployment",
+            "options": [
+                {
+                    "name": "--exclude",
+                    "description": "Stop all except the specified machines",
+                    "args": {
+                        "name": "exclude"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--include",
+                    "description": "Stop only the specified machines",
+                    "args": {
+                        "name": "include"
+                    },
+                    "isRepeatable": true
+                }
+            ]
+        },
+        {
+            "name": "unlock",
+            "description": "force unlock the deployment lock"
+        }
+    ],
+    "options": [
+        {
+            "name": "--confirm",
+            "description": "Confirm deployment",
+            "isPersistent": true
+        },
+        {
+            "name": "--cores",
+            "description": "Set NIX_BUILD_CORES environment variable in builders",
+            "args": {
+                "name": "cores"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "--debug",
+            "description": "Turn on debugging output",
+            "isPersistent": true
+        },
+        {
+            "name": [
+                "-d",
+                "--deployment"
+            ],
+            "description": "Deployment to use",
+            "args": {
+                "name": "deployment"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "--fallback",
+            "description": "Fall back on installation from source",
+            "isPersistent": true
+        },
+        {
+            "name": "--help",
+            "description": "Show usage information",
+            "isPersistent": true
+        },
+        {
+            "name": [
+                "-I",
+                "--include"
+            ],
+            "description": "Append a directory to the Nix search path",
+            "args": {
+                "name": "include",
+                "template": "folders"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": [
+                "-K",
+                "--keep-failed"
+            ],
+            "description": "Keep temporary directories of failed builds",
+            "isPersistent": true
+        },
+        {
+            "name": "--keep-going",
+            "description": "Keep going after failed builds",
+            "isPersistent": true
+        },
+        {
+            "name": [
+                "-j",
+                "--max-jobs"
+            ],
+            "description": "Set maximum number of concurrent Nix builds",
+            "args": {
+                "name": "max-jobs"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "--network",
+            "description": "Path to a directory containing either nixops.nix or flake.nix",
+            "args": {
+                "name": "network",
+                "template": "folders"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "--no-build-output",
+            "description": "Suppress output written by builders",
+            "isPersistent": true
+        },
+        {
+            "name": "--option",
+            "description": "Set a Nix option",
+            "args": {
+                "name": "option"
+            },
+            "isPersistent": true,
+            "isRepeatable": true
+        },
+        {
+            "name": "--read-only-mode",
+            "description": "Run Nix evaluations in read-only mode",
+            "isPersistent": true
+        },
+        {
+            "name": "--show-trace",
+            "description": "Print a Nix stack trace if evaluation fails",
+            "isPersistent": true
+        },
+        {
+            "name": "--pdb",
+            "description": "Invoke pdb on unhandled exception"
+        },
+        {
+            "name": "--version",
+            "description": "Print NixOps's version number"
+        }
+    ]
+}

@@ -1,0 +1,98 @@
+{
+    "name": "hexchat",
+    "description": "IRC Client",
+    "options": [
+        {
+            "name": [
+                "-d",
+                "--cfgdir"
+            ],
+            "description": "Use a different config directory",
+            "args": {
+                "name": "cfgdir",
+                "template": "folders"
+            }
+        },
+        {
+            "name": [
+                "-c",
+                "--command"
+            ],
+            "description": "Execute command",
+            "args": {
+                "name": "command"
+            }
+        },
+        {
+            "name": [
+                "-u",
+                "--configdir"
+            ],
+            "description": "Show user config directory"
+        },
+        {
+            "name": "--display",
+            "description": "X display to use",
+            "args": {
+                "name": "display"
+            }
+        },
+        {
+            "name": [
+                "-e",
+                "--existing"
+            ],
+            "description": "Open URL or execute command in an existing HexChat"
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Show help options"
+        },
+        {
+            "name": "--help-all",
+            "description": "Show all help options"
+        },
+        {
+            "name": "--help-gtk",
+            "description": "Show GTK+ Options"
+        },
+        {
+            "name": "--minimize",
+            "description": "Begin minimized. Level 0=Normal 1=Iconified 2=Tray",
+            "args": {
+                "name": "minimize"
+            }
+        },
+        {
+            "name": [
+                "-a",
+                "--no-auto"
+            ],
+            "description": "Don't auto connect to servers"
+        },
+        {
+            "name": [
+                "-n",
+                "--no-plugins"
+            ],
+            "description": "Don't auto load any plugins"
+        },
+        {
+            "name": [
+                "-p",
+                "--plugindir"
+            ],
+            "description": "Show plugin/script auto-load directory"
+        },
+        {
+            "name": [
+                "-v",
+                "--version"
+            ],
+            "description": "Show version information"
+        }
+    ]
+}

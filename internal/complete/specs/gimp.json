@@ -1,0 +1,268 @@
+{
+    "name": "gimp",
+    "description": "an image manipulation and paint program",
+    "options": [
+        {
+            "name": [
+                "-a",
+                "--as-new"
+            ],
+            "description": "Open images as new"
+        },
+        {
+            "name": [
+                "-b",
+                "--batch"
+            ],
+            "description": "Batch command to run (can be used multiple times)",
+            "args": {
+                "name": "batch"
+            }
+        },
+        {
+            "name": "--batch-interpreter",
+            "description": "The procedure to process batch commands with",
+            "args": {
+                "name": "batch-interpreter"
+            }
+        },
+        {
+            "name": "--class",
+            "description": "Program class as used by the window manager",
+            "args": {
+                "name": "class"
+            }
+        },
+        {
+            "name": [
+                "-c",
+                "--console-messages"
+            ],
+            "description": "Send messages to console instead of using a dialog"
+        },
+        {
+            "name": "--debug-handlers",
+            "description": "Enable non-fatal debugging signal handlers"
+        },
+        {
+            "name": "--display",
+            "description": "X display to use",
+            "args": {
+                "name": "display"
+            }
+        },
+        {
+            "name": "--dump-gimprc",
+            "description": "Output a gimprc file with default settings"
+        },
+        {
+            "name": "--g-fatal-warnings",
+            "description": "Make all warnings fatal"
+        },
+        {
+            "name": "--gegl-cache-size",
+            "description": "How much memory to (approximately) use for caching imagery",
+            "args": {
+                "name": "gegl-cache-size"
+            }
+        },
+        {
+            "name": "--gegl-disable-opencl",
+            "description": "Disable OpenCL"
+        },
+        {
+            "name": "--gegl-quality",
+            "description": "The quality of rendering, a value between 0.0 (fast) and 1.0 (reference)",
+            "args": {
+                "name": "gegl-quality"
+            }
+        },
+        {
+            "name": "--gegl-swap",
+            "description": "Where GEGL stores its swap",
+            "args": {
+                "name": "gegl-swap"
+            }
+        },
+        {
+            "name": "--gegl-swap-compression",
+            "description": "Compression algorithm used for data stored in the swap",
+            "args": {
+                "name": "gegl-swap-compression"
+            }
+        },
+        {
+            "name": "--gegl-threads",
+            "description": "The number of concurrent processing threads to use",
+            "args": {
+                "name": "gegl-threads"
+            }
+        },
+        {
+            "name": "--gegl-tile-size",
+            "description": "Default size of tiles in GeglBuffers",
+            "args": {
+                "name": "gegl-tile-size"
+            }
+        },
+        {
+            "name": [
+                "-g",
+                "--gimprc"
+            ],
+            "description": "Use an alternate user gimprc file",
+            "args": {
+                "name": "gimprc",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--gtk-g-fatal-warnings",
+            "description": "Make all warnings fatal"
+        },
+        {
+            "name": "--gtk-module",
+            "description": "Load additional GTK+ modules",
+            "args": {
+                "name": "gtk-module"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Show help options"
+        },
+        {
+            "name": "--help-all",
+            "description": "Show all help options"
+        },
+        {
+            "name": "--help-gegl",
+            "description": "Show GEGL Options"
+        },
+        {
+            "name": "--help-gtk",
+            "description": "Show GTK+ Options"
+        },
+        {
+            "name": "--license",
+            "description": "Show license information and exit"
+        },
+        {
+            "name": "--name",
+            "description": "Program name as used by the window manager",
+            "args": {
+                "name": "name"
+            }
+        },
+        {
+            "name": [
+                "-n",
+                "--new-instance"
+            ],
+            "description": "Start a new GIMP instance"
+        },
+        {
+            "name": "--no-cpu-accel",
+            "description": "Do not use special CPU acceleration functions"
+        },
+        {
+            "name": [
+                "-d",
+                "--no-data"
+            ],
+            "description": "Do not load brushes, gradients, patterns, ..."
+        },
+        {
+            "name": [
+                "-f",
+                "--no-fonts"
+            ],
+            "description": "Do not load any fonts"
+        },
+        {
+            "name": [
+                "-i",
+                "--no-interface"
+            ],
+            "description": "Run without a user interface"
+        },
+        {
+            "name": "--no-shm",
+            "description": "Do not use shared memory between GIMP and plug-ins"
+        },
+        {
+            "name": [
+                "-s",
+                "--no-splash"
+            ],
+            "description": "Do not show a splash screen"
+        },
+        {
+            "name": "--pdb-compat-mode",
+            "description": "PDB compatibility mode (off|on|warn)",
+            "args": {
+                "name": "pdb-compat-mode"
+            }
+        },
+        {
+            "name": "--quit",
+            "description": "Quit immediately after performing requested actions"
+        },
+        {
+            "name": "--screen",
+            "description": "X screen to use",
+            "args": {
+                "name": "screen"
+            }
+        },
+        {
+            "name": "--session",
+            "description": "Use an alternate sessionrc file",
+            "args": {
+                "name": "session",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--show-debug-menu",
+            "description": "Show an image submenu with debug actions"
+        },
+        {
+            "name": "--show-playground",
+            "description": "Show a preferences page with experimental features"
+        },
+        {
+            "name": "--stack-trace-mode",
+            "description": "Debug in case of a crash (never|query|always)",
+            "args": {
+                "name": "stack-trace-mode"
+            }
+        },
+        {
+            "name": "--sync",
+            "description": "Make X calls synchronous"
+        },
+        {
+            "name": "--system-gimprc",
+            "description": "Use an alternate system gimprc file",
+            "args": {
+                "name": "system-gimprc",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--verbose",
+            "description": "Be more verbose"
+        },
+        {
+            "name": [
+                "-v",
+                "--version"
+            ],
+            "description": "Show version information and exit"
+        }
+    ]
+}

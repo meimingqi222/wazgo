@@ -1,0 +1,52 @@
+{
+    "name": "comm",
+    "description": "compare two sorted files line by line",
+    "options": [
+        {
+            "name": "-1",
+            "description": "suppress column 1 (lines unique to FILE1)"
+        },
+        {
+            "name": "-2",
+            "description": "suppress column 2 (lines unique to FILE2)"
+        },
+        {
+            "name": "-3",
+            "description": "suppress column 3 (lines that appear in both files)"
+        },
+        {
+            "name": "--check-order",
+            "description": "check that the input is correctly sorted"
+        },
+        {
+            "name": "--help",
+            "description": "display this help and exit"
+        },
+        {
+            "name": "--nocheck-order",
+            "description": "do not check that the input is correctly sorted"
+        },
+        {
+            "name": "--output-delimiter",
+            "description": "separate columns with STR",
+            "args": {
+                "name": "output-delimiter"
+            }
+        },
+        {
+            "name": "--total",
+            "description": "output a summary"
+        },
+        {
+            "name": "--version",
+            "description": "output version information and exit"
+        },
+        {
+            "name": [
+                "-z",
+                "--zero-terminated"
+            ],
+            "description": "line delimiter is NUL, not newline"
+        }
+    ]
+}

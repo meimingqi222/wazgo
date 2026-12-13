@@ -1,0 +1,433 @@
+{
+    "name": "xz",
+    "description": "Compress or decompress .xz and .lzma files",
+    "options": [
+        {
+            "name": "-0",
+            "description": "compression preset"
+        },
+        {
+            "name": "-1",
+            "description": "compression preset"
+        },
+        {
+            "name": "-2",
+            "description": "compression preset"
+        },
+        {
+            "name": "-3",
+            "description": "compression preset"
+        },
+        {
+            "name": "-4",
+            "description": "compression preset"
+        },
+        {
+            "name": "-5",
+            "description": "compression preset"
+        },
+        {
+            "name": "-6",
+            "description": "compression preset"
+        },
+        {
+            "name": "-7",
+            "description": "compression preset"
+        },
+        {
+            "name": "-8",
+            "description": "compression preset"
+        },
+        {
+            "name": "-9",
+            "description": "compression preset"
+        },
+        {
+            "name": "--arm",
+            "description": "ARM BCJ filter",
+            "args": {
+                "name": "arm"
+            }
+        },
+        {
+            "name": "--arm64",
+            "description": "ARM64 BCJ filter",
+            "args": {
+                "name": "arm64"
+            }
+        },
+        {
+            "name": "--armthumb",
+            "description": "ARM-Thumb BCJ filter",
+            "args": {
+                "name": "armthumb"
+            }
+        },
+        {
+            "name": "--block-list",
+            "description": "start a new .xz block after given comma-separated intervals of uncompressed data",
+            "args": {
+                "name": "block-list"
+            }
+        },
+        {
+            "name": "--block-size",
+            "description": "start a new .xz block after every SIZE bytes of input",
+            "args": {
+                "name": "block-size"
+            }
+        },
+        {
+            "name": [
+                "-C",
+                "--check"
+            ],
+            "description": "integrity check type",
+            "args": {
+                "name": "check"
+            }
+        },
+        {
+            "name": [
+                "-z",
+                "--compress"
+            ],
+            "description": "force compression"
+        },
+        {
+            "name": [
+                "-d",
+                "--decompress"
+            ],
+            "description": "force decompression"
+        },
+        {
+            "name": "--delta",
+            "description": "delta filter",
+            "args": {
+                "name": "delta"
+            }
+        },
+        {
+            "name": [
+                "-e",
+                "--extreme"
+            ],
+            "description": "try to improve compression ratio by using more CPU time;"
+        },
+        {
+            "name": "--files",
+            "description": "read filenames to process from FILE; if FILE is omitted, filenames are read from standard input",
+            "args": {
+                "name": "files",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--files0",
+            "description": "like --files but use the null character as terminator",
+            "args": {
+                "name": "files0",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--filters",
+            "description": "set the filter chain using the liblzma filter string syntax",
+            "args": {
+                "name": "filters"
+            }
+        },
+        {
+            "name": "--filters-help",
+            "description": "display information about the liblzma filter string syntax and exit"
+        },
+        {
+            "name": "--filters1",
+            "description": "set additional filter chain to use with --block-list",
+            "args": {
+                "name": "filters1"
+            }
+        },
+        {
+            "name": "--filters2",
+            "description": "set additional filter chain to use with --block-list",
+            "args": {
+                "name": "filters2"
+            }
+        },
+        {
+            "name": "--filters3",
+            "description": "set additional filter chain to use with --block-list",
+            "args": {
+                "name": "filters3"
+            }
+        },
+        {
+            "name": "--filters4",
+            "description": "set additional filter chain to use with --block-list",
+            "args": {
+                "name": "filters4"
+            }
+        },
+        {
+            "name": "--filters5",
+            "description": "set additional filter chain to use with --block-list",
+            "args": {
+                "name": "filters5"
+            }
+        },
+        {
+            "name": "--filters6",
+            "description": "set additional filter chain to use with --block-list",
+            "args": {
+                "name": "filters6"
+            }
+        },
+        {
+            "name": "--filters7",
+            "description": "set additional filter chain to use with --block-list",
+            "args": {
+                "name": "filters7"
+            }
+        },
+        {
+            "name": "--filters8",
+            "description": "set additional filter chain to use with --block-list",
+            "args": {
+                "name": "filters8"
+            }
+        },
+        {
+            "name": "--filters9",
+            "description": "set additional filter chain to use with --block-list",
+            "args": {
+                "name": "filters9"
+            }
+        },
+        {
+            "name": "--flush-timeout",
+            "description": "flush pending data if more than NUM milliseconds has passed since previous flush",
+            "args": {
+                "name": "flush-timeout"
+            }
+        },
+        {
+            "name": [
+                "-f",
+                "--force"
+            ],
+            "description": "force overwrite of output file and (de)compress links"
+        },
+        {
+            "name": [
+                "-F",
+                "--format"
+            ],
+            "description": "file format to encode or decode",
+            "args": {
+                "name": "format",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "display this short help and exit"
+        },
+        {
+            "name": "--ia64",
+            "description": "IA-64 (Itanium) BCJ filter",
+            "args": {
+                "name": "ia64"
+            }
+        },
+        {
+            "name": "--ignore-check",
+            "description": "don't verify the integrity check when decompressing"
+        },
+        {
+            "name": "--info-memory",
+            "description": "display the total amount of RAM and the currently active memory usage limits, and exit"
+        },
+        {
+            "name": [
+                "-k",
+                "--keep"
+            ],
+            "description": "keep (don't delete) input files"
+        },
+        {
+            "name": [
+                "-l",
+                "--list"
+            ],
+            "description": "list information about .xz files"
+        },
+        {
+            "name": [
+                "-H",
+                "--long-help"
+            ],
+            "description": "display the long help (lists also the advanced options)"
+        },
+        {
+            "name": "--lzma1",
+            "description": "LZMA1 filter",
+            "args": {
+                "name": "lzma1"
+            }
+        },
+        {
+            "name": "--lzma2",
+            "description": "LZMA2 filter",
+            "args": {
+                "name": "lzma2"
+            }
+        },
+        {
+            "name": [
+                "-M",
+                "--memlimit"
+            ],
+            "description": "set memory usage limit for compression, decompression, threaded decompression, or all of these",
+            "args": {
+                "name": "memlimit"
+            }
+        },
+        {
+            "name": "--memlimit-compress",
+            "description": "set memory usage limit for compression",
+            "args": {
+                "name": "memlimit-compress"
+            }
+        },
+        {
+            "name": "--memlimit-decompress",
+            "description": "set memory usage limit for decompression",
+            "args": {
+                "name": "memlimit-decompress"
+            }
+        },
+        {
+            "name": "--memlimit-mt-decompress",
+            "description": "set memory usage limit for threaded decompression",
+            "args": {
+                "name": "memlimit-mt-decompress"
+            }
+        },
+        {
+            "name": "--no-adjust",
+            "description": "if compression settings exceed the memory usage limit, give an error instead of adjusting the settings downwards"
+        },
+        {
+            "name": "--no-sparse",
+            "description": "do not create sparse files when decompressing"
+        },
+        {
+            "name": "--no-sync",
+            "description": "don't synchronize the output file to the storage device before removing the input file"
+        },
+        {
+            "name": [
+                "-Q",
+                "--no-warn"
+            ],
+            "description": "make warnings not affect the exit status"
+        },
+        {
+            "name": "--powerpc",
+            "description": "PowerPC BCJ filter (big endian only)",
+            "args": {
+                "name": "powerpc"
+            }
+        },
+        {
+            "name": [
+                "-q",
+                "--quiet"
+            ],
+            "description": "suppress warnings; specify twice to suppress errors too"
+        },
+        {
+            "name": "--riscv",
+            "description": "RISC-V BCJ filter",
+            "args": {
+                "name": "riscv"
+            }
+        },
+        {
+            "name": "--robot",
+            "description": "use machine-parsable messages (useful for scripts)"
+        },
+        {
+            "name": "--single-stream",
+            "description": "decompress only the first stream, and silently ignore possible remaining input data"
+        },
+        {
+            "name": "--sparc",
+            "description": "SPARC BCJ filter",
+            "args": {
+                "name": "sparc"
+            }
+        },
+        {
+            "name": [
+                "-c",
+                "--stdout"
+            ],
+            "description": "write to standard output and don't delete input files"
+        },
+        {
+            "name": [
+                "-S",
+                "--suffix"
+            ],
+            "description": "use the suffix '.SUF' on compressed files",
+            "args": {
+                "name": "suffix",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-t",
+                "--test"
+            ],
+            "description": "test compressed file integrity"
+        },
+        {
+            "name": [
+                "-T",
+                "--threads"
+            ],
+            "description": "use at most NUM threads; the default is 0 which uses as many threads as there are processor cores",
+            "args": {
+                "name": "threads"
+            }
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "be verbose; specify twice for even more verbose"
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "display the version number and exit"
+        },
+        {
+            "name": "--x86",
+            "description": "x86 BCJ filter (32-bit and 64-bit)",
+            "args": {
+                "name": "x86"
+            }
+        }
+    ]
+}

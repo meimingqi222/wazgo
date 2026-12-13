@@ -1,0 +1,28 @@
+{
+    "name": "gh-dash",
+    "description": "A beautiful CLI dashboard for GitHub",
+    "options": [
+        {
+            "name": [
+                "-c",
+                "--config"
+            ],
+            "description": "use this configuration file (default is $XDG_CONFIG_HOME/gh-dash/config.yml)",
+            "args": {
+                "name": "config",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--debug",
+            "description": "passing this flag will allow writing debug output to debug.log"
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "help for gh-dash"
+        }
+    ]
+}

@@ -1,0 +1,79 @@
+{
+    "name": "fakechroot",
+    "description": "gives a fake chroot environment",
+    "options": [
+        {
+            "name": [
+                "-b",
+                "--bindir"
+            ],
+            "description": "Specify a directory which contains the replacement executables shipped with fakechroot.",
+            "args": {
+                "name": "bindir",
+                "template": "folders"
+            }
+        },
+        {
+            "name": [
+                "-c",
+                "--config-dir"
+            ],
+            "description": "Specify a directory which contains additional configuration for fakechroot.",
+            "args": {
+                "name": "config-dir",
+                "template": "folders"
+            }
+        },
+        {
+            "name": [
+                "-d",
+                "--elfloader"
+            ],
+            "description": "Specify an alternative dynamic linker.",
+            "args": {
+                "name": "elfloader"
+            }
+        },
+        {
+            "name": [
+                "-e",
+                "--environment"
+            ],
+            "description": "Load additional configuration with environment.",
+            "args": {
+                "name": "environment"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Display help."
+        },
+        {
+            "name": [
+                "-l",
+                "--lib"
+            ],
+            "description": "Specify an alternative wrapper library.",
+            "args": {
+                "name": "lib"
+            }
+        },
+        {
+            "name": [
+                "-s",
+                "--use-system-libs"
+            ],
+            "description": "Use system libraries before chroot's libraries."
+        },
+        {
+            "name": [
+                "-v",
+                "--version"
+            ],
+            "description": "Display version."
+        }
+    ]
+}

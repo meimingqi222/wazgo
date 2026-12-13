@@ -1,0 +1,62 @@
+{
+    "name": "kdestroy",
+    "description": "destroy Kerberos tickets",
+    "options": [
+        {
+            "name": "-A",
+            "description": "All caches"
+        },
+        {
+            "name": "-a",
+            "description": "All"
+        },
+        {
+            "name": "--all",
+            "description": "Remove all credential caches"
+        },
+        {
+            "name": "-c",
+            "description": "Cache file",
+            "args": {
+                "name": "c",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--cache",
+            "description": "Cache type:name",
+            "args": {
+                "name": "cache"
+            }
+        },
+        {
+            "name": "--credential",
+            "description": "Principal",
+            "args": {
+                "name": "credential"
+            }
+        },
+        {
+            "name": "--no-delete-v4",
+            "description": "No delete v4"
+        },
+        {
+            "name": "--no-unlog",
+            "description": "No unlog"
+        },
+        {
+            "name": "-p",
+            "description": "Principal",
+            "args": {
+                "name": "p"
+            }
+        },
+        {
+            "name": "--principal",
+            "description": "Principal",
+            "args": {
+                "name": "principal"
+            }
+        }
+    ]
+}

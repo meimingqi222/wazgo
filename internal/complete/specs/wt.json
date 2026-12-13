@@ -1,0 +1,1676 @@
+{
+    "name": "wt",
+    "description": "Git worktree management for parallel AI agent workflows",
+    "subcommands": [
+        {
+            "name": "config",
+            "description": "Manage user & project configs",
+            "subcommands": [
+                {
+                    "name": "alias",
+                    "description": "Inspect and preview aliases",
+                    "subcommands": [
+                        {
+                            "name": "dry-run",
+                            "description": "Preview an alias invocation with template expansion",
+                            "options": [
+                                {
+                                    "name": [
+                                        "-h",
+                                        "--help"
+                                    ],
+                                    "description": "Print help (see more with '--help')"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "show",
+                            "description": "Show an alias's template, or all aliases' templates",
+                            "options": [
+                                {
+                                    "name": [
+                                        "-h",
+                                        "--help"
+                                    ],
+                                    "description": "Print help (see more with '--help')"
+                                }
+                            ]
+                        }
+                    ],
+                    "options": [
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help (see more with '--help')"
+                        }
+                    ]
+                },
+                {
+                    "name": "approvals",
+                    "description": "Manage command approvals",
+                    "subcommands": [
+                        {
+                            "name": "add",
+                            "description": "Store approvals in approvals.toml",
+                            "options": [
+                                {
+                                    "name": "--all",
+                                    "description": "Show all commands"
+                                },
+                                {
+                                    "name": [
+                                        "-h",
+                                        "--help"
+                                    ],
+                                    "description": "Print help (see more with '--help')"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "clear",
+                            "description": "Clear approved commands from approvals.toml",
+                            "options": [
+                                {
+                                    "name": [
+                                        "-g",
+                                        "--global"
+                                    ],
+                                    "description": "Clear global approvals"
+                                },
+                                {
+                                    "name": [
+                                        "-h",
+                                        "--help"
+                                    ],
+                                    "description": "Print help (see more with '--help')"
+                                },
+                                {
+                                    "name": "--stale",
+                                    "description": "Clear only stale approvals"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "list",
+                            "description": "List project commands and their approval status",
+                            "options": [
+                                {
+                                    "name": "--format",
+                                    "description": "Output format (text, json)",
+                                    "args": {
+                                        "name": "format"
+                                    }
+                                },
+                                {
+                                    "name": [
+                                        "-h",
+                                        "--help"
+                                    ],
+                                    "description": "Print help (see more with '--help')"
+                                }
+                            ]
+                        }
+                    ],
+                    "options": [
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help (see more with '--help')"
+                        }
+                    ]
+                },
+                {
+                    "name": "create",
+                    "description": "Create configuration file",
+                    "options": [
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help (see more with '--help')"
+                        },
+                        {
+                            "name": "--project",
+                            "description": "Create project config (.config/wt.toml) instead of user config"
+                        }
+                    ]
+                },
+                {
+                    "name": "plugins",
+                    "description": "Plugin management",
+                    "subcommands": [
+                        {
+                            "name": "claude",
+                            "description": "Claude Code plugin",
+                            "subcommands": [
+                                {
+                                    "name": "install",
+                                    "description": "Install the Worktrunk plugin",
+                                    "options": [
+                                        {
+                                            "name": [
+                                                "-h",
+                                                "--help"
+                                            ],
+                                            "description": "Print help (see more with '--help')"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "install-statusline",
+                                    "description": "Configure the Claude Code statusline",
+                                    "options": [
+                                        {
+                                            "name": [
+                                                "-h",
+                                                "--help"
+                                            ],
+                                            "description": "Print help (see more with '--help')"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "uninstall",
+                                    "description": "Remove the Worktrunk plugin",
+                                    "options": [
+                                        {
+                                            "name": [
+                                                "-h",
+                                                "--help"
+                                            ],
+                                            "description": "Print help (see more with '--help')"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "options": [
+                                {
+                                    "name": [
+                                        "-h",
+                                        "--help"
+                                    ],
+                                    "description": "Print help (see more with '--help')"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "codex",
+                            "description": "Codex plugin",
+                            "subcommands": [
+                                {
+                                    "name": "install",
+                                    "description": "Install the Worktrunk plugin",
+                                    "options": [
+                                        {
+                                            "name": [
+                                                "-h",
+                                                "--help"
+                                            ],
+                                            "description": "Print help (see more with '--help')"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "uninstall",
+                                    "description": "Remove the Worktrunk plugin",
+                                    "options": [
+                                        {
+                                            "name": [
+                                                "-h",
+                                                "--help"
+                                            ],
+                                            "description": "Print help (see more with '--help')"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "options": [
+                                {
+                                    "name": [
+                                        "-h",
+                                        "--help"
+                                    ],
+                                    "description": "Print help (see more with '--help')"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "omp",
+                            "description": "oh-my-pi activity hook",
+                            "subcommands": [
+                                {
+                                    "name": "install",
+                                    "description": "Install the activity tracking hook",
+                                    "options": [
+                                        {
+                                            "name": [
+                                                "-h",
+                                                "--help"
+                                            ],
+                                            "description": "Print help (see more with '--help')"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "uninstall",
+                                    "description": "Remove the activity tracking hook",
+                                    "options": [
+                                        {
+                                            "name": [
+                                                "-h",
+                                                "--help"
+                                            ],
+                                            "description": "Print help (see more with '--help')"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "options": [
+                                {
+                                    "name": [
+                                        "-h",
+                                        "--help"
+                                    ],
+                                    "description": "Print help (see more with '--help')"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "opencode",
+                            "description": "OpenCode plugin",
+                            "subcommands": [
+                                {
+                                    "name": "install",
+                                    "description": "Install the activity tracking plugin",
+                                    "options": [
+                                        {
+                                            "name": [
+                                                "-h",
+                                                "--help"
+                                            ],
+                                            "description": "Print help (see more with '--help')"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "uninstall",
+                                    "description": "Remove the activity tracking plugin",
+                                    "options": [
+                                        {
+                                            "name": [
+                                                "-h",
+                                                "--help"
+                                            ],
+                                            "description": "Print help (see more with '--help')"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "options": [
+                                {
+                                    "name": [
+                                        "-h",
+                                        "--help"
+                                    ],
+                                    "description": "Print help (see more with '--help')"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "pi",
+                            "description": "Pi activity extension",
+                            "subcommands": [
+                                {
+                                    "name": "install",
+                                    "description": "Install the activity tracking extension",
+                                    "options": [
+                                        {
+                                            "name": [
+                                                "-h",
+                                                "--help"
+                                            ],
+                                            "description": "Print help (see more with '--help')"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "uninstall",
+                                    "description": "Remove the activity tracking extension",
+                                    "options": [
+                                        {
+                                            "name": [
+                                                "-h",
+                                                "--help"
+                                            ],
+                                            "description": "Print help (see more with '--help')"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "options": [
+                                {
+                                    "name": [
+                                        "-h",
+                                        "--help"
+                                    ],
+                                    "description": "Print help (see more with '--help')"
+                                }
+                            ]
+                        }
+                    ],
+                    "options": [
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help (see more with '--help')"
+                        }
+                    ]
+                },
+                {
+                    "name": "shell",
+                    "description": "Shell integration setup",
+                    "subcommands": [
+                        {
+                            "name": "init",
+                            "description": "Generate shell integration code",
+                            "options": [
+                                {
+                                    "name": "--cmd",
+                                    "description": "Command name for shell integration (defaults to binary name)",
+                                    "args": {
+                                        "name": "cmd"
+                                    }
+                                },
+                                {
+                                    "name": [
+                                        "-h",
+                                        "--help"
+                                    ],
+                                    "description": "Print help (see more with '--help')"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "install",
+                            "description": "Write shell integration to config files",
+                            "options": [
+                                {
+                                    "name": "--cmd",
+                                    "description": "Command name for shell integration (defaults to binary name)",
+                                    "args": {
+                                        "name": "cmd"
+                                    }
+                                },
+                                {
+                                    "name": "--dry-run",
+                                    "description": "Show what would be changed"
+                                },
+                                {
+                                    "name": [
+                                        "-h",
+                                        "--help"
+                                    ],
+                                    "description": "Print help (see more with '--help')"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "show-theme",
+                            "description": "Show output theme samples",
+                            "options": [
+                                {
+                                    "name": [
+                                        "-h",
+                                        "--help"
+                                    ],
+                                    "description": "Print help (see more with '--help')"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "uninstall",
+                            "description": "Remove shell integration from config files",
+                            "options": [
+                                {
+                                    "name": "--dry-run",
+                                    "description": "Show what would be changed"
+                                },
+                                {
+                                    "name": [
+                                        "-h",
+                                        "--help"
+                                    ],
+                                    "description": "Print help (see more with '--help')"
+                                }
+                            ]
+                        }
+                    ],
+                    "options": [
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help"
+                        }
+                    ]
+                },
+                {
+                    "name": "show",
+                    "description": "Show configuration files & locations",
+                    "options": [
+                        {
+                            "name": "--format",
+                            "description": "Output format",
+                            "args": {
+                                "name": "format"
+                            }
+                        },
+                        {
+                            "name": "--full",
+                            "description": "Run diagnostic checks (CI tools, commit generation, version)"
+                        },
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help (see more with '--help')"
+                        }
+                    ]
+                },
+                {
+                    "name": "state",
+                    "description": "Manage internal data and cache",
+                    "subcommands": [
+                        {
+                            "name": "cache",
+                            "description": "Regenerable caches",
+                            "subcommands": [
+                                {
+                                    "name": "clear",
+                                    "description": "Drop all caches",
+                                    "options": [
+                                        {
+                                            "name": [
+                                                "-h",
+                                                "--help"
+                                            ],
+                                            "description": "Print help"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "get",
+                                    "description": "Show cache contents",
+                                    "options": [
+                                        {
+                                            "name": [
+                                                "-h",
+                                                "--help"
+                                            ],
+                                            "description": "Print help"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "options": [
+                                {
+                                    "name": "--format",
+                                    "description": "Output format (text, json) [default: text]",
+                                    "args": {
+                                        "name": "format"
+                                    },
+                                    "isPersistent": true
+                                },
+                                {
+                                    "name": [
+                                        "-h",
+                                        "--help"
+                                    ],
+                                    "description": "Print help (see more with '--help')"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "clear",
+                            "description": "Clear all stored state",
+                            "options": [
+                                {
+                                    "name": [
+                                        "-h",
+                                        "--help"
+                                    ],
+                                    "description": "Print help (see more with '--help')"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "default-branch",
+                            "description": "Default branch detection and override",
+                            "subcommands": [
+                                {
+                                    "name": "clear",
+                                    "description": "Clear the default branch cache",
+                                    "options": [
+                                        {
+                                            "name": [
+                                                "-h",
+                                                "--help"
+                                            ],
+                                            "description": "Print help"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "get",
+                                    "description": "Get the default branch",
+                                    "options": [
+                                        {
+                                            "name": [
+                                                "-h",
+                                                "--help"
+                                            ],
+                                            "description": "Print help (see more with '--help')"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "set",
+                                    "description": "Set the default branch",
+                                    "options": [
+                                        {
+                                            "name": [
+                                                "-h",
+                                                "--help"
+                                            ],
+                                            "description": "Print help (see more with '--help')"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "options": [
+                                {
+                                    "name": [
+                                        "-h",
+                                        "--help"
+                                    ],
+                                    "description": "Print help (see more with '--help')"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "get",
+                            "description": "Get all stored state",
+                            "options": [
+                                {
+                                    "name": "--format",
+                                    "description": "Output format (table, json)",
+                                    "args": {
+                                        "name": "format"
+                                    }
+                                },
+                                {
+                                    "name": [
+                                        "-h",
+                                        "--help"
+                                    ],
+                                    "description": "Print help (see more with '--help')"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "logs",
+                            "description": "Operation and debug logs",
+                            "subcommands": [
+                                {
+                                    "name": "clear",
+                                    "description": "Clear all log files",
+                                    "options": [
+                                        {
+                                            "name": [
+                                                "-h",
+                                                "--help"
+                                            ],
+                                            "description": "Print help"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "get",
+                                    "description": "List all log file paths",
+                                    "options": [
+                                        {
+                                            "name": [
+                                                "-h",
+                                                "--help"
+                                            ],
+                                            "description": "Print help (see more with '--help')"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "profile",
+                                    "description": "Performance profile from a trace",
+                                    "options": [
+                                        {
+                                            "name": [
+                                                "-h",
+                                                "--help"
+                                            ],
+                                            "description": "Print help (see more with '--help')"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "options": [
+                                {
+                                    "name": "--format",
+                                    "description": "Output format (text, json) [default: text]",
+                                    "args": {
+                                        "name": "format"
+                                    },
+                                    "isPersistent": true
+                                },
+                                {
+                                    "name": [
+                                        "-h",
+                                        "--help"
+                                    ],
+                                    "description": "Print help (see more with '--help')"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "marker",
+                            "description": "Branch markers",
+                            "subcommands": [
+                                {
+                                    "name": "clear",
+                                    "description": "Clear marker for a branch",
+                                    "options": [
+                                        {
+                                            "name": "--all",
+                                            "description": "Clear all markers"
+                                        },
+                                        {
+                                            "name": "--branch",
+                                            "description": "Target branch (defaults to current)",
+                                            "args": {
+                                                "name": "branch"
+                                            }
+                                        },
+                                        {
+                                            "name": [
+                                                "-h",
+                                                "--help"
+                                            ],
+                                            "description": "Print help (see more with '--help')"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "get",
+                                    "description": "Get marker for a branch",
+                                    "options": [
+                                        {
+                                            "name": "--branch",
+                                            "description": "Target branch (defaults to current)",
+                                            "args": {
+                                                "name": "branch"
+                                            }
+                                        },
+                                        {
+                                            "name": [
+                                                "-h",
+                                                "--help"
+                                            ],
+                                            "description": "Print help (see more with '--help')"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "set",
+                                    "description": "Set marker for a branch",
+                                    "options": [
+                                        {
+                                            "name": "--branch",
+                                            "description": "Target branch (defaults to current)",
+                                            "args": {
+                                                "name": "branch"
+                                            }
+                                        },
+                                        {
+                                            "name": [
+                                                "-h",
+                                                "--help"
+                                            ],
+                                            "description": "Print help (see more with '--help')"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "options": [
+                                {
+                                    "name": "--format",
+                                    "description": "Output format (text, json) [default: text]",
+                                    "args": {
+                                        "name": "format"
+                                    },
+                                    "isPersistent": true
+                                },
+                                {
+                                    "name": [
+                                        "-h",
+                                        "--help"
+                                    ],
+                                    "description": "Print help (see more with '--help')"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "vars",
+                            "description": "Custom variables per branch",
+                            "subcommands": [
+                                {
+                                    "name": "clear",
+                                    "description": "Clear a key or all keys",
+                                    "options": [
+                                        {
+                                            "name": "--all",
+                                            "description": "Clear all keys for the branch"
+                                        },
+                                        {
+                                            "name": "--branch",
+                                            "description": "Target branch (defaults to current)",
+                                            "args": {
+                                                "name": "branch"
+                                            }
+                                        },
+                                        {
+                                            "name": [
+                                                "-h",
+                                                "--help"
+                                            ],
+                                            "description": "Print help (see more with '--help')"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "get",
+                                    "description": "Get a value",
+                                    "options": [
+                                        {
+                                            "name": "--branch",
+                                            "description": "Target branch (defaults to current)",
+                                            "args": {
+                                                "name": "branch"
+                                            }
+                                        },
+                                        {
+                                            "name": [
+                                                "-h",
+                                                "--help"
+                                            ],
+                                            "description": "Print help (see more with '--help')"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "list",
+                                    "description": "List all keys",
+                                    "options": [
+                                        {
+                                            "name": "--branch",
+                                            "description": "Target branch (defaults to current)",
+                                            "args": {
+                                                "name": "branch"
+                                            }
+                                        },
+                                        {
+                                            "name": "--format",
+                                            "description": "Output format (text, json)",
+                                            "args": {
+                                                "name": "format"
+                                            }
+                                        },
+                                        {
+                                            "name": [
+                                                "-h",
+                                                "--help"
+                                            ],
+                                            "description": "Print help (see more with '--help')"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "set",
+                                    "description": "Set a value",
+                                    "options": [
+                                        {
+                                            "name": "--branch",
+                                            "description": "Target branch (defaults to current)",
+                                            "args": {
+                                                "name": "branch"
+                                            }
+                                        },
+                                        {
+                                            "name": [
+                                                "-h",
+                                                "--help"
+                                            ],
+                                            "description": "Print help (see more with '--help')"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "options": [
+                                {
+                                    "name": [
+                                        "-h",
+                                        "--help"
+                                    ],
+                                    "description": "Print help (see more with '--help')"
+                                }
+                            ]
+                        }
+                    ],
+                    "options": [
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help (see more with '--help')"
+                        }
+                    ]
+                },
+                {
+                    "name": "update",
+                    "description": "Update deprecated config settings",
+                    "options": [
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help (see more with '--help')"
+                        },
+                        {
+                            "name": "--output",
+                            "description": "Output migrated config (- for stdout)",
+                            "args": {
+                                "name": "output"
+                            }
+                        }
+                    ]
+                }
+            ],
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help (see more with '--help')"
+                }
+            ]
+        },
+        {
+            "name": "hook",
+            "description": "Run configured hooks",
+            "subcommands": [
+                {
+                    "name": "show",
+                    "description": "Show configured hooks",
+                    "options": [
+                        {
+                            "name": "--expanded",
+                            "description": "Show expanded commands with current variables"
+                        },
+                        {
+                            "name": "--format",
+                            "description": "Output format (text, json)",
+                            "args": {
+                                "name": "format"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help (see more with '--help')"
+                        }
+                    ]
+                }
+            ],
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help (see more with '--help')"
+                }
+            ]
+        },
+        {
+            "name": "list",
+            "description": "List worktrees and their status",
+            "subcommands": [
+                {
+                    "name": "statusline",
+                    "description": "Single-line status for the current worktree",
+                    "options": [
+                        {
+                            "name": "--claude-code",
+                            "description": "Deprecated: use --format=claude-code"
+                        },
+                        {
+                            "name": "--format",
+                            "description": "Output format (table, json, claude-code)",
+                            "args": {
+                                "name": "format"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help (see more with '--help')"
+                        }
+                    ]
+                }
+            ],
+            "options": [
+                {
+                    "name": "--branches",
+                    "description": "Include branches without worktrees"
+                },
+                {
+                    "name": "--format",
+                    "description": "Output format (table, json)",
+                    "args": {
+                        "name": "format"
+                    }
+                },
+                {
+                    "name": "--full",
+                    "description": "Show CI status and LLM summaries"
+                },
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help (see more with '--help')"
+                },
+                {
+                    "name": "--no-progressive",
+                    "description": "Force buffered rendering"
+                },
+                {
+                    "name": "--progressive",
+                    "description": "Show fast info immediately, update with slow info"
+                },
+                {
+                    "name": "--remotes",
+                    "description": "Include remote branches"
+                }
+            ]
+        },
+        {
+            "name": "merge",
+            "description": "Merge current branch into the target branch",
+            "options": [
+                {
+                    "name": "--commit",
+                    "description": "Force commit and squash"
+                },
+                {
+                    "name": "--ff",
+                    "description": "Allow fast-forward (default)"
+                },
+                {
+                    "name": "--format",
+                    "description": "Output format (text, json)",
+                    "args": {
+                        "name": "format"
+                    }
+                },
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help (see more with '--help')"
+                },
+                {
+                    "name": "--no-commit",
+                    "description": "Skip commit and squash"
+                },
+                {
+                    "name": "--no-ff",
+                    "description": "Create a merge commit (no fast-forward)"
+                },
+                {
+                    "name": "--no-hooks",
+                    "description": "Skip hooks"
+                },
+                {
+                    "name": "--no-rebase",
+                    "description": "Skip rebase; require the target to fast-forward to the resulting tip"
+                },
+                {
+                    "name": "--no-remove",
+                    "description": "Keep worktree after merge"
+                },
+                {
+                    "name": "--no-squash",
+                    "description": "Skip commit squashing"
+                },
+                {
+                    "name": "--no-verify",
+                    "description": "Skip hooks (deprecated alias for --no-hooks)"
+                },
+                {
+                    "name": "--rebase",
+                    "description": "Force rebasing onto target"
+                },
+                {
+                    "name": "--remove",
+                    "description": "Force worktree removal after merge"
+                },
+                {
+                    "name": "--squash",
+                    "description": "Force commit squashing"
+                },
+                {
+                    "name": "--stage",
+                    "description": "What to stage before committing [default: all]",
+                    "args": {
+                        "name": "stage"
+                    }
+                },
+                {
+                    "name": "--verify",
+                    "description": "Force running hooks"
+                }
+            ]
+        },
+        {
+            "name": "remove",
+            "description": "Remove worktree; delete branch if merged",
+            "options": [
+                {
+                    "name": "--delete-branch",
+                    "description": "Delete branch after removal (overrides config [remove] delete-branch = false)"
+                },
+                {
+                    "name": [
+                        "-f",
+                        "--force"
+                    ],
+                    "description": "Force worktree removal"
+                },
+                {
+                    "name": [
+                        "-D",
+                        "--force-delete"
+                    ],
+                    "description": "Delete unmerged branches"
+                },
+                {
+                    "name": "--foreground",
+                    "description": "Run removal in foreground (block until complete)"
+                },
+                {
+                    "name": "--format",
+                    "description": "Output format (text, json)",
+                    "args": {
+                        "name": "format"
+                    }
+                },
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help (see more with '--help')"
+                },
+                {
+                    "name": "--no-delete-branch",
+                    "description": "Keep branch after removal"
+                },
+                {
+                    "name": "--no-hooks",
+                    "description": "Skip hooks"
+                },
+                {
+                    "name": "--no-verify",
+                    "description": "Skip hooks (deprecated alias for --no-hooks)"
+                },
+                {
+                    "name": "--reap",
+                    "description": "Kill processes started in the worktree [experimental]"
+                }
+            ]
+        },
+        {
+            "name": "step",
+            "description": "Run individual operations",
+            "subcommands": [
+                {
+                    "name": "commit",
+                    "description": "Stage and commit with LLM-generated message",
+                    "options": [
+                        {
+                            "name": [
+                                "-b",
+                                "--branch"
+                            ],
+                            "description": "Branch to operate on (defaults to current worktree)",
+                            "args": {
+                                "name": "branch"
+                            }
+                        },
+                        {
+                            "name": "--dry-run",
+                            "description": "Preview prompt, command, and generated message without committing"
+                        },
+                        {
+                            "name": "--format",
+                            "description": "Output format (text, json)",
+                            "args": {
+                                "name": "format"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help (see more with '--help')"
+                        },
+                        {
+                            "name": "--no-hooks",
+                            "description": "Skip hooks"
+                        },
+                        {
+                            "name": "--no-verify",
+                            "description": "Skip hooks (deprecated alias for --no-hooks)"
+                        },
+                        {
+                            "name": "--show-prompt",
+                            "description": "Render prompt to stdout without running LLM"
+                        },
+                        {
+                            "name": "--stage",
+                            "description": "What to stage before committing [default: all]",
+                            "args": {
+                                "name": "stage"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "copy-ignored",
+                    "description": "Copy gitignored files to another worktree",
+                    "options": [
+                        {
+                            "name": "--dry-run",
+                            "description": "Show what would be copied"
+                        },
+                        {
+                            "name": "--force",
+                            "description": "Overwrite existing files in destination"
+                        },
+                        {
+                            "name": "--format",
+                            "description": "Output format (text, json)",
+                            "args": {
+                                "name": "format"
+                            }
+                        },
+                        {
+                            "name": "--from",
+                            "description": "Source worktree branch",
+                            "args": {
+                                "name": "from"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help (see more with '--help')"
+                        },
+                        {
+                            "name": "--require-include",
+                            "description": "Require .worktreeinclude to copy anything"
+                        },
+                        {
+                            "name": "--to",
+                            "description": "Destination worktree branch",
+                            "args": {
+                                "name": "to"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "diff",
+                    "description": "Show all changes since branching",
+                    "options": [
+                        {
+                            "name": [
+                                "-b",
+                                "--branch"
+                            ],
+                            "description": "Branch to operate on (defaults to current worktree)",
+                            "args": {
+                                "name": "branch"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help (see more with '--help')"
+                        }
+                    ]
+                },
+                {
+                    "name": "eval",
+                    "description": "Evaluate a template expression",
+                    "options": [
+                        {
+                            "name": "--format",
+                            "description": "Output format (text, json)",
+                            "args": {
+                                "name": "format"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help (see more with '--help')"
+                        }
+                    ]
+                },
+                {
+                    "name": "for-each",
+                    "description": "Run command in each worktree",
+                    "options": [
+                        {
+                            "name": "--format",
+                            "description": "Output format (text, json)",
+                            "args": {
+                                "name": "format"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help (see more with '--help')"
+                        }
+                    ]
+                },
+                {
+                    "name": "promote",
+                    "description": "[experimental] Swap a branch into the main worktree",
+                    "options": [
+                        {
+                            "name": "--format",
+                            "description": "Output format (text, json)",
+                            "args": {
+                                "name": "format"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help (see more with '--help')"
+                        }
+                    ]
+                },
+                {
+                    "name": "prune",
+                    "description": "Remove worktrees and branches merged into the default branch",
+                    "options": [
+                        {
+                            "name": "--dry-run",
+                            "description": "Show what would be removed"
+                        },
+                        {
+                            "name": "--foreground",
+                            "description": "Run removal in foreground (block until complete)"
+                        },
+                        {
+                            "name": "--format",
+                            "description": "Output format (text, json)",
+                            "args": {
+                                "name": "format"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help (see more with '--help')"
+                        },
+                        {
+                            "name": "--min-age",
+                            "description": "Skip worktrees and branches younger than this",
+                            "args": {
+                                "name": "min-age"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "push",
+                    "description": "Fast-forward target to current branch",
+                    "options": [
+                        {
+                            "name": "--ff",
+                            "description": "Allow fast-forward (default)"
+                        },
+                        {
+                            "name": "--format",
+                            "description": "Output format (text, json)",
+                            "args": {
+                                "name": "format"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help (see more with '--help')"
+                        },
+                        {
+                            "name": "--no-ff",
+                            "description": "Create a merge commit (no fast-forward)"
+                        }
+                    ]
+                },
+                {
+                    "name": "rebase",
+                    "description": "Rebase onto target",
+                    "options": [
+                        {
+                            "name": "--format",
+                            "description": "Output format (text, json)",
+                            "args": {
+                                "name": "format"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help (see more with '--help')"
+                        }
+                    ]
+                },
+                {
+                    "name": "relocate",
+                    "description": "[experimental] Move worktrees to expected paths",
+                    "options": [
+                        {
+                            "name": "--clobber",
+                            "description": "Backup non-worktree paths at target locations"
+                        },
+                        {
+                            "name": "--commit",
+                            "description": "Commit uncommitted changes before relocating"
+                        },
+                        {
+                            "name": "--dry-run",
+                            "description": "Show what would be moved"
+                        },
+                        {
+                            "name": "--format",
+                            "description": "Output format (text, json)",
+                            "args": {
+                                "name": "format"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help (see more with '--help')"
+                        }
+                    ]
+                },
+                {
+                    "name": "squash",
+                    "description": "Squash commits since branching",
+                    "options": [
+                        {
+                            "name": "--dry-run",
+                            "description": "Preview prompt, command, and generated message without squashing"
+                        },
+                        {
+                            "name": "--format",
+                            "description": "Output format (text, json)",
+                            "args": {
+                                "name": "format"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help (see more with '--help')"
+                        },
+                        {
+                            "name": "--no-hooks",
+                            "description": "Skip hooks"
+                        },
+                        {
+                            "name": "--no-verify",
+                            "description": "Skip hooks (deprecated alias for --no-hooks)"
+                        },
+                        {
+                            "name": "--show-prompt",
+                            "description": "Render prompt to stdout without running LLM"
+                        },
+                        {
+                            "name": "--stage",
+                            "description": "What to stage before committing [default: all]",
+                            "args": {
+                                "name": "stage"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "tether",
+                    "description": "[experimental] Run a command; kill its whole process tree when its worktree is removed",
+                    "options": [
+                        {
+                            "name": [
+                                "-h",
+                                "--help"
+                            ],
+                            "description": "Print help (see more with '--help')"
+                        }
+                    ]
+                }
+            ],
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help (see more with '--help')"
+                }
+            ]
+        },
+        {
+            "name": "switch",
+            "description": "Switch to a worktree; create if needed",
+            "options": [
+                {
+                    "name": [
+                        "-b",
+                        "--base"
+                    ],
+                    "description": "Base branch",
+                    "args": {
+                        "name": "base"
+                    }
+                },
+                {
+                    "name": "--branches",
+                    "description": "Include branches without worktrees (interactive picker)"
+                },
+                {
+                    "name": "--cd",
+                    "description": "Change directory after switching"
+                },
+                {
+                    "name": "--clobber",
+                    "description": "Remove stale paths at target"
+                },
+                {
+                    "name": [
+                        "-c",
+                        "--create"
+                    ],
+                    "description": "Create a new branch"
+                },
+                {
+                    "name": [
+                        "-x",
+                        "--execute"
+                    ],
+                    "description": "Program to run after switch",
+                    "args": {
+                        "name": "execute"
+                    }
+                },
+                {
+                    "name": "--format",
+                    "description": "Output format (text, json)",
+                    "args": {
+                        "name": "format"
+                    }
+                },
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Print help (see more with '--help')"
+                },
+                {
+                    "name": "--no-cd",
+                    "description": "Skip directory change after switching"
+                },
+                {
+                    "name": "--no-hooks",
+                    "description": "Skip hooks"
+                },
+                {
+                    "name": "--no-verify",
+                    "description": "Skip hooks (deprecated alias for --no-hooks)"
+                },
+                {
+                    "name": "--prs",
+                    "description": "Include open PRs/MRs (interactive picker)"
+                },
+                {
+                    "name": "--remotes",
+                    "description": "Include remote branches (interactive picker)"
+                }
+            ]
+        }
+    ],
+    "options": [
+        {
+            "name": "-C",
+            "description": "Working directory for this command",
+            "args": {
+                "name": "C",
+                "template": "folders"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "--config",
+            "description": "User config file path",
+            "args": {
+                "name": "config",
+                "template": "filepaths"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "--config-set",
+            "description": "Override config with inline TOML, e.g. --config-set list.full=true (repeatable)",
+            "args": {
+                "name": "config-set"
+            },
+            "isPersistent": true,
+            "isRepeatable": true
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "Verbose output (-v: info logs + hook/alias template variables on stderr; -vv: also debug logs and raw subprocess output written to .git/wt/logs/). Set WORKTRUNK_VERBOSE=0|1|2 to apply the same level everywhere - including shell completion, which no flag can reach",
+            "isPersistent": true,
+            "isRepeatable": true
+        },
+        {
+            "name": [
+                "-y",
+                "--yes"
+            ],
+            "description": "Skip approval prompts",
+            "isPersistent": true
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Print help (see more with '--help')"
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "Print version"
+        }
+    ]
+}

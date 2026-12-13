@@ -1,0 +1,57 @@
+{
+    "name": "clamsubmit",
+    "description": "File submission utility for ClamAV",
+    "options": [
+        {
+            "name": "-?",
+            "description": "Show this help"
+        },
+        {
+            "name": "-N",
+            "description": "Your name contained in quotation marks (required)",
+            "args": {
+                "name": "N"
+            }
+        },
+        {
+            "name": "-V",
+            "description": "Detected virus name (required with -p)",
+            "args": {
+                "name": "V"
+            }
+        },
+        {
+            "name": "-d",
+            "description": "Enable debug output"
+        },
+        {
+            "name": "-e",
+            "description": "Your email address (required)",
+            "args": {
+                "name": "e"
+            }
+        },
+        {
+            "name": "-h",
+            "description": "Show this help"
+        },
+        {
+            "name": "-n",
+            "description": "Submit a false negative (FN)",
+            "args": {
+                "name": "n"
+            }
+        },
+        {
+            "name": "-p",
+            "description": "Submit a false positive (FP)",
+            "args": {
+                "name": "p"
+            }
+        },
+        {
+            "name": "-v",
+            "description": "Show version"
+        }
+    ]
+}

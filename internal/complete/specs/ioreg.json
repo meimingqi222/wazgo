@@ -1,0 +1,122 @@
+{
+    "name": "ioreg",
+    "description": "display IOKit registry",
+    "options": [
+        {
+            "name": [
+                "-a",
+                "--archive"
+            ],
+            "description": "Archive the output in XML"
+        },
+        {
+            "name": [
+                "-b",
+                "--bold"
+            ],
+            "description": "Show the object name in bold"
+        },
+        {
+            "name": [
+                "-c",
+                "--class"
+            ],
+            "description": "Show properties only for objects of the specified class",
+            "args": {
+                "name": "class"
+            }
+        },
+        {
+            "name": [
+                "-d",
+                "--depth"
+            ],
+            "description": "Limit tree traversal to the specified depth",
+            "args": {
+                "name": "depth"
+            }
+        },
+        {
+            "name": [
+                "-f",
+                "--format"
+            ],
+            "description": "Enable smart formatting"
+        },
+        {
+            "name": [
+                "-x",
+                "--hex"
+            ],
+            "description": "Show data and numbers as hexadecimal"
+        },
+        {
+            "name": [
+                "-i",
+                "--inheritance"
+            ],
+            "description": "Show the object inheritance"
+        },
+        {
+            "name": [
+                "-k",
+                "--key"
+            ],
+            "description": "Show properties only if the object has the specified key",
+            "args": {
+                "name": "key"
+            }
+        },
+        {
+            "name": [
+                "-t",
+                "--location"
+            ],
+            "description": "Show tree location of each subtree"
+        },
+        {
+            "name": [
+                "-n",
+                "--name"
+            ],
+            "description": "Show properties only if the object has the specified name",
+            "args": {
+                "name": "name"
+            }
+        },
+        {
+            "name": [
+                "-p",
+                "--plane"
+            ],
+            "description": "Traverse the registry over the specified plane",
+            "args": {
+                "name": "plane"
+            }
+        },
+        {
+            "name": [
+                "-l",
+                "--properties"
+            ],
+            "description": "Show properties for all displayed objects"
+        },
+        {
+            "name": [
+                "-r",
+                "--subtrees"
+            ],
+            "description": "Show subtrees rooted by objects matching criteria"
+        },
+        {
+            "name": [
+                "-w",
+                "--width"
+            ],
+            "description": "Clip the output to the specified line width",
+            "args": {
+                "name": "width"
+            }
+        }
+    ]
+}

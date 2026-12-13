@@ -1,0 +1,49 @@
+{
+    "name": "pwpolicy",
+    "description": "gets and sets password policies",
+    "options": [
+        {
+            "name": "-a",
+            "description": "Authenticator name",
+            "args": {
+                "name": "a"
+            }
+        },
+        {
+            "name": "-c",
+            "description": "Computer account name",
+            "args": {
+                "name": "c"
+            }
+        },
+        {
+            "name": "-h",
+            "description": "Print help"
+        },
+        {
+            "name": "-n",
+            "description": "Nodename",
+            "args": {
+                "name": "n"
+            }
+        },
+        {
+            "name": "-p",
+            "description": "Password",
+            "args": {
+                "name": "p"
+            }
+        },
+        {
+            "name": "-u",
+            "description": "Username",
+            "args": {
+                "name": "u"
+            }
+        },
+        {
+            "name": "-v",
+            "description": "Verbose"
+        }
+    ]
+}

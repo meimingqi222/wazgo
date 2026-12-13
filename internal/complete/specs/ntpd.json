@@ -1,0 +1,199 @@
+{
+    "name": "ntpd",
+    "description": "NTP daemon program",
+    "options": [
+        {
+            "name": "-!",
+            "description": "extended usage information passed thru pager"
+        },
+        {
+            "name": "-4",
+            "description": "Force IPv4 DNS name resolution"
+        },
+        {
+            "name": "-6",
+            "description": "Force IPv6 DNS name resolution"
+        },
+        {
+            "name": "-?",
+            "description": "display extended usage information and exit"
+        },
+        {
+            "name": "-A",
+            "description": "Do not require crypto authentication"
+        },
+        {
+            "name": "-D",
+            "description": "Set the debug verbosity level",
+            "args": {
+                "name": "D"
+            }
+        },
+        {
+            "name": "-G",
+            "description": "Step any initial offset correction."
+        },
+        {
+            "name": "-I",
+            "description": "Listen on an interface name or address",
+            "args": {
+                "name": "I"
+            }
+        },
+        {
+            "name": "-L",
+            "description": "Do not listen to virtual interfaces"
+        },
+        {
+            "name": "-N",
+            "description": "Run at high priority"
+        },
+        {
+            "name": "-P",
+            "description": "Process priority",
+            "args": {
+                "name": "P"
+            }
+        },
+        {
+            "name": "-U",
+            "description": "interval in seconds between scans for new or dropped interfaces",
+            "args": {
+                "name": "U"
+            }
+        },
+        {
+            "name": "-a",
+            "description": "Require crypto authentication"
+        },
+        {
+            "name": "-b",
+            "description": "Allow us to sync to broadcast servers"
+        },
+        {
+            "name": "-c",
+            "description": "configuration file name",
+            "args": {
+                "name": "c",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-d",
+            "description": "Increase debug verbosity level"
+        },
+        {
+            "name": "--dvar",
+            "description": "make ARG an ntp variable (RW|DEF)",
+            "args": {
+                "name": "dvar"
+            }
+        },
+        {
+            "name": "-f",
+            "description": "frequency drift file name",
+            "args": {
+                "name": "f",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-g",
+            "description": "Allow the first adjustment to be Big"
+        },
+        {
+            "name": "-i",
+            "description": "Jail directory",
+            "args": {
+                "name": "i",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "-k",
+            "description": "path to symmetric keys",
+            "args": {
+                "name": "k",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-l",
+            "description": "path to the log file",
+            "args": {
+                "name": "l",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-n",
+            "description": "Do not fork"
+        },
+        {
+            "name": "-p",
+            "description": "path to the PID file",
+            "args": {
+                "name": "p",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-q",
+            "description": "Set the time and quit"
+        },
+        {
+            "name": "-r",
+            "description": "Broadcast/propagation delay",
+            "args": {
+                "name": "r"
+            }
+        },
+        {
+            "name": "-s",
+            "description": "Statistics file location",
+            "args": {
+                "name": "s",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--saveconfigquit",
+            "description": "Save parsed configuration and quit",
+            "args": {
+                "name": "saveconfigquit"
+            }
+        },
+        {
+            "name": "-t",
+            "description": "Trusted key number",
+            "args": {
+                "name": "t"
+            }
+        },
+        {
+            "name": "-u",
+            "description": "Run as userid (or userid:groupid)",
+            "args": {
+                "name": "u"
+            }
+        },
+        {
+            "name": "--var",
+            "description": "make ARG an ntp variable (RW)",
+            "args": {
+                "name": "var"
+            }
+        },
+        {
+            "name": "-w",
+            "description": "Seconds to wait for first clock sync",
+            "args": {
+                "name": "w"
+            }
+        },
+        {
+            "name": "-x",
+            "description": "Slew up to 600 seconds"
+        }
+    ]
+}

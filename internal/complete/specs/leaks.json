@@ -1,0 +1,87 @@
+{
+    "name": "leaks",
+    "description": "print information about leaked memory",
+    "options": [
+        {
+            "name": "--autoreleasePools",
+            "description": "Autorelease pools"
+        },
+        {
+            "name": "--conservative",
+            "description": "Conservative mode"
+        },
+        {
+            "name": "--debug",
+            "description": "Debug mode",
+            "args": {
+                "name": "debug"
+            }
+        },
+        {
+            "name": "--diffFrom",
+            "description": "Compare with memgraph file",
+            "args": {
+                "name": "diffFrom",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--exclude",
+            "description": "Exclude symbol",
+            "args": {
+                "name": "exclude"
+            }
+        },
+        {
+            "name": "--fullContent",
+            "description": "Include descriptions of content"
+        },
+        {
+            "name": "--fullStackHistory",
+            "description": "Full stack history"
+        },
+        {
+            "name": "--groupByType",
+            "description": "Group children by type"
+        },
+        {
+            "name": "--list",
+            "description": "Print the leaks as a list"
+        },
+        {
+            "name": "--noContent",
+            "description": "Do not print descriptions of content"
+        },
+        {
+            "name": "--nosources",
+            "description": "Do not print sourceFile:lineNumber"
+        },
+        {
+            "name": "--nostacks",
+            "description": "Do not print backtraces"
+        },
+        {
+            "name": "--outputGraph",
+            "description": "Path to output memory graph file",
+            "args": {
+                "name": "outputGraph",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--quiet",
+            "description": "Do not print header"
+        },
+        {
+            "name": "--referenceTree",
+            "description": "Reference tree"
+        },
+        {
+            "name": "--traceTree",
+            "description": "Address to trace tree",
+            "args": {
+                "name": "traceTree"
+            }
+        }
+    ]
+}

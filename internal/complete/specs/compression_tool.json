@@ -1,0 +1,66 @@
+{
+    "name": "compression_tool",
+    "description": "encode/decode files using the Compression library",
+    "options": [
+        {
+            "name": "--A",
+            "description": "Enable block compression with the specified algorithm",
+            "args": {
+                "name": "A"
+            }
+        },
+        {
+            "name": "--a",
+            "description": "Set the compression algorithm",
+            "args": {
+                "name": "a"
+            }
+        },
+        {
+            "name": "--b",
+            "description": "Set block size for block compression",
+            "args": {
+                "name": "b"
+            }
+        },
+        {
+            "name": "--decode",
+            "description": "Decode (uncompress) the input"
+        },
+        {
+            "name": "--encode",
+            "description": "Encode (compress) the input"
+        },
+        {
+            "name": "--h",
+            "description": "Print usage and exit"
+        },
+        {
+            "name": "--i",
+            "description": "Input file",
+            "args": {
+                "name": "i",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--o",
+            "description": "Output file",
+            "args": {
+                "name": "o",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--t",
+            "description": "Set the number of worker threads",
+            "args": {
+                "name": "t"
+            }
+        },
+        {
+            "name": "--v",
+            "description": "Increase verbosity"
+        }
+    ]
+}

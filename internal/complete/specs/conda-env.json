@@ -1,0 +1,508 @@
+{
+    "name": "conda-env",
+    "description": "Manage conda environments",
+    "subcommands": [
+        {
+            "name": "config",
+            "description": "Configure a conda environment",
+            "subcommands": [
+                {
+                    "name": "vars",
+                    "description": "Interact with environment variables associated with Conda environments",
+                    "subcommands": [
+                        {
+                            "name": "list",
+                            "description": "List environment variables for a conda environment",
+                            "options": [
+                                {
+                                    "name": [
+                                        "-h",
+                                        "--help"
+                                    ],
+                                    "description": "Show this help message and exit"
+                                },
+                                {
+                                    "name": "--json",
+                                    "description": "Report all output as json"
+                                },
+                                {
+                                    "name": [
+                                        "-n",
+                                        "--name"
+                                    ],
+                                    "description": "Name of environment",
+                                    "args": {
+                                        "name": "name"
+                                    }
+                                },
+                                {
+                                    "name": [
+                                        "-p",
+                                        "--prefix"
+                                    ],
+                                    "description": "Full path to environment location",
+                                    "args": {
+                                        "name": "prefix",
+                                        "template": "filepaths"
+                                    }
+                                },
+                                {
+                                    "name": [
+                                        "-q",
+                                        "--quiet"
+                                    ],
+                                    "description": "Do not display progress bar"
+                                },
+                                {
+                                    "name": [
+                                        "-v",
+                                        "--verbose"
+                                    ],
+                                    "description": "Use once for info, twice for debug, three times for trace"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "set",
+                            "description": "Set environment variables for a conda environment",
+                            "options": [
+                                {
+                                    "name": [
+                                        "-h",
+                                        "--help"
+                                    ],
+                                    "description": "Show this help message and exit."
+                                },
+                                {
+                                    "name": [
+                                        "-n",
+                                        "--name"
+                                    ],
+                                    "description": "Name of environment",
+                                    "args": {
+                                        "name": "name"
+                                    }
+                                },
+                                {
+                                    "name": [
+                                        "-p",
+                                        "--prefix"
+                                    ],
+                                    "description": "Full path to environment location",
+                                    "args": {
+                                        "name": "prefix",
+                                        "template": "filepaths"
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "name": "unset",
+                            "description": "Unset environment variables for a conda environment",
+                            "options": [
+                                {
+                                    "name": [
+                                        "-h",
+                                        "--help"
+                                    ],
+                                    "description": "Show this help message and exit."
+                                },
+                                {
+                                    "name": [
+                                        "-n",
+                                        "--name"
+                                    ],
+                                    "description": "Name of environment",
+                                    "args": {
+                                        "name": "name"
+                                    }
+                                },
+                                {
+                                    "name": [
+                                        "-p",
+                                        "--prefix"
+                                    ],
+                                    "description": "Full path to environment location",
+                                    "args": {
+                                        "name": "prefix",
+                                        "template": "filepaths"
+                                    }
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "create",
+            "description": "Create an environment based on an environment definition file",
+            "options": [
+                {
+                    "name": [
+                        "-d",
+                        "--dry-run"
+                    ],
+                    "description": "Only display what can be done with the current command, arguments, and other flags"
+                },
+                {
+                    "name": [
+                        "-f",
+                        "--file"
+                    ],
+                    "description": "Environment definition file",
+                    "args": {
+                        "name": "file",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--force",
+                    "description": "Force creation of environment"
+                },
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Show this help message and exit"
+                },
+                {
+                    "name": [
+                        "-k",
+                        "--insecure"
+                    ],
+                    "description": "Allow conda to perform \"insecure\" SSL connections and transfers"
+                },
+                {
+                    "name": "--json",
+                    "description": "Report all output as json"
+                },
+                {
+                    "name": [
+                        "-n",
+                        "--name"
+                    ],
+                    "description": "Name of environment",
+                    "args": {
+                        "name": "name"
+                    }
+                },
+                {
+                    "name": "--no-default-packages",
+                    "description": "Ignore create_default_packages in the .condarc file"
+                },
+                {
+                    "name": "--offline",
+                    "description": "Offline mode"
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--prefix"
+                    ],
+                    "description": "Full path to environment location",
+                    "args": {
+                        "name": "prefix",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-q",
+                        "--quiet"
+                    ],
+                    "description": "Do not display progress bar"
+                },
+                {
+                    "name": "--solver",
+                    "description": "Choose which solver backend to use",
+                    "args": {
+                        "name": "solver"
+                    }
+                },
+                {
+                    "name": [
+                        "-C",
+                        "--use-index-cache"
+                    ],
+                    "description": "Use cache of channel index files, even if it has expired"
+                },
+                {
+                    "name": [
+                        "-v",
+                        "--verbose"
+                    ],
+                    "description": "Use once for info, twice for debug, three times for trace"
+                }
+            ]
+        },
+        {
+            "name": "export",
+            "description": "Export a given environment",
+            "options": [
+                {
+                    "name": [
+                        "-c",
+                        "--channel"
+                    ],
+                    "description": "Additional channel to include in the export",
+                    "args": {
+                        "name": "channel"
+                    }
+                },
+                {
+                    "name": [
+                        "-f",
+                        "--file"
+                    ],
+                    "description": "Environment definition file",
+                    "args": {
+                        "name": "file",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--from-history",
+                    "description": "Build environment spec from explicit specs in history"
+                },
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Show this help message and exit"
+                },
+                {
+                    "name": "--ignore-channels",
+                    "description": "Do not include channel names with package names."
+                },
+                {
+                    "name": "--json",
+                    "description": "Report all output as json"
+                },
+                {
+                    "name": [
+                        "-n",
+                        "--name"
+                    ],
+                    "description": "Name of environment",
+                    "args": {
+                        "name": "name"
+                    }
+                },
+                {
+                    "name": "--no-builds",
+                    "description": "Remove build specification from dependencies"
+                },
+                {
+                    "name": "--override-channels",
+                    "description": "Do not include .condarc channels"
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--prefix"
+                    ],
+                    "description": "Full path to environment location",
+                    "args": {
+                        "name": "prefix",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-q",
+                        "--quiet"
+                    ],
+                    "description": "Do not display progress bar"
+                },
+                {
+                    "name": [
+                        "-v",
+                        "--verbose"
+                    ],
+                    "description": "Use once for info, twice for debug, three times for trace"
+                }
+            ]
+        },
+        {
+            "name": "list",
+            "description": "List the Conda environments",
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Show this help message and exit"
+                },
+                {
+                    "name": "--json",
+                    "description": "Report all output as json"
+                },
+                {
+                    "name": [
+                        "-q",
+                        "--quiet"
+                    ],
+                    "description": "Do not display progress bar"
+                },
+                {
+                    "name": [
+                        "-v",
+                        "--verbose"
+                    ],
+                    "description": "Use once for info, twice for debug, three times for trace"
+                }
+            ]
+        },
+        {
+            "name": "remove",
+            "description": "Remove an environmentRemoves a provided environment",
+            "options": [
+                {
+                    "name": [
+                        "-d",
+                        "--dry-run"
+                    ],
+                    "description": "Only display what would have been done"
+                },
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Show this help message and exit"
+                },
+                {
+                    "name": "--json",
+                    "description": "Report all output as json"
+                },
+                {
+                    "name": [
+                        "-n",
+                        "--name"
+                    ],
+                    "description": "Name of environment",
+                    "args": {
+                        "name": "name"
+                    }
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--prefix"
+                    ],
+                    "description": "Full path to environment location",
+                    "args": {
+                        "name": "prefix",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-q",
+                        "--quiet"
+                    ],
+                    "description": "Do not display progress bar."
+                },
+                {
+                    "name": "--solver",
+                    "description": "Choose which solver backend to use",
+                    "args": {
+                        "name": "solver"
+                    }
+                },
+                {
+                    "name": [
+                        "-v",
+                        "--verbose"
+                    ],
+                    "description": "Once for INFO, twice for DEBUG, three times for TRACE."
+                },
+                {
+                    "name": [
+                        "-y",
+                        "--yes"
+                    ],
+                    "description": "Sets any confirmation values to 'yes' automatically"
+                }
+            ]
+        },
+        {
+            "name": "update",
+            "description": "Update the current environment based on environment file",
+            "options": [
+                {
+                    "name": [
+                        "-f",
+                        "--file"
+                    ],
+                    "description": "environment definition",
+                    "args": {
+                        "name": "file",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "Show this help message and exit"
+                },
+                {
+                    "name": "--json",
+                    "description": "Report all output as json"
+                },
+                {
+                    "name": [
+                        "-n",
+                        "--name"
+                    ],
+                    "description": "Name of environment",
+                    "args": {
+                        "name": "name"
+                    }
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--prefix"
+                    ],
+                    "description": "Full path to environment location",
+                    "args": {
+                        "name": "prefix",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--prune",
+                    "description": "remove installed packages not defined in environment.yml"
+                },
+                {
+                    "name": [
+                        "-q",
+                        "--quiet"
+                    ],
+                    "description": "Do not display progress bar"
+                },
+                {
+                    "name": "--solver",
+                    "description": "Choose which solver backend to use",
+                    "args": {
+                        "name": "solver"
+                    }
+                },
+                {
+                    "name": [
+                        "-v",
+                        "--verbose"
+                    ],
+                    "description": "Use once for info, twice for debug, three times for trace"
+                }
+            ]
+        }
+    ]
+}

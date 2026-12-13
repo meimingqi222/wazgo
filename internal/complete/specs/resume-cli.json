@@ -1,0 +1,144 @@
+{
+    "name": "resume-cli",
+    "description": "command line tool for JSON Resume",
+    "subcommands": [
+        {
+            "name": "export",
+            "options": [
+                {
+                    "name": [
+                        "-F",
+                        "--force"
+                    ],
+                    "description": "bypass schema testing"
+                },
+                {
+                    "name": [
+                        "-f",
+                        "--format"
+                    ],
+                    "description": "output format",
+                    "args": {
+                        "name": "format"
+                    }
+                },
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "display help for command"
+                },
+                {
+                    "name": [
+                        "-t",
+                        "--theme"
+                    ],
+                    "description": "theme name",
+                    "args": {
+                        "name": "theme"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "init"
+        },
+        {
+            "name": "serve",
+            "options": [
+                {
+                    "name": [
+                        "-d",
+                        "--dir"
+                    ],
+                    "description": "indicate a public directory path",
+                    "args": {
+                        "name": "dir",
+                        "template": "folders"
+                    }
+                },
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "display help for command"
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--port"
+                    ],
+                    "description": "port used (default: 4000)",
+                    "args": {
+                        "name": "port"
+                    }
+                },
+                {
+                    "name": [
+                        "-r",
+                        "--resume"
+                    ],
+                    "description": "resume file",
+                    "args": {
+                        "name": "resume",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-s",
+                        "--silent"
+                    ],
+                    "description": "open browser"
+                },
+                {
+                    "name": [
+                        "-t",
+                        "--theme"
+                    ],
+                    "description": "theme name",
+                    "args": {
+                        "name": "theme"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "test",
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "display help for command"
+                },
+                {
+                    "name": "--schema",
+                    "description": "validate against common schema",
+                    "args": {
+                        "name": "schema"
+                    }
+                }
+            ]
+        }
+    ],
+    "options": [
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "display help for command"
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "output the version number"
+        }
+    ]
+}

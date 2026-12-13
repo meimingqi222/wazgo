@@ -1,0 +1,538 @@
+{
+    "name": "bloop",
+    "description": "Build and test Scala code",
+    "subcommands": [
+        {
+            "name": "about",
+            "description": "show info"
+        },
+        {
+            "name": "autocomplete",
+            "description": "generate autocompletion",
+            "options": [
+                {
+                    "name": "--command",
+                    "args": {
+                        "name": "command"
+                    }
+                },
+                {
+                    "name": "--format",
+                    "description": "output format",
+                    "args": {
+                        "name": "format"
+                    }
+                },
+                {
+                    "name": "--mode",
+                    "description": "completion mode",
+                    "args": {
+                        "name": "mode"
+                    }
+                },
+                {
+                    "name": "--project",
+                    "args": {
+                        "name": "project"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "bsp",
+            "description": "start build server",
+            "options": [
+                {
+                    "name": "--host",
+                    "description": "the server host for the bsp server",
+                    "args": {
+                        "name": "host"
+                    }
+                },
+                {
+                    "name": "--pipe-name",
+                    "description": "a path to a new existing socket file to communicate through",
+                    "args": {
+                        "name": "pipe-name",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--port",
+                    "description": "the port for the bsp server",
+                    "args": {
+                        "name": "port"
+                    }
+                },
+                {
+                    "name": "--protocol",
+                    "description": "the connection protocol for the bsp server",
+                    "args": {
+                        "name": "protocol"
+                    }
+                },
+                {
+                    "name": "--socket",
+                    "description": "a path to a socket file to communicate through",
+                    "args": {
+                        "name": "socket",
+                        "template": "filepaths"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "clean",
+            "description": "clean compilation caches",
+            "options": [
+                {
+                    "name": "--cascade",
+                    "description": "clean a project and all projects depending on it"
+                },
+                {
+                    "name": "--include-dependencies",
+                    "description": "clean a project and all its dependencies"
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--project"
+                    ],
+                    "description": "the projects to clean",
+                    "args": {
+                        "name": "project"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--projects",
+                    "description": "the projects to clean",
+                    "args": {
+                        "name": "projects"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--propagate",
+                    "description": "clean a project and all its dependencies"
+                }
+            ]
+        },
+        {
+            "name": "compile",
+            "description": "compile projects",
+            "options": [
+                {
+                    "name": "--cascade",
+                    "description": "compile a project and all projects depending on it"
+                },
+                {
+                    "name": "--incremental",
+                    "description": "compile the project incrementally"
+                },
+                {
+                    "name": "--pipeline",
+                    "description": "pipeline the compilation of modules in your build"
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--project"
+                    ],
+                    "description": "the projects to compile",
+                    "args": {
+                        "name": "project"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--projects",
+                    "description": "the projects to compile",
+                    "args": {
+                        "name": "projects"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--reporter",
+                    "description": "pick reporter to show compilation messages",
+                    "args": {
+                        "name": "reporter"
+                    }
+                },
+                {
+                    "name": [
+                        "-w",
+                        "--watch"
+                    ],
+                    "description": "run the command when projects' source files change"
+                }
+            ]
+        },
+        {
+            "name": "configure",
+            "description": "configure projecs",
+            "options": [
+                {
+                    "name": "--threads",
+                    "description": "set the number of threads used to compile and test all projects",
+                    "args": {
+                        "name": "threads"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "console",
+            "description": "start console",
+            "options": [
+                {
+                    "name": "--ammonite-version",
+                    "description": "the Ammonite version to use",
+                    "args": {
+                        "name": "ammonite-version"
+                    }
+                },
+                {
+                    "name": "--args",
+                    "description": "the arguments to pass in to Ammonite",
+                    "args": {
+                        "name": "args"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--exclude-root",
+                    "description": "start up the console compiling only the target project's dependencies"
+                },
+                {
+                    "name": "--incremental",
+                    "description": "compile the project incrementally"
+                },
+                {
+                    "name": "--out-file",
+                    "description": "the output file where the Ammonite command is written",
+                    "args": {
+                        "name": "out-file",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--pipeline",
+                    "description": "pipeline the compilation of modules in your build"
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--project"
+                    ],
+                    "description": "the projects to run the console at",
+                    "args": {
+                        "name": "project"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--projects",
+                    "description": "the projects to run the console at",
+                    "args": {
+                        "name": "projects"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--repl",
+                    "description": "pick REPL to run console",
+                    "args": {
+                        "name": "repl"
+                    }
+                },
+                {
+                    "name": "--reporter",
+                    "description": "pick reporter to show compilation messages",
+                    "args": {
+                        "name": "reporter"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "help",
+            "description": "show help"
+        },
+        {
+            "name": "link",
+            "description": "link projects",
+            "options": [
+                {
+                    "name": "--incremental",
+                    "description": "compile the project incrementally"
+                },
+                {
+                    "name": [
+                        "-m",
+                        "--main"
+                    ],
+                    "description": "the main class to link",
+                    "args": {
+                        "name": "main"
+                    }
+                },
+                {
+                    "name": [
+                        "-O",
+                        "--optimize"
+                    ],
+                    "description": "optimization level of the linker",
+                    "args": {
+                        "name": "optimize"
+                    }
+                },
+                {
+                    "name": "--pipeline",
+                    "description": "pipeline the compilation of modules in your build"
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--project"
+                    ],
+                    "description": "the projects to link",
+                    "args": {
+                        "name": "project"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--projects",
+                    "description": "the projects to link",
+                    "args": {
+                        "name": "projects"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--reporter",
+                    "description": "pick reporter to show compilation messages"
+                },
+                {
+                    "name": [
+                        "-w",
+                        "--watch"
+                    ],
+                    "description": "run the command whenever projects' source files change"
+                }
+            ]
+        },
+        {
+            "name": "projects",
+            "description": "list projects",
+            "options": [
+                {
+                    "name": "--dot-graph",
+                    "description": "print out a dot graph you can pipe into `dot`"
+                }
+            ]
+        },
+        {
+            "name": "run",
+            "description": "run a project",
+            "options": [
+                {
+                    "name": "--args",
+                    "description": "the arguments to pass in to the main class",
+                    "args": {
+                        "name": "args"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--incremental",
+                    "description": "compile the project incrementally"
+                },
+                {
+                    "name": [
+                        "-m",
+                        "--main"
+                    ],
+                    "description": "the main class to run",
+                    "args": {
+                        "name": "main"
+                    }
+                },
+                {
+                    "name": [
+                        "-O",
+                        "--optimize"
+                    ],
+                    "description": "if an optimizer is used, run it in `debug` or `release` mode",
+                    "args": {
+                        "name": "optimize"
+                    }
+                },
+                {
+                    "name": "--pipeline",
+                    "description": "pipeline the compilation of modules in your build"
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--project"
+                    ],
+                    "description": "the projects to run",
+                    "args": {
+                        "name": "project"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--projects",
+                    "description": "the projects to run",
+                    "args": {
+                        "name": "projects"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--reporter",
+                    "description": "pick reporter to show compilation messages",
+                    "args": {
+                        "name": "reporter"
+                    }
+                },
+                {
+                    "name": "--skip-jargs",
+                    "description": "ignore arguments starting with `-J` and forward them instead"
+                },
+                {
+                    "name": [
+                        "-w",
+                        "--watch"
+                    ],
+                    "description": "run the command whenever projects' source files change"
+                }
+            ]
+        },
+        {
+            "name": "test",
+            "description": "run tests",
+            "options": [
+                {
+                    "name": "--args",
+                    "description": "the arguments to pass in to the test framework",
+                    "args": {
+                        "name": "args"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--cascade",
+                    "description": "test a project and all projects depending on it"
+                },
+                {
+                    "name": "--include-dependencies",
+                    "description": "test a project and all its dependencies"
+                },
+                {
+                    "name": "--incremental",
+                    "description": "compile the project incrementally"
+                },
+                {
+                    "name": [
+                        "-o",
+                        "--only"
+                    ],
+                    "description": "the list of test suite filters to test for only",
+                    "args": {
+                        "name": "only"
+                    }
+                },
+                {
+                    "name": "--parallel",
+                    "description": "run tests in parallel"
+                },
+                {
+                    "name": "--pipeline",
+                    "description": "pipeline the compilation of modules in your build"
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--project"
+                    ],
+                    "description": "the projects to test",
+                    "args": {
+                        "name": "project"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--projects",
+                    "description": "the projects to test",
+                    "args": {
+                        "name": "projects"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--propagate",
+                    "description": "test a project and all its dependencies"
+                },
+                {
+                    "name": "--reporter",
+                    "description": "pick reporter to show compilation messages",
+                    "args": {
+                        "name": "reporter"
+                    }
+                },
+                {
+                    "name": [
+                        "-w",
+                        "--watch"
+                    ],
+                    "description": "run the command when projects' source files change"
+                }
+            ]
+        }
+    ],
+    "options": [
+        {
+            "name": [
+                "-c",
+                "--config-dir"
+            ],
+            "description": "file path to the bloop config directory",
+            "args": {
+                "name": "config-dir",
+                "template": "folders"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "--debug",
+            "description": "Debug the execution of a concrete task",
+            "args": {
+                "name": "debug"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "--no-color",
+            "description": "do not color output",
+            "isPersistent": true
+        },
+        {
+            "name": "--verbose",
+            "description": "print out debugging information to stderr",
+            "isPersistent": true
+        },
+        {
+            "name": [
+                "-v",
+                "--version"
+            ],
+            "description": "print the root section at the beginning of the execution",
+            "isPersistent": true
+        }
+    ]
+}

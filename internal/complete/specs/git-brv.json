@@ -1,0 +1,13 @@
+{
+    "name": "git-brv",
+    "description": "List branches sorted by their last commit date",
+    "options": [
+        {
+            "name": [
+                "-r",
+                "--reverse"
+            ],
+            "description": "reverse output order"
+        }
+    ]
+}

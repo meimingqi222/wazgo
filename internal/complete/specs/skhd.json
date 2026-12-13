@@ -1,0 +1,99 @@
+{
+    "name": "skhd",
+    "description": "Simple hotkey daemon for macOS",
+    "options": [
+        {
+            "name": [
+                "-c",
+                "--config"
+            ],
+            "description": "Specify location of config file",
+            "args": {
+                "name": "config",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--install-service",
+            "description": "Install launchd service file into ~/Library/LaunchAgents/com.koekeishiya.skhd.plist"
+        },
+        {
+            "name": [
+                "-k",
+                "--key"
+            ],
+            "description": "Synthesize a keypress (same syntax as when defining a hotkey)",
+            "args": {
+                "name": "key"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--no-hotload"
+            ],
+            "description": "Disable system for hotloading config file"
+        },
+        {
+            "name": [
+                "-o",
+                "--observe"
+            ],
+            "description": "Output keycode and modifiers of event. Ctrl+C to quit"
+        },
+        {
+            "name": [
+                "-P",
+                "--profile"
+            ],
+            "description": "Output profiling information"
+        },
+        {
+            "name": [
+                "-r",
+                "--reload"
+            ],
+            "description": "Signal a running instance of skhd to reload its config file"
+        },
+        {
+            "name": "--restart-service",
+            "description": "Restart skhd service"
+        },
+        {
+            "name": "--start-service",
+            "description": "Run skhd as a service through launchd"
+        },
+        {
+            "name": "--stop-service",
+            "description": "Stop skhd service from running"
+        },
+        {
+            "name": [
+                "-t",
+                "--text"
+            ],
+            "description": "Synthesize a line of text",
+            "args": {
+                "name": "text"
+            }
+        },
+        {
+            "name": "--uninstall-service",
+            "description": "Remove launchd service file ~/Library/LaunchAgents/com.koekeishiya.skhd.plist"
+        },
+        {
+            "name": [
+                "-B",
+                "--verbose"
+            ],
+            "description": "Output debug information"
+        },
+        {
+            "name": [
+                "-v",
+                "--version"
+            ],
+            "description": "Print version number to stdout"
+        }
+    ]
+}

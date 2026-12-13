@@ -1,0 +1,233 @@
+{
+    "name": "pr",
+    "description": "convert text files for printing",
+    "options": [
+        {
+            "name": "-F",
+            "description": "use form feeds instead of newlines to separate pages",
+            "args": {
+                "name": "F"
+            }
+        },
+        {
+            "name": [
+                "-a",
+                "--across"
+            ],
+            "description": "print columns across rather than down, used together"
+        },
+        {
+            "name": "--columns",
+            "description": "output COLUMN columns and print columns down",
+            "args": {
+                "name": "columns"
+            }
+        },
+        {
+            "name": [
+                "-D",
+                "--date-format"
+            ],
+            "description": "use FORMAT for the header date",
+            "args": {
+                "name": "date-format"
+            }
+        },
+        {
+            "name": [
+                "-d",
+                "--double-space"
+            ],
+            "description": "double space the output"
+        },
+        {
+            "name": [
+                "-e",
+                "--expand"
+            ],
+            "description": "expand input CHARs (TABs) to tab WIDTH (8)",
+            "args": {
+                "name": "expand"
+            }
+        },
+        {
+            "name": "--expand-tabs",
+            "description": "expand input CHARs (TABs) to tab WIDTH (8)",
+            "args": {
+                "name": "expand-tabs"
+            }
+        },
+        {
+            "name": "-N",
+            "description": "start counting with NUMBER at 1st line of first page printed",
+            "args": {
+                "name": "N"
+            }
+        },
+        {
+            "name": [
+                "-f",
+                "--form-feed"
+            ],
+            "description": "use form feeds instead of newlines to separate pages",
+            "args": {
+                "name": "form-feed"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--header"
+            ],
+            "description": "use a centered HEADER instead of filename in page header",
+            "args": {
+                "name": "header",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--help",
+            "description": "display this help and exit"
+        },
+        {
+            "name": [
+                "-o",
+                "--indent"
+            ],
+            "description": "offset each line with MARGIN (zero) spaces,",
+            "args": {
+                "name": "indent"
+            }
+        },
+        {
+            "name": [
+                "-J",
+                "--join-lines"
+            ],
+            "description": "merge full lines, turns off -W line truncation, no column"
+        },
+        {
+            "name": [
+                "-l",
+                "--length"
+            ],
+            "description": "set the page length to PAGE_LENGTH (66) lines",
+            "args": {
+                "name": "length"
+            }
+        },
+        {
+            "name": [
+                "-m",
+                "--merge"
+            ],
+            "description": "print all files in parallel, one in each column,"
+        },
+        {
+            "name": [
+                "-r",
+                "--no-file-warnings"
+            ],
+            "description": "omit warning when a file cannot be opened"
+        },
+        {
+            "name": [
+                "-n",
+                "--number-lines"
+            ],
+            "description": "number lines, use DIGITS (5) digits",
+            "args": {
+                "name": "number-lines"
+            }
+        },
+        {
+            "name": [
+                "-t",
+                "--omit-header"
+            ],
+            "description": "omit page headers and trailers;"
+        },
+        {
+            "name": [
+                "-T",
+                "--omit-pagination"
+            ],
+            "description": "omit page headers and trailers, eliminate any pagination"
+        },
+        {
+            "name": [
+                "-i",
+                "--output-tabs"
+            ],
+            "description": "replace spaces with CHARs (TABs) to tab WIDTH (8)",
+            "args": {
+                "name": "output-tabs"
+            }
+        },
+        {
+            "name": [
+                "-W",
+                "--page-width"
+            ],
+            "description": "set page width to PAGE_WIDTH (72) characters alway",
+            "args": {
+                "name": "page-width"
+            }
+        },
+        {
+            "name": "--pages",
+            "description": "begin [stop] printing with page",
+            "args": {
+                "name": "pages"
+            }
+        },
+        {
+            "name": [
+                "-S",
+                "--sep-string"
+            ],
+            "description": "separate columns by STRING",
+            "args": {
+                "name": "sep-string"
+            }
+        },
+        {
+            "name": [
+                "-s",
+                "--separator"
+            ],
+            "description": "separate columns by a single character",
+            "args": {
+                "name": "separator"
+            }
+        },
+        {
+            "name": [
+                "-c",
+                "--show-control-chars"
+            ],
+            "description": "use hat notation (^G) and octal backslash notation"
+        },
+        {
+            "name": [
+                "-v",
+                "--show-nonprinting"
+            ],
+            "description": "use octal backslash notation"
+        },
+        {
+            "name": "--version",
+            "description": "output version information and exit"
+        },
+        {
+            "name": [
+                "-w",
+                "--width"
+            ],
+            "description": "set page width to PAGE_WIDTH (72) characters",
+            "args": {
+                "name": "width"
+            }
+        }
+    ]
+}

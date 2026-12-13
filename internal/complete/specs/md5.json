@@ -1,0 +1,44 @@
+{
+    "name": "md5",
+    "description": "calculate a message-digest fingerprint (checksum) for a file",
+    "options": [
+        {
+            "name": "-b",
+            "description": "Binary mode"
+        },
+        {
+            "name": "-c",
+            "description": "Compare checksum to string",
+            "args": {
+                "name": "c"
+            }
+        },
+        {
+            "name": "-p",
+            "description": "Echo stdin to stdout and compute checksum"
+        },
+        {
+            "name": "-q",
+            "description": "Quiet mode"
+        },
+        {
+            "name": "-r",
+            "description": "Reverse format"
+        },
+        {
+            "name": "-s",
+            "description": "Compute checksum of string",
+            "args": {
+                "name": "s"
+            }
+        },
+        {
+            "name": "-t",
+            "description": "Test mode"
+        },
+        {
+            "name": "-x",
+            "description": "Extended format"
+        }
+    ]
+}

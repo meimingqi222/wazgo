@@ -1,0 +1,108 @@
+{
+    "name": "sysdiagnose",
+    "description": "gather system-wide diagnostic information",
+    "options": [
+        {
+            "name": "-A",
+            "description": "Archive name",
+            "args": {
+                "name": "A"
+            }
+        },
+        {
+            "name": "-C",
+            "description": "Compression type",
+            "args": {
+                "name": "C"
+            }
+        },
+        {
+            "name": "-D",
+            "description": "Detailed"
+        },
+        {
+            "name": "-F",
+            "description": "Force"
+        },
+        {
+            "name": "-G",
+            "description": "Graphics"
+        },
+        {
+            "name": "-H",
+            "description": "Print path to default output directory"
+        },
+        {
+            "name": "-P",
+            "description": "Performance"
+        },
+        {
+            "name": "-Q",
+            "description": "Quick"
+        },
+        {
+            "name": "-R",
+            "description": "Recent only"
+        },
+        {
+            "name": "-S",
+            "description": "Sysdiagnose"
+        },
+        {
+            "name": "-V",
+            "description": "Volume path",
+            "args": {
+                "name": "V",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-b",
+            "description": "Bundle"
+        },
+        {
+            "name": "-d",
+            "description": "Diagnostic"
+        },
+        {
+            "name": "-f",
+            "description": "Results directory",
+            "args": {
+                "name": "f",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "-g",
+            "description": "GPU"
+        },
+        {
+            "name": "-h",
+            "description": "Display help"
+        },
+        {
+            "name": "-k",
+            "description": "Keep"
+        },
+        {
+            "name": "-n",
+            "description": "No compression"
+        },
+        {
+            "name": "-p",
+            "description": "Process"
+        },
+        {
+            "name": "-r",
+            "description": "Recent"
+        },
+        {
+            "name": "-u",
+            "description": "User"
+        },
+        {
+            "name": "-v",
+            "description": "Verbose"
+        }
+    ]
+}

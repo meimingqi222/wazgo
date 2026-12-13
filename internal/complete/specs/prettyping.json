@@ -1,0 +1,119 @@
+{
+    "name": "prettyping",
+    "description": "This script is a wrapper around the system's \"ping\" tool",
+    "options": [
+        {
+            "name": "-6",
+            "description": "Shortcut for: --pingbin ping6"
+        },
+        {
+            "name": "-R",
+            "description": "Record route mode is not allowed in prettyping."
+        },
+        {
+            "name": "-a",
+            "description": "Audible ping is not implemented yet."
+        },
+        {
+            "name": "--awkbin",
+            "description": "Override the awk interpreter.",
+            "args": {
+                "name": "awkbin"
+            }
+        },
+        {
+            "name": "--color",
+            "description": "Enable color output."
+        },
+        {
+            "name": "--columns",
+            "description": "Override auto-detection of terminal dimensions.",
+            "args": {
+                "name": "columns"
+            }
+        },
+        {
+            "name": "-f",
+            "description": "Flood mode is not allowed in prettyping."
+        },
+        {
+            "name": "--last",
+            "description": "Use the last \"n\" pings at the statistics line.",
+            "args": {
+                "name": "last"
+            }
+        },
+        {
+            "name": "--legend",
+            "description": "Enable/disable the latency legend."
+        },
+        {
+            "name": "--lines",
+            "description": "Override auto-detection of terminal dimensions.",
+            "args": {
+                "name": "lines"
+            }
+        },
+        {
+            "name": "--multicolor",
+            "description": "Enable multi-color unicode output."
+        },
+        {
+            "name": "--nocolor",
+            "description": "Disable color output."
+        },
+        {
+            "name": "--nolegend",
+            "description": "Enable/disable the latency legend."
+        },
+        {
+            "name": "--nomulticolor",
+            "description": "Disable multi-color unicode output."
+        },
+        {
+            "name": "--noterminal",
+            "description": "Force the output designed to a terminal."
+        },
+        {
+            "name": "--nounicode",
+            "description": "Disable unicode characters."
+        },
+        {
+            "name": "--pingbin",
+            "description": "Override the ping tool.",
+            "args": {
+                "name": "pingbin"
+            }
+        },
+        {
+            "name": "-q",
+            "description": "Quiet output is not allowed in prettyping."
+        },
+        {
+            "name": "--rttmax",
+            "description": "Maximum RTT represented in the unicode graph.",
+            "args": {
+                "name": "rttmax"
+            }
+        },
+        {
+            "name": "--rttmin",
+            "description": "Minimum RTT represented in the unicode graph.",
+            "args": {
+                "name": "rttmin"
+            }
+        },
+        {
+            "name": "--terminal",
+            "description": "Force the output designed to a terminal."
+        },
+        {
+            "name": "--unicode",
+            "description": "Enable unicode characters."
+        },
+        {
+            "name": "-v",
+            "description": "Verbose output seems to be the default mode in ping."
+        }
+    ]
+}

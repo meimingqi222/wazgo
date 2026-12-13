@@ -1,0 +1,240 @@
+{
+    "name": "afconvert",
+    "description": "Audio File Convert",
+    "options": [
+        {
+            "name": [
+                "-b",
+                "--bitrate"
+            ],
+            "description": "Total bit rate in bps",
+            "args": {
+                "name": "bitrate"
+            }
+        },
+        {
+            "name": [
+                "-l",
+                "--channellayout"
+            ],
+            "description": "Channel layout tag",
+            "args": {
+                "name": "channellayout"
+            }
+        },
+        {
+            "name": [
+                "-m",
+                "--channelmap"
+            ],
+            "description": "Channel map",
+            "args": {
+                "name": "channelmap"
+            }
+        },
+        {
+            "name": [
+                "-c",
+                "--channels"
+            ],
+            "description": "Number of channels",
+            "args": {
+                "name": "channels"
+            }
+        },
+        {
+            "name": "--codec-manuf",
+            "description": "Codec manufacturer code",
+            "args": {
+                "name": "codec-manuf"
+            }
+        },
+        {
+            "name": [
+                "-d",
+                "--data"
+            ],
+            "description": "Data format",
+            "args": {
+                "name": "data"
+            }
+        },
+        {
+            "name": "--dither",
+            "description": "Dither algorithm (1-2)",
+            "args": {
+                "name": "dither"
+            }
+        },
+        {
+            "name": [
+                "-f",
+                "--file"
+            ],
+            "description": "File format",
+            "args": {
+                "name": "file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--gapless-after",
+            "description": "File coming after this one in a gapless album",
+            "args": {
+                "name": "gapless-after",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--gapless-before",
+            "description": "File coming before this one in a gapless album",
+            "args": {
+                "name": "gapless-before",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--generate-hash",
+            "description": "Generate SHA-1 hash of input audio data"
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Print help text"
+        },
+        {
+            "name": "--help-formats",
+            "description": "Print list of supported file/data formats"
+        },
+        {
+            "name": "--leaks",
+            "description": "Run leaks at the end"
+        },
+        {
+            "name": "--media-kind",
+            "description": "Media kind string",
+            "args": {
+                "name": "media-kind"
+            }
+        },
+        {
+            "name": "--mix",
+            "description": "Enable channel downmixing"
+        },
+        {
+            "name": "--no-filler",
+            "description": "Don't page-align audio data"
+        },
+        {
+            "name": "-o",
+            "description": "Output file",
+            "args": {
+                "name": "o",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--offset",
+            "description": "Starting offset in frames",
+            "args": {
+                "name": "offset"
+            }
+        },
+        {
+            "name": "--prime-method",
+            "description": "Decode priming method",
+            "args": {
+                "name": "prime-method"
+            }
+        },
+        {
+            "name": "--prime-override",
+            "description": "Override packet table info",
+            "args": {
+                "name": "prime-override"
+            }
+        },
+        {
+            "name": "--profile",
+            "description": "Collect and print performance information"
+        },
+        {
+            "name": [
+                "-q",
+                "--quality"
+            ],
+            "description": "Codec quality (0-127)",
+            "args": {
+                "name": "quality"
+            }
+        },
+        {
+            "name": "--read-track",
+            "description": "Track index to read",
+            "args": {
+                "name": "read-track"
+            }
+        },
+        {
+            "name": "--soundcheck-generate",
+            "description": "Analyze audio, add SoundCheck data"
+        },
+        {
+            "name": "--soundcheck-read",
+            "description": "Read SoundCheck data from source file"
+        },
+        {
+            "name": "--src-complexity",
+            "description": "Sample rate converter complexity",
+            "args": {
+                "name": "src-complexity"
+            }
+        },
+        {
+            "name": [
+                "-r",
+                "--src-quality"
+            ],
+            "description": "Sample rate converter quality (0-127)",
+            "args": {
+                "name": "src-quality"
+            }
+        },
+        {
+            "name": [
+                "-s",
+                "--strategy"
+            ],
+            "description": "Bitrate allocation strategy (0=CBR, 1=ABR, 2=VBR_constrained, 3=VBR)",
+            "args": {
+                "name": "strategy"
+            }
+        },
+        {
+            "name": [
+                "-t",
+                "--tag"
+            ],
+            "description": "Tag"
+        },
+        {
+            "name": [
+                "-u",
+                "--userproperty"
+            ],
+            "description": "Set an AudioConverter property",
+            "args": {
+                "name": "userproperty"
+            }
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "Print progress verbosely"
+        }
+    ]
+}

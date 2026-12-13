@@ -1,0 +1,10 @@
+{
+    "name": "git-cp",
+    "description": "Copy a file to another keeping its history",
+    "options": [
+        {
+            "name": "--help",
+            "description": "show help"
+        }
+    ]
+}

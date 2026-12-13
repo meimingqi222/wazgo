@@ -1,0 +1,74 @@
+{
+    "name": "tor-gencert",
+    "description": "Generate certs and keys for Tor directory authorities",
+    "options": [
+        {
+            "name": "-a",
+            "description": "advertise the address:port combination as this authority’s preferred directory port",
+            "args": {
+                "name": "a",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "-c",
+            "description": "Write the certificate to the specified file",
+            "args": {
+                "name": "c",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--create-identity-key",
+            "description": "Generate a new identity key"
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Display help text and exit"
+        },
+        {
+            "name": "-i",
+            "description": "Read the identity key from the specified file",
+            "args": {
+                "name": "i",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-m",
+            "description": "Number of months that the certificate should be valid",
+            "args": {
+                "name": "m"
+            }
+        },
+        {
+            "name": "--passphrase-fd",
+            "description": "Filedescriptor to read the passphrase from",
+            "args": {
+                "name": "passphrase-fd"
+            }
+        },
+        {
+            "name": [
+                "-r",
+                "--reuse"
+            ],
+            "description": "Generate a new certificate, but not a new signing key"
+        },
+        {
+            "name": "-s",
+            "description": "Write the signing key to the specified file",
+            "args": {
+                "name": "s",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-v",
+            "description": "Display verbose output"
+        }
+    ]
+}

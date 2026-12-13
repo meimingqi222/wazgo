@@ -1,0 +1,22 @@
+{
+    "name": "mkbom",
+    "description": "create a bill-of-materials file",
+    "options": [
+        {
+            "name": "-h",
+            "description": "Print full usage"
+        },
+        {
+            "name": "-i",
+            "description": "Use the information in filelist to construct the bom file",
+            "args": {
+                "name": "i",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-s",
+            "description": "Create a simplified bom containing only file paths"
+        }
+    ]
+}

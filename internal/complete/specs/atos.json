@@ -1,0 +1,41 @@
+{
+    "name": "atos",
+    "description": "convert numeric addresses to symbols",
+    "options": [
+        {
+            "name": "-d",
+            "description": "Print the disassembly"
+        },
+        {
+            "name": "-f",
+            "description": "Print the full path"
+        },
+        {
+            "name": "-l",
+            "description": "Specify the address of the library start",
+            "args": {
+                "name": "l"
+            }
+        },
+        {
+            "name": "-o",
+            "description": "Load addresses from specified file",
+            "args": {
+                "name": "o",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-p",
+            "description": "Print the process name"
+        },
+        {
+            "name": "-s",
+            "description": "Print the shared library name"
+        },
+        {
+            "name": "-v",
+            "description": "Print the version"
+        }
+    ]
+}

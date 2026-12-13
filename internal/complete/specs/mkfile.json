@@ -1,0 +1,14 @@
+{
+    "name": "mkfile",
+    "description": "create a file",
+    "options": [
+        {
+            "name": "-n",
+            "description": "Create an empty filename"
+        },
+        {
+            "name": "-v",
+            "description": "Verbose"
+        }
+    ]
+}

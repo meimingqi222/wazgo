@@ -1,0 +1,106 @@
+{
+    "name": "pdfinfo",
+    "description": "Portable Document Format (PDF) document information extractor (version 3.03)",
+    "options": [
+        {
+            "name": "-?",
+            "description": "print usage information"
+        },
+        {
+            "name": "-box",
+            "description": "print the page bounding boxes"
+        },
+        {
+            "name": "-custom",
+            "description": "print both custom and standard metadata"
+        },
+        {
+            "name": "-dests",
+            "description": "print all named destinations in the PDF"
+        },
+        {
+            "name": "-enc",
+            "description": "output text encoding name",
+            "args": {
+                "name": "enc"
+            }
+        },
+        {
+            "name": "-f",
+            "description": "first page to convert",
+            "args": {
+                "name": "f"
+            }
+        },
+        {
+            "name": "-h",
+            "description": "print usage information"
+        },
+        {
+            "name": [
+                "-help",
+                "--help"
+            ],
+            "description": "print usage information"
+        },
+        {
+            "name": "-isodates",
+            "description": "print the dates in ISO-8601 format"
+        },
+        {
+            "name": "-js",
+            "description": "print all JavaScript in the PDF"
+        },
+        {
+            "name": "-l",
+            "description": "last page to convert",
+            "args": {
+                "name": "l"
+            }
+        },
+        {
+            "name": "-listenc",
+            "description": "list available encodings"
+        },
+        {
+            "name": "-meta",
+            "description": "print the document metadata (XML)"
+        },
+        {
+            "name": "-opw",
+            "description": "owner password (for encrypted files)",
+            "args": {
+                "name": "opw",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-rawdates",
+            "description": "print the undecoded date strings directly from the PDF file"
+        },
+        {
+            "name": "-struct",
+            "description": "print the logical document structure (for tagged files)"
+        },
+        {
+            "name": "-struct-text",
+            "description": "print text contents along with document structure (for tagged files)"
+        },
+        {
+            "name": "-upw",
+            "description": "user password (for encrypted files)",
+            "args": {
+                "name": "upw",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-url",
+            "description": "print all URLs inside PDF objects (does not scan text content)"
+        },
+        {
+            "name": "-v",
+            "description": "print copyright and version info"
+        }
+    ]
+}

@@ -1,0 +1,197 @@
+{
+    "name": "actool",
+    "description": "Asset catalog compiler",
+    "options": [
+        {
+            "name": "--accent-color",
+            "description": "select a named color to use as the target's accent/tint color",
+            "args": {
+                "name": "accent-color"
+            }
+        },
+        {
+            "name": "--alternate-app-icon",
+            "description": "specify an additional app icon set name to include",
+            "args": {
+                "name": "alternate-app-icon"
+            }
+        },
+        {
+            "name": "--app-icon",
+            "description": "select a primary app icon set",
+            "args": {
+                "name": "app-icon"
+            }
+        },
+        {
+            "name": "--asset-pack-output-specifications",
+            "description": "write info about on-demand resources to file",
+            "args": {
+                "name": "asset-pack-output-specifications",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--compile",
+            "description": "compile the asset catalog and write to path",
+            "args": {
+                "name": "compile",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--compress-pngs",
+            "description": "process PNGs with pngcrush"
+        },
+        {
+            "name": "--enable-on-demand-resources",
+            "description": "process on-demand resources"
+        },
+        {
+            "name": "--errors",
+            "description": "include document error messages in output"
+        },
+        {
+            "name": "--filter-for-device-model",
+            "description": "filter files by device model",
+            "args": {
+                "name": "filter-for-device-model",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--filter-for-device-os-version",
+            "description": "filter files by device OS version",
+            "args": {
+                "name": "filter-for-device-os-version",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--include-all-app-icons",
+            "description": "include all app icon assets from all named catalogs"
+        },
+        {
+            "name": "--include-language",
+            "description": "filter compilation to include only the specified language",
+            "args": {
+                "name": "include-language"
+            }
+        },
+        {
+            "name": "--include-partial-info-plist-localizations",
+            "description": "include localization info in partial Info.plist"
+        },
+        {
+            "name": "--include-sticker-content",
+            "description": "include sticker pack content"
+        },
+        {
+            "name": "--launch-image",
+            "description": "select a launch image to compile",
+            "args": {
+                "name": "launch-image"
+            }
+        },
+        {
+            "name": "--minimum-deployment-target",
+            "description": "minimum deployment target version",
+            "args": {
+                "name": "minimum-deployment-target"
+            }
+        },
+        {
+            "name": "--notices",
+            "description": "include document notice messages in output"
+        },
+        {
+            "name": "--output-format",
+            "description": "output format: binary1, xml1, or human-readable-text",
+            "args": {
+                "name": "output-format"
+            }
+        },
+        {
+            "name": "--output-partial-info-plist",
+            "description": "emit plist with Info.plist keys",
+            "args": {
+                "name": "output-partial-info-plist"
+            }
+        },
+        {
+            "name": "--platform",
+            "description": "target platform to compile for",
+            "args": {
+                "name": "platform"
+            }
+        },
+        {
+            "name": "--print-contents",
+            "description": "include a listing of the catalog's content in output"
+        },
+        {
+            "name": "--product-type",
+            "description": "set the product type for sticker-specific behaviors",
+            "args": {
+                "name": "product-type"
+            }
+        },
+        {
+            "name": "--skip-app-store-deployment",
+            "description": "skip App Store-specific behaviors"
+        },
+        {
+            "name": "--standalone-icon-behavior",
+            "description": "control loose PNG/ICNS file creation: default, all, none",
+            "args": {
+                "name": "standalone-icon-behavior",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--sticker-pack-identifier-prefix",
+            "description": "set the default prefix for sticker path identifiers",
+            "args": {
+                "name": "sticker-pack-identifier-prefix",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--sticker-pack-strings-file",
+            "description": "specify a strings file for sticker name translations",
+            "args": {
+                "name": "sticker-pack-strings-file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--stickers-icon-role",
+            "description": "select icon sizes for Messages-style app icons",
+            "args": {
+                "name": "stickers-icon-role"
+            }
+        },
+        {
+            "name": "--target-device",
+            "description": "target device to compile for",
+            "args": {
+                "name": "target-device"
+            }
+        },
+        {
+            "name": "--version",
+            "description": "print the version of actool"
+        },
+        {
+            "name": "--warnings",
+            "description": "include document warning messages in output"
+        },
+        {
+            "name": "--widget-background-color",
+            "description": "select a named color for the widget background",
+            "args": {
+                "name": "widget-background-color"
+            }
+        }
+    ]
+}

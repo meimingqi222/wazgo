@@ -1,0 +1,13 @@
+{
+    "name": "cksum",
+    "description": "display file checksums and count of bytes in a file",
+    "options": [
+        {
+            "name": "-o",
+            "description": "Use historical checksum format 1, 2, or 3",
+            "args": {
+                "name": "o"
+            }
+        }
+    ]
+}

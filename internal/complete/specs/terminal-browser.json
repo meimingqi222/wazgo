@@ -1,0 +1,206 @@
+{
+    "name": "terminal-browser",
+    "description": "A browser inside your terminal",
+    "subcommands": [
+        {
+            "name": "action",
+            "description": "Use the open browser through the agent-browser CLI",
+            "options": [
+                {
+                    "name": "--browser",
+                    "description": "A browser key from terminal-browser ls",
+                    "args": {
+                        "name": "browser"
+                    }
+                },
+                {
+                    "name": "--follow",
+                    "description": "Bring the tab to the front before running the command"
+                },
+                {
+                    "name": "--tab",
+                    "description": "A tab id from terminal-browser ls",
+                    "args": {
+                        "name": "tab"
+                    }
+                },
+                {
+                    "name": "--target",
+                    "description": "A CDP target id",
+                    "args": {
+                        "name": "target"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "apps",
+            "description": "Lists registered terminal-browser apps",
+            "options": [
+                {
+                    "name": "--json",
+                    "description": "Machine readable output"
+                }
+            ]
+        },
+        {
+            "name": "config",
+            "description": "Get and set settings and shortcuts",
+            "subcommands": [
+                {
+                    "name": "get",
+                    "description": "Print the value of one key"
+                },
+                {
+                    "name": "list",
+                    "description": "List every setting and shortcut with its current value"
+                },
+                {
+                    "name": "path",
+                    "description": "Print the paths of the config files"
+                },
+                {
+                    "name": "set",
+                    "description": "Set a key"
+                },
+                {
+                    "name": "unset",
+                    "description": "Restore a key to its default"
+                }
+            ]
+        },
+        {
+            "name": "help",
+            "description": "Show help for a command"
+        },
+        {
+            "name": "ls",
+            "description": "List running browsers and their tabs",
+            "options": [
+                {
+                    "name": "--all",
+                    "description": "Every browser, not just this terminal tab"
+                },
+                {
+                    "name": "--json",
+                    "description": "Machine readable, including cdp ports and pane ids"
+                }
+            ]
+        },
+        {
+            "name": "new-tab",
+            "description": "Open a tab here, and a browser too if there is none",
+            "options": [
+                {
+                    "name": "--browser",
+                    "description": "A browser key from terminal-browser ls",
+                    "args": {
+                        "name": "browser"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "open",
+            "description": "Open the browser in a terminal pane",
+            "options": [
+                {
+                    "name": "--allow-clipboard-read",
+                    "description": "Lets websites read from clipboard"
+                },
+                {
+                    "name": "--no-merge",
+                    "description": "Do not open as a tab in a neighbor terminal-browser"
+                },
+                {
+                    "name": "--size",
+                    "description": "How much of the space the split takes (0.2 to 0.95)",
+                    "args": {
+                        "name": "size"
+                    }
+                },
+                {
+                    "name": "--split",
+                    "description": "Open in a new pane",
+                    "args": {
+                        "name": "split"
+                    }
+                },
+                {
+                    "name": "--ssh",
+                    "description": "Perform all network requests through a remote server",
+                    "args": {
+                        "name": "ssh"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "register-app",
+            "description": "Register a terminal-browser application",
+            "options": [
+                {
+                    "name": "--args",
+                    "description": "Arguments passed to the binary",
+                    "args": {
+                        "name": "args"
+                    }
+                },
+                {
+                    "name": "--bin",
+                    "description": "Path to the application binary",
+                    "args": {
+                        "name": "bin",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--id",
+                    "description": "Application id",
+                    "args": {
+                        "name": "id"
+                    }
+                },
+                {
+                    "name": "--name",
+                    "description": "Application name",
+                    "args": {
+                        "name": "name"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "setup",
+            "description": "Configure terminals and agents so terminal-browser works best"
+        },
+        {
+            "name": "shutdown",
+            "description": "Stop the daemon"
+        },
+        {
+            "name": "unregister-app",
+            "description": "Unregister a terminal-browser application"
+        },
+        {
+            "name": "upgrade",
+            "description": "Upgrade to the latest release"
+        }
+    ],
+    "options": [
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "show help"
+        },
+        {
+            "name": [
+                "-v",
+                "--version"
+            ],
+            "description": "print the installed version"
+        }
+    ]
+}

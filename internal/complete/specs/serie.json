@@ -1,0 +1,54 @@
+{
+    "name": "serie",
+    "description": "A rich git commit graph in your terminal, like magic 📚",
+    "options": [
+        {
+            "name": [
+                "-g",
+                "--graph-width"
+            ],
+            "description": "Commit graph image cell width",
+            "args": {
+                "name": "graph-width"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Print help"
+        },
+        {
+            "name": [
+                "-o",
+                "--order"
+            ],
+            "description": "Commit ordering algorithm",
+            "args": {
+                "name": "order"
+            }
+        },
+        {
+            "name": "--preload",
+            "description": "Preload all graph images"
+        },
+        {
+            "name": [
+                "-p",
+                "--protocol"
+            ],
+            "description": "Image protocol to render graph",
+            "args": {
+                "name": "protocol"
+            }
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "Print version"
+        }
+    ]
+}

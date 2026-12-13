@@ -1,0 +1,55 @@
+{
+    "name": "tmate",
+    "description": "Instant terminal sharing",
+    "options": [
+        {
+            "name": "-F",
+            "description": "set the foreground mode, useful for setting remote access"
+        },
+        {
+            "name": "-S",
+            "description": "set the socket path, useful to issue commands to a running tmate instance",
+            "args": {
+                "name": "S",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-V",
+            "description": "print version"
+        },
+        {
+            "name": "-f",
+            "description": "set the config file path",
+            "args": {
+                "name": "f",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-k",
+            "description": "specify an api-key, necessary for using named sessions on tmate.io",
+            "args": {
+                "name": "k"
+            }
+        },
+        {
+            "name": "-n",
+            "description": "specify the session token instead of getting a random one",
+            "args": {
+                "name": "n"
+            }
+        },
+        {
+            "name": "-r",
+            "description": "same, but for the read-only token",
+            "args": {
+                "name": "r"
+            }
+        },
+        {
+            "name": "-v",
+            "description": "set verbosity (can be repeated)"
+        }
+    ]
+}

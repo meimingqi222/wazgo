@@ -1,0 +1,972 @@
+{
+    "name": "zpool",
+    "description": "configure ZFS storage pools",
+    "subcommands": [
+        {
+            "name": "add",
+            "description": "add vdevs to a pool",
+            "options": [
+                {
+                    "name": "-L",
+                    "description": "resolve symbolic links"
+                },
+                {
+                    "name": "-P",
+                    "description": "display full paths"
+                },
+                {
+                    "name": "--allow-ashift-mismatch",
+                    "description": "disable ashift validation, allowing mismatched ashift values"
+                },
+                {
+                    "name": "--allow-in-use",
+                    "description": "allow vdevs to be added even if they might be in use in another pool"
+                },
+                {
+                    "name": "--allow-replication-mismatch",
+                    "description": "allow vdevs with conflicting replication levels to be added"
+                },
+                {
+                    "name": "-f",
+                    "description": "force use of vdevs"
+                },
+                {
+                    "name": "-g",
+                    "description": "display vdev GUIDs"
+                },
+                {
+                    "name": "-n",
+                    "description": "dry-run"
+                },
+                {
+                    "name": "-o",
+                    "description": "set property",
+                    "args": {
+                        "name": "o"
+                    },
+                    "isRepeatable": true
+                }
+            ]
+        },
+        {
+            "name": "attach",
+            "description": "attach a device to a vdev",
+            "options": [
+                {
+                    "name": "-f",
+                    "description": "force attach"
+                },
+                {
+                    "name": "-o",
+                    "description": "set property",
+                    "args": {
+                        "name": "o"
+                    }
+                },
+                {
+                    "name": "-s",
+                    "description": "sequential resilver (skip checksum verification, scrub afterward)"
+                },
+                {
+                    "name": "-w",
+                    "description": "wait until resilvering completes"
+                }
+            ]
+        },
+        {
+            "name": "checkpoint",
+            "description": "checkpoint a pool",
+            "options": [
+                {
+                    "name": [
+                        "-d",
+                        "--discard"
+                    ],
+                    "description": "discard checkpoint"
+                },
+                {
+                    "name": [
+                        "-w",
+                        "--wait"
+                    ],
+                    "description": "wait until checkpoint discard completes"
+                }
+            ]
+        },
+        {
+            "name": "clear",
+            "description": "clear device errors",
+            "options": [
+                {
+                    "name": "--power",
+                    "description": "power on the device's slot before clearing errors"
+                }
+            ]
+        },
+        {
+            "name": "create",
+            "description": "create a new storage pool",
+            "options": [
+                {
+                    "name": "-O",
+                    "description": "set filesystem property",
+                    "args": {
+                        "name": "O"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-R",
+                    "description": "alternate root directory",
+                    "args": {
+                        "name": "R",
+                        "template": "folders"
+                    }
+                },
+                {
+                    "name": "-d",
+                    "description": "do not enable any features"
+                },
+                {
+                    "name": "-f",
+                    "description": "force use of vdevs"
+                },
+                {
+                    "name": "-m",
+                    "description": "mount point for root dataset",
+                    "args": {
+                        "name": "m"
+                    }
+                },
+                {
+                    "name": "-n",
+                    "description": "dry-run"
+                },
+                {
+                    "name": "-o",
+                    "description": "set pool property",
+                    "args": {
+                        "name": "o"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-t",
+                    "description": "temporary pool name",
+                    "args": {
+                        "name": "t"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "ddtprune",
+            "description": "prune dedup table entries",
+            "options": [
+                {
+                    "name": "-d",
+                    "description": "prune entries older than days",
+                    "args": {
+                        "name": "d"
+                    }
+                },
+                {
+                    "name": "-p",
+                    "description": "prune percentage of entries",
+                    "args": {
+                        "name": "p"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "destroy",
+            "description": "destroy a storage pool",
+            "options": [
+                {
+                    "name": "-f",
+                    "description": "force destroy"
+                }
+            ]
+        },
+        {
+            "name": "detach",
+            "description": "detach a device from a mirror"
+        },
+        {
+            "name": "events",
+            "description": "display pool events",
+            "options": [
+                {
+                    "name": "-H",
+                    "description": "scripting mode"
+                },
+                {
+                    "name": "-c",
+                    "description": "clear all previous events"
+                },
+                {
+                    "name": "-f",
+                    "description": "follow new events"
+                },
+                {
+                    "name": "-v",
+                    "description": "verbose"
+                }
+            ]
+        },
+        {
+            "name": "export",
+            "description": "export a pool",
+            "options": [
+                {
+                    "name": "-a",
+                    "description": "export all pools"
+                },
+                {
+                    "name": "-f",
+                    "description": "force export"
+                }
+            ]
+        },
+        {
+            "name": "get",
+            "description": "get pool properties",
+            "options": [
+                {
+                    "name": "-H",
+                    "description": "scripting mode"
+                },
+                {
+                    "name": [
+                        "-j",
+                        "--json"
+                    ],
+                    "description": "JSON output"
+                },
+                {
+                    "name": "--json-int",
+                    "description": "display numbers in integer format in JSON output"
+                },
+                {
+                    "name": "--json-pool-key-guid",
+                    "description": "use pool GUID as key for pool objects in JSON output"
+                },
+                {
+                    "name": "-o",
+                    "description": "columns to display",
+                    "args": {
+                        "name": "o"
+                    }
+                },
+                {
+                    "name": "-p",
+                    "description": "display exact values"
+                }
+            ]
+        },
+        {
+            "name": "history",
+            "description": "display pool command history",
+            "options": [
+                {
+                    "name": "-i",
+                    "description": "display internal events"
+                },
+                {
+                    "name": "-l",
+                    "description": "long format"
+                }
+            ]
+        },
+        {
+            "name": "import",
+            "description": "import a pool",
+            "options": [
+                {
+                    "name": "-D",
+                    "description": "import destroyed pools"
+                },
+                {
+                    "name": "-F",
+                    "description": "recovery mode"
+                },
+                {
+                    "name": "-N",
+                    "description": "do not mount filesystems"
+                },
+                {
+                    "name": "-R",
+                    "description": "alternate root directory",
+                    "args": {
+                        "name": "R",
+                        "template": "folders"
+                    }
+                },
+                {
+                    "name": "-T",
+                    "description": "transaction group for rollback",
+                    "args": {
+                        "name": "T"
+                    }
+                },
+                {
+                    "name": "-X",
+                    "description": "extreme recovery"
+                },
+                {
+                    "name": "-a",
+                    "description": "import all pools"
+                },
+                {
+                    "name": "-c",
+                    "description": "cachefile",
+                    "args": {
+                        "name": "c"
+                    }
+                },
+                {
+                    "name": "-d",
+                    "description": "search directory or device",
+                    "args": {
+                        "name": "d",
+                        "template": "folders"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-f",
+                    "description": "force import"
+                },
+                {
+                    "name": "-l",
+                    "description": "load encryption keys"
+                },
+                {
+                    "name": "-m",
+                    "description": "allow missing log device"
+                },
+                {
+                    "name": "-n",
+                    "description": "dry-run with -F"
+                },
+                {
+                    "name": "-o",
+                    "description": "set mount option or pool property",
+                    "args": {
+                        "name": "o"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--rewind-to-checkpoint",
+                    "description": "rewind pool to the checkpointed state"
+                },
+                {
+                    "name": "-s",
+                    "description": "scan default paths"
+                },
+                {
+                    "name": "-t",
+                    "description": "temporary pool name"
+                }
+            ]
+        },
+        {
+            "name": "initialize",
+            "description": "initialize pool devices",
+            "options": [
+                {
+                    "name": [
+                        "-a",
+                        "--all"
+                    ],
+                    "description": "initialize all pools"
+                },
+                {
+                    "name": [
+                        "-c",
+                        "--cancel"
+                    ],
+                    "description": "cancel initialization"
+                },
+                {
+                    "name": [
+                        "-s",
+                        "--suspend"
+                    ],
+                    "description": "suspend initialization"
+                },
+                {
+                    "name": [
+                        "-u",
+                        "--uninit"
+                    ],
+                    "description": "uninitialize"
+                },
+                {
+                    "name": [
+                        "-w",
+                        "--wait"
+                    ],
+                    "description": "wait until initialization completes"
+                }
+            ]
+        },
+        {
+            "name": "iostat",
+            "description": "display I/O statistics",
+            "options": [
+                {
+                    "name": "-H",
+                    "description": "scripting mode"
+                },
+                {
+                    "name": "-L",
+                    "description": "resolve symbolic links"
+                },
+                {
+                    "name": "-P",
+                    "description": "display full paths"
+                },
+                {
+                    "name": "-T",
+                    "description": "timestamp format",
+                    "args": {
+                        "name": "T"
+                    }
+                },
+                {
+                    "name": "-c",
+                    "description": "run script on each vdev",
+                    "args": {
+                        "name": "c"
+                    }
+                },
+                {
+                    "name": "-g",
+                    "description": "display vdev GUIDs"
+                },
+                {
+                    "name": "-l",
+                    "description": "include average latency"
+                },
+                {
+                    "name": "-n",
+                    "description": "print headers only once"
+                },
+                {
+                    "name": "-p",
+                    "description": "display exact values"
+                },
+                {
+                    "name": "-q",
+                    "description": "include active queue statistics"
+                },
+                {
+                    "name": "-r",
+                    "description": "print request size histograms"
+                },
+                {
+                    "name": "-v",
+                    "description": "verbose vdev statistics"
+                },
+                {
+                    "name": "-w",
+                    "description": "display latency histograms"
+                },
+                {
+                    "name": "-y",
+                    "description": "suppress initial statistics"
+                }
+            ]
+        },
+        {
+            "name": "labelclear",
+            "description": "remove ZFS label from a device",
+            "options": [
+                {
+                    "name": "-f",
+                    "description": "force label removal"
+                }
+            ]
+        },
+        {
+            "name": "list",
+            "description": "list pools and their properties",
+            "options": [
+                {
+                    "name": "-H",
+                    "description": "scripting mode"
+                },
+                {
+                    "name": "-L",
+                    "description": "resolve symbolic links"
+                },
+                {
+                    "name": "-P",
+                    "description": "display full paths"
+                },
+                {
+                    "name": "-T",
+                    "description": "timestamp format",
+                    "args": {
+                        "name": "T"
+                    }
+                },
+                {
+                    "name": "-g",
+                    "description": "display vdev GUIDs"
+                },
+                {
+                    "name": [
+                        "-j",
+                        "--json"
+                    ],
+                    "description": "display the list of pools in JSON format"
+                },
+                {
+                    "name": "--json-int",
+                    "description": "display numbers in integer format instead of strings"
+                },
+                {
+                    "name": "--json-pool-key-guid",
+                    "description": "set pool GUID as key for pool objects instead of pool names"
+                },
+                {
+                    "name": "-o",
+                    "description": "properties to display",
+                    "args": {
+                        "name": "o"
+                    }
+                },
+                {
+                    "name": "-p",
+                    "description": "display exact values"
+                },
+                {
+                    "name": "-v",
+                    "description": "verbose vdev statistics"
+                }
+            ]
+        },
+        {
+            "name": "offline",
+            "description": "take a device offline",
+            "options": [
+                {
+                    "name": "-f",
+                    "description": "force fault"
+                },
+                {
+                    "name": "--power",
+                    "description": "power off the device's slot in the storage enclosure (Linux only)"
+                },
+                {
+                    "name": "-t",
+                    "description": "temporary offline until reboot"
+                }
+            ]
+        },
+        {
+            "name": "online",
+            "description": "bring a device online",
+            "options": [
+                {
+                    "name": "-e",
+                    "description": "expand device to use all available space"
+                },
+                {
+                    "name": "--power",
+                    "description": "power on the device's slot in the storage enclosure and wait for it to appear (Linux only)"
+                }
+            ]
+        },
+        {
+            "name": "prefetch",
+            "description": "prefetch pool data",
+            "options": [
+                {
+                    "name": "-t",
+                    "description": "data types to prefetch",
+                    "args": {
+                        "name": "t"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "reguid",
+            "description": "generate a new unique pool identifier",
+            "options": [
+                {
+                    "name": "-g",
+                    "description": "set the pool GUID to the provided value",
+                    "args": {
+                        "name": "g"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "remove",
+            "description": "remove a device from a pool",
+            "options": [
+                {
+                    "name": "-n",
+                    "description": "dry-run"
+                },
+                {
+                    "name": "-p",
+                    "description": "display exact values"
+                },
+                {
+                    "name": "-s",
+                    "description": "stop removal"
+                },
+                {
+                    "name": "-w",
+                    "description": "wait until removal completes"
+                }
+            ]
+        },
+        {
+            "name": "reopen",
+            "description": "reopen all vdevs",
+            "options": [
+                {
+                    "name": "-n",
+                    "description": "do not restart an in-progress scrub"
+                }
+            ]
+        },
+        {
+            "name": "replace",
+            "description": "replace a device in a pool",
+            "options": [
+                {
+                    "name": "-f",
+                    "description": "force replace"
+                },
+                {
+                    "name": "-o",
+                    "description": "set property",
+                    "args": {
+                        "name": "o"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-s",
+                    "description": "do not resilver"
+                },
+                {
+                    "name": "-w",
+                    "description": "wait until resilvering completes"
+                }
+            ]
+        },
+        {
+            "name": "resilver",
+            "description": "start a resilver"
+        },
+        {
+            "name": "scrub",
+            "description": "start or manage a scrub",
+            "options": [
+                {
+                    "name": "-C",
+                    "description": "continue scrub from last saved txg"
+                },
+                {
+                    "name": "-E",
+                    "description": "end date for scrub range (YYYY-MM-DD HH:MM)",
+                    "args": {
+                        "name": "E"
+                    }
+                },
+                {
+                    "name": "-S",
+                    "description": "start date for scrub range (YYYY-MM-DD HH:MM)",
+                    "args": {
+                        "name": "S"
+                    }
+                },
+                {
+                    "name": [
+                        "-a",
+                        "--all"
+                    ],
+                    "description": "begin, pause, stop scrub on all pools"
+                },
+                {
+                    "name": "-e",
+                    "description": "only scrub error blocks"
+                },
+                {
+                    "name": "-p",
+                    "description": "pause scrub"
+                },
+                {
+                    "name": "-s",
+                    "description": "stop scrub"
+                },
+                {
+                    "name": "-w",
+                    "description": "wait until scrub completes"
+                }
+            ]
+        },
+        {
+            "name": "set",
+            "description": "set pool property"
+        },
+        {
+            "name": "split",
+            "description": "split a mirror into a new pool",
+            "options": [
+                {
+                    "name": "-L",
+                    "description": "resolve symbolic links"
+                },
+                {
+                    "name": "-P",
+                    "description": "display full paths"
+                },
+                {
+                    "name": "-R",
+                    "description": "alternate root directory",
+                    "args": {
+                        "name": "R",
+                        "template": "folders"
+                    }
+                },
+                {
+                    "name": "-g",
+                    "description": "display vdev GUIDs"
+                },
+                {
+                    "name": "-l",
+                    "description": "load encryption keys"
+                },
+                {
+                    "name": "-n",
+                    "description": "dry-run"
+                },
+                {
+                    "name": "-o",
+                    "description": "set property",
+                    "args": {
+                        "name": "o"
+                    },
+                    "isRepeatable": true
+                }
+            ]
+        },
+        {
+            "name": "status",
+            "description": "display detailed pool health status",
+            "options": [
+                {
+                    "name": "-D",
+                    "description": "display dedup statistics"
+                },
+                {
+                    "name": "-L",
+                    "description": "resolve symbolic links"
+                },
+                {
+                    "name": "-P",
+                    "description": "display full paths"
+                },
+                {
+                    "name": "-T",
+                    "description": "timestamp format",
+                    "args": {
+                        "name": "T"
+                    }
+                },
+                {
+                    "name": "-c",
+                    "description": "run script on each vdev",
+                    "args": {
+                        "name": "c"
+                    }
+                },
+                {
+                    "name": "-d",
+                    "description": "display Direct I/O errors"
+                },
+                {
+                    "name": "-e",
+                    "description": "show only unhealthy vdevs"
+                },
+                {
+                    "name": "-g",
+                    "description": "display vdev GUIDs"
+                },
+                {
+                    "name": "-i",
+                    "description": "display initialization status"
+                },
+                {
+                    "name": [
+                        "-j",
+                        "--json"
+                    ],
+                    "description": "JSON output"
+                },
+                {
+                    "name": "--json-flat-vdevs",
+                    "description": "display vdevs in flat hierarchy"
+                },
+                {
+                    "name": "--json-int",
+                    "description": "display numbers as integers"
+                },
+                {
+                    "name": "--json-pool-key-guid",
+                    "description": "use pool GUID as key for pool objects"
+                },
+                {
+                    "name": "-p",
+                    "description": "display exact values"
+                },
+                {
+                    "name": "--power",
+                    "description": "display vdev enclosure slot power status"
+                },
+                {
+                    "name": "-s",
+                    "description": "display slow I/O count"
+                },
+                {
+                    "name": "-t",
+                    "description": "display TRIM status"
+                },
+                {
+                    "name": "-v",
+                    "description": "verbose error information"
+                },
+                {
+                    "name": "-x",
+                    "description": "show only pools with errors"
+                }
+            ]
+        },
+        {
+            "name": "sync",
+            "description": "flush all dirty data to disk"
+        },
+        {
+            "name": "trim",
+            "description": "initiate or manage TRIM on devices",
+            "options": [
+                {
+                    "name": [
+                        "-a",
+                        "--all"
+                    ],
+                    "description": "perform TRIM operation on all pools"
+                },
+                {
+                    "name": [
+                        "-c",
+                        "--cancel"
+                    ],
+                    "description": "cancel TRIM"
+                },
+                {
+                    "name": [
+                        "-r",
+                        "--rate"
+                    ],
+                    "description": "TRIM rate limit",
+                    "args": {
+                        "name": "rate"
+                    }
+                },
+                {
+                    "name": [
+                        "-d",
+                        "--secure"
+                    ],
+                    "description": "secure TRIM"
+                },
+                {
+                    "name": [
+                        "-s",
+                        "--suspend"
+                    ],
+                    "description": "suspend TRIM"
+                },
+                {
+                    "name": [
+                        "-w",
+                        "--wait"
+                    ],
+                    "description": "wait until TRIM completes"
+                }
+            ]
+        },
+        {
+            "name": "upgrade",
+            "description": "upgrade pool on-disk version",
+            "options": [
+                {
+                    "name": "-V",
+                    "description": "upgrade to specific version",
+                    "args": {
+                        "name": "V"
+                    }
+                },
+                {
+                    "name": "-a",
+                    "description": "upgrade all pools"
+                },
+                {
+                    "name": "-v",
+                    "description": "display upgradeable versions"
+                }
+            ]
+        },
+        {
+            "name": "version",
+            "description": "display zpool userland utility and kernel module version",
+            "options": [
+                {
+                    "name": "-j",
+                    "description": "JSON output"
+                }
+            ]
+        },
+        {
+            "name": "wait",
+            "description": "wait for background activity to stop",
+            "options": [
+                {
+                    "name": "-H",
+                    "description": "scripting mode"
+                },
+                {
+                    "name": "-T",
+                    "description": "timestamp format",
+                    "args": {
+                        "name": "T"
+                    }
+                },
+                {
+                    "name": "-p",
+                    "description": "display exact values"
+                },
+                {
+                    "name": "-t",
+                    "description": "activity types to wait for",
+                    "args": {
+                        "name": "t"
+                    }
+                }
+            ]
+        }
+    ]
+}

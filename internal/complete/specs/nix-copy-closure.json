@@ -1,0 +1,154 @@
+{
+    "name": "nix-copy-closure",
+    "description": "copy store objects to or from a remote machine via SSH",
+    "options": [
+        {
+            "name": "--bzip2",
+            "description": "Compress the SSH connection using bzip2 (not implemented, falls back to gzip)"
+        },
+        {
+            "name": "--cores",
+            "description": "Maximum number of CPU cores to use inside a build",
+            "args": {
+                "name": "cores"
+            }
+        },
+        {
+            "name": "--debug",
+            "description": "Set the logging verbosity level to 'debug'"
+        },
+        {
+            "name": "--dry-run",
+            "description": "Perform a dry run without actually copying"
+        },
+        {
+            "name": "--fallback",
+            "description": "Build from source if substitution fails"
+        },
+        {
+            "name": "--from",
+            "description": "Copy closure from remote machine to local machine"
+        },
+        {
+            "name": "--gzip",
+            "description": "Enable compression of the SSH connection"
+        },
+        {
+            "name": "--help",
+            "description": "Show usage information"
+        },
+        {
+            "name": "--include-outputs",
+            "description": "Also copy outputs of store derivations included in the closure"
+        },
+        {
+            "name": [
+                "-K",
+                "--keep-failed"
+            ],
+            "description": "Keep temporary directories of failed builds"
+        },
+        {
+            "name": [
+                "-k",
+                "--keep-going"
+            ],
+            "description": "Keep going after a build fails"
+        },
+        {
+            "name": "--log-format",
+            "description": "Set the format of log output",
+            "args": {
+                "name": "log-format"
+            }
+        },
+        {
+            "name": [
+                "-j",
+                "--max-jobs"
+            ],
+            "description": "Maximum number of parallel builds",
+            "args": {
+                "name": "max-jobs"
+            }
+        },
+        {
+            "name": "--max-silent-time",
+            "description": "Number of seconds of silence before a build is killed",
+            "args": {
+                "name": "max-silent-time"
+            }
+        },
+        {
+            "name": [
+                "-Q",
+                "--no-build-output"
+            ],
+            "description": "Do not show build output"
+        },
+        {
+            "name": "--no-gc-warning",
+            "description": "Disable warnings about not using --add-root"
+        },
+        {
+            "name": "--option",
+            "description": "Set the Nix configuration setting name to value",
+            "args": {
+                "name": "option"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--quiet",
+            "description": "Decrease the logging verbosity level"
+        },
+        {
+            "name": "--readonly-mode",
+            "description": "Do not write to the Nix store"
+        },
+        {
+            "name": "--show-progress",
+            "description": "Show progress (not implemented)"
+        },
+        {
+            "name": "--store",
+            "description": "The URL of the Nix store to use",
+            "args": {
+                "name": "store"
+            }
+        },
+        {
+            "name": "--timeout",
+            "description": "Number of seconds before a build is killed",
+            "args": {
+                "name": "timeout"
+            }
+        },
+        {
+            "name": "--to",
+            "description": "Copy closure from local to remote machine"
+        },
+        {
+            "name": [
+                "-s",
+                "--use-substitutes"
+            ],
+            "description": "Attempt to download missing store objects on target from substituters"
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "Increase verbosity level"
+        },
+        {
+            "name": "--version",
+            "description": "Print the Nix version number"
+        },
+        {
+            "name": "--xz",
+            "description": "Compress the SSH connection using xz (not implemented, falls back to gzip)"
+        }
+    ]
+}

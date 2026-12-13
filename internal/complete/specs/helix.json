@@ -1,0 +1,84 @@
+{
+    "name": "helix",
+    "description": "A post-modern text editor",
+    "options": [
+        {
+            "name": [
+                "-c",
+                "--config"
+            ],
+            "description": "Specifies a file to use for configuration",
+            "args": {
+                "name": "config",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-g",
+                "--grammar"
+            ],
+            "description": "Fetches or builds tree-sitter grammars listed in languages.toml",
+            "args": {
+                "name": "grammar"
+            }
+        },
+        {
+            "name": "--health",
+            "description": "Checks for potential errors in editor setup",
+            "args": {
+                "name": "health"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Prints help information"
+        },
+        {
+            "name": "--hsplit",
+            "description": "Splits all given files horizontally into different windows"
+        },
+        {
+            "name": "--log",
+            "description": "Specifies a file to use for logging",
+            "args": {
+                "name": "log",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--tutor",
+            "description": "Loads the tutorial"
+        },
+        {
+            "name": "-v",
+            "description": "Increases logging verbosity each use for up to 3 times",
+            "isRepeatable": true
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "Prints version information"
+        },
+        {
+            "name": "--vsplit",
+            "description": "Splits all given files vertically into different windows"
+        },
+        {
+            "name": [
+                "-w",
+                "--working-dir"
+            ],
+            "description": "Specify an initial working directory",
+            "args": {
+                "name": "working-dir",
+                "template": "folders"
+            }
+        }
+    ]
+}

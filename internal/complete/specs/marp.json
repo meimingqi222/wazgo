@@ -1,0 +1,241 @@
+{
+    "name": "marp",
+    "description": "A CLI interface for Marp and Marpit based converters",
+    "options": [
+        {
+            "name": "--allow-local-files",
+            "description": "Allow to access local files from Markdown"
+        },
+        {
+            "name": "--author",
+            "description": "Define author of the slide deck",
+            "args": {
+                "name": "author"
+            }
+        },
+        {
+            "name": "--bespoke.osc",
+            "description": "Use on-screen controller"
+        },
+        {
+            "name": "--bespoke.progress",
+            "description": "Use progress bar"
+        },
+        {
+            "name": "--bespoke.transition",
+            "description": "Use transitions"
+        },
+        {
+            "name": [
+                "-c",
+                "--config"
+            ],
+            "description": "Specify path to a configuration file",
+            "args": {
+                "name": "config",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--config-file",
+            "description": "Specify path to a configuration file",
+            "args": {
+                "name": "config-file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--description",
+            "description": "Define description of the slide deck",
+            "args": {
+                "name": "description"
+            }
+        },
+        {
+            "name": "--engine",
+            "description": "Select Marpit based engine by module name or path",
+            "args": {
+                "name": "engine",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Show help"
+        },
+        {
+            "name": "--html",
+            "description": "Enable or disable HTML tags"
+        },
+        {
+            "name": "--image",
+            "description": "Convert the first slide page into an image file",
+            "args": {
+                "name": "image",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--image-scale",
+            "description": "The scale factor for rendered images",
+            "args": {
+                "name": "image-scale"
+            }
+        },
+        {
+            "name": "--images",
+            "description": "Convert slide deck into multiple image files",
+            "args": {
+                "name": "images",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-I",
+                "--input-dir"
+            ],
+            "description": "The base directory to find markdown and theme CSS",
+            "args": {
+                "name": "input-dir",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "--jpeg-quality",
+            "description": "Set JPEG image quality",
+            "args": {
+                "name": "jpeg-quality"
+            }
+        },
+        {
+            "name": "--keywords",
+            "description": "Define comma-separated keywords for the slide deck",
+            "args": {
+                "name": "keywords"
+            }
+        },
+        {
+            "name": "--no-config",
+            "description": "Prevent looking up for a configuration file"
+        },
+        {
+            "name": "--no-config-file",
+            "description": "Prevent looking up for a configuration file"
+        },
+        {
+            "name": "--notes",
+            "description": "Convert slide deck notes into a text file"
+        },
+        {
+            "name": "--og-image",
+            "description": "Define Open Graph image URL",
+            "args": {
+                "name": "og-image"
+            }
+        },
+        {
+            "name": [
+                "-o",
+                "--output"
+            ],
+            "description": "Output file path",
+            "args": {
+                "name": "output",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--pdf",
+            "description": "Convert slide deck into PDF"
+        },
+        {
+            "name": "--pdf-notes",
+            "description": "Add presenter notes to PDF as annotations"
+        },
+        {
+            "name": "--pdf-outlines",
+            "description": "Add outlines (bookmarks) to PDF"
+        },
+        {
+            "name": "--pdf-outlines.headings",
+            "description": "Make outlines from Markdown headings"
+        },
+        {
+            "name": "--pdf-outlines.pages",
+            "description": "Make outlines from slide pages"
+        },
+        {
+            "name": "--pptx",
+            "description": "Convert slide deck into PowerPoint document"
+        },
+        {
+            "name": [
+                "-p",
+                "--preview"
+            ],
+            "description": "Open preview window"
+        },
+        {
+            "name": [
+                "-s",
+                "--server"
+            ],
+            "description": "Enable server mode"
+        },
+        {
+            "name": "--template",
+            "description": "Choose template",
+            "args": {
+                "name": "template"
+            }
+        },
+        {
+            "name": "--theme",
+            "description": "Override theme by name or CSS file",
+            "args": {
+                "name": "theme",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--theme-set",
+            "description": "Path to additional theme CSS files",
+            "args": {
+                "name": "theme-set",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--title",
+            "description": "Define title of the slide deck",
+            "args": {
+                "name": "title"
+            }
+        },
+        {
+            "name": "--url",
+            "description": "Define canonical URL",
+            "args": {
+                "name": "url"
+            }
+        },
+        {
+            "name": [
+                "-v",
+                "--version"
+            ],
+            "description": "Show versions"
+        },
+        {
+            "name": [
+                "-w",
+                "--watch"
+            ],
+            "description": "Watch input markdowns for changes"
+        }
+    ]
+}

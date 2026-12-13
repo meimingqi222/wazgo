@@ -1,0 +1,41 @@
+{
+    "name": "bats",
+    "description": "Bash Automated Testing System",
+    "options": [
+        {
+            "name": [
+                "-c",
+                "--count"
+            ],
+            "description": "Count the number of test cases without running any tests"
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Display this help message"
+        },
+        {
+            "name": [
+                "-p",
+                "--pretty"
+            ],
+            "description": "Show results in pretty format (default for terminals)"
+        },
+        {
+            "name": [
+                "-t",
+                "--tap"
+            ],
+            "description": "Show results in TAP format"
+        },
+        {
+            "name": [
+                "-v",
+                "--version"
+            ],
+            "description": "Display the version number"
+        }
+    ]
+}

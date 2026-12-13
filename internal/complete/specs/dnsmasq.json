@@ -1,0 +1,1335 @@
+{
+    "name": "dnsmasq",
+    "description": "A lightweight DHCP and caching DNS server",
+    "options": [
+        {
+            "name": "--add-cpe-id",
+            "description": "Add client identification to forwarded DNS queries.",
+            "args": {
+                "name": "add-cpe-id"
+            }
+        },
+        {
+            "name": "--add-mac",
+            "description": "Add requestor's MAC address to forwarded DNS queries.",
+            "args": {
+                "name": "add-mac"
+            }
+        },
+        {
+            "name": "--add-subnet",
+            "description": "Add specified IP subnet to forwarded DNS queries.",
+            "args": {
+                "name": "add-subnet"
+            }
+        },
+        {
+            "name": [
+                "-H",
+                "--addn-hosts"
+            ],
+            "description": "Specify a hosts file to be read in addition to /etc/hosts.",
+            "args": {
+                "name": "addn-hosts",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-A",
+                "--address"
+            ],
+            "description": "Return ipaddr for all hosts in specified domains.",
+            "args": {
+                "name": "address"
+            }
+        },
+        {
+            "name": [
+                "-V",
+                "--alias"
+            ],
+            "description": "Translate IPv4 addresses from upstream servers.",
+            "args": {
+                "name": "alias"
+            }
+        },
+        {
+            "name": "--all-servers",
+            "description": "Always perform DNS queries to all servers."
+        },
+        {
+            "name": "--auth-peer",
+            "description": "Peers which are allowed to do zone transfer",
+            "args": {
+                "name": "auth-peer"
+            }
+        },
+        {
+            "name": "--auth-sec-servers",
+            "description": "Secondary authoritative nameservers for forward domains",
+            "args": {
+                "name": "auth-sec-servers"
+            }
+        },
+        {
+            "name": "--auth-server",
+            "description": "Export local names to global DNS",
+            "args": {
+                "name": "auth-server"
+            }
+        },
+        {
+            "name": "--auth-soa",
+            "description": "Set authoritative zone information",
+            "args": {
+                "name": "auth-soa"
+            }
+        },
+        {
+            "name": "--auth-ttl",
+            "description": "Set TTL for authoritative replies",
+            "args": {
+                "name": "auth-ttl"
+            }
+        },
+        {
+            "name": "--auth-zone",
+            "description": "Domain to export to global DNS",
+            "args": {
+                "name": "auth-zone"
+            }
+        },
+        {
+            "name": "--bind-dynamic",
+            "description": "Bind to interfaces in use - check for new interfaces"
+        },
+        {
+            "name": [
+                "-z",
+                "--bind-interfaces"
+            ],
+            "description": "Bind only to interfaces in use."
+        },
+        {
+            "name": [
+                "-B",
+                "--bogus-nxdomain"
+            ],
+            "description": "Treat ipaddr as NXDOMAIN (defeats Verisign wildcard).",
+            "args": {
+                "name": "bogus-nxdomain"
+            }
+        },
+        {
+            "name": [
+                "-b",
+                "--bogus-priv"
+            ],
+            "description": "Fake reverse lookups for RFC1918 private address ranges."
+        },
+        {
+            "name": [
+                "-3",
+                "--bootp-dynamic"
+            ],
+            "description": "Enable dynamic address allocation for bootp.",
+            "args": {
+                "name": "bootp-dynamic"
+            }
+        },
+        {
+            "name": "--bridge-interface",
+            "description": "Treat DHCP requests on aliases as arriving from interface.",
+            "args": {
+                "name": "bridge-interface"
+            }
+        },
+        {
+            "name": "--caa-record",
+            "description": "Specify certification authority authorization record",
+            "args": {
+                "name": "caa-record"
+            }
+        },
+        {
+            "name": "--cache-rr",
+            "description": "Cache this DNS resource record type.",
+            "args": {
+                "name": "cache-rr"
+            }
+        },
+        {
+            "name": [
+                "-c",
+                "--cache-size"
+            ],
+            "description": "Specify the size of the cache in entries (defaults to 150).",
+            "args": {
+                "name": "cache-size"
+            }
+        },
+        {
+            "name": "--clear-on-reload",
+            "description": "Clear DNS cache when reloading /etc/resolv.conf."
+        },
+        {
+            "name": "--cname",
+            "description": "Specify alias name for LOCAL DNS name.",
+            "args": {
+                "name": "cname"
+            }
+        },
+        {
+            "name": [
+                "-7",
+                "--conf-dir"
+            ],
+            "description": "Read configuration from all the files in this directory.",
+            "args": {
+                "name": "conf-dir",
+                "template": "folders"
+            }
+        },
+        {
+            "name": [
+                "-C",
+                "--conf-file"
+            ],
+            "description": "Specify configuration file (defaults to /etc/dnsmasq.conf).",
+            "args": {
+                "name": "conf-file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--conf-script",
+            "description": "Execute file and read configuration from stdin.",
+            "args": {
+                "name": "conf-script",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--connmark-allowlist",
+            "description": "Set allowed DNS patterns for a connection-track mark.",
+            "args": {
+                "name": "connmark-allowlist"
+            }
+        },
+        {
+            "name": "--connmark-allowlist-enable",
+            "description": "Enable filtering of DNS queries with connection-track marks."
+        },
+        {
+            "name": "--conntrack",
+            "description": "Copy connection-track mark from queries to upstream connections."
+        },
+        {
+            "name": "--dhcp-alternate-port",
+            "description": "Use alternative ports for DHCP.",
+            "args": {
+                "name": "dhcp-alternate-port"
+            }
+        },
+        {
+            "name": [
+                "-K",
+                "--dhcp-authoritative"
+            ],
+            "description": "Assume we are the only DHCP server on the local network."
+        },
+        {
+            "name": "--dhcp-broadcast",
+            "description": "Force broadcast replies for hosts with tag set.",
+            "args": {
+                "name": "dhcp-broadcast"
+            }
+        },
+        {
+            "name": "--dhcp-circuitid",
+            "description": "Map RFC3046 circuit-id to tag.",
+            "args": {
+                "name": "dhcp-circuitid"
+            }
+        },
+        {
+            "name": "--dhcp-client-update",
+            "description": "Allow DHCP clients to do their own DDNS updates."
+        },
+        {
+            "name": "--dhcp-duid",
+            "description": "Specify DUID_EN-type DHCPv6 server DUID",
+            "args": {
+                "name": "dhcp-duid"
+            }
+        },
+        {
+            "name": "--dhcp-fqdn",
+            "description": "Use only fully qualified domain names for DHCP clients."
+        },
+        {
+            "name": "--dhcp-generate-names",
+            "description": "Generate hostnames based on MAC address for nameless clients.",
+            "args": {
+                "name": "dhcp-generate-names"
+            }
+        },
+        {
+            "name": [
+                "-G",
+                "--dhcp-host"
+            ],
+            "description": "Set address or hostname for a specified machine.",
+            "args": {
+                "name": "dhcp-host"
+            }
+        },
+        {
+            "name": "--dhcp-hostsdir",
+            "description": "Read DHCP host specs from a directory.",
+            "args": {
+                "name": "dhcp-hostsdir",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "--dhcp-hostsfile",
+            "description": "Read DHCP host specs from file.",
+            "args": {
+                "name": "dhcp-hostsfile",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-J",
+                "--dhcp-ignore"
+            ],
+            "description": "Don't do DHCP for hosts with tag set.",
+            "args": {
+                "name": "dhcp-ignore"
+            }
+        },
+        {
+            "name": "--dhcp-ignore-clid",
+            "description": "Ignore client identifier option sent by DHCP clients."
+        },
+        {
+            "name": "--dhcp-ignore-names",
+            "description": "Ignore hostnames provided by DHCP clients.",
+            "args": {
+                "name": "dhcp-ignore-names"
+            }
+        },
+        {
+            "name": [
+                "-X",
+                "--dhcp-lease-max"
+            ],
+            "description": "Specify maximum number of DHCP leases (defaults to 1000).",
+            "args": {
+                "name": "dhcp-lease-max"
+            }
+        },
+        {
+            "name": [
+                "-l",
+                "--dhcp-leasefile"
+            ],
+            "description": "Specify where to store DHCP leases (defaults to /var/lib/misc/dnsmasq.leases).",
+            "args": {
+                "name": "dhcp-leasefile"
+            }
+        },
+        {
+            "name": "--dhcp-luascript",
+            "description": "Lua script to run on DHCP lease creation and destruction.",
+            "args": {
+                "name": "dhcp-luascript"
+            }
+        },
+        {
+            "name": "--dhcp-match",
+            "description": "Set tag if client includes matching option in request.",
+            "args": {
+                "name": "dhcp-match"
+            }
+        },
+        {
+            "name": "--dhcp-name-match",
+            "description": "Set tag if client provides given name.",
+            "args": {
+                "name": "dhcp-name-match"
+            }
+        },
+        {
+            "name": "--dhcp-no-override",
+            "description": "Do NOT reuse filename and server fields for extra DHCP options."
+        },
+        {
+            "name": [
+                "-O",
+                "--dhcp-option"
+            ],
+            "description": "Specify options to be sent to DHCP clients.",
+            "args": {
+                "name": "dhcp-option"
+            }
+        },
+        {
+            "name": "--dhcp-option-force",
+            "description": "DHCP option sent even if the client does not request it.",
+            "args": {
+                "name": "dhcp-option-force"
+            }
+        },
+        {
+            "name": "--dhcp-option-pxe",
+            "description": "DHCP option sent only to PXE clients.",
+            "args": {
+                "name": "dhcp-option-pxe"
+            }
+        },
+        {
+            "name": "--dhcp-optsdir",
+            "description": "Read DHCP options from a directory.",
+            "args": {
+                "name": "dhcp-optsdir",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "--dhcp-optsfile",
+            "description": "Read DHCP option specs from file.",
+            "args": {
+                "name": "dhcp-optsfile",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--dhcp-proxy",
+            "description": "Use these DHCP relays as full proxies.",
+            "args": {
+                "name": "dhcp-proxy"
+            }
+        },
+        {
+            "name": "--dhcp-pxe-vendor",
+            "description": "Specify vendor class to match for PXE requests.",
+            "args": {
+                "name": "dhcp-pxe-vendor"
+            }
+        },
+        {
+            "name": [
+                "-F",
+                "--dhcp-range"
+            ],
+            "description": "Enable DHCP in the range given with lease duration.",
+            "args": {
+                "name": "dhcp-range"
+            }
+        },
+        {
+            "name": "--dhcp-rapid-commit",
+            "description": "Enables DHCPv4 Rapid Commit option."
+        },
+        {
+            "name": "--dhcp-relay",
+            "description": "Relay DHCP requests to a remote server",
+            "args": {
+                "name": "dhcp-relay"
+            }
+        },
+        {
+            "name": "--dhcp-remoteid",
+            "description": "Map RFC3046 remote-id to tag.",
+            "args": {
+                "name": "dhcp-remoteid"
+            }
+        },
+        {
+            "name": "--dhcp-reply-delay",
+            "description": "Delay DHCP replies for at least number of seconds.",
+            "args": {
+                "name": "dhcp-reply-delay"
+            }
+        },
+        {
+            "name": [
+                "-6",
+                "--dhcp-script"
+            ],
+            "description": "Shell script to run on DHCP lease creation and destruction.",
+            "args": {
+                "name": "dhcp-script"
+            }
+        },
+        {
+            "name": "--dhcp-scriptuser",
+            "description": "Run lease-change scripts as this user.",
+            "args": {
+                "name": "dhcp-scriptuser"
+            }
+        },
+        {
+            "name": "--dhcp-sequential-ip",
+            "description": "Attempt to allocate sequential IP addresses to DHCP clients."
+        },
+        {
+            "name": "--dhcp-split-relay",
+            "description": "Relay DHCP requests to a remote server.",
+            "args": {
+                "name": "dhcp-split-relay"
+            }
+        },
+        {
+            "name": "--dhcp-subscrid",
+            "description": "Map RFC3993 subscriber-id to tag.",
+            "args": {
+                "name": "dhcp-subscrid"
+            }
+        },
+        {
+            "name": "--dhcp-ttl",
+            "description": "Set TTL in DNS responses with DHCP-derived addresses.",
+            "args": {
+                "name": "dhcp-ttl"
+            }
+        },
+        {
+            "name": [
+                "-j",
+                "--dhcp-userclass"
+            ],
+            "description": "Map DHCP user class to tag.",
+            "args": {
+                "name": "dhcp-userclass"
+            }
+        },
+        {
+            "name": [
+                "-U",
+                "--dhcp-vendorclass"
+            ],
+            "description": "Map DHCP vendor class to tag.",
+            "args": {
+                "name": "dhcp-vendorclass"
+            }
+        },
+        {
+            "name": [
+                "-0",
+                "--dns-forward-max"
+            ],
+            "description": "Maximum number of concurrent DNS queries. (defaults to 150)",
+            "args": {
+                "name": "dns-forward-max"
+            }
+        },
+        {
+            "name": "--dns-loop-detect",
+            "description": "Detect and remove DNS forwarding loops."
+        },
+        {
+            "name": "--dns-rr",
+            "description": "Specify arbitrary DNS resource record",
+            "args": {
+                "name": "dns-rr"
+            }
+        },
+        {
+            "name": "--dnssec",
+            "description": "Activate DNSSEC validation"
+        },
+        {
+            "name": "--dnssec-check-unsigned",
+            "description": "Ensure answers without DNSSEC are in unsigned zones."
+        },
+        {
+            "name": "--dnssec-debug",
+            "description": "Disable upstream checking for DNSSEC debugging."
+        },
+        {
+            "name": "--dnssec-limits",
+            "description": "Set resource limits for DNSSEC validation.",
+            "args": {
+                "name": "dnssec-limits"
+            }
+        },
+        {
+            "name": "--dnssec-no-timecheck",
+            "description": "Don't check DNSSEC signature timestamps until first cache-reload"
+        },
+        {
+            "name": "--dnssec-timestamp",
+            "description": "Timestamp file to verify system clock for DNSSEC",
+            "args": {
+                "name": "dnssec-timestamp",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--do-0x20-encode",
+            "description": "Enable DNS bit 0x20 encoding."
+        },
+        {
+            "name": [
+                "-s",
+                "--domain"
+            ],
+            "description": "Specify the domain to be assigned in DHCP leases.",
+            "args": {
+                "name": "domain"
+            }
+        },
+        {
+            "name": [
+                "-D",
+                "--domain-needed"
+            ],
+            "description": "Do NOT forward queries with no domain part."
+        },
+        {
+            "name": "--dumpfile",
+            "description": "Path to debug packet dump file",
+            "args": {
+                "name": "dumpfile",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--dumpmask",
+            "description": "Mask which packets to dump",
+            "args": {
+                "name": "dumpmask"
+            }
+        },
+        {
+            "name": "--dynamic-host",
+            "description": "Specify host record in interface subnet.",
+            "args": {
+                "name": "dynamic-host"
+            }
+        },
+        {
+            "name": [
+                "-P",
+                "--edns-packet-max"
+            ],
+            "description": "Maximum supported UDP packet size for EDNS.0 (defaults to 4096).",
+            "args": {
+                "name": "edns-packet-max"
+            }
+        },
+        {
+            "name": [
+                "-1",
+                "--enable-dbus"
+            ],
+            "description": "Enable the DBus interface for setting upstream servers, etc.",
+            "args": {
+                "name": "enable-dbus"
+            }
+        },
+        {
+            "name": "--enable-ra",
+            "description": "Send router-advertisements for interfaces doing DHCPv6"
+        },
+        {
+            "name": "--enable-tftp",
+            "description": "Enable integrated read-only TFTP server.",
+            "args": {
+                "name": "enable-tftp"
+            }
+        },
+        {
+            "name": "--enable-ubus",
+            "description": "Enable the UBus interface.",
+            "args": {
+                "name": "enable-ubus"
+            }
+        },
+        {
+            "name": [
+                "-I",
+                "--except-interface"
+            ],
+            "description": "Specify interface(s) NOT to listen on.",
+            "args": {
+                "name": "except-interface"
+            }
+        },
+        {
+            "name": [
+                "-E",
+                "--expand-hosts"
+            ],
+            "description": "Expand simple names in /etc/hosts with domain-suffix."
+        },
+        {
+            "name": "--fast-dns-retry",
+            "description": "Retry DNS queries after this many milliseconds.",
+            "args": {
+                "name": "fast-dns-retry"
+            }
+        },
+        {
+            "name": "--filter-A",
+            "description": "Don't include IPv4 addresses in DNS answers."
+        },
+        {
+            "name": "--filter-AAAA",
+            "description": "Don't include IPv6 addresses in DNS answers."
+        },
+        {
+            "name": "--filter-rr",
+            "description": "Don't include resource records of the given type in DNS answers.",
+            "args": {
+                "name": "filter-rr"
+            }
+        },
+        {
+            "name": [
+                "-f",
+                "--filterwin2k"
+            ],
+            "description": "Don't forward spurious DNS requests from Windows hosts."
+        },
+        {
+            "name": [
+                "-g",
+                "--group"
+            ],
+            "description": "Change to this group after startup (defaults to dip).",
+            "args": {
+                "name": "group"
+            }
+        },
+        {
+            "name": [
+                "-w",
+                "--help"
+            ],
+            "description": "Display this message. Use --help dhcp or --help dhcp6 for known DHCP options."
+        },
+        {
+            "name": "--host-record",
+            "description": "Specify host (A/AAAA and PTR) records",
+            "args": {
+                "name": "host-record"
+            }
+        },
+        {
+            "name": "--hostsdir",
+            "description": "Read hosts files from a directory.",
+            "args": {
+                "name": "hostsdir",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "--ignore-address",
+            "description": "Ignore DNS responses containing ipaddr.",
+            "args": {
+                "name": "ignore-address"
+            }
+        },
+        {
+            "name": [
+                "-i",
+                "--interface"
+            ],
+            "description": "Specify interface(s) to listen on.",
+            "args": {
+                "name": "interface"
+            }
+        },
+        {
+            "name": "--interface-name",
+            "description": "Give DNS name to IPv4 address of interface.",
+            "args": {
+                "name": "interface-name"
+            }
+        },
+        {
+            "name": "--ipset",
+            "description": "Specify ipsets to which matching domains should be added",
+            "args": {
+                "name": "ipset"
+            }
+        },
+        {
+            "name": [
+                "-k",
+                "--keep-in-foreground"
+            ],
+            "description": "Do NOT fork into the background, do NOT run in debug mode."
+        },
+        {
+            "name": [
+                "-9",
+                "--leasefile-ro"
+            ],
+            "description": "Do not use leasefile."
+        },
+        {
+            "name": "--leasequery",
+            "description": "Enable RFC 4388 leasequery functions for DHCPv4."
+        },
+        {
+            "name": [
+                "-a",
+                "--listen-address"
+            ],
+            "description": "Specify local address(es) to listen on.",
+            "args": {
+                "name": "listen-address"
+            }
+        },
+        {
+            "name": "--local",
+            "description": "Never forward queries to specified domains.",
+            "args": {
+                "name": "local"
+            }
+        },
+        {
+            "name": "--local-service",
+            "description": "Accept queries only from directly-connected networks."
+        },
+        {
+            "name": [
+                "-T",
+                "--local-ttl"
+            ],
+            "description": "Specify time-to-live in seconds for replies from /etc/hosts.",
+            "args": {
+                "name": "local-ttl"
+            }
+        },
+        {
+            "name": [
+                "-y",
+                "--localise-queries"
+            ],
+            "description": "Answer DNS queries based on the interface a query was sent to."
+        },
+        {
+            "name": [
+                "-L",
+                "--localmx"
+            ],
+            "description": "Return MX records for local hosts."
+        },
+        {
+            "name": "--log-async",
+            "description": "Enable async. logging; optionally set queue length.",
+            "args": {
+                "name": "log-async"
+            }
+        },
+        {
+            "name": "--log-debug",
+            "description": "Log debugging information."
+        },
+        {
+            "name": "--log-dhcp",
+            "description": "Extra logging for DHCP."
+        },
+        {
+            "name": [
+                "-8",
+                "--log-facility"
+            ],
+            "description": "Log to this syslog facility or file. (defaults to DAEMON)",
+            "args": {
+                "name": "log-facility",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--log-malloc",
+            "description": "Log memory allocation for debugging."
+        },
+        {
+            "name": [
+                "-q",
+                "--log-queries"
+            ],
+            "description": "Log DNS queries."
+        },
+        {
+            "name": "--max-cache-ttl",
+            "description": "Specify time-to-live ceiling for cache.",
+            "args": {
+                "name": "max-cache-ttl"
+            }
+        },
+        {
+            "name": "--max-port",
+            "description": "Specify highest port available for DNS query transmission.",
+            "args": {
+                "name": "max-port"
+            }
+        },
+        {
+            "name": "--max-tcp-connections",
+            "description": "Maximum number of concurrent tcp connections.",
+            "args": {
+                "name": "max-tcp-connections"
+            }
+        },
+        {
+            "name": "--max-ttl",
+            "description": "Specify time-to-live in seconds for maximum TTL to send to clients.",
+            "args": {
+                "name": "max-ttl"
+            }
+        },
+        {
+            "name": "--min-cache-ttl",
+            "description": "Specify time-to-live floor for cache.",
+            "args": {
+                "name": "min-cache-ttl"
+            }
+        },
+        {
+            "name": "--min-port",
+            "description": "Specify lowest port available for DNS query transmission.",
+            "args": {
+                "name": "min-port"
+            }
+        },
+        {
+            "name": [
+                "-m",
+                "--mx-host"
+            ],
+            "description": "Specify an MX record.",
+            "args": {
+                "name": "mx-host"
+            }
+        },
+        {
+            "name": [
+                "-t",
+                "--mx-target"
+            ],
+            "description": "Specify default target in an MX record.",
+            "args": {
+                "name": "mx-target"
+            }
+        },
+        {
+            "name": "--naptr-record",
+            "description": "Specify NAPTR DNS record.",
+            "args": {
+                "name": "naptr-record"
+            }
+        },
+        {
+            "name": "--neg-ttl",
+            "description": "Specify time-to-live in seconds for negative caching.",
+            "args": {
+                "name": "neg-ttl"
+            }
+        },
+        {
+            "name": "--nftset",
+            "description": "Specify nftables sets to which matching domains should be added.",
+            "args": {
+                "name": "nftset"
+            }
+        },
+        {
+            "name": "--no-0x20-encode",
+            "description": "Suppress DNS bit 0x20 encoding."
+        },
+        {
+            "name": [
+                "-d",
+                "--no-daemon"
+            ],
+            "description": "Do NOT fork into the background: run in debug mode."
+        },
+        {
+            "name": [
+                "-2",
+                "--no-dhcp-interface"
+            ],
+            "description": "Do not provide DHCP on this interface, only provide DNS.",
+            "args": {
+                "name": "no-dhcp-interface"
+            }
+        },
+        {
+            "name": "--no-dhcpv4-interface",
+            "description": "Do not provide DHCPv4 on this interface.",
+            "args": {
+                "name": "no-dhcpv4-interface"
+            }
+        },
+        {
+            "name": "--no-dhcpv6-interface",
+            "description": "Do not provide DHCPv6 on this interface.",
+            "args": {
+                "name": "no-dhcpv6-interface"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--no-hosts"
+            ],
+            "description": "Do NOT load /etc/hosts file."
+        },
+        {
+            "name": "--no-ident",
+            "description": "Do not add CHAOS TXT records."
+        },
+        {
+            "name": [
+                "-N",
+                "--no-negcache"
+            ],
+            "description": "Do NOT cache failed search results."
+        },
+        {
+            "name": [
+                "-5",
+                "--no-ping"
+            ],
+            "description": "Disable ICMP echo address checking in the DHCP server."
+        },
+        {
+            "name": [
+                "-n",
+                "--no-poll"
+            ],
+            "description": "Do NOT poll /etc/resolv.conf file, reload only on SIGHUP."
+        },
+        {
+            "name": [
+                "-R",
+                "--no-resolv"
+            ],
+            "description": "Do NOT read resolv.conf."
+        },
+        {
+            "name": "--no-round-robin",
+            "description": "Suppress round-robin ordering of DNS records."
+        },
+        {
+            "name": [
+                "-x",
+                "--pid-file"
+            ],
+            "description": "Specify path of PID file (defaults to /var/run/dnsmasq.pid).",
+            "args": {
+                "name": "pid-file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-p",
+                "--port"
+            ],
+            "description": "Specify port to listen for DNS requests on (defaults to 53).",
+            "args": {
+                "name": "port"
+            }
+        },
+        {
+            "name": "--port-limit",
+            "description": "Set maximum number of random originating ports for a query.",
+            "args": {
+                "name": "port-limit"
+            }
+        },
+        {
+            "name": "--proxy-dnssec",
+            "description": "Proxy DNSSEC validation results from upstream nameservers."
+        },
+        {
+            "name": "--ptr-record",
+            "description": "Specify PTR DNS record.",
+            "args": {
+                "name": "ptr-record"
+            }
+        },
+        {
+            "name": "--pxe-prompt",
+            "description": "Prompt to send to PXE clients.",
+            "args": {
+                "name": "pxe-prompt"
+            }
+        },
+        {
+            "name": "--pxe-service",
+            "description": "Boot service for PXE menu.",
+            "args": {
+                "name": "pxe-service"
+            }
+        },
+        {
+            "name": [
+                "-Q",
+                "--query-port"
+            ],
+            "description": "Force the originating port for upstream DNS queries.",
+            "args": {
+                "name": "query-port"
+            }
+        },
+        {
+            "name": "--quiet-dhcp",
+            "description": "Do not log routine DHCP."
+        },
+        {
+            "name": "--quiet-dhcp6",
+            "description": "Do not log routine DHCPv6."
+        },
+        {
+            "name": "--quiet-ra",
+            "description": "Do not log RA."
+        },
+        {
+            "name": "--quiet-tftp",
+            "description": "Do not log routine TFTP."
+        },
+        {
+            "name": "--ra-param",
+            "description": "Set MTU, priority, resend-interval and router-lifetime for RA.",
+            "args": {
+                "name": "ra-param"
+            }
+        },
+        {
+            "name": [
+                "-Z",
+                "--read-ethers"
+            ],
+            "description": "Read DHCP static host information from /etc/ethers."
+        },
+        {
+            "name": "--rebind-domain-ok",
+            "description": "Inhibit DNS-rebind protection on this domain.",
+            "args": {
+                "name": "rebind-domain-ok"
+            }
+        },
+        {
+            "name": "--rebind-localhost-ok",
+            "description": "Allow rebinding of 127.0.0.0/8, for RBL servers."
+        },
+        {
+            "name": [
+                "-r",
+                "--resolv-file"
+            ],
+            "description": "Specify path to resolv.conf (defaults to /etc/resolv.conf).",
+            "args": {
+                "name": "resolv-file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--rev-server",
+            "description": "Specify address of upstream servers for reverse address queries",
+            "args": {
+                "name": "rev-server"
+            }
+        },
+        {
+            "name": "--script-arp",
+            "description": "Call dhcp-script with changes to local ARP table."
+        },
+        {
+            "name": "--script-on-renewal",
+            "description": "Call dhcp-script when lease expiry changes."
+        },
+        {
+            "name": [
+                "-e",
+                "--selfmx"
+            ],
+            "description": "Return self-pointing MX records for local hosts."
+        },
+        {
+            "name": [
+                "-S",
+                "--server"
+            ],
+            "description": "Specify address(es) of upstream servers with optional domains.",
+            "args": {
+                "name": "server"
+            }
+        },
+        {
+            "name": "--servers-file",
+            "description": "Specify path to file with server= options",
+            "args": {
+                "name": "servers-file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--shared-network",
+            "description": "Specify extra networks sharing a broadcast domain for DHCP",
+            "args": {
+                "name": "shared-network"
+            }
+        },
+        {
+            "name": [
+                "-W",
+                "--srv-host"
+            ],
+            "description": "Specify a SRV record.",
+            "args": {
+                "name": "srv-host"
+            }
+        },
+        {
+            "name": "--stop-dns-rebind",
+            "description": "Stop DNS rebinding. Filter private IP ranges when resolving."
+        },
+        {
+            "name": [
+                "-o",
+                "--strict-order"
+            ],
+            "description": "Use nameservers strictly in the order given in /etc/resolv.conf."
+        },
+        {
+            "name": "--strip-mac",
+            "description": "Strip MAC information from queries."
+        },
+        {
+            "name": "--strip-subnet",
+            "description": "Strip ECS information from queries."
+        },
+        {
+            "name": "--synth-domain",
+            "description": "Specify a domain and address range for synthesised names",
+            "args": {
+                "name": "synth-domain"
+            }
+        },
+        {
+            "name": "--tag-if",
+            "description": "Evaluate conditional tag expression.",
+            "args": {
+                "name": "tag-if"
+            }
+        },
+        {
+            "name": "--test",
+            "description": "Check configuration syntax."
+        },
+        {
+            "name": "--tftp-lowercase",
+            "description": "Convert TFTP filenames to lowercase"
+        },
+        {
+            "name": "--tftp-max",
+            "description": "Maximum number of concurrent TFTP transfers (defaults to 50).",
+            "args": {
+                "name": "tftp-max"
+            }
+        },
+        {
+            "name": "--tftp-mtu",
+            "description": "Maximum MTU to use for TFTP transfers.",
+            "args": {
+                "name": "tftp-mtu"
+            }
+        },
+        {
+            "name": "--tftp-no-blocksize",
+            "description": "Disable the TFTP blocksize extension."
+        },
+        {
+            "name": "--tftp-no-fail",
+            "description": "Do not terminate the service if TFTP directories are inaccessible."
+        },
+        {
+            "name": "--tftp-port-range",
+            "description": "Ephemeral port range for use by TFTP transfers.",
+            "args": {
+                "name": "tftp-port-range"
+            }
+        },
+        {
+            "name": "--tftp-root",
+            "description": "Export files by TFTP only from the specified subtree.",
+            "args": {
+                "name": "tftp-root",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--tftp-secure",
+            "description": "Allow access only to files owned by the user running dnsmasq."
+        },
+        {
+            "name": "--tftp-single-port",
+            "description": "Use only one port for TFTP server."
+        },
+        {
+            "name": "--tftp-unique-root",
+            "description": "Add client IP or hardware address to tftp-root.",
+            "args": {
+                "name": "tftp-unique-root"
+            }
+        },
+        {
+            "name": "--trust-anchor",
+            "description": "Specify trust anchor key digest.",
+            "args": {
+                "name": "trust-anchor"
+            }
+        },
+        {
+            "name": [
+                "-Y",
+                "--txt-record"
+            ],
+            "description": "Specify TXT DNS record.",
+            "args": {
+                "name": "txt-record"
+            }
+        },
+        {
+            "name": "--umbrella",
+            "description": "Send Cisco Umbrella identifiers including remote IP.",
+            "args": {
+                "name": "umbrella"
+            }
+        },
+        {
+            "name": "--use-stale-cache",
+            "description": "Use expired cache data for faster reply."
+        },
+        {
+            "name": [
+                "-u",
+                "--user"
+            ],
+            "description": "Change to this user after startup. (defaults to nobody).",
+            "args": {
+                "name": "user"
+            }
+        },
+        {
+            "name": [
+                "-v",
+                "--version"
+            ],
+            "description": "Display dnsmasq version and copyright information."
+        }
+    ]
+}

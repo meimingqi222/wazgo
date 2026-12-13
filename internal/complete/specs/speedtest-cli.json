@@ -1,0 +1,109 @@
+{
+    "name": "speedtest-cli",
+    "description": "Command line interface for testing internet bandwidth using speedtest.net",
+    "options": [
+        {
+            "name": "--bytes",
+            "description": "Display values in bytes instead of bits."
+        },
+        {
+            "name": "--csv",
+            "description": "Suppress verbose output, only show basic information in CSV format."
+        },
+        {
+            "name": "--csv-delimiter",
+            "description": "Single character delimiter to use in CSV output.",
+            "args": {
+                "name": "csv-delimiter"
+            }
+        },
+        {
+            "name": "--csv-header",
+            "description": "Print CSV headers"
+        },
+        {
+            "name": "--exclude",
+            "description": "Exclude a server from selection.",
+            "args": {
+                "name": "exclude"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "show this help message and exit"
+        },
+        {
+            "name": "--json",
+            "description": "Suppress verbose output, only show basic information in JSON format."
+        },
+        {
+            "name": "--list",
+            "description": "Display a list of speedtest.net servers sorted by distance"
+        },
+        {
+            "name": "--mini",
+            "description": "URL of the Speedtest Mini server",
+            "args": {
+                "name": "mini"
+            }
+        },
+        {
+            "name": "--no-download",
+            "description": "Do not perform download test"
+        },
+        {
+            "name": "--no-pre-allocate",
+            "description": "Do not pre allocate upload data."
+        },
+        {
+            "name": "--no-upload",
+            "description": "Do not perform upload test"
+        },
+        {
+            "name": "--secure",
+            "description": "Use HTTPS instead of HTTP when communicating with speedtest.net operated servers"
+        },
+        {
+            "name": "--server",
+            "description": "Specify a server ID to test against.",
+            "args": {
+                "name": "server"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--share",
+            "description": "Generate and provide a URL to the speedtest.net share results image"
+        },
+        {
+            "name": "--simple",
+            "description": "Suppress verbose output, only show basic information"
+        },
+        {
+            "name": "--single",
+            "description": "Only use a single connection instead of multiple."
+        },
+        {
+            "name": "--source",
+            "description": "Source IP address to bind to",
+            "args": {
+                "name": "source"
+            }
+        },
+        {
+            "name": "--timeout",
+            "description": "HTTP timeout in seconds. Default 10",
+            "args": {
+                "name": "timeout"
+            }
+        },
+        {
+            "name": "--version",
+            "description": "Show the version number and exit"
+        }
+    ]
+}

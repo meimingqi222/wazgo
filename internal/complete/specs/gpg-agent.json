@@ -1,0 +1,221 @@
+{
+    "name": "gpg-agent",
+    "description": "Secret key management for GnuPG",
+    "options": [
+        {
+            "name": "--allow-emacs-pinentry",
+            "description": "allow passphrase to be prompted through Emacs"
+        },
+        {
+            "name": "--allow-preset-passphrase",
+            "description": "allow presetting passphrase"
+        },
+        {
+            "name": "--batch",
+            "description": "never use the PIN-entry"
+        },
+        {
+            "name": "--check-passphrase-pattern",
+            "description": "check new passphrases against pattern in FILE",
+            "args": {
+                "name": "check-passphrase-pattern",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-c",
+                "--csh"
+            ],
+            "description": "csh-style command output"
+        },
+        {
+            "name": "--daemon",
+            "description": "run in daemon mode (background)"
+        },
+        {
+            "name": "--default-cache-ttl",
+            "description": "expire cached PINs after N seconds",
+            "args": {
+                "name": "default-cache-ttl"
+            }
+        },
+        {
+            "name": "--default-cache-ttl-ssh",
+            "description": "expire SSH keys after N seconds",
+            "args": {
+                "name": "default-cache-ttl-ssh"
+            }
+        },
+        {
+            "name": "--disable-scdaemon",
+            "description": "do not use the SCdaemon"
+        },
+        {
+            "name": "--enable-passphrase-history",
+            "description": "do not allow the reuse of old passphrases"
+        },
+        {
+            "name": "--enable-ssh-support",
+            "description": "enable ssh support"
+        },
+        {
+            "name": "--enforce-passphrase-constraints",
+            "description": "do not allow bypassing the passphrase policy"
+        },
+        {
+            "name": "--extra-socket",
+            "description": "accept some commands via NAME",
+            "args": {
+                "name": "extra-socket"
+            }
+        },
+        {
+            "name": "--grab",
+            "description": "let PIN-Entry grab keyboard and mouse"
+        },
+        {
+            "name": "--ignore-cache-for-signing",
+            "description": "do not use the PIN cache when signing"
+        },
+        {
+            "name": "--keep-display",
+            "description": "ignore requests to change the X display"
+        },
+        {
+            "name": "--keep-tty",
+            "description": "ignore requests to change the TTY"
+        },
+        {
+            "name": "--log-file",
+            "description": "write server mode logs to FILE",
+            "args": {
+                "name": "log-file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--max-cache-ttl",
+            "description": "set maximum PIN cache lifetime to N seconds",
+            "args": {
+                "name": "max-cache-ttl"
+            }
+        },
+        {
+            "name": "--max-cache-ttl-ssh",
+            "description": "set maximum SSH key lifetime to N seconds",
+            "args": {
+                "name": "max-cache-ttl-ssh"
+            }
+        },
+        {
+            "name": "--max-passphrase-days",
+            "description": "expire the passphrase after N days",
+            "args": {
+                "name": "max-passphrase-days"
+            }
+        },
+        {
+            "name": "--min-passphrase-len",
+            "description": "set minimal required length for new passphrases to N",
+            "args": {
+                "name": "min-passphrase-len"
+            }
+        },
+        {
+            "name": "--min-passphrase-nonalpha",
+            "description": "require at least N non-alpha characters for a new passphrase",
+            "args": {
+                "name": "min-passphrase-nonalpha"
+            }
+        },
+        {
+            "name": "--no-allow-external-cache",
+            "description": "disallow the use of an external password cache"
+        },
+        {
+            "name": "--no-allow-loopback-pinentry",
+            "description": "disallow caller to override the pinentry"
+        },
+        {
+            "name": "--no-allow-mark-trusted",
+            "description": "disallow clients to mark keys as \"trusted\""
+        },
+        {
+            "name": "--no-detach",
+            "description": "do not detach from the console"
+        },
+        {
+            "name": "--options",
+            "description": "read options from FILE",
+            "args": {
+                "name": "options",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--pinentry-program",
+            "description": "use PGM as the PIN-Entry program",
+            "args": {
+                "name": "pinentry-program"
+            }
+        },
+        {
+            "name": "--pinentry-timeout",
+            "description": "set the Pinentry timeout to N seconds",
+            "args": {
+                "name": "pinentry-timeout"
+            }
+        },
+        {
+            "name": [
+                "-q",
+                "--quiet"
+            ],
+            "description": "be somewhat more quiet"
+        },
+        {
+            "name": "--scdaemon-program",
+            "description": "use PGM as the SCdaemon program",
+            "args": {
+                "name": "scdaemon-program"
+            }
+        },
+        {
+            "name": "--server",
+            "description": "run in server mode (foreground)"
+        },
+        {
+            "name": [
+                "-s",
+                "--sh"
+            ],
+            "description": "sh-style command output"
+        },
+        {
+            "name": "--ssh-fingerprint-digest",
+            "description": "use ALGO to show ssh fingerprints",
+            "args": {
+                "name": "ssh-fingerprint-digest"
+            }
+        },
+        {
+            "name": "--supervised",
+            "description": "run in supervised mode"
+        },
+        {
+            "name": "--tpm2daemon-program",
+            "description": "use PGM as the tpm2daemon program",
+            "args": {
+                "name": "tpm2daemon-program"
+            }
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "verbose"
+        }
+    ]
+}

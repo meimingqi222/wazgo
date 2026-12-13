@@ -1,0 +1,30 @@
+{
+    "name": "chgrp",
+    "description": "change group ownership of a file",
+    "options": [
+        {
+            "name": "-H",
+            "description": "If the file is a symbolic link, change the group of the link itself"
+        },
+        {
+            "name": "-L",
+            "description": "Traverse all symbolic links to directories"
+        },
+        {
+            "name": "-P",
+            "description": "Do not traverse any symbolic links to directories"
+        },
+        {
+            "name": "-R",
+            "description": "Recursively change the group of each file"
+        },
+        {
+            "name": "-h",
+            "description": "If the file is a symbolic link, change the group of the link itself"
+        },
+        {
+            "name": "-v",
+            "description": "Cause chgrp to be verbose, showing files as the group is modified"
+        }
+    ]
+}

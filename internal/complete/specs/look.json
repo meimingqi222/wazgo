@@ -1,0 +1,21 @@
+{
+    "name": "look",
+    "description": "display lines beginning with a given string",
+    "options": [
+        {
+            "name": "-d",
+            "description": "Dictionary character set and order"
+        },
+        {
+            "name": "-f",
+            "description": "Ignore case"
+        },
+        {
+            "name": "-t",
+            "description": "Specify a string termination character",
+            "args": {
+                "name": "t"
+            }
+        }
+    ]
+}

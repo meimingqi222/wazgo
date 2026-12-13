@@ -1,0 +1,273 @@
+{
+    "name": "pdftoppm",
+    "description": "Portable Document Format (PDF) to Portable Pixmap (PPM) converter (version 3.03)",
+    "options": [
+        {
+            "name": "-?",
+            "description": "print usage information"
+        },
+        {
+            "name": "-H",
+            "description": "height of crop area in pixels (default is 0)",
+            "args": {
+                "name": "H"
+            }
+        },
+        {
+            "name": "-W",
+            "description": "width of crop area in pixels (default is 0)",
+            "args": {
+                "name": "W"
+            }
+        },
+        {
+            "name": "-aa",
+            "description": "enable font anti-aliasing",
+            "args": {
+                "name": "aa"
+            }
+        },
+        {
+            "name": "-aaVector",
+            "description": "enable vector anti-aliasing",
+            "args": {
+                "name": "aaVector"
+            }
+        },
+        {
+            "name": "-cropbox",
+            "description": "use the crop box rather than media box"
+        },
+        {
+            "name": "-defaultcmykprofile",
+            "description": "ICC color profile to use as the DefaultCMYK color space",
+            "args": {
+                "name": "defaultcmykprofile"
+            }
+        },
+        {
+            "name": "-defaultgrayprofile",
+            "description": "ICC color profile to use as the DefaultGray color space",
+            "args": {
+                "name": "defaultgrayprofile"
+            }
+        },
+        {
+            "name": "-defaultrgbprofile",
+            "description": "ICC color profile to use as the DefaultRGB color space",
+            "args": {
+                "name": "defaultrgbprofile"
+            }
+        },
+        {
+            "name": "-displayprofile",
+            "description": "ICC color profile to use as the display profile",
+            "args": {
+                "name": "displayprofile"
+            }
+        },
+        {
+            "name": "-e",
+            "description": "print only even pages"
+        },
+        {
+            "name": "-f",
+            "description": "first page to print",
+            "args": {
+                "name": "f"
+            }
+        },
+        {
+            "name": "-forcenum",
+            "description": "force page number even if there is only one page"
+        },
+        {
+            "name": "-freetype",
+            "description": "enable FreeType font rasterizer",
+            "args": {
+                "name": "freetype"
+            }
+        },
+        {
+            "name": "-gray",
+            "description": "generate a grayscale PGM file"
+        },
+        {
+            "name": "-h",
+            "description": "print usage information"
+        },
+        {
+            "name": [
+                "-help",
+                "--help"
+            ],
+            "description": "print usage information"
+        },
+        {
+            "name": "-hide-annotations",
+            "description": "do not show annotations"
+        },
+        {
+            "name": "-jpeg",
+            "description": "generate a JPEG file"
+        },
+        {
+            "name": "-jpegcmyk",
+            "description": "generate a CMYK JPEG file"
+        },
+        {
+            "name": "-jpegopt",
+            "description": "jpeg options, with format <opt1>=<val1>[,<optN>=<valN>]*",
+            "args": {
+                "name": "jpegopt"
+            }
+        },
+        {
+            "name": "-l",
+            "description": "last page to print",
+            "args": {
+                "name": "l"
+            }
+        },
+        {
+            "name": "-mono",
+            "description": "generate a monochrome PBM file"
+        },
+        {
+            "name": "-o",
+            "description": "print only odd pages"
+        },
+        {
+            "name": "-opw",
+            "description": "owner password (for encrypted files)",
+            "args": {
+                "name": "opw",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-overprint",
+            "description": "enable overprint"
+        },
+        {
+            "name": "-png",
+            "description": "generate a PNG file"
+        },
+        {
+            "name": "-progress",
+            "description": "print progress info"
+        },
+        {
+            "name": "-q",
+            "description": "don't print any messages or errors"
+        },
+        {
+            "name": "-r",
+            "description": "resolution, in DPI (default is 150)",
+            "args": {
+                "name": "r"
+            }
+        },
+        {
+            "name": "-rx",
+            "description": "X resolution, in DPI (default is 150)",
+            "args": {
+                "name": "rx"
+            }
+        },
+        {
+            "name": "-ry",
+            "description": "Y resolution, in DPI (default is 150)",
+            "args": {
+                "name": "ry"
+            }
+        },
+        {
+            "name": "-scale-dimension-before-rotation",
+            "description": "for rotated pdf, resize dimensions before the rotation"
+        },
+        {
+            "name": "-scale-to",
+            "description": "scales each page to fit within scale-to*scale-to pixel box",
+            "args": {
+                "name": "scale-to"
+            }
+        },
+        {
+            "name": "-scale-to-x",
+            "description": "scales each page horizontally to fit in scale-to-x pixels",
+            "args": {
+                "name": "scale-to-x"
+            }
+        },
+        {
+            "name": "-scale-to-y",
+            "description": "scales each page vertically to fit in scale-to-y pixels",
+            "args": {
+                "name": "scale-to-y"
+            }
+        },
+        {
+            "name": "-sep",
+            "description": "single character separator between name and page number, default -",
+            "args": {
+                "name": "sep"
+            }
+        },
+        {
+            "name": "-singlefile",
+            "description": "write only the first page and do not add digits"
+        },
+        {
+            "name": "-sz",
+            "description": "size of crop square in pixels (sets W and H)",
+            "args": {
+                "name": "sz"
+            }
+        },
+        {
+            "name": "-thinlinemode",
+            "description": "set thin line mode",
+            "args": {
+                "name": "thinlinemode"
+            }
+        },
+        {
+            "name": "-tiff",
+            "description": "generate a TIFF file"
+        },
+        {
+            "name": "-tiffcompression",
+            "description": "set TIFF compression",
+            "args": {
+                "name": "tiffcompression"
+            }
+        },
+        {
+            "name": "-upw",
+            "description": "user password (for encrypted files)",
+            "args": {
+                "name": "upw",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-v",
+            "description": "print copyright and version info"
+        },
+        {
+            "name": "-x",
+            "description": "x-coordinate of the crop area top left corner",
+            "args": {
+                "name": "x"
+            }
+        },
+        {
+            "name": "-y",
+            "description": "y-coordinate of the crop area top left corner",
+            "args": {
+                "name": "y"
+            }
+        }
+    ]
+}

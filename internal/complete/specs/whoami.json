@@ -1,0 +1,14 @@
+{
+    "name": "whoami",
+    "description": "print effective userid",
+    "options": [
+        {
+            "name": "--help",
+            "description": "display this help and exit"
+        },
+        {
+            "name": "--version",
+            "description": "output version information and exit"
+        }
+    ]
+}

@@ -1,0 +1,1853 @@
+{
+    "name": "ghostty",
+    "description": "a fast, feature-rich, and cross-platform terminal emulator ",
+    "subcommands": [
+        {
+            "name": "+boo",
+            "description": "The `boo` command is used to display the animation from the Ghostty website in the terminal"
+        },
+        {
+            "name": "+crash-report",
+            "description": "inspect and send crash report",
+            "options": [
+                {
+                    "name": "--help",
+                    "description": "show help"
+                }
+            ]
+        },
+        {
+            "name": "+edit-config",
+            "description": "The `edit-config` command opens the Ghostty configuration file"
+        },
+        {
+            "name": "+explain-config",
+            "description": "Explain a config key or action",
+            "options": [
+                {
+                    "name": "--help",
+                    "description": "show help"
+                },
+                {
+                    "name": "--keybind",
+                    "description": "The name of the keybind action to explain",
+                    "args": {
+                        "name": "keybind"
+                    }
+                },
+                {
+                    "name": "--no-pager",
+                    "description": "Disable automatic paging of output"
+                },
+                {
+                    "name": "--option",
+                    "description": "The name of the configuration option to explain",
+                    "args": {
+                        "name": "option"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "+help",
+            "description": "show help"
+        },
+        {
+            "name": "+list-actions",
+            "description": "list all the available keybind actions for Ghostty",
+            "options": [
+                {
+                    "name": "--docs",
+                    "description": "print out the documentation for each action"
+                },
+                {
+                    "name": "--help",
+                    "description": "show help"
+                }
+            ]
+        },
+        {
+            "name": "+list-colors",
+            "description": "list all the named RGB colors in Ghostty",
+            "options": [
+                {
+                    "name": "--help",
+                    "description": "show help"
+                },
+                {
+                    "name": "--plain",
+                    "description": "disable formatting"
+                }
+            ]
+        },
+        {
+            "name": "+list-fonts",
+            "description": "list all the available fonts for Ghostty",
+            "options": [
+                {
+                    "name": "--bold",
+                    "description": "filter results to bold style"
+                },
+                {
+                    "name": "--family",
+                    "description": "filter results to a specific family",
+                    "args": {
+                        "name": "family"
+                    }
+                },
+                {
+                    "name": "--help",
+                    "description": "show help"
+                },
+                {
+                    "name": "--italic",
+                    "description": "filter results to italic style"
+                },
+                {
+                    "name": "--style",
+                    "description": "filter results based on the style string advertised by a font",
+                    "args": {
+                        "name": "style"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "+list-keybinds",
+            "description": "list all the available keybinds",
+            "options": [
+                {
+                    "name": "--default",
+                    "description": "print out all the default keybinds"
+                },
+                {
+                    "name": "--docs",
+                    "description": "print out the documentation for each action"
+                },
+                {
+                    "name": "--help",
+                    "description": "show help"
+                },
+                {
+                    "name": "--plain",
+                    "description": "disable formatting"
+                }
+            ]
+        },
+        {
+            "name": "+list-themes",
+            "description": "preview or list all the available themes for Ghostty",
+            "options": [
+                {
+                    "name": "--color",
+                    "description": "Specify the color scheme of the themes included in the list",
+                    "args": {
+                        "name": "color"
+                    }
+                },
+                {
+                    "name": "--help",
+                    "description": "show help"
+                },
+                {
+                    "name": "--path",
+                    "description": "Show the full path to the theme"
+                },
+                {
+                    "name": "--plain",
+                    "description": "Force a plain listing of themes"
+                }
+            ]
+        },
+        {
+            "name": "+new-window",
+            "description": "The `new-window` will use native platform IPC to open up a new window in a running instance of Ghostty",
+            "options": [
+                {
+                    "name": "--class",
+                    "description": "If set, open up a new window in a custom instance of Ghostty",
+                    "args": {
+                        "name": "class"
+                    }
+                },
+                {
+                    "name": "--command",
+                    "description": "Command to execute in first surface",
+                    "args": {
+                        "name": "command"
+                    }
+                },
+                {
+                    "name": "-e",
+                    "description": "Any arguments after this will be interpreted as a command to execute"
+                },
+                {
+                    "name": "--title",
+                    "description": "Override title of first surface",
+                    "args": {
+                        "name": "title"
+                    }
+                },
+                {
+                    "name": "--working-directory",
+                    "description": "Working directory for the new window",
+                    "args": {
+                        "name": "working-directory",
+                        "template": "folders"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "+show-config",
+            "description": "show the current configuration",
+            "options": [
+                {
+                    "name": "--changes-only",
+                    "description": "Only show the options that have been changed"
+                },
+                {
+                    "name": "--default",
+                    "description": "Show the default configuration"
+                },
+                {
+                    "name": "--docs",
+                    "description": "Print the documentation above each option as a comment"
+                },
+                {
+                    "name": "--help",
+                    "description": "show help"
+                }
+            ]
+        },
+        {
+            "name": "+show-face",
+            "description": "show what font face Ghostty will use to render a specific codepoint",
+            "options": [
+                {
+                    "name": "--cp",
+                    "description": "Find the face for a single codepoint",
+                    "args": {
+                        "name": "cp"
+                    }
+                },
+                {
+                    "name": "--help",
+                    "description": "show help"
+                },
+                {
+                    "name": "--presentation",
+                    "description": "force searching for a specific presentation style",
+                    "args": {
+                        "name": "presentation"
+                    }
+                },
+                {
+                    "name": "--string",
+                    "description": "Find the face for all of the codepoints in a string",
+                    "args": {
+                        "name": "string"
+                    }
+                },
+                {
+                    "name": "--style",
+                    "description": "Search for a specific style",
+                    "args": {
+                        "name": "style"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "+ssh",
+            "description": "Wrap ssh to automatically configure Ghostty terminal integration on remote hosts",
+            "options": [
+                {
+                    "name": "--cache",
+                    "description": "Use the terminfo install cache"
+                },
+                {
+                    "name": "--forward-env",
+                    "description": "Enable TERM / SendEnv forwarding"
+                },
+                {
+                    "name": "--help",
+                    "description": "show help"
+                },
+                {
+                    "name": "--ssh",
+                    "description": "Path to the ssh binary",
+                    "args": {
+                        "name": "ssh",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--terminfo",
+                    "description": "Install Ghostty terminfo on first connect"
+                },
+                {
+                    "name": "--verbose",
+                    "description": "Print +ssh status lines to stderr"
+                }
+            ]
+        },
+        {
+            "name": "+ssh-cache",
+            "description": "Manage the SSH terminfo cache for automatic remote host setup",
+            "options": [
+                {
+                    "name": "--add",
+                    "description": "Manually add host to cache",
+                    "args": {
+                        "name": "add"
+                    }
+                },
+                {
+                    "name": "--clear",
+                    "description": "Clear entire cache"
+                },
+                {
+                    "name": "--expire-days",
+                    "description": "Set custom expiration period",
+                    "args": {
+                        "name": "expire-days"
+                    }
+                },
+                {
+                    "name": "--help",
+                    "description": "show help"
+                },
+                {
+                    "name": "--host",
+                    "description": "Check if host is cached",
+                    "args": {
+                        "name": "host"
+                    }
+                },
+                {
+                    "name": "--remove",
+                    "description": "Remove host from cache",
+                    "args": {
+                        "name": "remove"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "+toggle-quick-terminal",
+            "description": "Toggle the visibility of the quick terminal",
+            "options": [
+                {
+                    "name": "--class",
+                    "description": "If set, connect to a custom instance of Ghostty",
+                    "args": {
+                        "name": "class"
+                    }
+                },
+                {
+                    "name": "--help",
+                    "description": "show help"
+                }
+            ]
+        },
+        {
+            "name": "+validate-config",
+            "description": "validate a Ghostty config file",
+            "options": [
+                {
+                    "name": "--config-file",
+                    "description": "validate a specific target config file",
+                    "args": {
+                        "name": "config-file",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--help",
+                    "description": "show help"
+                }
+            ]
+        },
+        {
+            "name": "+version",
+            "description": "show version"
+        }
+    ],
+    "options": [
+        {
+            "name": "--abnormal-command-exit-runtime",
+            "description": "The number of milliseconds of runtime below which we consider a process exit to be abnormal",
+            "args": {
+                "name": "abnormal-command-exit-runtime",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--adjust-box-thickness",
+            "description": "Thickness in pixels of box drawing characters",
+            "args": {
+                "name": "adjust-box-thickness",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--adjust-cell-height",
+            "description": "Height of the cell",
+            "args": {
+                "name": "adjust-cell-height",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--adjust-cell-width",
+            "description": "Witdth of the cell",
+            "args": {
+                "name": "adjust-cell-width",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--adjust-cursor-height",
+            "description": "Height in pixels of the cursor",
+            "args": {
+                "name": "adjust-cursor-height",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--adjust-cursor-thickness",
+            "description": "Thickness in pixels of the bar cursor and outlined rect cursor",
+            "args": {
+                "name": "adjust-cursor-thickness",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--adjust-font-baseline",
+            "description": "Distance in pixels from the bottom of the cell to the text baseline",
+            "args": {
+                "name": "adjust-font-baseline",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--adjust-icon-height",
+            "description": "Height in pixels or percentage adjustment of maximum height for nerd font icons",
+            "args": {
+                "name": "adjust-icon-height",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--adjust-overline-position",
+            "description": "Distance in pixels from the top of the cell to the top of the overline",
+            "args": {
+                "name": "adjust-overline-position",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--adjust-overline-thickness",
+            "description": "Thickness in pixels of the overline",
+            "args": {
+                "name": "adjust-overline-thickness",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--adjust-strikethrough-position",
+            "description": "Distance in pixels from the top of the cell to the top of the strikethrough",
+            "args": {
+                "name": "adjust-strikethrough-position",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--adjust-strikethrough-thickness",
+            "description": "Thickness in pixels of the strikethrough",
+            "args": {
+                "name": "adjust-strikethrough-thickness",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--adjust-underline-position",
+            "description": "Distance in pixels from the top of the cell to the top of the underline",
+            "args": {
+                "name": "adjust-underline-position",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--adjust-underline-thickness",
+            "description": "Thickness in pixels of the underline",
+            "args": {
+                "name": "adjust-underline-thickness",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--alpha-blending",
+            "description": "What color space to use when performing alpha blending",
+            "args": {
+                "name": "alpha-blending",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--app-notifications",
+            "description": "Control the in-app notifications that Ghostty shows",
+            "args": {
+                "name": "app-notifications",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--async-backend",
+            "description": "Configures the low-level API to use for async IO, eventing, etc.",
+            "args": {
+                "name": "async-backend",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--auto-update",
+            "description": "Control the auto-update functionality of Ghostty",
+            "args": {
+                "name": "auto-update",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--auto-update-channel",
+            "description": "The release channel to use for auto-updates",
+            "args": {
+                "name": "auto-update-channel",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--background",
+            "description": "Background color for the window",
+            "args": {
+                "name": "background",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--background-blur",
+            "description": "Whether to blur the background when `background-opacity` is less than 1",
+            "args": {
+                "name": "background-blur",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--background-image",
+            "description": "Background image for the terminal",
+            "args": {
+                "name": "background-image",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--background-image-fit",
+            "description": "Background image fit",
+            "args": {
+                "name": "background-image-fit",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--background-image-opacity",
+            "description": "Background image opacity",
+            "args": {
+                "name": "background-image-opacity",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--background-image-position",
+            "description": "Background image position",
+            "args": {
+                "name": "background-image-position",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--background-image-repeat",
+            "description": "Whether to repeat the background image or not"
+        },
+        {
+            "name": "--background-opacity",
+            "description": "The opacity level (opposite of transparency) of the background",
+            "args": {
+                "name": "background-opacity",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--background-opacity-cells",
+            "description": "Applies background opacity to cells with an explicit background color set"
+        },
+        {
+            "name": "--bell-audio-path",
+            "description": "If `audio` is an enabled bell feature, this is a path to an audio file",
+            "args": {
+                "name": "bell-audio-path",
+                "isOptional": true,
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--bell-audio-volume",
+            "description": "If `audio` is an enabled bell feature, this is the volume to play the audio file at",
+            "args": {
+                "name": "bell-audio-volume",
+                "isOptional": true,
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--bell-features",
+            "description": "Bell features to enable if bell support is available in your runtime",
+            "args": {
+                "name": "bell-features",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--bold-color",
+            "description": "Modifies the color used for bold text in the terminal",
+            "args": {
+                "name": "bold-color",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--class",
+            "description": "The setting that will change the application class value",
+            "args": {
+                "name": "class",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--click-repeat-interval",
+            "description": "The time in milliseconds between clicks to consider a click a repeat",
+            "args": {
+                "name": "click-repeat-interval",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--clipboard-codepoint-map",
+            "description": "Map specific Unicode codepoints to replacement values when copying text to clipboard",
+            "args": {
+                "name": "clipboard-codepoint-map",
+                "isOptional": true
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--clipboard-paste-bracketed-safe",
+            "description": "If true, bracketed pastes will be considered safe"
+        },
+        {
+            "name": "--clipboard-paste-protection",
+            "description": "Require confirmation before pasting text that appears unsafe"
+        },
+        {
+            "name": "--clipboard-read",
+            "description": "Whether to allow programs running in the terminal to read from the system clipboard",
+            "args": {
+                "name": "clipboard-read",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--clipboard-trim-trailing-spaces",
+            "description": "Trims trailing whitespace on data that is copied to the clipboard"
+        },
+        {
+            "name": "--clipboard-write",
+            "description": "Whether to allow programs running in the terminal to write to the system clipboard",
+            "args": {
+                "name": "clipboard-write",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--command",
+            "description": "The command to run, usually a shell",
+            "args": {
+                "name": "command",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--command-palette-entry",
+            "description": "Custom entries into the command palette",
+            "args": {
+                "name": "command-palette-entry",
+                "isOptional": true
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--config-default-files",
+            "description": "When this is true, the default configuration file paths will be loaded"
+        },
+        {
+            "name": "--config-file",
+            "description": "Additional configuration files to read",
+            "args": {
+                "name": "config-file",
+                "isOptional": true,
+                "template": "filepaths"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--confirm-close-surface",
+            "description": "Confirms that a surface should be closed before closing it",
+            "args": {
+                "name": "confirm-close-surface",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--copy-on-select",
+            "description": "Whether to automatically copy selected text to the clipboard",
+            "args": {
+                "name": "copy-on-select",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--cursor-click-to-move",
+            "description": "Enables the ability to move the cursor at prompts"
+        },
+        {
+            "name": "--cursor-color",
+            "description": "The color of the cursor",
+            "args": {
+                "name": "cursor-color",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--cursor-opacity",
+            "description": "The opacity level (opposite of transparency) of the cursor",
+            "args": {
+                "name": "cursor-opacity",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--cursor-style",
+            "description": "The style of the cursor",
+            "args": {
+                "name": "cursor-style",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--cursor-style-blink",
+            "description": "Sets the default blinking state of the cursor",
+            "args": {
+                "name": "cursor-style-blink",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--cursor-text",
+            "description": "The color of the text under the cursor",
+            "args": {
+                "name": "cursor-text",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--custom-shader",
+            "description": "Custom shaders to run after the default shaders",
+            "args": {
+                "name": "custom-shader",
+                "isOptional": true
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--custom-shader-animation",
+            "description": "Controls when custom shaders are animated",
+            "args": {
+                "name": "custom-shader-animation",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--desktop-notifications",
+            "description": "If true (default), applications running in the terminal can show desktop notifications"
+        },
+        {
+            "name": "-e",
+            "description": "run command"
+        },
+        {
+            "name": "--enquiry-response",
+            "description": "String to send when we receive `ENQ` (`0x05`) from the command that we are running",
+            "args": {
+                "name": "enquiry-response",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--env",
+            "description": "Extra environment variables to pass to commands launched in a terminal surface",
+            "args": {
+                "name": "env",
+                "isOptional": true
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--faint-opacity",
+            "description": "The opacity level (opposite of transparency) of the faint text",
+            "args": {
+                "name": "faint-opacity",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--focus-follows-mouse",
+            "description": "If true, when there are multiple split panes, the mouse selects the pane that is focused"
+        },
+        {
+            "name": "--font-codepoint-map",
+            "description": "Force one or a range of Unicode codepoints to map to a specific named font",
+            "args": {
+                "name": "font-codepoint-map",
+                "isOptional": true
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--font-family",
+            "description": "The font families to use",
+            "args": {
+                "name": "font-family",
+                "isOptional": true
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--font-family-bold",
+            "description": "The font families to use for bold",
+            "args": {
+                "name": "font-family-bold",
+                "isOptional": true
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--font-family-bold-italic",
+            "description": "The font families to use for bold italic",
+            "args": {
+                "name": "font-family-bold-italic",
+                "isOptional": true
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--font-family-italic",
+            "description": "The font families to use for italic",
+            "args": {
+                "name": "font-family-italic",
+                "isOptional": true
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--font-feature",
+            "description": "Apply a font feature",
+            "args": {
+                "name": "font-feature",
+                "isOptional": true
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--font-shaping-break",
+            "description": "Locations to break font shaping into multiple runs",
+            "args": {
+                "name": "font-shaping-break",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--font-size",
+            "description": "Font size in points",
+            "args": {
+                "name": "font-size",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--font-style",
+            "description": "The named font style to use",
+            "args": {
+                "name": "font-style",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--font-style-bold",
+            "description": "The named font style to use for bold",
+            "args": {
+                "name": "font-style-bold",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--font-style-bold-italic",
+            "description": "The named font style to use for bold italic",
+            "args": {
+                "name": "font-style-bold-italic",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--font-style-italic",
+            "description": "The named font style to use for italic",
+            "args": {
+                "name": "font-style-italic",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--font-synthetic-style",
+            "description": "Control whether Ghostty should synthesize a style if the requested style is not available",
+            "args": {
+                "name": "font-synthetic-style",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--font-thicken",
+            "description": "Draw fonts with a thicker stroke"
+        },
+        {
+            "name": "--font-thicken-strength",
+            "description": "Strength of thickening when `font-thicken` is enabled",
+            "args": {
+                "name": "font-thicken-strength",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--font-variation",
+            "description": "Set font variation",
+            "args": {
+                "name": "font-variation",
+                "isOptional": true
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--font-variation-bold",
+            "description": "Set font variation for bold",
+            "args": {
+                "name": "font-variation-bold",
+                "isOptional": true
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--font-variation-bold-italic",
+            "description": "Set font variation for bold-italic",
+            "args": {
+                "name": "font-variation-bold-italic",
+                "isOptional": true
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--font-variation-italic",
+            "description": "Set font variation for italic",
+            "args": {
+                "name": "font-variation-italic",
+                "isOptional": true
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--foreground",
+            "description": "Foreground color for the window",
+            "args": {
+                "name": "foreground",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--freetype-load-flags",
+            "description": "FreeType load flags to enable",
+            "args": {
+                "name": "freetype-load-flags",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--fullscreen",
+            "description": "Start new windows in fullscreen",
+            "args": {
+                "name": "fullscreen",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--grapheme-width-method",
+            "description": "The method to use for calculating the cell width of a grapheme cluster",
+            "args": {
+                "name": "grapheme-width-method",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--gtk-custom-css",
+            "description": "Custom CSS files to be loaded",
+            "args": {
+                "name": "gtk-custom-css",
+                "isOptional": true,
+                "template": "filepaths"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--gtk-opengl-debug",
+            "description": "Enable or disable GTK's OpenGL debugging logs"
+        },
+        {
+            "name": "--gtk-quick-terminal-layer",
+            "description": "The layer of the quick terminal window",
+            "args": {
+                "name": "gtk-quick-terminal-layer",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--gtk-quick-terminal-namespace",
+            "description": "The namespace for the quick terminal window",
+            "args": {
+                "name": "gtk-quick-terminal-namespace",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--gtk-single-instance",
+            "description": "Run in single-instance mode",
+            "args": {
+                "name": "gtk-single-instance",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--gtk-tabs-location",
+            "description": "Determines the side of the screen that the GTK tab bar will stick to",
+            "args": {
+                "name": "gtk-tabs-location",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--gtk-titlebar",
+            "description": "Display the full GTK titlebar"
+        },
+        {
+            "name": "--gtk-titlebar-hide-when-maximized",
+            "description": "Hide the titlebar when the window is maximized"
+        },
+        {
+            "name": "--gtk-titlebar-style",
+            "description": "The style of the GTK titlebar",
+            "args": {
+                "name": "gtk-titlebar-style",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--gtk-toolbar-style",
+            "description": "Determines the appearance of the top and bottom bars tab bar",
+            "args": {
+                "name": "gtk-toolbar-style",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--gtk-wide-tabs",
+            "description": "Use \"wide\" GTK tabs"
+        },
+        {
+            "name": "--help",
+            "description": "show help"
+        },
+        {
+            "name": "--image-storage-limit",
+            "description": "The total amount of bytes that can be used for image data",
+            "args": {
+                "name": "image-storage-limit",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--initial-command",
+            "description": "This is the same as \"command\", but only applies to the first terminal surface created",
+            "args": {
+                "name": "initial-command",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--initial-window",
+            "description": "Create an initial window when Ghostty is run"
+        },
+        {
+            "name": "--input",
+            "description": "Data to send as input to the command on startup",
+            "args": {
+                "name": "input",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--key-remap",
+            "description": "Remap modifier keys within Ghostty",
+            "args": {
+                "name": "key-remap",
+                "isOptional": true
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--keybind",
+            "description": "Bind a key to an action",
+            "args": {
+                "name": "keybind",
+                "isOptional": true
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--language",
+            "description": "Set Ghostty's graphical user interface language",
+            "args": {
+                "name": "language",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--link-previews",
+            "description": "Show link previews for a matched URL",
+            "args": {
+                "name": "link-previews",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--link-url",
+            "description": "Enable URL matching"
+        },
+        {
+            "name": "--linux-cgroup",
+            "description": "Put every surface (tab, split, window) into a dedicated Linux cgroup",
+            "args": {
+                "name": "linux-cgroup",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--linux-cgroup-hard-fail",
+            "description": "Let cgroup initialization failure cause exit"
+        },
+        {
+            "name": "--linux-cgroup-memory-limit",
+            "description": "Memory limit for any individual terminal process",
+            "args": {
+                "name": "linux-cgroup-memory-limit",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--linux-cgroup-processes-limit",
+            "description": "Number of processes limit for any individual terminal process",
+            "args": {
+                "name": "linux-cgroup-processes-limit",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--macos-applescript",
+            "description": "If true, Ghostty exposes and handles the built-in AppleScript dictionary"
+        },
+        {
+            "name": "--macos-auto-secure-input",
+            "description": "Automatically enable the \"Secure Input\" feature"
+        },
+        {
+            "name": "--macos-custom-icon",
+            "description": "The absolute path to the custom icon file",
+            "args": {
+                "name": "macos-custom-icon",
+                "isOptional": true,
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--macos-dock-drop-behavior",
+            "description": "Controls the windowing behavior when dropping a file on the macOS dock icon",
+            "args": {
+                "name": "macos-dock-drop-behavior",
+                "isOptional": true,
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--macos-hidden",
+            "description": "Control whether macOS app is excluded from the dock and app switcher",
+            "args": {
+                "name": "macos-hidden",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--macos-icon",
+            "description": "Customize the macOS app icon",
+            "args": {
+                "name": "macos-icon",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--macos-icon-frame",
+            "description": "The material to use for the frame of the macOS app icon",
+            "args": {
+                "name": "macos-icon-frame",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--macos-icon-ghost-color",
+            "description": "The color of the ghost in the macOS app icon",
+            "args": {
+                "name": "macos-icon-ghost-color",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--macos-icon-screen-color",
+            "description": "The color of the screen in the macOS app icon",
+            "args": {
+                "name": "macos-icon-screen-color",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--macos-non-native-fullscreen",
+            "description": "Non-native fullscreen mode",
+            "args": {
+                "name": "macos-non-native-fullscreen",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--macos-option-as-alt",
+            "description": "Treat option key as alt",
+            "args": {
+                "name": "macos-option-as-alt",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--macos-secure-input-indication",
+            "description": "Show a graphical indication when secure input is enabled"
+        },
+        {
+            "name": "--macos-shortcuts",
+            "description": "Whether macOS Shortcuts are allowed to control Ghostty",
+            "args": {
+                "name": "macos-shortcuts",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--macos-titlebar-proxy-icon",
+            "description": "Whether the proxy icon in the macOS titlebar is visible",
+            "args": {
+                "name": "macos-titlebar-proxy-icon",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--macos-titlebar-style",
+            "description": "The style of the macOS titlebar",
+            "args": {
+                "name": "macos-titlebar-style",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--macos-window-buttons",
+            "description": "Whether the window buttons in the macOS titlebar are visible",
+            "args": {
+                "name": "macos-window-buttons",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--macos-window-shadow",
+            "description": "Whether to enable the macOS window shadow"
+        },
+        {
+            "name": "--maximize",
+            "description": "Whether to start the window in a maximized state"
+        },
+        {
+            "name": "--minimum-contrast",
+            "description": "The minimum contrast ratio between the foreground and background colors",
+            "args": {
+                "name": "minimum-contrast",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--mouse-hide-while-typing",
+            "description": "Hide the mouse immediately when typing"
+        },
+        {
+            "name": "--mouse-reporting",
+            "description": "Enable or disable mouse reporting"
+        },
+        {
+            "name": "--mouse-scroll-multiplier",
+            "description": "Multiplier for scrolling distance with the mouse wheel",
+            "args": {
+                "name": "mouse-scroll-multiplier",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--mouse-shift-capture",
+            "description": "Determines whether running programs can detect the shift key pressed with a mouse click",
+            "args": {
+                "name": "mouse-shift-capture",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--notify-on-command-finish",
+            "description": "Controls when command finished notifications are sent",
+            "args": {
+                "name": "notify-on-command-finish",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--notify-on-command-finish-action",
+            "description": "Controls how the user is notified when command finishes",
+            "args": {
+                "name": "notify-on-command-finish-action",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--notify-on-command-finish-after",
+            "description": "Controls how long a command must run before sending a notification",
+            "args": {
+                "name": "notify-on-command-finish-after",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--osc-color-report-format",
+            "description": "Sets the reporting format for OSC sequences that request color information",
+            "args": {
+                "name": "osc-color-report-format",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--palette",
+            "description": "Set a color in the palette",
+            "args": {
+                "name": "palette",
+                "isOptional": true
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--palette-generate",
+            "description": "Whether to automatically generate the extended 256 color palette from the base 16 ANSI colors"
+        },
+        {
+            "name": "--palette-harmonious",
+            "description": "Invert the palette colors generated when palette-generate is enabled"
+        },
+        {
+            "name": "--progress-style",
+            "description": "Allow applications to show graphical progress bars"
+        },
+        {
+            "name": "--quick-terminal-animation-duration",
+            "description": "Duration (in seconds) of the quick terminal enter and exit animation",
+            "args": {
+                "name": "quick-terminal-animation-duration",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--quick-terminal-autohide",
+            "description": "Automatically hide the quick terminal when focus shifts to another window"
+        },
+        {
+            "name": "--quick-terminal-keyboard-interactivity",
+            "description": "Determines under which circumstances that the quick terminal should receive keyboard input",
+            "args": {
+                "name": "quick-terminal-keyboard-interactivity",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--quick-terminal-position",
+            "description": "The position of the \"quick\" terminal window",
+            "args": {
+                "name": "quick-terminal-position",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--quick-terminal-screen",
+            "description": "The screen where the quick terminal should show up",
+            "args": {
+                "name": "quick-terminal-screen",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--quick-terminal-space-behavior",
+            "description": "Behavior of the quick terminal when switching between macOS spaces",
+            "args": {
+                "name": "quick-terminal-space-behavior",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--quit-after-last-window-closed",
+            "description": "Whether or not to quit after the last surface is closed"
+        },
+        {
+            "name": "--quit-after-last-window-closed-delay",
+            "description": "Controls how long Ghostty will stay running after the last open surface has been closed",
+            "args": {
+                "name": "quit-after-last-window-closed-delay",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--resize-overlay",
+            "description": "Controls when resize overlays are shown",
+            "args": {
+                "name": "resize-overlay",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--resize-overlay-duration",
+            "description": "Controls how long the overlay is visible on the screen before it is hidde",
+            "args": {
+                "name": "resize-overlay-duration",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--resize-overlay-position",
+            "description": "Controls the position of the overlay",
+            "args": {
+                "name": "resize-overlay-position",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--right-click-action",
+            "description": "The action to take when the user right-clicks on the terminal surface",
+            "args": {
+                "name": "right-click-action",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--scroll-to-bottom",
+            "description": "When to scroll the surface to the bottom",
+            "args": {
+                "name": "scroll-to-bottom",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--scrollback-limit",
+            "description": "The size of the scrollback buffer in bytes",
+            "args": {
+                "name": "scrollback-limit",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--scrollbar",
+            "description": "Control when the scrollbar is shown",
+            "args": {
+                "name": "scrollbar",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--search-background",
+            "description": "The background color for search matches",
+            "args": {
+                "name": "search-background",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--search-foreground",
+            "description": "The foreground color for search matches",
+            "args": {
+                "name": "search-foreground",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--search-selected-background",
+            "description": "The background color for the currently selected search match",
+            "args": {
+                "name": "search-selected-background",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--search-selected-foreground",
+            "description": "The foreground color for the currently selected search match",
+            "args": {
+                "name": "search-selected-foreground",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--selection-background",
+            "description": "The background color for selection",
+            "args": {
+                "name": "selection-background",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--selection-clear-on-copy",
+            "description": "Whether to clear selected text after copying"
+        },
+        {
+            "name": "--selection-clear-on-typing",
+            "description": "Whether to clear selected text when typing"
+        },
+        {
+            "name": "--selection-foreground",
+            "description": "The foreground color for selection",
+            "args": {
+                "name": "selection-foreground",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--selection-word-chars",
+            "description": "Characters that mark word boundaries during text selection operations",
+            "args": {
+                "name": "selection-word-chars",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--shell-integration",
+            "description": "Whether to enable shell integration auto-injection or not",
+            "args": {
+                "name": "shell-integration",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--shell-integration-features",
+            "description": "Shell integration features to enable",
+            "args": {
+                "name": "shell-integration-features",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--split-divider-color",
+            "description": "The color of the split divider",
+            "args": {
+                "name": "split-divider-color",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--split-inherit-working-directory",
+            "description": "New split panes inherit the working directory of the previously focused split"
+        },
+        {
+            "name": "--split-preserve-zoom",
+            "description": "Control when Ghostty preserves a zoomed split",
+            "args": {
+                "name": "split-preserve-zoom",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--tab-inherit-working-directory",
+            "description": "New tabs inherit the working directory of the previously focused tab"
+        },
+        {
+            "name": "--term",
+            "description": "Set the TERM environment variable",
+            "args": {
+                "name": "term",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--theme",
+            "description": "A theme to use",
+            "args": {
+                "name": "theme",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--title",
+            "description": "The title Ghostty will use for the window",
+            "args": {
+                "name": "title",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--title-report",
+            "description": "Enable or disable title reporting (CSI 21 t)"
+        },
+        {
+            "name": "--undo-timeout",
+            "description": "The duration that undo operations remain available",
+            "args": {
+                "name": "undo-timeout",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--unfocused-split-fill",
+            "description": "The color to dim the unfocused split",
+            "args": {
+                "name": "unfocused-split-fill",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--unfocused-split-opacity",
+            "description": "The opacity level (opposite of transparency) of an unfocused split",
+            "args": {
+                "name": "unfocused-split-opacity",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--version",
+            "description": "show version"
+        },
+        {
+            "name": "--vt-kam-allowed",
+            "description": "Allows the \"KAM\" mode"
+        },
+        {
+            "name": "--wait-after-command",
+            "description": "Keep the terminal open after the command exits"
+        },
+        {
+            "name": "--window-colorspace",
+            "description": "The colorspace to use for the terminal window",
+            "args": {
+                "name": "window-colorspace",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--window-decoration",
+            "description": "Enable window decorations",
+            "args": {
+                "name": "window-decoration",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--window-height",
+            "description": "The initial window height",
+            "args": {
+                "name": "window-height",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--window-inherit-font-size",
+            "description": "Inherit the font size of the previously focused window"
+        },
+        {
+            "name": "--window-inherit-working-directory",
+            "description": "Inherit the working directory of the previously focused window"
+        },
+        {
+            "name": "--window-new-tab-position",
+            "description": "The position where new tabs are created",
+            "args": {
+                "name": "window-new-tab-position",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--window-padding-balance",
+            "description": "The viewport dimensions are usually not perfectly divisible by the cell size"
+        },
+        {
+            "name": "--window-padding-color",
+            "description": "The color of the padding area of the window",
+            "args": {
+                "name": "window-padding-color",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--window-padding-x",
+            "description": "Horizontal window padding",
+            "args": {
+                "name": "window-padding-x",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--window-padding-y",
+            "description": "Vertical window padding",
+            "args": {
+                "name": "window-padding-y",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--window-position-x",
+            "description": "The starting window position",
+            "args": {
+                "name": "window-position-x",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--window-position-y",
+            "description": "The starting window position",
+            "args": {
+                "name": "window-position-y",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--window-save-state",
+            "description": "Whether to enable saving and restoring window state",
+            "args": {
+                "name": "window-save-state",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--window-show-tab-bar",
+            "description": "Whether to show the tab bar",
+            "args": {
+                "name": "window-show-tab-bar",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--window-step-resize",
+            "description": "Resize the window in discrete increments of the focused surface's cell size"
+        },
+        {
+            "name": "--window-subtitle",
+            "description": "The text that will be displayed in the subtitle of the window",
+            "args": {
+                "name": "window-subtitle",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--window-theme",
+            "description": "The theme to use for the windows",
+            "args": {
+                "name": "window-theme",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--window-title-font-family",
+            "description": "The font that will be used for the application's window and tab titles",
+            "args": {
+                "name": "window-title-font-family",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--window-titlebar-background",
+            "description": "Background color for the window titlebar",
+            "args": {
+                "name": "window-titlebar-background",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--window-titlebar-foreground",
+            "description": "Foreground color for the window titlebar",
+            "args": {
+                "name": "window-titlebar-foreground",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--window-vsync",
+            "description": "Synchronize rendering with the screen refresh rate"
+        },
+        {
+            "name": "--window-width",
+            "description": "The initial window width",
+            "args": {
+                "name": "window-width",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--working-directory",
+            "description": "The directory to change to after starting the command",
+            "args": {
+                "name": "working-directory",
+                "isOptional": true,
+                "template": "folders"
+            }
+        },
+        {
+            "name": "--x11-instance-name",
+            "description": "This controls the instance name field of the `WM_CLASS` X11 property",
+            "args": {
+                "name": "x11-instance-name",
+                "isOptional": true
+            }
+        }
+    ]
+}

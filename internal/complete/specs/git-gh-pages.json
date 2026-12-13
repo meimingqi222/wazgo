@@ -1,0 +1,10 @@
+{
+    "name": "git-gh-pages",
+    "description": "Create the GitHub Pages branch",
+    "options": [
+        {
+            "name": "--help",
+            "description": "show help"
+        }
+    ]
+}

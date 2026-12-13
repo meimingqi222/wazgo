@@ -1,0 +1,101 @@
+{
+    "name": "sa",
+    "description": "print system accounting statistics",
+    "options": [
+        {
+            "name": "-D",
+            "description": "Sort by total number of disk I/O operations"
+        },
+        {
+            "name": "-K",
+            "description": "Sort by CPU-storage integral"
+        },
+        {
+            "name": "-P",
+            "description": "Print only commands named in file",
+            "args": {
+                "name": "P",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-U",
+            "description": "Print only commands owned by users in file",
+            "args": {
+                "name": "U",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-a",
+            "description": "List all command names"
+        },
+        {
+            "name": "-b",
+            "description": "Sort by user and system time"
+        },
+        {
+            "name": "-c",
+            "description": "Sort by total CPU time"
+        },
+        {
+            "name": "-d",
+            "description": "Sort by average number of disk I/O operations"
+        },
+        {
+            "name": "-f",
+            "description": "Force no interactive threshold"
+        },
+        {
+            "name": "-i",
+            "description": "Do not read summary files"
+        },
+        {
+            "name": "-j",
+            "description": "Sort by CPU time per execution"
+        },
+        {
+            "name": "-k",
+            "description": "Sort by CPU-time averaged core usage"
+        },
+        {
+            "name": "-l",
+            "description": "Separate system and user time"
+        },
+        {
+            "name": "-m",
+            "description": "Sort by number of processes"
+        },
+        {
+            "name": "-n",
+            "description": "Sort by number of invocations"
+        },
+        {
+            "name": "-q",
+            "description": "Quiet"
+        },
+        {
+            "name": "-r",
+            "description": "Reverse sort order"
+        },
+        {
+            "name": "-s",
+            "description": "Merge accounting files"
+        },
+        {
+            "name": "-t",
+            "description": "Sort by real time"
+        },
+        {
+            "name": "-u",
+            "description": "Suppress printing of command names"
+        },
+        {
+            "name": "-v",
+            "description": "Cutoff value",
+            "args": {
+                "name": "v"
+            }
+        }
+    ]
+}

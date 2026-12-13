@@ -1,0 +1,31 @@
+{
+    "name": "git-guilt",
+    "description": "Calculate the change in blame between two revisions",
+    "options": [
+        {
+            "name": [
+                "-d",
+                "--debug"
+            ],
+            "description": "Show debug output"
+        },
+        {
+            "name": [
+                "-e",
+                "--email"
+            ],
+            "description": "Display emails instead of names"
+        },
+        {
+            "name": "-h",
+            "description": "show help"
+        },
+        {
+            "name": [
+                "-w",
+                "--ignore-whitespace"
+            ],
+            "description": "Ignore whitespace changes"
+        }
+    ]
+}

@@ -1,0 +1,28 @@
+{
+    "name": "iopattern",
+    "description": "print disk I/O pattern by process",
+    "options": [
+        {
+            "name": "-d",
+            "description": "Device instance",
+            "args": {
+                "name": "d"
+            }
+        },
+        {
+            "name": "-f",
+            "description": "Filename",
+            "args": {
+                "name": "f",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-m",
+            "description": "Mount point",
+            "args": {
+                "name": "m"
+            }
+        }
+    ]
+}

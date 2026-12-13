@@ -1,0 +1,62 @@
+{
+    "name": "tig",
+    "description": "text-mode interface for Git",
+    "subcommands": [
+        {
+            "name": "blame",
+            "description": "Show what revision and author last modified each line of a file"
+        },
+        {
+            "name": "grep",
+            "description": "Print lines matching a pattern"
+        },
+        {
+            "name": "log",
+            "description": "Show commit logs"
+        },
+        {
+            "name": "reflog",
+            "description": "Manage reflog information"
+        },
+        {
+            "name": "refs",
+            "description": "Start up in refs view"
+        },
+        {
+            "name": "show",
+            "description": "Show various types of objects"
+        },
+        {
+            "name": "stash",
+            "description": "Start up in stash view"
+        },
+        {
+            "name": "status",
+            "description": "Start up in status view"
+        }
+    ],
+    "options": [
+        {
+            "name": "-C",
+            "description": "Start in <path>",
+            "args": {
+                "name": "C",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Show help message and exit"
+        },
+        {
+            "name": [
+                "-v",
+                "--version"
+            ],
+            "description": "Show version and exit"
+        }
+    ]
+}

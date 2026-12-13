@@ -1,0 +1,314 @@
+{
+    "name": "lsappinfo",
+    "description": "list application information",
+    "subcommands": [
+        {
+            "name": "allocateASN",
+            "description": "Ask launchservicesd to allocate an ASN"
+        },
+        {
+            "name": "createFile",
+            "description": "Create a file at the given path"
+        },
+        {
+            "name": "disconnect",
+            "description": "Disconnect from launchservicesd"
+        },
+        {
+            "name": "file",
+            "description": "Open the file at path and read lines as commands"
+        },
+        {
+            "name": "find",
+            "description": "Show ASN of applications matching key=value pairs",
+            "options": [
+                {
+                    "name": "--includeExitedApplications",
+                    "description": "Include exited applications"
+                }
+            ]
+        },
+        {
+            "name": "forever",
+            "description": "Wait forever before executing the next command"
+        },
+        {
+            "name": "front",
+            "description": "Show the front application"
+        },
+        {
+            "name": "info",
+            "description": "Show information for an application",
+            "options": [
+                {
+                    "name": "--app",
+                    "description": "Application specifier",
+                    "args": {
+                        "name": "app"
+                    }
+                },
+                {
+                    "name": "--long",
+                    "description": "Long format"
+                },
+                {
+                    "name": "--only",
+                    "description": "Only show specific information item key",
+                    "args": {
+                        "name": "only"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "kill",
+            "description": "Kill the application specified",
+            "options": [
+                {
+                    "name": "--childapps",
+                    "description": "Kill child applications"
+                },
+                {
+                    "name": "--coalition",
+                    "description": "Kill all pids in the coalition"
+                },
+                {
+                    "name": "--force",
+                    "description": "Immediately remove application from list"
+                },
+                {
+                    "name": "--hard",
+                    "description": "Send SIGKILL instead of SIGTERM"
+                },
+                {
+                    "name": "--launchdjobs",
+                    "description": "Include launchd jobs in coalition"
+                }
+            ]
+        },
+        {
+            "name": "launch",
+            "description": "Launch an application with CoreApplicationServices",
+            "options": [
+                {
+                    "name": "--arg",
+                    "description": "Argument to pass to the application",
+                    "args": {
+                        "name": "arg"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "list",
+            "description": "Show the application list"
+        },
+        {
+            "name": "listen",
+            "description": "Listen for notifications",
+            "options": [
+                {
+                    "name": "--addasn",
+                    "description": "Add ASN",
+                    "args": {
+                        "name": "addasn"
+                    }
+                },
+                {
+                    "name": "--id",
+                    "description": "Notification ID",
+                    "args": {
+                        "name": "id"
+                    }
+                },
+                {
+                    "name": "--removeasn",
+                    "description": "Remove ASN",
+                    "args": {
+                        "name": "removeasn"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "log",
+            "description": "Dump LaunchServices logging information",
+            "options": [
+                {
+                    "name": "--B",
+                    "description": "Log option"
+                },
+                {
+                    "name": "--a",
+                    "description": "Log option"
+                },
+                {
+                    "name": "--c",
+                    "description": "Log option"
+                },
+                {
+                    "name": "--d",
+                    "description": "Log option"
+                },
+                {
+                    "name": "--e",
+                    "description": "Log option"
+                },
+                {
+                    "name": "--i",
+                    "description": "Log option"
+                },
+                {
+                    "name": "--n",
+                    "description": "Log option"
+                },
+                {
+                    "name": "--sender",
+                    "description": "Sender process name",
+                    "args": {
+                        "name": "sender"
+                    }
+                },
+                {
+                    "name": "--w",
+                    "description": "Log option"
+                }
+            ]
+        },
+        {
+            "name": "metainfo",
+            "description": "Show meta information"
+        },
+        {
+            "name": "processList",
+            "description": "Show the application list in ascending ASN order"
+        },
+        {
+            "name": "removeFile",
+            "description": "Remove the file at the given path"
+        },
+        {
+            "name": "restart",
+            "description": "Ask launchservicesd to restart"
+        },
+        {
+            "name": "server",
+            "description": "Start up the launchservicesd server in process",
+            "options": [
+                {
+                    "name": "--duration",
+                    "description": "Terminate server after given seconds",
+                    "args": {
+                        "name": "duration"
+                    }
+                },
+                {
+                    "name": "--file",
+                    "description": "Terminate when file at path exists",
+                    "args": {
+                        "name": "file",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--forever",
+                    "description": "Never terminate"
+                },
+                {
+                    "name": "--gone",
+                    "description": "Terminate when file at path is deleted",
+                    "args": {
+                        "name": "gone",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--local",
+                    "description": "Process XPC requests from future commands"
+                },
+                {
+                    "name": "--xpcservicename",
+                    "description": "XPC service name",
+                    "args": {
+                        "name": "xpcservicename"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "setinfo",
+            "description": "Set values for application information items",
+            "options": [
+                {
+                    "name": "--app",
+                    "description": "Application specifier",
+                    "args": {
+                        "name": "app"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "setmetainfo",
+            "description": "Set meta information items"
+        },
+        {
+            "name": "sharedmemory",
+            "description": "Show shared memory information"
+        },
+        {
+            "name": "unlisten",
+            "description": "Unlisten to notifications",
+            "options": [
+                {
+                    "name": "--all",
+                    "description": "Unlisten to all notifications"
+                },
+                {
+                    "name": "--id",
+                    "description": "Notification ID",
+                    "args": {
+                        "name": "id"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "visibleProcessList",
+            "description": "Show the visible (front-to-back) application list"
+        },
+        {
+            "name": "wait",
+            "description": "Wait before executing the next command",
+            "options": [
+                {
+                    "name": "--duration",
+                    "description": "Duration in seconds",
+                    "args": {
+                        "name": "duration"
+                    }
+                },
+                {
+                    "name": "--file",
+                    "description": "Wait until file exists",
+                    "args": {
+                        "name": "file",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--gone",
+                    "description": "Wait until file no longer exists",
+                    "args": {
+                        "name": "gone",
+                        "template": "filepaths"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "writePIDToFile",
+            "description": "Write the current pid to a file"
+        }
+    ]
+}

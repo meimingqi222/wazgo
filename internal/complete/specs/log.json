@@ -1,0 +1,406 @@
+{
+    "name": "log",
+    "description": "Unified logging system",
+    "subcommands": [
+        {
+            "name": "collect",
+            "description": "Gather system logs into a log archive",
+            "options": [
+                {
+                    "name": "--device",
+                    "description": "Collect logs from first device found"
+                },
+                {
+                    "name": "--device-name",
+                    "description": "Collect logs from device with the given name",
+                    "args": {
+                        "name": "device-name"
+                    }
+                },
+                {
+                    "name": "--device-udid",
+                    "description": "Collect logs from device with the given UDID",
+                    "args": {
+                        "name": "device-udid"
+                    }
+                },
+                {
+                    "name": "--last",
+                    "description": "Collect logs starting <num>[m|h|d] ago",
+                    "args": {
+                        "name": "last"
+                    }
+                },
+                {
+                    "name": "--output",
+                    "description": "Output log archive to the given path",
+                    "args": {
+                        "name": "output",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--predicate",
+                    "description": "Collect logs using a given predicate",
+                    "args": {
+                        "name": "predicate"
+                    }
+                },
+                {
+                    "name": "--size",
+                    "description": "Limit log collection to the given size",
+                    "args": {
+                        "name": "size"
+                    }
+                },
+                {
+                    "name": "--start",
+                    "description": "Collect logs starting at the given time",
+                    "args": {
+                        "name": "start"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "config",
+            "description": "View/change logging system settings",
+            "options": [
+                {
+                    "name": "--category",
+                    "description": "Get/set settings for a given category",
+                    "args": {
+                        "name": "category"
+                    }
+                },
+                {
+                    "name": "--mode",
+                    "description": "Enable given modes",
+                    "args": {
+                        "name": "mode"
+                    }
+                },
+                {
+                    "name": "--process",
+                    "description": "Get/set settings for a given process",
+                    "args": {
+                        "name": "process"
+                    }
+                },
+                {
+                    "name": "--reset",
+                    "description": "Reset settings to defaults"
+                },
+                {
+                    "name": "--status",
+                    "description": "Show current settings"
+                },
+                {
+                    "name": "--subsystem",
+                    "description": "Get/set settings for a given subsystem",
+                    "args": {
+                        "name": "subsystem"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "erase",
+            "description": "Delete system logging data",
+            "options": [
+                {
+                    "name": "--all",
+                    "description": "Erase all log data"
+                },
+                {
+                    "name": "--ttl",
+                    "description": "Erase log data marked with a time-to-live"
+                }
+            ]
+        },
+        {
+            "name": "show",
+            "description": "View/search system logs",
+            "options": [
+                {
+                    "name": "--backtrace",
+                    "description": "Control whether backtraces are shown"
+                },
+                {
+                    "name": "--color",
+                    "description": "Control color output (auto, always, none)",
+                    "args": {
+                        "name": "color"
+                    }
+                },
+                {
+                    "name": "--debug",
+                    "description": "Control whether Debug events are shown"
+                },
+                {
+                    "name": "--end",
+                    "description": "Display events up to the given end date",
+                    "args": {
+                        "name": "end"
+                    }
+                },
+                {
+                    "name": "--info",
+                    "description": "Control whether Info events are shown"
+                },
+                {
+                    "name": "--last",
+                    "description": "Display recent events up to the given limit",
+                    "args": {
+                        "name": "last"
+                    }
+                },
+                {
+                    "name": "--loss",
+                    "description": "Control whether message loss events are shown"
+                },
+                {
+                    "name": "--mach-continuous-time",
+                    "description": "Print mach continuous time timestamps"
+                },
+                {
+                    "name": "--pager",
+                    "description": "Paginate output using less"
+                },
+                {
+                    "name": "--predicate",
+                    "description": "Filter events using the given predicate",
+                    "args": {
+                        "name": "predicate"
+                    }
+                },
+                {
+                    "name": "--process",
+                    "description": "Filter events using the specified process",
+                    "args": {
+                        "name": "process"
+                    }
+                },
+                {
+                    "name": "--signpost",
+                    "description": "Control whether signposts are shown"
+                },
+                {
+                    "name": "--start",
+                    "description": "Display events from the given start date",
+                    "args": {
+                        "name": "start"
+                    }
+                },
+                {
+                    "name": "--style",
+                    "description": "Output format (default, syslog, json, ndjson, compact)",
+                    "args": {
+                        "name": "style"
+                    }
+                },
+                {
+                    "name": "--timezone",
+                    "description": "Use the given timezone when displaying event timestamps",
+                    "args": {
+                        "name": "timezone"
+                    }
+                },
+                {
+                    "name": "--unreliable",
+                    "description": "Annotate output with whether the log was emitted unreliably"
+                }
+            ]
+        },
+        {
+            "name": "stats",
+            "description": "Show system logging statistics",
+            "options": [
+                {
+                    "name": "--archive",
+                    "description": "Display statistics from the given log archive",
+                    "args": {
+                        "name": "archive"
+                    }
+                },
+                {
+                    "name": "--count",
+                    "description": "Limit output to <count> rows per section",
+                    "args": {
+                        "name": "count"
+                    }
+                },
+                {
+                    "name": "--end",
+                    "description": "Display statistics for events up to the given end date",
+                    "args": {
+                        "name": "end"
+                    }
+                },
+                {
+                    "name": "--overview",
+                    "description": "Display statistics for the entire log archive"
+                },
+                {
+                    "name": "--pager",
+                    "description": "Paginate output using less"
+                },
+                {
+                    "name": "--per-book",
+                    "description": "Display statistics per log book in the archive"
+                },
+                {
+                    "name": "--per-file",
+                    "description": "Display statistics per file in the archive"
+                },
+                {
+                    "name": "--predicate",
+                    "description": "Display statistics for events matching the given predicate",
+                    "args": {
+                        "name": "predicate"
+                    }
+                },
+                {
+                    "name": "--process",
+                    "description": "Display statistics for a given process",
+                    "args": {
+                        "name": "process"
+                    }
+                },
+                {
+                    "name": "--sender",
+                    "description": "Display statistics for a given sender",
+                    "args": {
+                        "name": "sender"
+                    }
+                },
+                {
+                    "name": "--sort",
+                    "description": "Sort output by events or bytes",
+                    "args": {
+                        "name": "sort"
+                    }
+                },
+                {
+                    "name": "--start",
+                    "description": "Display statistics for events from the given start date",
+                    "args": {
+                        "name": "start"
+                    }
+                },
+                {
+                    "name": "--style",
+                    "description": "Control the output style (human, json)",
+                    "args": {
+                        "name": "style"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "stream",
+            "description": "Watch live system logs",
+            "options": [
+                {
+                    "name": "--backtrace",
+                    "description": "Control whether backtraces are shown"
+                },
+                {
+                    "name": "--color",
+                    "description": "Control color output (auto, always, none)",
+                    "args": {
+                        "name": "color"
+                    }
+                },
+                {
+                    "name": "--ignore-dropped",
+                    "description": "Don't output anything for dropped messages"
+                },
+                {
+                    "name": "--level",
+                    "description": "Include events at, and below, the given level",
+                    "args": {
+                        "name": "level"
+                    }
+                },
+                {
+                    "name": "--mach-continuous-time",
+                    "description": "Print mach continuous time timestamps"
+                },
+                {
+                    "name": "--predicate",
+                    "description": "Filter events using the given predicate",
+                    "args": {
+                        "name": "predicate"
+                    }
+                },
+                {
+                    "name": "--process",
+                    "description": "Stream events from the specified process",
+                    "args": {
+                        "name": "process"
+                    }
+                },
+                {
+                    "name": "--source",
+                    "description": "Annotate output with source file and line-number"
+                },
+                {
+                    "name": "--style",
+                    "description": "Output format (default, syslog, json, ndjson, compact)",
+                    "args": {
+                        "name": "style"
+                    }
+                },
+                {
+                    "name": "--timeout",
+                    "description": "Terminate streaming after timeout has elapsed",
+                    "args": {
+                        "name": "timeout"
+                    }
+                },
+                {
+                    "name": "--type",
+                    "description": "Limit streaming to a given event type",
+                    "args": {
+                        "name": "type"
+                    }
+                },
+                {
+                    "name": "--unreliable",
+                    "description": "Annotate output with whether the log was emitted unreliably"
+                },
+                {
+                    "name": "--user",
+                    "description": "Stream events from the specified user",
+                    "args": {
+                        "name": "user"
+                    }
+                }
+            ]
+        }
+    ],
+    "options": [
+        {
+            "name": [
+                "-?",
+                "--help"
+            ],
+            "description": "Display help"
+        },
+        {
+            "name": [
+                "-q",
+                "--quiet"
+            ],
+            "description": "Quiet mode"
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "Verbose mode"
+        }
+    ]
+}

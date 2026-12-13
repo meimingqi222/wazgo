@@ -1,0 +1,62 @@
+{
+    "name": "semver",
+    "description": "A JavaScript implementation of the https://semver.org/ specification",
+    "options": [
+        {
+            "name": [
+                "-c",
+                "--coerce"
+            ],
+            "description": "Coerce a string into SemVer if possible"
+        },
+        {
+            "name": [
+                "-p",
+                "--include-prerelease"
+            ],
+            "description": "Always include prerelease versions in range matching"
+        },
+        {
+            "name": [
+                "-i",
+                "--increment"
+            ],
+            "description": "Increment a version by the specified level.",
+            "args": {
+                "name": "increment"
+            }
+        },
+        {
+            "name": [
+                "-l",
+                "--loose"
+            ],
+            "description": "Interpret versions and ranges loosely"
+        },
+        {
+            "name": "--ltr",
+            "description": "Coerce version strings left to right (default)"
+        },
+        {
+            "name": "--preid",
+            "description": "Identifier to be used to prefix version increments.",
+            "args": {
+                "name": "preid"
+            }
+        },
+        {
+            "name": [
+                "-r",
+                "--range"
+            ],
+            "description": "Print versions that match the specified range.",
+            "args": {
+                "name": "range"
+            }
+        },
+        {
+            "name": "--rtl",
+            "description": "Coerce version strings right to left"
+        }
+    ]
+}

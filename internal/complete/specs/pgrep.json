@@ -1,0 +1,271 @@
+{
+    "name": "pgrep",
+    "description": "look up processes based on name and other attributes",
+    "options": [
+        {
+            "name": "--cgroup",
+            "description": "match by cgroup v2 names",
+            "args": {
+                "name": "cgroup"
+            }
+        },
+        {
+            "name": [
+                "-c",
+                "--count"
+            ],
+            "description": "count of matching processes"
+        },
+        {
+            "name": [
+                "-d",
+                "--delimiter"
+            ],
+            "description": "specify output delimiter",
+            "args": {
+                "name": "delimiter"
+            }
+        },
+        {
+            "name": "--env",
+            "description": "match on environment variable",
+            "args": {
+                "name": "env"
+            }
+        },
+        {
+            "name": [
+                "-u",
+                "--euid"
+            ],
+            "description": "match by effective IDs",
+            "args": {
+                "name": "euid"
+            }
+        },
+        {
+            "name": [
+                "-x",
+                "--exact"
+            ],
+            "description": "match exactly with the command name"
+        },
+        {
+            "name": [
+                "-f",
+                "--full"
+            ],
+            "description": "use full process name to match"
+        },
+        {
+            "name": [
+                "-G",
+                "--group"
+            ],
+            "description": "match real group IDs",
+            "args": {
+                "name": "group"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "display this help and exit"
+        },
+        {
+            "name": [
+                "-A",
+                "--ignore-ancestors"
+            ],
+            "description": "exclude our ancestors from results"
+        },
+        {
+            "name": [
+                "-i",
+                "--ignore-case"
+            ],
+            "description": "match case insensitively"
+        },
+        {
+            "name": [
+                "-v",
+                "--inverse"
+            ],
+            "description": "negates the matching"
+        },
+        {
+            "name": [
+                "-w",
+                "--lightweight"
+            ],
+            "description": "list all TID"
+        },
+        {
+            "name": [
+                "-a",
+                "--list-full"
+            ],
+            "description": "list PID and full command line"
+        },
+        {
+            "name": [
+                "-l",
+                "--list-name"
+            ],
+            "description": "list PID and process name"
+        },
+        {
+            "name": [
+                "-L",
+                "--logpidfile"
+            ],
+            "description": "fail if PID file is not locked"
+        },
+        {
+            "name": [
+                "-n",
+                "--newest"
+            ],
+            "description": "select most recently started"
+        },
+        {
+            "name": "--ns",
+            "description": "match the processes that belong to the same namespace as <pid>",
+            "args": {
+                "name": "ns"
+            }
+        },
+        {
+            "name": "--nslist",
+            "description": "list which namespaces will be considered for the --ns option.",
+            "args": {
+                "name": "nslist"
+            }
+        },
+        {
+            "name": [
+                "-O",
+                "--older"
+            ],
+            "description": "select where older than seconds",
+            "args": {
+                "name": "older"
+            }
+        },
+        {
+            "name": [
+                "-o",
+                "--oldest"
+            ],
+            "description": "select least recently started"
+        },
+        {
+            "name": [
+                "-P",
+                "--parent"
+            ],
+            "description": "match only child processes of the given parent",
+            "args": {
+                "name": "parent"
+            }
+        },
+        {
+            "name": [
+                "-g",
+                "--pgroup"
+            ],
+            "description": "match listed process group IDs",
+            "args": {
+                "name": "pgroup"
+            }
+        },
+        {
+            "name": [
+                "-p",
+                "--pid"
+            ],
+            "description": "match process PIDs",
+            "args": {
+                "name": "pid"
+            }
+        },
+        {
+            "name": [
+                "-F",
+                "--pidfile"
+            ],
+            "description": "read PIDs from file",
+            "args": {
+                "name": "pidfile",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--quiet",
+            "description": "suppress all normal output"
+        },
+        {
+            "name": [
+                "-r",
+                "--runstates"
+            ],
+            "description": "match runstates",
+            "args": {
+                "name": "runstates"
+            }
+        },
+        {
+            "name": [
+                "-s",
+                "--session"
+            ],
+            "description": "match session IDs",
+            "args": {
+                "name": "session"
+            }
+        },
+        {
+            "name": [
+                "-Q",
+                "--shell-quote"
+            ],
+            "description": "output the command line in shell-quoted form"
+        },
+        {
+            "name": "--signal",
+            "description": "signal to send (either number or name)",
+            "args": {
+                "name": "signal"
+            }
+        },
+        {
+            "name": [
+                "-t",
+                "--terminal"
+            ],
+            "description": "match by controlling terminal",
+            "args": {
+                "name": "terminal"
+            }
+        },
+        {
+            "name": [
+                "-U",
+                "--uid"
+            ],
+            "description": "match by real IDs",
+            "args": {
+                "name": "uid"
+            }
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "output version information and exit"
+        }
+    ]
+}

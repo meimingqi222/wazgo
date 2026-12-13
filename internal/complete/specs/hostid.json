@@ -1,0 +1,14 @@
+{
+    "name": "hostid",
+    "description": "print the numeric identifier for the current host",
+    "options": [
+        {
+            "name": "--help",
+            "description": "display this help and exit"
+        },
+        {
+            "name": "--version",
+            "description": "output version information and exit"
+        }
+    ]
+}

@@ -1,0 +1,21 @@
+{
+    "name": "git-info",
+    "description": "Returns information on current repository",
+    "options": [
+        {
+            "name": [
+                "-c",
+                "--color"
+            ],
+            "description": "Use color for information titles"
+        },
+        {
+            "name": "--help",
+            "description": "Display help message"
+        },
+        {
+            "name": "--no-config",
+            "description": "Don't show list all variables set in config file, along with their values"
+        }
+    ]
+}

@@ -1,0 +1,99 @@
+{
+    "name": "tesseract",
+    "description": "command-line OCR engine",
+    "options": [
+        {
+            "name": "-c",
+            "description": "Set value for parameter CONFIGVAR to VALUE.",
+            "args": {
+                "name": "c"
+            }
+        },
+        {
+            "name": "--dpi",
+            "description": "Specify the resolution N in DPI for the input image(s).",
+            "args": {
+                "name": "dpi"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Show help message."
+        },
+        {
+            "name": "--help-extra",
+            "description": "Show extra help for advanced users."
+        },
+        {
+            "name": "--help-oem",
+            "description": "Show OCR Engine modes."
+        },
+        {
+            "name": "--help-psm",
+            "description": "Show page segmentation modes."
+        },
+        {
+            "name": "-l",
+            "description": "The language or script to use.",
+            "args": {
+                "name": "l"
+            }
+        },
+        {
+            "name": "--list-langs",
+            "description": "List available languages for tesseract engine."
+        },
+        {
+            "name": "--oem",
+            "description": "Specify OCR Engine mode.",
+            "args": {
+                "name": "oem"
+            }
+        },
+        {
+            "name": "--print-parameters",
+            "description": "Print tesseract parameters."
+        },
+        {
+            "name": "--psm",
+            "description": "Set Tesseract to only run a subset of layout analysis and assume a certain form of image.",
+            "args": {
+                "name": "psm"
+            }
+        },
+        {
+            "name": "--tessdata-dir",
+            "description": "Specify the location of tessdata path.",
+            "args": {
+                "name": "tessdata-dir",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "--user-patterns",
+            "description": "Specify the location of user patterns file.",
+            "args": {
+                "name": "user-patterns",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--user-words",
+            "description": "Specify the location of user words file.",
+            "args": {
+                "name": "user-words",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-v",
+                "--version"
+            ],
+            "description": "Returns the current version of the tesseract(1) executable."
+        }
+    ]
+}

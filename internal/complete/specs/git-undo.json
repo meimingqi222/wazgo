@@ -1,0 +1,24 @@
+{
+    "name": "git-undo",
+    "description": "Remove the latest N commits",
+    "options": [
+        {
+            "name": [
+                "-h",
+                "--hard"
+            ],
+            "description": "Wipe commits, with confirmation"
+        },
+        {
+            "name": "--help",
+            "description": "show help"
+        },
+        {
+            "name": [
+                "-s",
+                "--soft"
+            ],
+            "description": "Rollback, keep changes in staging"
+        }
+    ]
+}

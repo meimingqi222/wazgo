@@ -1,0 +1,20 @@
+{
+    "name": "git-commits-since",
+    "description": "Show commit logs since some date",
+    "options": [
+        {
+            "name": "--help",
+            "description": "show help"
+        },
+        {
+            "name": [
+                "-r",
+                "--ref"
+            ],
+            "description": "Show commits since given ref",
+            "args": {
+                "name": "ref"
+            }
+        }
+    ]
+}

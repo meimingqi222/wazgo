@@ -1,0 +1,88 @@
+{
+    "name": "newfs_hfs",
+    "description": "Create HFS+ filesystem",
+    "options": [
+        {
+            "name": "-D",
+            "description": "Journal device",
+            "args": {
+                "name": "D"
+            }
+        },
+        {
+            "name": "-G",
+            "description": "Group ID",
+            "args": {
+                "name": "G"
+            }
+        },
+        {
+            "name": "-J",
+            "description": "Journal size",
+            "args": {
+                "name": "J"
+            }
+        },
+        {
+            "name": "-M",
+            "description": "Access mask",
+            "args": {
+                "name": "M"
+            }
+        },
+        {
+            "name": "-N",
+            "description": "Do not create filesystem (show parameters)"
+        },
+        {
+            "name": "-P",
+            "description": "Preserve filesystem"
+        },
+        {
+            "name": "-U",
+            "description": "User ID",
+            "args": {
+                "name": "U"
+            }
+        },
+        {
+            "name": "-b",
+            "description": "Block size",
+            "args": {
+                "name": "b"
+            }
+        },
+        {
+            "name": "-c",
+            "description": "Clump size list",
+            "args": {
+                "name": "c"
+            }
+        },
+        {
+            "name": "-i",
+            "description": "First CNID",
+            "args": {
+                "name": "i"
+            }
+        },
+        {
+            "name": "-n",
+            "description": "Node size list",
+            "args": {
+                "name": "n"
+            }
+        },
+        {
+            "name": "-s",
+            "description": "Case-sensitive filesystem"
+        },
+        {
+            "name": "-v",
+            "description": "Volume name",
+            "args": {
+                "name": "v"
+            }
+        }
+    ]
+}

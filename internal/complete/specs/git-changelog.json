@@ -1,0 +1,89 @@
+{
+    "name": "git-changelog",
+    "description": "Generate a changelog from git tags and commit messages",
+    "options": [
+        {
+            "name": [
+                "-a",
+                "--all"
+            ],
+            "description": "Retrieve all commits"
+        },
+        {
+            "name": "--final-tag",
+            "description": "Newest tag in range",
+            "args": {
+                "name": "final-tag"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "show help"
+        },
+        {
+            "name": [
+                "-l",
+                "--list"
+            ],
+            "description": "Display as list without titles"
+        },
+        {
+            "name": [
+                "-m",
+                "--merges-only"
+            ],
+            "description": "Use only merge commits"
+        },
+        {
+            "name": [
+                "-n",
+                "--no-merges"
+            ],
+            "description": "Suppress merge commits"
+        },
+        {
+            "name": [
+                "-p",
+                "--prune-old"
+            ],
+            "description": "Replace existing changelog entirely"
+        },
+        {
+            "name": "--start-commit",
+            "description": "Oldest commit in range",
+            "args": {
+                "name": "start-commit"
+            }
+        },
+        {
+            "name": [
+                "-s",
+                "--start-tag"
+            ],
+            "description": "Oldest tag in range",
+            "args": {
+                "name": "start-tag"
+            }
+        },
+        {
+            "name": [
+                "-x",
+                "--stdout"
+            ],
+            "description": "Write to stdout"
+        },
+        {
+            "name": [
+                "-t",
+                "--tag"
+            ],
+            "description": "Tag label for most-recent untagged commits",
+            "args": {
+                "name": "tag"
+            }
+        }
+    ]
+}

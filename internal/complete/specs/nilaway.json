@@ -1,0 +1,109 @@
+{
+    "name": "nilaway",
+    "description": "Static Analysis tool to detect potential Nil panics in Go code",
+    "options": [
+        {
+            "name": "-V",
+            "description": "print version and exit"
+        },
+        {
+            "name": "-c",
+            "description": "display offending line with this many lines of context",
+            "args": {
+                "name": "c"
+            }
+        },
+        {
+            "name": "-cpuprofile",
+            "description": "write CPU profile to this file",
+            "args": {
+                "name": "cpuprofile",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-debug",
+            "description": "debug flags, any subset of \"fpstv\"",
+            "args": {
+                "name": "debug"
+            }
+        },
+        {
+            "name": "-exclude-errors-in-files",
+            "description": "A comma-separated list of file prefixes to exclude from error reporting",
+            "args": {
+                "name": "exclude-errors-in-files",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-exclude-file-docstrings",
+            "description": "Comma-separated list of docstrings to exclude from analysis",
+            "args": {
+                "name": "exclude-file-docstrings",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-exclude-pkgs",
+            "description": "Comma-separated list of packages to exclude from analysis",
+            "args": {
+                "name": "exclude-pkgs"
+            }
+        },
+        {
+            "name": "-fix",
+            "description": "apply all suggested fixes"
+        },
+        {
+            "name": "-flags",
+            "description": "print analyzer flags in JSON"
+        },
+        {
+            "name": "-include-errors-in-files",
+            "description": "A comma-separated list of file prefixes to report errors",
+            "args": {
+                "name": "include-errors-in-files",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-include-pkgs",
+            "description": "Comma-separated list of packages to analyze",
+            "args": {
+                "name": "include-pkgs"
+            }
+        },
+        {
+            "name": "-json",
+            "description": "emit JSON output"
+        },
+        {
+            "name": "-memprofile",
+            "description": "write memory profile to this file",
+            "args": {
+                "name": "memprofile",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-pretty-print",
+            "description": "Pretty print the error messages",
+            "args": {
+                "name": "pretty-print"
+            }
+        },
+        {
+            "name": "-test",
+            "description": "indicates whether test files should be analyzed, too"
+        },
+        {
+            "name": "-trace",
+            "description": "write trace log to this file",
+            "args": {
+                "name": "trace",
+                "template": "filepaths"
+            }
+        }
+    ]
+}

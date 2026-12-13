@@ -1,0 +1,770 @@
+{
+    "name": "qpdf",
+    "description": "PDF transformation software",
+    "options": [
+        {
+            "name": "--accessibility",
+            "description": "restrict document accessibility",
+            "args": {
+                "name": "accessibility",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--add-attachment",
+            "description": "start add attachment options",
+            "args": {
+                "name": "add-attachment"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--allow-insecure",
+            "description": "allow empty owner passwords"
+        },
+        {
+            "name": "--allow-weak-crypto",
+            "description": "allow insecure cryptographic algorithms"
+        },
+        {
+            "name": "--annotate",
+            "description": "restrict document annotation",
+            "args": {
+                "name": "annotate",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--assemble",
+            "description": "restrict document assembly",
+            "args": {
+                "name": "assemble",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--bits",
+            "description": "specify encryption key length",
+            "args": {
+                "name": "bits"
+            }
+        },
+        {
+            "name": "--check",
+            "description": "partially check whether PDF is valid"
+        },
+        {
+            "name": "--check-linearization",
+            "description": "check linearization tables"
+        },
+        {
+            "name": "--cleartext-metadata",
+            "description": "don't encrypt metadata"
+        },
+        {
+            "name": "--coalesce-contents",
+            "description": "combine content streams"
+        },
+        {
+            "name": "--collate",
+            "description": "collate with --pages",
+            "args": {
+                "name": "collate",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--completion-bash",
+            "description": "enable bash completion"
+        },
+        {
+            "name": "--completion-zsh",
+            "description": "enable zsh completion"
+        },
+        {
+            "name": "--compress-streams",
+            "description": "compress uncompressed streams",
+            "args": {
+                "name": "compress-streams",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--compression-level",
+            "description": "set compression level for flate",
+            "args": {
+                "name": "compression-level"
+            }
+        },
+        {
+            "name": "--copy-attachments-from",
+            "description": "start copy attachment options",
+            "args": {
+                "name": "copy-attachments-from"
+            }
+        },
+        {
+            "name": "--copy-encryption",
+            "description": "copy another file's encryption details",
+            "args": {
+                "name": "copy-encryption",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--copyright",
+            "description": "show copyright information"
+        },
+        {
+            "name": "--creationdate",
+            "description": "set attachment's creation date",
+            "args": {
+                "name": "creationdate"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--decode-level",
+            "description": "control which streams to uncompress",
+            "args": {
+                "name": "decode-level"
+            }
+        },
+        {
+            "name": "--decrypt",
+            "description": "remove encryption from input file"
+        },
+        {
+            "name": "--description",
+            "description": "set attachment's description",
+            "args": {
+                "name": "description"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--deterministic-id",
+            "description": "generate ID deterministically"
+        },
+        {
+            "name": "--empty",
+            "description": "use empty file as input"
+        },
+        {
+            "name": "--encrypt",
+            "description": "start encryption options"
+        },
+        {
+            "name": "--encryption-file-password",
+            "description": "supply password for --copy-encryption",
+            "args": {
+                "name": "encryption-file-password",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--externalize-inline-images",
+            "description": "convert inline to regular images"
+        },
+        {
+            "name": "--extract",
+            "description": "restrict text/graphic extraction",
+            "args": {
+                "name": "extract",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--file",
+            "description": "source for pages",
+            "args": {
+                "name": "file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--filename",
+            "description": "set attachment's displayed filename",
+            "args": {
+                "name": "filename",
+                "template": "filepaths"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--filtered-stream-data",
+            "description": "show filtered stream data"
+        },
+        {
+            "name": "--flatten-annotations",
+            "description": "push annotations into content",
+            "args": {
+                "name": "flatten-annotations"
+            }
+        },
+        {
+            "name": "--flatten-rotation",
+            "description": "remove rotation from page dictionary"
+        },
+        {
+            "name": "--force-R5",
+            "description": "forces use of deprecated R=5 encryption"
+        },
+        {
+            "name": "--force-V4",
+            "description": "forces use of V=4 encryption handler"
+        },
+        {
+            "name": "--force-version",
+            "description": "set output PDF version"
+        },
+        {
+            "name": "--form",
+            "description": "restrict form filling",
+            "args": {
+                "name": "form",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--from",
+            "description": "source pages for underlay/overlay",
+            "args": {
+                "name": "from",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--generate-appearances",
+            "description": "generate appearances for form fields"
+        },
+        {
+            "name": "--help",
+            "description": "provide help",
+            "args": {
+                "name": "help",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--ignore-xref-streams",
+            "description": "use xref tables rather than streams"
+        },
+        {
+            "name": "--ii-min-bytes",
+            "description": "set minimum size for --externalize-inline-images",
+            "args": {
+                "name": "ii-min-bytes"
+            }
+        },
+        {
+            "name": "--is-encrypted",
+            "description": "silently test whether a file is encrypted"
+        },
+        {
+            "name": "--job-json-file",
+            "description": "job JSON file",
+            "args": {
+                "name": "job-json-file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--job-json-help",
+            "description": "show format of job JSON"
+        },
+        {
+            "name": "--jpeg-quality",
+            "description": "set jpeg quality level for jpeg",
+            "args": {
+                "name": "jpeg-quality"
+            }
+        },
+        {
+            "name": "--json",
+            "description": "show file in JSON format",
+            "args": {
+                "name": "json",
+                "isOptional": true,
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--json-help",
+            "description": "show format of JSON output",
+            "args": {
+                "name": "json-help",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--json-input",
+            "description": "input file is qpdf JSON"
+        },
+        {
+            "name": "--json-key",
+            "description": "limit which keys are in JSON output",
+            "args": {
+                "name": "json-key"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--json-object",
+            "description": "limit which objects are in JSON",
+            "args": {
+                "name": "json-object"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--json-output",
+            "description": "apply defaults for JSON serialization",
+            "args": {
+                "name": "json-output",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--json-stream-data",
+            "description": "how to handle streams in json output",
+            "args": {
+                "name": "json-stream-data"
+            }
+        },
+        {
+            "name": "--json-stream-prefix",
+            "description": "prefix for json stream data files",
+            "args": {
+                "name": "json-stream-prefix",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--keep-files-open",
+            "description": "manage keeping multiple files open",
+            "args": {
+                "name": "keep-files-open",
+                "isOptional": true,
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--keep-files-open-threshold",
+            "description": "set threshold for --keep-files-open",
+            "args": {
+                "name": "keep-files-open-threshold",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--keep-inline-images",
+            "description": "exclude inline images from optimization"
+        },
+        {
+            "name": "--key",
+            "description": "specify attachment key",
+            "args": {
+                "name": "key"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--linearize",
+            "description": "linearize (web-optimize) output"
+        },
+        {
+            "name": "--linearize-pass1",
+            "description": "save pass 1 of linearization",
+            "args": {
+                "name": "linearize-pass1"
+            }
+        },
+        {
+            "name": "--list-attachments",
+            "description": "list embedded files"
+        },
+        {
+            "name": "--mimetype",
+            "description": "attachment mime type, e.g. application/pdf",
+            "args": {
+                "name": "mimetype"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--min-version",
+            "description": "set minimum PDF version",
+            "args": {
+                "name": "min-version"
+            }
+        },
+        {
+            "name": "--moddate",
+            "description": "set attachment's modification date",
+            "args": {
+                "name": "moddate"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--modify",
+            "description": "restrict document modification",
+            "args": {
+                "name": "modify"
+            }
+        },
+        {
+            "name": "--modify-other",
+            "description": "restrict other modifications",
+            "args": {
+                "name": "modify-other",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--newline-before-endstream",
+            "description": "force a newline before endstream"
+        },
+        {
+            "name": "--no-original-object-ids",
+            "description": "omit original object IDs in qdf"
+        },
+        {
+            "name": "--no-warn",
+            "description": "suppress printing of warning messages"
+        },
+        {
+            "name": "--normalize-content",
+            "description": "fix newlines in content streams",
+            "args": {
+                "name": "normalize-content",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--object-streams",
+            "description": "control use of object streams",
+            "args": {
+                "name": "object-streams"
+            }
+        },
+        {
+            "name": "--oi-min-area",
+            "description": "minimum area for --optimize-images",
+            "args": {
+                "name": "oi-min-area"
+            }
+        },
+        {
+            "name": "--oi-min-height",
+            "description": "minimum height for --optimize-images",
+            "args": {
+                "name": "oi-min-height"
+            }
+        },
+        {
+            "name": "--oi-min-width",
+            "description": "minimum width for --optimize-images",
+            "args": {
+                "name": "oi-min-width"
+            }
+        },
+        {
+            "name": "--optimize-images",
+            "description": "use efficient compression for images"
+        },
+        {
+            "name": "--overlay",
+            "description": "begin overlay options",
+            "args": {
+                "name": "overlay"
+            }
+        },
+        {
+            "name": "--owner-password",
+            "description": "specify owner password",
+            "args": {
+                "name": "owner-password"
+            }
+        },
+        {
+            "name": "--pages",
+            "description": "show number of pages"
+        },
+        {
+            "name": "--password",
+            "description": "silently test a file's password",
+            "args": {
+                "name": "password",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--password-file",
+            "description": "read password from a file",
+            "args": {
+                "name": "password-file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--password-is-hex-key",
+            "description": "provide hex-encoded encryption key"
+        },
+        {
+            "name": "--password-mode",
+            "description": "tweak how qpdf encodes passwords",
+            "args": {
+                "name": "password-mode"
+            }
+        },
+        {
+            "name": "--prefix",
+            "description": "key prefix for copying attachments",
+            "args": {
+                "name": "prefix"
+            }
+        },
+        {
+            "name": "--preserve-unreferenced",
+            "description": "preserve unreferenced objects"
+        },
+        {
+            "name": "--preserve-unreferenced-resources",
+            "description": "use --remove-unreferenced-resources=no"
+        },
+        {
+            "name": "--print",
+            "description": "restrict printing",
+            "args": {
+                "name": "print"
+            }
+        },
+        {
+            "name": "--progress",
+            "description": "show progress when writing"
+        },
+        {
+            "name": "--qdf",
+            "description": "enable viewing PDF code in a text editor"
+        },
+        {
+            "name": "--range",
+            "description": "page range",
+            "args": {
+                "name": "range"
+            }
+        },
+        {
+            "name": "--raw-stream-data",
+            "description": "show raw stream data"
+        },
+        {
+            "name": "--recompress-flate",
+            "description": "uncompress and recompress flate"
+        },
+        {
+            "name": "--remove-attachment",
+            "description": "remove an embedded file",
+            "args": {
+                "name": "remove-attachment",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--remove-info",
+            "description": "remove file information"
+        },
+        {
+            "name": "--remove-metadata",
+            "description": "remove metadata"
+        },
+        {
+            "name": "--remove-page-labels",
+            "description": "remove explicit page numbers"
+        },
+        {
+            "name": "--remove-restrictions",
+            "description": "remove security restrictions from input file"
+        },
+        {
+            "name": "--remove-structure",
+            "description": "remove metadata"
+        },
+        {
+            "name": "--remove-unreferenced-resources",
+            "description": "remove unreferenced page resources"
+        },
+        {
+            "name": "--repeat",
+            "description": "overlay/underlay pages to repeat",
+            "args": {
+                "name": "repeat"
+            }
+        },
+        {
+            "name": "--replace",
+            "description": "replace attachment with same key",
+            "isRepeatable": true
+        },
+        {
+            "name": "--replace-input",
+            "description": "overwrite input with output"
+        },
+        {
+            "name": "--report-memory-usage",
+            "description": "best effort report of memory usage"
+        },
+        {
+            "name": "--requires-password",
+            "description": "silently test a file's password"
+        },
+        {
+            "name": "--rotate",
+            "description": "rotate pages",
+            "args": {
+                "name": "rotate"
+            }
+        },
+        {
+            "name": "--set-page-labels",
+            "description": "number pages for the entire document",
+            "args": {
+                "name": "set-page-labels"
+            }
+        },
+        {
+            "name": "--show-attachment",
+            "description": "export an embedded file",
+            "args": {
+                "name": "show-attachment",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--show-crypto",
+            "description": "show available crypto providers"
+        },
+        {
+            "name": "--show-encryption",
+            "description": "information about encrypted files"
+        },
+        {
+            "name": "--show-encryption-key",
+            "description": "show key with --show-encryption"
+        },
+        {
+            "name": "--show-linearization",
+            "description": "show linearization hint tables"
+        },
+        {
+            "name": "--show-npages",
+            "description": "show number of pages"
+        },
+        {
+            "name": "--show-object",
+            "description": "show contents of an object",
+            "args": {
+                "name": "show-object"
+            }
+        },
+        {
+            "name": "--show-pages",
+            "description": "display page dictionary information"
+        },
+        {
+            "name": "--show-xref",
+            "description": "show cross reference data"
+        },
+        {
+            "name": "--split-pages",
+            "description": "write pages to separate files",
+            "args": {
+                "name": "split-pages",
+                "isOptional": true,
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--static-aes-iv",
+            "description": "use a fixed AES vector"
+        },
+        {
+            "name": "--static-id",
+            "description": "use a fixed document ID"
+        },
+        {
+            "name": "--stream-data",
+            "description": "show filtered stream data",
+            "args": {
+                "name": "stream-data"
+            }
+        },
+        {
+            "name": "--suppress-password-recovery",
+            "description": "don't try different password encodings"
+        },
+        {
+            "name": "--suppress-recovery",
+            "description": "suppress error recovery"
+        },
+        {
+            "name": "--test-json-schema",
+            "description": "test generated json against schema"
+        },
+        {
+            "name": "--to",
+            "description": "destination pages for underlay/overlay",
+            "args": {
+                "name": "to"
+            }
+        },
+        {
+            "name": "--underlay",
+            "description": "begin underlay options"
+        },
+        {
+            "name": "--update-from-json",
+            "description": "update a PDF from qpdf JSON",
+            "args": {
+                "name": "update-from-json"
+            }
+        },
+        {
+            "name": "--use-aes",
+            "description": "use AES with 128-bit encryption",
+            "args": {
+                "name": "use-aes",
+                "isOptional": true
+            }
+        },
+        {
+            "name": "--user-password",
+            "description": "specify user password",
+            "args": {
+                "name": "user-password"
+            }
+        },
+        {
+            "name": "--verbose",
+            "description": "print additional information"
+        },
+        {
+            "name": "--version",
+            "description": "show qpdf version"
+        },
+        {
+            "name": "--warning-exit-0",
+            "description": "exit 0 even with warnings"
+        },
+        {
+            "name": "--with-images",
+            "description": "include image details with --show-pages"
+        },
+        {
+            "name": "--zopfli",
+            "description": "indicate whether zopfli is enabled and active"
+        }
+    ]
+}

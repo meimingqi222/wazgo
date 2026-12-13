@@ -1,0 +1,148 @@
+{
+    "name": "passwd",
+    "description": "change user password",
+    "options": [
+        {
+            "name": [
+                "-a",
+                "--all"
+            ],
+            "description": "report password status on all accounts"
+        },
+        {
+            "name": [
+                "-d",
+                "--delete"
+            ],
+            "description": "delete the password for the named account"
+        },
+        {
+            "name": [
+                "-e",
+                "--expire"
+            ],
+            "description": "force expire the password for the named account"
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "display this help message and exit"
+        },
+        {
+            "name": [
+                "-i",
+                "--inactive"
+            ],
+            "description": "set password inactive after expiration to INACTIVE",
+            "args": {
+                "name": "inactive"
+            }
+        },
+        {
+            "name": [
+                "-k",
+                "--keep-tokens"
+            ],
+            "description": "change password only if expired"
+        },
+        {
+            "name": [
+                "-l",
+                "--lock"
+            ],
+            "description": "lock the password of the named account"
+        },
+        {
+            "name": [
+                "-x",
+                "--maxdays"
+            ],
+            "description": "set maximum number of days before password change to MAX_DAYS",
+            "args": {
+                "name": "maxdays"
+            }
+        },
+        {
+            "name": [
+                "-n",
+                "--mindays"
+            ],
+            "description": "set minimum number of days before password change to MIN_DAYS",
+            "args": {
+                "name": "mindays"
+            }
+        },
+        {
+            "name": [
+                "-P",
+                "--prefix"
+            ],
+            "description": "directory prefix",
+            "args": {
+                "name": "prefix",
+                "template": "folders"
+            }
+        },
+        {
+            "name": [
+                "-q",
+                "--quiet"
+            ],
+            "description": "quiet mode"
+        },
+        {
+            "name": [
+                "-r",
+                "--repository"
+            ],
+            "description": "change password in REPOSITORY repository",
+            "args": {
+                "name": "repository"
+            }
+        },
+        {
+            "name": [
+                "-R",
+                "--root"
+            ],
+            "description": "directory to chroot into",
+            "args": {
+                "name": "root",
+                "template": "folders"
+            }
+        },
+        {
+            "name": [
+                "-S",
+                "--status"
+            ],
+            "description": "report password status on the named account"
+        },
+        {
+            "name": [
+                "-s",
+                "--stdin"
+            ],
+            "description": "read new token from stdin"
+        },
+        {
+            "name": [
+                "-u",
+                "--unlock"
+            ],
+            "description": "unlock the password of the named account"
+        },
+        {
+            "name": [
+                "-w",
+                "--warndays"
+            ],
+            "description": "set expiration warning days to WARN_DAYS",
+            "args": {
+                "name": "warndays"
+            }
+        }
+    ]
+}

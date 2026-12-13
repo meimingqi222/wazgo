@@ -1,0 +1,201 @@
+{
+    "name": "sysadminctl",
+    "description": "system administrator control utility",
+    "options": [
+        {
+            "name": "--GID",
+            "description": "Group ID for new user",
+            "args": {
+                "name": "GID"
+            }
+        },
+        {
+            "name": "--UID",
+            "description": "User ID for new user",
+            "args": {
+                "name": "UID"
+            }
+        },
+        {
+            "name": "--adminPassword",
+            "description": "Administrator password (use '-' for interactive prompt)",
+            "args": {
+                "name": "adminPassword"
+            }
+        },
+        {
+            "name": "--adminUser",
+            "description": "Administrator user name",
+            "args": {
+                "name": "adminUser"
+            }
+        },
+        {
+            "name": "--afpGuestAccess",
+            "description": "AFP guest access: on, off, or status",
+            "args": {
+                "name": "afpGuestAccess"
+            }
+        },
+        {
+            "name": "--automaticTime",
+            "description": "Automatic time: on, off, or status",
+            "args": {
+                "name": "automaticTime"
+            }
+        },
+        {
+            "name": [
+                "-D",
+                "--deleteUser"
+            ],
+            "description": "Delete a user",
+            "args": {
+                "name": "deleteUser"
+            }
+        },
+        {
+            "name": "--filesystem",
+            "description": "Filesystem status",
+            "args": {
+                "name": "filesystem"
+            }
+        },
+        {
+            "name": "--fullName",
+            "description": "Full name for new user",
+            "args": {
+                "name": "fullName"
+            }
+        },
+        {
+            "name": "--guestAccount",
+            "description": "Guest account: on, off, or status",
+            "args": {
+                "name": "guestAccount"
+            }
+        },
+        {
+            "name": "--hint",
+            "description": "Password hint",
+            "args": {
+                "name": "hint"
+            }
+        },
+        {
+            "name": "--home",
+            "description": "Full path to home directory",
+            "args": {
+                "name": "home",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "--newPassword",
+            "description": "New password",
+            "args": {
+                "name": "newPassword"
+            }
+        },
+        {
+            "name": "--oldPassword",
+            "description": "Old password",
+            "args": {
+                "name": "oldPassword"
+            }
+        },
+        {
+            "name": "--password",
+            "description": "User password",
+            "args": {
+                "name": "password"
+            }
+        },
+        {
+            "name": "--passwordHint",
+            "description": "Password hint",
+            "args": {
+                "name": "passwordHint"
+            }
+        },
+        {
+            "name": "--picture",
+            "description": "Full path to user image",
+            "args": {
+                "name": "picture",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--resetPasswordFor",
+            "description": "Reset password for local user",
+            "args": {
+                "name": "resetPasswordFor"
+            }
+        },
+        {
+            "name": "--roleAccount",
+            "description": "Role account",
+            "args": {
+                "name": "roleAccount"
+            }
+        },
+        {
+            "name": "--screenLock",
+            "description": "Screen lock: status, immediate, off, or seconds",
+            "args": {
+                "name": "screenLock"
+            }
+        },
+        {
+            "name": "--secureTokenOff",
+            "description": "Disable secure token for user",
+            "args": {
+                "name": "secureTokenOff"
+            }
+        },
+        {
+            "name": "--secureTokenOn",
+            "description": "Enable secure token for user",
+            "args": {
+                "name": "secureTokenOn"
+            }
+        },
+        {
+            "name": "--secureTokenStatus",
+            "description": "Check secure token status for user",
+            "args": {
+                "name": "secureTokenStatus"
+            }
+        },
+        {
+            "name": "--shell",
+            "description": "Path to shell",
+            "args": {
+                "name": "shell",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--smbGuestAccess",
+            "description": "SMB guest access: on, off, or status",
+            "args": {
+                "name": "smbGuestAccess"
+            }
+        },
+        {
+            "name": "--use12HourClockForLoginWindow",
+            "description": "12-hour clock: on, off, or status",
+            "args": {
+                "name": "use12HourClockForLoginWindow"
+            }
+        },
+        {
+            "name": "--userName",
+            "description": "User name",
+            "args": {
+                "name": "userName"
+            }
+        }
+    ]
+}

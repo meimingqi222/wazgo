@@ -1,0 +1,10 @@
+{
+    "name": "git-rebase-patch",
+    "description": "Find a commit a patch applies to and rebase it",
+    "options": [
+        {
+            "name": "--help",
+            "description": "show help"
+        }
+    ]
+}

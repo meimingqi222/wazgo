@@ -1,0 +1,267 @@
+{
+    "name": "avdmanager",
+    "description": "create and manage Android Virtual Devices",
+    "subcommands": [
+        {
+            "name": "create",
+            "description": "Creates a new Android Virtual Device",
+            "subcommands": [
+                {
+                    "name": "avd",
+                    "description": "Creates a new Android Virtual Device",
+                    "options": [
+                        {
+                            "name": [
+                                "-b",
+                                "--abi"
+                            ],
+                            "description": "The ABI to use for the AVD.",
+                            "args": {
+                                "name": "abi"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-d",
+                                "--device"
+                            ],
+                            "description": "The optional device definition to use.",
+                            "args": {
+                                "name": "device"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-f",
+                                "--force"
+                            ],
+                            "description": "Forces creation (overwrites an existing AVD)"
+                        },
+                        {
+                            "name": [
+                                "-n",
+                                "--name"
+                            ],
+                            "description": "Name of the new AVD.",
+                            "args": {
+                                "name": "name"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-k",
+                                "--package"
+                            ],
+                            "description": "Package path of the system image for this AVD",
+                            "args": {
+                                "name": "package",
+                                "template": "filepaths"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--path"
+                            ],
+                            "description": "Directory where the new AVD will be created.",
+                            "args": {
+                                "name": "path",
+                                "template": "folders"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-c",
+                                "--sdcard"
+                            ],
+                            "description": "Path to a shared SD card image, or size of a new sdcard for the new AVD.",
+                            "args": {
+                                "name": "sdcard",
+                                "template": "filepaths"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-a",
+                                "--snapshot"
+                            ],
+                            "description": "Place a snapshots file in the AVD, to enable persistence.",
+                            "args": {
+                                "name": "snapshot",
+                                "template": "filepaths"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-g",
+                                "--tag"
+                            ],
+                            "description": "The sys-img tag to use for the AVD.",
+                            "args": {
+                                "name": "tag"
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "delete",
+            "description": "Deletes an Android Virtual Device",
+            "subcommands": [
+                {
+                    "name": "avd",
+                    "description": "Deletes an Android Virtual Device",
+                    "options": [
+                        {
+                            "name": [
+                                "-n",
+                                "--name"
+                            ],
+                            "description": "Name of the AVD to delete.",
+                            "args": {
+                                "name": "name"
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "list",
+            "description": "Lists existing targets or virtual devices",
+            "subcommands": [
+                {
+                    "name": "avd",
+                    "description": "Lists existing Android Virtual Devices",
+                    "options": [
+                        {
+                            "name": [
+                                "-c",
+                                "--compact"
+                            ],
+                            "description": "Compact output (suitable for scripts)"
+                        },
+                        {
+                            "name": [
+                                "-0",
+                                "--null"
+                            ],
+                            "description": "Terminates lines with \\0 instead of \\n (e.g. for xargs -0)."
+                        }
+                    ]
+                },
+                {
+                    "name": "device",
+                    "description": "Lists existing devices",
+                    "options": [
+                        {
+                            "name": [
+                                "-c",
+                                "--compact"
+                            ],
+                            "description": "Compact output (suitable for scripts)"
+                        },
+                        {
+                            "name": [
+                                "-0",
+                                "--null"
+                            ],
+                            "description": "Terminates lines with \\0 instead of \\n (e.g. for xargs -0)."
+                        }
+                    ]
+                },
+                {
+                    "name": "target",
+                    "description": "Lists existing targets",
+                    "options": [
+                        {
+                            "name": [
+                                "-c",
+                                "--compact"
+                            ],
+                            "description": "Compact output (suitable for scripts)"
+                        },
+                        {
+                            "name": [
+                                "-0",
+                                "--null"
+                            ],
+                            "description": "Terminates lines with \\0 instead of \\n (e.g. for xargs -0)."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "move",
+            "description": "Moves or renames an Android Virtual Device",
+            "subcommands": [
+                {
+                    "name": "avd",
+                    "description": "Moves or renames an Android Virtual Device",
+                    "options": [
+                        {
+                            "name": [
+                                "-n",
+                                "--name"
+                            ],
+                            "description": "Name of the AVD to move or rename.",
+                            "args": {
+                                "name": "name"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-p",
+                                "--path"
+                            ],
+                            "description": "Path to the AVD's new directory.",
+                            "args": {
+                                "name": "path",
+                                "template": "folders"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-r",
+                                "--rename"
+                            ],
+                            "description": "New name of the AVD.",
+                            "args": {
+                                "name": "rename"
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "options": [
+        {
+            "name": "--clear-cache",
+            "description": "Clear the SDK Manager repository manifest cache."
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Help on a specific command."
+        },
+        {
+            "name": [
+                "-s",
+                "--silent"
+            ],
+            "description": "Silent mode, shows errors only."
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "Verbose mode, shows errors, warnings and all messages."
+        }
+    ]
+}

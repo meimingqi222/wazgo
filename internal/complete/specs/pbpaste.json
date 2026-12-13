@@ -1,0 +1,33 @@
+{
+    "name": "pbpaste",
+    "description": "provide pasting from the pasteboard",
+    "options": [
+        {
+            "name": [
+                "-P",
+                "--Prefer"
+            ],
+            "description": "Preferred data type: txt, rtf, or ps",
+            "args": {
+                "name": "Prefer"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Display usage information"
+        },
+        {
+            "name": [
+                "-p",
+                "--pboard"
+            ],
+            "description": "Specify pasteboard: general, ruler, find, or font",
+            "args": {
+                "name": "pboard"
+            }
+        }
+    ]
+}

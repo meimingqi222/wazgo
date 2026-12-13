@@ -1,0 +1,21 @@
+{
+    "name": "git-authors",
+    "description": "Generate authors report",
+    "options": [
+        {
+            "name": "--help",
+            "description": "Display help message"
+        },
+        {
+            "name": [
+                "-l",
+                "--list"
+            ],
+            "description": "Show authors"
+        },
+        {
+            "name": "--no-email",
+            "description": "Don't show author's email"
+        }
+    ]
+}

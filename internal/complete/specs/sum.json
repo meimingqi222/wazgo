@@ -1,0 +1,25 @@
+{
+    "name": "sum",
+    "description": "checksum and count the blocks in a file",
+    "options": [
+        {
+            "name": "--help",
+            "description": "display this help and exit"
+        },
+        {
+            "name": "-r",
+            "description": "use BSD sum algorithm, use 1K blocks"
+        },
+        {
+            "name": [
+                "-s",
+                "--sysv"
+            ],
+            "description": "use System V sum algorithm, use 512 bytes blocks"
+        },
+        {
+            "name": "--version",
+            "description": "output version information and exit"
+        }
+    ]
+}

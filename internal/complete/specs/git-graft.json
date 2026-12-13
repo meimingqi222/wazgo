@@ -1,0 +1,10 @@
+{
+    "name": "git-graft",
+    "description": "Merge commits from a source branch into a destination branch",
+    "options": [
+        {
+            "name": "--help",
+            "description": "show help"
+        }
+    ]
+}

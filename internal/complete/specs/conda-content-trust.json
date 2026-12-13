@@ -1,0 +1,87 @@
+{
+    "name": "conda-content-trust",
+    "description": "Signing and verification tools for Conda",
+    "subcommands": [
+        {
+            "name": "gpg-key-lookup",
+            "description": "Fetch the actual ed25519 public key value of the underlying key",
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "show this help message and exit"
+                }
+            ]
+        },
+        {
+            "name": "gpg-sign",
+            "description": "Sign a given piece of metadata usign GPG",
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "show this help message and exit"
+                }
+            ]
+        },
+        {
+            "name": "modify-metadata",
+            "description": "Modify metadata file",
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "show this help message and exit"
+                }
+            ]
+        },
+        {
+            "name": "sign-artifacts",
+            "description": "Produce artifact signatures and update repodata.json",
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "show this help message and exit"
+                }
+            ]
+        },
+        {
+            "name": "verify-metadata",
+            "description": "Verify metadata file",
+            "options": [
+                {
+                    "name": [
+                        "-h",
+                        "--help"
+                    ],
+                    "description": "show this help message and exit"
+                }
+            ]
+        }
+    ],
+    "options": [
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "show this help message and exit"
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "Show the conda-content-trust version number and exit."
+        }
+    ]
+}

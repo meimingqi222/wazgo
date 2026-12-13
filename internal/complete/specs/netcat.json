@@ -1,0 +1,181 @@
+{
+    "name": "netcat",
+    "description": "simple Unix utility which reads and writes data across network connections",
+    "options": [
+        {
+            "name": [
+                "-c",
+                "--close"
+            ],
+            "description": "close connection on EOF from stdin"
+        },
+        {
+            "name": [
+                "-n",
+                "--dont-resolve"
+            ],
+            "description": "numeric-only IP addresses, no DNS"
+        },
+        {
+            "name": [
+                "-e",
+                "--exec"
+            ],
+            "description": "program to exec after connect",
+            "args": {
+                "name": "exec"
+            }
+        },
+        {
+            "name": [
+                "-g",
+                "--gateway"
+            ],
+            "description": "source-routing hop point[s], up to 8",
+            "args": {
+                "name": "gateway"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "display this help and exit"
+        },
+        {
+            "name": [
+                "-x",
+                "--hexdump"
+            ],
+            "description": "hexdump incoming and outgoing traffic"
+        },
+        {
+            "name": [
+                "-i",
+                "--interval"
+            ],
+            "description": "delay interval for lines sent, ports scanned",
+            "args": {
+                "name": "interval"
+            }
+        },
+        {
+            "name": [
+                "-l",
+                "--listen"
+            ],
+            "description": "listen mode, for inbound connects"
+        },
+        {
+            "name": [
+                "-p",
+                "--local-port"
+            ],
+            "description": "local port number",
+            "args": {
+                "name": "local-port"
+            }
+        },
+        {
+            "name": [
+                "-o",
+                "--output"
+            ],
+            "description": "output hexdump traffic to FILE (implies -x)",
+            "args": {
+                "name": "output",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-G",
+                "--pointer"
+            ],
+            "description": "source-routing pointer: 4, 8, 12, ...",
+            "args": {
+                "name": "pointer"
+            }
+        },
+        {
+            "name": [
+                "-r",
+                "--randomize"
+            ],
+            "description": "randomize local and remote ports"
+        },
+        {
+            "name": [
+                "-s",
+                "--source"
+            ],
+            "description": "local source address (ip or hostname)",
+            "args": {
+                "name": "source"
+            }
+        },
+        {
+            "name": [
+                "-t",
+                "--tcp"
+            ],
+            "description": "TCP mode (default)"
+        },
+        {
+            "name": [
+                "-T",
+                "--telnet"
+            ],
+            "description": "answer using TELNET negotiation"
+        },
+        {
+            "name": [
+                "-L",
+                "--tunnel"
+            ],
+            "description": "forward local port to remote address",
+            "args": {
+                "name": "tunnel"
+            }
+        },
+        {
+            "name": [
+                "-u",
+                "--udp"
+            ],
+            "description": "UDP mode"
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "verbose (use twice to be more verbose)"
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "output version information and exit"
+        },
+        {
+            "name": [
+                "-w",
+                "--wait"
+            ],
+            "description": "timeout for connects and final net reads",
+            "args": {
+                "name": "wait"
+            }
+        },
+        {
+            "name": [
+                "-z",
+                "--zero"
+            ],
+            "description": "zero-I/O mode (used for scanning)"
+        }
+    ]
+}

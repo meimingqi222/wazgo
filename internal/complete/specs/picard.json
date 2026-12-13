@@ -1,0 +1,66 @@
+{
+    "name": "picard",
+    "description": "Picard is a cross-platform music tagger written in Python",
+    "options": [
+        {
+            "name": [
+                "-c",
+                "--config-file"
+            ],
+            "description": "location of the configuration file",
+            "args": {
+                "name": "config-file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-d",
+                "--debug"
+            ],
+            "description": "enable debug-level logging"
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "show this help message and exit"
+        },
+        {
+            "name": [
+                "-V",
+                "--long-version"
+            ],
+            "description": "display long version information and exit"
+        },
+        {
+            "name": [
+                "-M",
+                "--no-player"
+            ],
+            "description": "disable built-in media player"
+        },
+        {
+            "name": [
+                "-P",
+                "--no-plugins"
+            ],
+            "description": "do not load any plugins"
+        },
+        {
+            "name": [
+                "-N",
+                "--no-restore"
+            ],
+            "description": "do not restore positions and/or sizes"
+        },
+        {
+            "name": [
+                "-v",
+                "--version"
+            ],
+            "description": "display version information and exit"
+        }
+    ]
+}

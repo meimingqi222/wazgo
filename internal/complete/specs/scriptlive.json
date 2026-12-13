@@ -1,0 +1,103 @@
+{
+    "name": "scriptlive",
+    "description": "re-run session typescripts, using timing information",
+    "options": [
+        {
+            "name": [
+                "-c",
+                "--command"
+            ],
+            "description": "run command rather than interactive shell",
+            "args": {
+                "name": "command"
+            }
+        },
+        {
+            "name": [
+                "-d",
+                "--divisor"
+            ],
+            "description": "speed up or slow down execution with time divisor",
+            "args": {
+                "name": "divisor"
+            }
+        },
+        {
+            "name": [
+                "-E",
+                "--echo"
+            ],
+            "description": "echo input in session (auto, always or never)",
+            "args": {
+                "name": "echo"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "display this help"
+        },
+        {
+            "name": [
+                "-I",
+                "--log-in"
+            ],
+            "description": "script stdin log file",
+            "args": {
+                "name": "log-in",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-B",
+                "--log-io"
+            ],
+            "description": "script stdin and stdout log file",
+            "args": {
+                "name": "log-io",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-T",
+                "--log-timing"
+            ],
+            "description": "alias to -t",
+            "args": {
+                "name": "log-timing"
+            }
+        },
+        {
+            "name": [
+                "-m",
+                "--maxdelay"
+            ],
+            "description": "wait at most this many seconds between updates",
+            "args": {
+                "name": "maxdelay"
+            }
+        },
+        {
+            "name": [
+                "-t",
+                "--timing"
+            ],
+            "description": "script timing log file",
+            "args": {
+                "name": "timing",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "display version"
+        }
+    ]
+}

@@ -1,0 +1,62 @@
+{
+    "name": "wineboot",
+    "description": "perform Wine initialization, startup, and shutdown task",
+    "options": [
+        {
+            "name": [
+                "-e",
+                "--end-session"
+            ],
+            "description": "End the current session cleanly"
+        },
+        {
+            "name": [
+                "-f",
+                "--force"
+            ],
+            "description": "Force exit for processes that don't exit cleanly"
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Display this help message"
+        },
+        {
+            "name": [
+                "-i",
+                "--init"
+            ],
+            "description": "Perform initialization for first Wine instance"
+        },
+        {
+            "name": [
+                "-k",
+                "--kill"
+            ],
+            "description": "Kill running processes without any cleanup"
+        },
+        {
+            "name": [
+                "-r",
+                "--restart"
+            ],
+            "description": "Restart only, don't do normal startup operations"
+        },
+        {
+            "name": [
+                "-s",
+                "--shutdown"
+            ],
+            "description": "Shutdown only, don't reboot"
+        },
+        {
+            "name": [
+                "-u",
+                "--update"
+            ],
+            "description": "Update the wineprefix directory"
+        }
+    ]
+}

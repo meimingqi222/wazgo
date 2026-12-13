@@ -1,0 +1,41 @@
+{
+    "name": "seq",
+    "description": "print a sequence of numbers",
+    "options": [
+        {
+            "name": [
+                "-w",
+                "--equal-width"
+            ],
+            "description": "equalize width by padding with leading zeroes"
+        },
+        {
+            "name": [
+                "-f",
+                "--format"
+            ],
+            "description": "use printf style floating-point FORMAT",
+            "args": {
+                "name": "format"
+            }
+        },
+        {
+            "name": "--help",
+            "description": "display this help and exit"
+        },
+        {
+            "name": [
+                "-s",
+                "--separator"
+            ],
+            "description": "use STRING to separate numbers (default: \n)",
+            "args": {
+                "name": "separator"
+            }
+        },
+        {
+            "name": "--version",
+            "description": "output version information and exit"
+        }
+    ]
+}

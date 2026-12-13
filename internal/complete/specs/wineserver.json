@@ -1,0 +1,66 @@
+{
+    "name": "wineserver",
+    "description": "the Wine server",
+    "options": [
+        {
+            "name": [
+                "-d",
+                "--debug"
+            ],
+            "description": "set debug level to n or +1 if n not specified",
+            "args": {
+                "name": "debug",
+                "isOptional": true
+            }
+        },
+        {
+            "name": [
+                "-f",
+                "--foreground"
+            ],
+            "description": "remain in the foreground for debugging"
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "display this help message"
+        },
+        {
+            "name": [
+                "-k",
+                "--kill"
+            ],
+            "description": "kill the current wineserver, optionally with signal n",
+            "args": {
+                "name": "kill",
+                "isOptional": true
+            }
+        },
+        {
+            "name": [
+                "-p",
+                "--persistent"
+            ],
+            "description": "make server persistent, optionally for n seconds",
+            "args": {
+                "name": "persistent"
+            }
+        },
+        {
+            "name": [
+                "-v",
+                "--version"
+            ],
+            "description": "display version information and exit"
+        },
+        {
+            "name": [
+                "-w",
+                "--wait"
+            ],
+            "description": "wait until the current wineserver terminates"
+        }
+    ]
+}

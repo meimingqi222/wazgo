@@ -1,0 +1,10 @@
+{
+    "name": "go-tool-buildid",
+    "description": "Buildid displays or updates the build ID stored in a Go package or binary.",
+    "options": [
+        {
+            "name": "-w",
+            "description": "write build ID"
+        }
+    ]
+}

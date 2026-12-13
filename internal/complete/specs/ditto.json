@@ -1,0 +1,215 @@
+{
+    "name": "ditto",
+    "description": "copy directory hierarchies, create and extract archives",
+    "options": [
+        {
+            "name": "--acl",
+            "description": "Preserve Access Control Lists (ACLs)"
+        },
+        {
+            "name": "--arch",
+            "description": "Thin Universal binaries to the specified architecture",
+            "args": {
+                "name": "arch"
+            }
+        },
+        {
+            "name": "--bom",
+            "description": "Copy only files present in the specified BOM",
+            "args": {
+                "name": "bom",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-j",
+                "--bzip2"
+            ],
+            "description": "Create compressed CPIO archives using bzip2"
+        },
+        {
+            "name": "--clone",
+            "description": "Attempt to clone regular files when copying"
+        },
+        {
+            "name": [
+                "-c",
+                "--create"
+            ],
+            "description": "Create an archive at the destination path"
+        },
+        {
+            "name": "--extattr",
+            "description": "Preserve extended attributes"
+        },
+        {
+            "name": [
+                "-x",
+                "--extract"
+            ],
+            "description": "Extract archives"
+        },
+        {
+            "name": [
+                "-z",
+                "--gzip"
+            ],
+            "description": "Create compressed CPIO archives using gzip"
+        },
+        {
+            "name": "--help",
+            "description": "Print full usage"
+        },
+        {
+            "name": "--hfsCompression",
+            "description": "Compress files with filesystem compression"
+        },
+        {
+            "name": "--keepBinaries",
+            "description": "Set aside original Mach-O binaries when replacing"
+        },
+        {
+            "name": "--keepBinariesList",
+            "description": "Record kept binary locations in the file at path",
+            "args": {
+                "name": "keepBinariesList",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--keepBinariesPattern",
+            "description": "Keep files matching the specified regex",
+            "args": {
+                "name": "keepBinariesPattern",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--keepParent",
+            "description": "Embed the parent directory name src in dst_archive"
+        },
+        {
+            "name": "--lang",
+            "description": "Specify language variants to filter from index bom",
+            "args": {
+                "name": "lang"
+            }
+        },
+        {
+            "name": [
+                "-X",
+                "--noCrossDevice"
+            ],
+            "description": "Do not descend into directories on a different device"
+        },
+        {
+            "name": "--noacl",
+            "description": "Do not preserve ACLs"
+        },
+        {
+            "name": "--nocache",
+            "description": "Do not perform copies using the Unified Buffer Cache"
+        },
+        {
+            "name": "--noclone",
+            "description": "Do not attempt to clone files"
+        },
+        {
+            "name": "--noextattr",
+            "description": "Do not preserve extended attributes"
+        },
+        {
+            "name": "--nohfsCompression",
+            "description": "Do not compress files with filesystem compression"
+        },
+        {
+            "name": "--nonAtomicCopies",
+            "description": "Do not perform atomic copies"
+        },
+        {
+            "name": "--nopersistRootless",
+            "description": "Do not persist rootless flag/attribute"
+        },
+        {
+            "name": "--nopreserveHFSCompression",
+            "description": "Do not preserve filesystem compression"
+        },
+        {
+            "name": "--noqtn",
+            "description": "Do not preserve quarantine information"
+        },
+        {
+            "name": "--norsrc",
+            "description": "Do not preserve resource forks and HFS meta-data"
+        },
+        {
+            "name": "--option",
+            "description": "Specify an arbitrary key value pair for the copier",
+            "args": {
+                "name": "option"
+            }
+        },
+        {
+            "name": "--outBom",
+            "description": "Specify an explicit path for the output bom",
+            "args": {
+                "name": "outBom",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--password",
+            "description": "Prompt for a password to extract encrypted ZIP archive"
+        },
+        {
+            "name": "--persistRootless",
+            "description": "Retain SF_RESTRICTED flag or com.apple.rootless"
+        },
+        {
+            "name": "--preserveHFSCompression",
+            "description": "Preserve filesystem compression of source files"
+        },
+        {
+            "name": "--qtn",
+            "description": "Preserve quarantine information"
+        },
+        {
+            "name": "--rsrc",
+            "description": "Preserve resource forks and HFS meta-data"
+        },
+        {
+            "name": "--segmentLargeFiles",
+            "description": "Segment files larger than 8GB into multiple entries"
+        },
+        {
+            "name": "--sequesterRsrc",
+            "description": "Preserve resource forks in __MACOSX subdirectory"
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "Print a line per source directory copied"
+        },
+        {
+            "name": [
+                "-V",
+                "--veryverbose"
+            ],
+            "description": "Print a line per file copied"
+        },
+        {
+            "name": "--zip",
+            "description": "Create or extract from a PKZip archive"
+        },
+        {
+            "name": "--zlibCompressionLevel",
+            "description": "Set the compression level (0-9) for PKZip",
+            "args": {
+                "name": "zlibCompressionLevel"
+            }
+        }
+    ]
+}

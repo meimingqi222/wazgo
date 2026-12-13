@@ -1,0 +1,54 @@
+{
+    "name": "ssh-agent",
+    "description": "OpenSSH authentication agent",
+    "options": [
+        {
+            "name": "-D",
+            "description": "Foreground mode"
+        },
+        {
+            "name": "-E",
+            "description": "Specifies the hash algorithm used when displaying key fingerprints",
+            "args": {
+                "name": "E"
+            }
+        },
+        {
+            "name": "-P",
+            "description": "Specify a pattern-list of acceptable paths for PKCS#11 provider and FIDO authenticator",
+            "args": {
+                "name": "P"
+            }
+        },
+        {
+            "name": "-a",
+            "description": "Bind the agent to the UNIX-domain socket bind_address",
+            "args": {
+                "name": "a"
+            }
+        },
+        {
+            "name": "-c",
+            "description": "Generate C-shell commands on stdout"
+        },
+        {
+            "name": "-d",
+            "description": "Debug mode"
+        },
+        {
+            "name": "-k",
+            "description": "Kill the current agent"
+        },
+        {
+            "name": "-s",
+            "description": "Generate Bourne shell commands on stdout"
+        },
+        {
+            "name": "-t",
+            "description": "Set a default value for the maximum lifetime of identities added to the agent",
+            "args": {
+                "name": "t"
+            }
+        }
+    ]
+}

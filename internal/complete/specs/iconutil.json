@@ -1,0 +1,27 @@
+{
+    "name": "iconutil",
+    "description": "convert between .iconset and .icns files",
+    "options": [
+        {
+            "name": [
+                "-c",
+                "--convert"
+            ],
+            "description": "Convert to the specified format",
+            "args": {
+                "name": "convert"
+            }
+        },
+        {
+            "name": [
+                "-o",
+                "--output"
+            ],
+            "description": "Override the default output file name",
+            "args": {
+                "name": "output",
+                "template": "filepaths"
+            }
+        }
+    ]
+}

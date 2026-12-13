@@ -1,0 +1,94 @@
+{
+    "name": "lnav",
+    "description": "ncurses-based log file viewer",
+    "options": [
+        {
+            "name": "-C",
+            "description": "Check configuration and then exit."
+        },
+        {
+            "name": "-H",
+            "description": "Display the internal help text."
+        },
+        {
+            "name": "-I",
+            "description": "An additional configuration directory.",
+            "args": {
+                "name": "I",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "-R",
+            "description": "Load older rotated log files as well."
+        },
+        {
+            "name": "-V",
+            "description": "Print version information."
+        },
+        {
+            "name": "-a",
+            "description": "Load all of the most recent log file types."
+        },
+        {
+            "name": "-c",
+            "description": "Execute a command after the files have been loaded.",
+            "args": {
+                "name": "c",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-d",
+            "description": "Write debug messages to the given file.",
+            "args": {
+                "name": "d",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-f",
+            "description": "Execute the commands in the given file.",
+            "args": {
+                "name": "f",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-h",
+            "description": "Print this message, then exit."
+        },
+        {
+            "name": "-i",
+            "description": "Install the given format files and exit.  Pass 'extra'"
+        },
+        {
+            "name": "-n",
+            "description": "Run without the curses UI. (headless mode)"
+        },
+        {
+            "name": "-q",
+            "description": "Do not print the log messages after executing all"
+        },
+        {
+            "name": "-r",
+            "description": "Recursively load files from the given directory hierarchies."
+        },
+        {
+            "name": "-t",
+            "description": "Prepend timestamps to the lines of data being read in"
+        },
+        {
+            "name": "-u",
+            "description": "Update formats installed from git repositories."
+        },
+        {
+            "name": "-w",
+            "description": "Write the contents of the standard input to this file.",
+            "args": {
+                "name": "w",
+                "template": "filepaths"
+            }
+        }
+    ]
+}

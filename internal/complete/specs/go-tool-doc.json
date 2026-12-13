@@ -1,0 +1,46 @@
+{
+    "name": "go-tool-doc",
+    "description": "show documentation for package or symbol",
+    "options": [
+        {
+            "name": "-C",
+            "description": "Change to dir before running the command",
+            "args": {
+                "name": "C",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "-all",
+            "description": "Show all the documentation for the package"
+        },
+        {
+            "name": "-c",
+            "description": "Respect case when matching symbols"
+        },
+        {
+            "name": "-cmd",
+            "description": "Treat a command like a regular package"
+        },
+        {
+            "name": "-ex",
+            "description": "Include executable examples"
+        },
+        {
+            "name": "-http",
+            "description": "Serve HTML docs over HTTP"
+        },
+        {
+            "name": "-short",
+            "description": "One-line representation for each symbol"
+        },
+        {
+            "name": "-src",
+            "description": "Show the full source code for the symbol"
+        },
+        {
+            "name": "-u",
+            "description": "Show documentation for unexported as well"
+        }
+    ]
+}

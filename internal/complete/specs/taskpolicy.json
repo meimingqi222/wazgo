@@ -1,0 +1,85 @@
+{
+    "name": "taskpolicy",
+    "description": "execute a program with altered I/O or scheduling policy",
+    "options": [
+        {
+            "name": "-B",
+            "description": "Background"
+        },
+        {
+            "name": "-S",
+            "description": "Shims",
+            "args": {
+                "name": "S"
+            }
+        },
+        {
+            "name": "-a",
+            "description": "All"
+        },
+        {
+            "name": "-b",
+            "description": "Background"
+        },
+        {
+            "name": "-c",
+            "description": "QoS clamp",
+            "args": {
+                "name": "c"
+            }
+        },
+        {
+            "name": "-d",
+            "description": "Disk I/O policy",
+            "args": {
+                "name": "d"
+            }
+        },
+        {
+            "name": "-g",
+            "description": "Darwin BG policy",
+            "args": {
+                "name": "g"
+            }
+        },
+        {
+            "name": "-j",
+            "description": "Jetsam priority",
+            "args": {
+                "name": "j"
+            }
+        },
+        {
+            "name": "-l",
+            "description": "Latency tier",
+            "args": {
+                "name": "l"
+            }
+        },
+        {
+            "name": "-m",
+            "description": "Memory limit (MiB)",
+            "args": {
+                "name": "m"
+            }
+        },
+        {
+            "name": "-p",
+            "description": "PID",
+            "args": {
+                "name": "p"
+            }
+        },
+        {
+            "name": "-s",
+            "description": "Set"
+        },
+        {
+            "name": "-t",
+            "description": "Throughput tier",
+            "args": {
+                "name": "t"
+            }
+        }
+    ]
+}

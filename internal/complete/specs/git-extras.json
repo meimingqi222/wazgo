@@ -1,0 +1,26 @@
+{
+    "name": "git-extras",
+    "description": "Awesome GIT utilities",
+    "subcommands": [
+        {
+            "name": "update",
+            "description": "Update git-extras"
+        }
+    ],
+    "options": [
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Show this help"
+        },
+        {
+            "name": [
+                "-v",
+                "--version"
+            ],
+            "description": "Show git-extras version number"
+        }
+    ]
+}

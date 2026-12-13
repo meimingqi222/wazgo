@@ -1,0 +1,14 @@
+{
+    "name": "git-squash",
+    "description": "Merge commits from a source branch into the current branch as a single commit",
+    "options": [
+        {
+            "name": "--help",
+            "description": "show help"
+        },
+        {
+            "name": "--squash-msg",
+            "description": "Use concatenated squashed messages"
+        }
+    ]
+}

@@ -1,0 +1,10 @@
+{
+    "name": "git-fresh-branch",
+    "description": "Create an empty local branch",
+    "options": [
+        {
+            "name": "--help",
+            "description": "show help"
+        }
+    ]
+}

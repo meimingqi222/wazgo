@@ -1,0 +1,182 @@
+{
+    "name": "ping6",
+    "description": "send ICMPv6 ECHO_REQUEST packets to network hosts",
+    "options": [
+        {
+            "name": "-B",
+            "description": "Bound interface",
+            "args": {
+                "name": "B"
+            }
+        },
+        {
+            "name": "-C",
+            "description": "Apple connectivity test"
+        },
+        {
+            "name": "-D",
+            "description": "Dont fragment"
+        },
+        {
+            "name": "-G",
+            "description": "Sweep max size",
+            "args": {
+                "name": "G"
+            }
+        },
+        {
+            "name": "-H",
+            "description": "Print headers"
+        },
+        {
+            "name": "-I",
+            "description": "Interface",
+            "args": {
+                "name": "I"
+            }
+        },
+        {
+            "name": "-K",
+            "description": "Network service type",
+            "args": {
+                "name": "K"
+            }
+        },
+        {
+            "name": "-L",
+            "description": "Suppress loopback"
+        },
+        {
+            "name": "-N",
+            "description": "Numeric output only"
+        },
+        {
+            "name": "-P",
+            "description": "Policy",
+            "args": {
+                "name": "P"
+            }
+        },
+        {
+            "name": "-S",
+            "description": "Source address",
+            "args": {
+                "name": "S"
+            }
+        },
+        {
+            "name": "-T",
+            "description": "Timestamp"
+        },
+        {
+            "name": "-a",
+            "description": "Addr type",
+            "args": {
+                "name": "a"
+            }
+        },
+        {
+            "name": "-b",
+            "description": "Buffer size",
+            "args": {
+                "name": "b"
+            }
+        },
+        {
+            "name": "-c",
+            "description": "Stop after count replies"
+        },
+        {
+            "name": "-d",
+            "description": "Set SO_DEBUG"
+        },
+        {
+            "name": "-f",
+            "description": "Flood ping"
+        },
+        {
+            "name": "-g",
+            "description": "Gateway",
+            "args": {
+                "name": "g"
+            }
+        },
+        {
+            "name": "-h",
+            "description": "Hop limit",
+            "args": {
+                "name": "h"
+            }
+        },
+        {
+            "name": "-i",
+            "description": "Wait interval",
+            "args": {
+                "name": "i"
+            }
+        },
+        {
+            "name": "-k",
+            "description": "Traffic class",
+            "args": {
+                "name": "k"
+            }
+        },
+        {
+            "name": "-l",
+            "description": "Preload",
+            "args": {
+                "name": "l"
+            }
+        },
+        {
+            "name": "-m",
+            "description": "Join multicast group"
+        },
+        {
+            "name": "-n",
+            "description": "Numeric output"
+        },
+        {
+            "name": "-o",
+            "description": "Exit successfully after one reply"
+        },
+        {
+            "name": "-p",
+            "description": "Pattern",
+            "args": {
+                "name": "p"
+            }
+        },
+        {
+            "name": "-q",
+            "description": "Quiet output"
+        },
+        {
+            "name": "-s",
+            "description": "Packet size",
+            "args": {
+                "name": "s"
+            }
+        },
+        {
+            "name": "-t",
+            "description": "TTL"
+        },
+        {
+            "name": "-v",
+            "description": "Verbose output"
+        },
+        {
+            "name": "-w",
+            "description": "Timeout"
+        },
+        {
+            "name": "-z",
+            "description": "Traffic class",
+            "args": {
+                "name": "z"
+            }
+        }
+    ]
+}

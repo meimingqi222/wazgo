@@ -1,0 +1,122 @@
+{
+    "name": "ranger",
+    "description": "visual file manager",
+    "options": [
+        {
+            "name": "--cachedir",
+            "description": "change the cache directory.",
+            "args": {
+                "name": "cachedir",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "--choosedir",
+            "description": "Makes ranger act like a directory chooser.",
+            "args": {
+                "name": "choosedir",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "--choosefile",
+            "description": "Makes ranger act like a file chooser.",
+            "args": {
+                "name": "choosefile",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--choosefiles",
+            "description": "Makes ranger act like a file chooser for multiple files at once.",
+            "args": {
+                "name": "choosefiles",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-c",
+                "--clean"
+            ],
+            "description": "don't touch/require any config files."
+        },
+        {
+            "name": "--cmd",
+            "description": "Execute COMMAND after the configuration has been read.",
+            "args": {
+                "name": "cmd"
+            }
+        },
+        {
+            "name": "--copy-config",
+            "description": "copy the default configs to the local config directory.",
+            "args": {
+                "name": "copy-config",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "--datadir",
+            "description": "change the data directory.",
+            "args": {
+                "name": "datadir",
+                "template": "folders"
+            }
+        },
+        {
+            "name": [
+                "-d",
+                "--debug"
+            ],
+            "description": "activate debug mode"
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "show this help message and exit"
+        },
+        {
+            "name": "--list-tagged-files",
+            "description": "List all files which are tagged with the given tag.",
+            "args": {
+                "name": "list-tagged-files",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--list-unused-keys",
+            "description": "List common keys which are not bound to any action."
+        },
+        {
+            "name": "--logfile",
+            "description": "log file to use, '-' for stderr",
+            "args": {
+                "name": "logfile",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--profile",
+            "description": "Print statistics of CPU usage on exit."
+        },
+        {
+            "name": "--selectfile",
+            "description": "Open ranger with supplied file selected.",
+            "args": {
+                "name": "selectfile",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--show-only-dirs",
+            "description": "Show only directories, no files or links"
+        },
+        {
+            "name": "--version",
+            "description": "show program's version number and exit"
+        }
+    ]
+}

@@ -1,0 +1,101 @@
+{
+    "name": "autoconf",
+    "description": "Generate a configuration script from a TEMPLATE-FILE",
+    "options": [
+        {
+            "name": [
+                "-d",
+                "--debug"
+            ],
+            "description": "don't remove temporary files"
+        },
+        {
+            "name": [
+                "-f",
+                "--force"
+            ],
+            "description": "consider all files obsolete"
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "print this help, then exit"
+        },
+        {
+            "name": [
+                "-I",
+                "--include"
+            ],
+            "description": "append directory DIR to search path",
+            "args": {
+                "name": "include",
+                "template": "folders"
+            }
+        },
+        {
+            "name": [
+                "-i",
+                "--initialization"
+            ],
+            "description": "also trace Autoconf's initialization process"
+        },
+        {
+            "name": [
+                "-o",
+                "--output"
+            ],
+            "description": "save output in FILE (stdout is the default)",
+            "args": {
+                "name": "output",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-B",
+                "--prepend-include"
+            ],
+            "description": "prepend directory DIR to search path",
+            "args": {
+                "name": "prepend-include",
+                "template": "folders"
+            }
+        },
+        {
+            "name": [
+                "-t",
+                "--trace"
+            ],
+            "description": "report the list of calls to MACRO",
+            "args": {
+                "name": "trace"
+            }
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "verbosely report processing"
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "print version number, then exit"
+        },
+        {
+            "name": [
+                "-W",
+                "--warnings"
+            ],
+            "description": "report the warnings falling in CATEGORY",
+            "args": {
+                "name": "warnings"
+            }
+        }
+    ]
+}

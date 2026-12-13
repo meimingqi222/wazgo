@@ -1,0 +1,65 @@
+{
+    "name": "hidutil",
+    "description": "HID device utility",
+    "subcommands": [
+        {
+            "name": "list",
+            "description": "List HID Event System services and devices",
+            "options": [
+                {
+                    "name": [
+                        "-m",
+                        "--matching"
+                    ],
+                    "description": "Set matching services/devices (JSON dictionary or device string)",
+                    "args": {
+                        "name": "matching"
+                    }
+                },
+                {
+                    "name": [
+                        "-n",
+                        "--ndjson"
+                    ],
+                    "description": "Print service/device information in ndjson format"
+                }
+            ]
+        },
+        {
+            "name": "property",
+            "description": "Read/write HID Event System property",
+            "options": [
+                {
+                    "name": [
+                        "-g",
+                        "--get"
+                    ],
+                    "description": "Get property with key",
+                    "args": {
+                        "name": "get"
+                    }
+                },
+                {
+                    "name": [
+                        "-m",
+                        "--matching"
+                    ],
+                    "description": "Set matching services/devices (JSON dictionary or device string)",
+                    "args": {
+                        "name": "matching"
+                    }
+                },
+                {
+                    "name": [
+                        "-s",
+                        "--set"
+                    ],
+                    "description": "Set property (key/value pair JSON dictionary)",
+                    "args": {
+                        "name": "set"
+                    }
+                }
+            ]
+        }
+    ]
+}

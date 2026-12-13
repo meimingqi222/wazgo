@@ -1,0 +1,62 @@
+{
+    "name": "chflags",
+    "description": "change file flags",
+    "options": [
+        {
+            "name": [
+                "-x",
+                "--crossmount"
+            ],
+            "description": "Do not cross mount points"
+        },
+        {
+            "name": [
+                "-L",
+                "--dereference"
+            ],
+            "description": "Follow all symbolic links"
+        },
+        {
+            "name": [
+                "-H",
+                "--follow"
+            ],
+            "description": "Follow symbolic links on command line"
+        },
+        {
+            "name": [
+                "-f",
+                "--force"
+            ],
+            "description": "Do not display a diagnostic message if chflags could not modify the flags"
+        },
+        {
+            "name": [
+                "-h",
+                "--nofollow"
+            ],
+            "description": "Change flags of symbolic link itself"
+        },
+        {
+            "name": [
+                "-P",
+                "--physical"
+            ],
+            "description": "Do not follow symbolic links (default)"
+        },
+        {
+            "name": [
+                "-R",
+                "--recursive"
+            ],
+            "description": "Change file flags recursively"
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "Be verbose showing filenames as flags are modified"
+        }
+    ]
+}

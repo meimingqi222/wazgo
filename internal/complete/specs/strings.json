@@ -1,0 +1,113 @@
+{
+    "name": "strings",
+    "description": "print the sequences of printable characters in files",
+    "options": [
+        {
+            "name": [
+                "-a",
+                "--all"
+            ],
+            "description": "Scan the entire file, not just the data section [default]"
+        },
+        {
+            "name": [
+                "-n",
+                "--bytes"
+            ],
+            "description": "Locate & print any NUL-terminated sequence of at",
+            "args": {
+                "name": "bytes"
+            }
+        },
+        {
+            "name": [
+                "-d",
+                "--data"
+            ],
+            "description": "Only scan the data sections in the file"
+        },
+        {
+            "name": [
+                "-e",
+                "--encoding"
+            ],
+            "description": "Select character size and endianness:",
+            "args": {
+                "name": "encoding"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Display this information"
+        },
+        {
+            "name": [
+                "-w",
+                "--include-all-whitespace"
+            ],
+            "description": "Include all whitespace as valid string characters"
+        },
+        {
+            "name": "-o",
+            "description": "An alias for --radix=o"
+        },
+        {
+            "name": [
+                "-s",
+                "--output-separator"
+            ],
+            "description": "String used to separate strings in output.",
+            "args": {
+                "name": "output-separator"
+            }
+        },
+        {
+            "name": [
+                "-f",
+                "--print-file-name"
+            ],
+            "description": "Print the name of the file before each string"
+        },
+        {
+            "name": [
+                "-t",
+                "--radix"
+            ],
+            "description": "Print the location of the string in base 8, 10 or 16",
+            "args": {
+                "name": "radix"
+            }
+        },
+        {
+            "name": [
+                "-T",
+                "--target"
+            ],
+            "description": "Specify the binary file format",
+            "args": {
+                "name": "target",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-U",
+                "--unicode"
+            ],
+            "description": "Specify how to treat UTF-8 encoded unicode characters",
+            "args": {
+                "name": "unicode"
+            }
+        },
+        {
+            "name": [
+                "-v",
+                "--version"
+            ],
+            "description": "Print the program's version number"
+        }
+    ]
+}

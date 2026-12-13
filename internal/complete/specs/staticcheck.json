@@ -1,0 +1,104 @@
+{
+    "name": "staticcheck",
+    "description": "The advanced Go linter",
+    "options": [
+        {
+            "name": "--checks",
+            "description": "Comma-separated list of checks to enable",
+            "args": {
+                "name": "checks"
+            }
+        },
+        {
+            "name": "--debug.cpuprofile",
+            "description": "Write CPU profile to file",
+            "args": {
+                "name": "debug.cpuprofile",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--debug.measure-analyzers",
+            "description": "Write analysis measurements to file.",
+            "args": {
+                "name": "debug.measure-analyzers",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--debug.memprofile",
+            "description": "Write memory profile to file",
+            "args": {
+                "name": "debug.memprofile",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--debug.no-compile-errors",
+            "description": "Don't print compile errors"
+        },
+        {
+            "name": "--debug.repeat-analyzers",
+            "description": "Run analyzers num times",
+            "args": {
+                "name": "debug.repeat-analyzers"
+            }
+        },
+        {
+            "name": "--debug.unused-graph",
+            "description": "Write unused's object graph to file",
+            "args": {
+                "name": "debug.unused-graph",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--debug.version",
+            "description": "Print detailed version information about this program"
+        },
+        {
+            "name": "--explain",
+            "description": "Print description of check",
+            "args": {
+                "name": "explain"
+            }
+        },
+        {
+            "name": "--fail",
+            "description": "Comma-separated list of checks that can cause a non-zero exit status.",
+            "args": {
+                "name": "fail"
+            }
+        },
+        {
+            "name": "--go",
+            "description": "Target Go version in the format '1.x' (default 1.15)",
+            "args": {
+                "name": "go"
+            }
+        },
+        {
+            "name": "--show-ignored",
+            "description": "Don't filter ignored problems"
+        },
+        {
+            "name": "--tags",
+            "description": "List of build tags",
+            "args": {
+                "name": "tags"
+            }
+        },
+        {
+            "name": "--tests",
+            "description": "Include tests"
+        },
+        {
+            "name": "--unused.whole-program",
+            "description": "Run unused in whole program mode"
+        },
+        {
+            "name": "--version",
+            "description": "Print version and exit"
+        }
+    ]
+}

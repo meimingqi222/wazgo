@@ -1,0 +1,24 @@
+{
+    "name": "nice",
+    "description": "run a program with modified scheduling priority",
+    "options": [
+        {
+            "name": [
+                "-n",
+                "--adjustment"
+            ],
+            "description": "add integer N to the niceness (default 10)",
+            "args": {
+                "name": "adjustment"
+            }
+        },
+        {
+            "name": "--help",
+            "description": "display this help and exit"
+        },
+        {
+            "name": "--version",
+            "description": "output version information and exit"
+        }
+    ]
+}

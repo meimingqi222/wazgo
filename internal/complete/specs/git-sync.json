@@ -1,0 +1,24 @@
+{
+    "name": "git-sync",
+    "description": "Sync local branch with its remote branch",
+    "options": [
+        {
+            "name": [
+                "-f",
+                "--force"
+            ],
+            "description": "No interaction"
+        },
+        {
+            "name": "--help",
+            "description": "show help"
+        },
+        {
+            "name": [
+                "-s",
+                "--soft"
+            ],
+            "description": "Preserve untracked files"
+        }
+    ]
+}

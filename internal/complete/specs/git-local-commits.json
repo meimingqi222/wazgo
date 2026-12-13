@@ -1,0 +1,4 @@
+{
+    "name": "git-local-commits",
+    "description": "List commits on the local branch not yet sent to origin"
+}

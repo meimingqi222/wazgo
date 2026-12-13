@@ -1,0 +1,26 @@
+{
+    "name": "dmesg",
+    "description": "display the system message buffer",
+    "options": [
+        {
+            "name": [
+                "-M",
+                "--core"
+            ],
+            "description": "Extract values associated with the name list from the specified core",
+            "args": {
+                "name": "core"
+            }
+        },
+        {
+            "name": [
+                "-N",
+                "--system"
+            ],
+            "description": "Extract the name list from the specified system",
+            "args": {
+                "name": "system"
+            }
+        }
+    ]
+}

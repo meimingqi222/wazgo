@@ -1,0 +1,69 @@
+{
+    "name": "git-bulk",
+    "description": "Run git commands on multiple repositories across registered workspaces",
+    "options": [
+        {
+            "name": "--addcurrent",
+            "description": "Register the current directory as a workspace",
+            "args": {
+                "name": "addcurrent",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "--addworkspace",
+            "description": "Register a workspace",
+            "args": {
+                "name": "addworkspace"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": [
+                "-a",
+                "--all"
+            ],
+            "description": "Run command on all registered workspaces"
+        },
+        {
+            "name": "--listall",
+            "description": "List all registered workspaces"
+        },
+        {
+            "name": "--no-follow-hidden",
+            "description": "Don't follow hidden directories"
+        },
+        {
+            "name": "--no-follow-symlinks",
+            "description": "Don't follow symlinks"
+        },
+        {
+            "name": "--purge",
+            "description": "Remove all registered workspaces"
+        },
+        {
+            "name": [
+                "-q",
+                "--quiet"
+            ],
+            "description": "Quiet mode"
+        },
+        {
+            "name": "--removeworkspace",
+            "description": "Remove a registered workspace",
+            "args": {
+                "name": "removeworkspace"
+            }
+        },
+        {
+            "name": [
+                "-w",
+                "--workspace"
+            ],
+            "description": "Run command on a specific workspace",
+            "args": {
+                "name": "workspace"
+            }
+        }
+    ]
+}

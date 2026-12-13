@@ -1,0 +1,1361 @@
+{
+    "name": "restic",
+    "description": "Backup and restore files",
+    "subcommands": [
+        {
+            "name": "backup",
+            "description": "Create a new backup of files and/or directories",
+            "options": [
+                {
+                    "name": [
+                        "-n",
+                        "--dry-run"
+                    ],
+                    "description": "do not upload or write any data, just show what would be done"
+                },
+                {
+                    "name": [
+                        "-e",
+                        "--exclude"
+                    ],
+                    "description": "exclude a `pattern` (can be specified multiple times)",
+                    "args": {
+                        "name": "exclude"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--exclude-caches",
+                    "description": "excludes cache directories that are marked with a CACHEDIR.TAG file. See https://bford.info/cachedir/ for the Cache Directory Tagging Standard"
+                },
+                {
+                    "name": "--exclude-file",
+                    "description": "read exclude patterns from a `file` (can be specified multiple times)",
+                    "args": {
+                        "name": "exclude-file",
+                        "template": "filepaths"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--exclude-if-present",
+                    "description": "takes `filename[:header]`, exclude contents of directories containing filename (except filename itself) if header of that file is as provided (can be specified multiple times)",
+                    "args": {
+                        "name": "exclude-if-present",
+                        "template": "filepaths"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--exclude-larger-than",
+                    "description": "max `size` of the files to be backed up (allowed suffixes: k/K, m/M, g/G, t/T)",
+                    "args": {
+                        "name": "exclude-larger-than",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--files-from",
+                    "description": "read the files to backup from `file` (can be combined with file args; can be specified multiple times)",
+                    "args": {
+                        "name": "files-from",
+                        "template": "filepaths"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--files-from-raw",
+                    "description": "read the files to backup from `file` (can be combined with file args; can be specified multiple times)",
+                    "args": {
+                        "name": "files-from-raw",
+                        "template": "filepaths"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--files-from-verbatim",
+                    "description": "read the files to backup from `file` (can be combined with file args; can be specified multiple times)",
+                    "args": {
+                        "name": "files-from-verbatim",
+                        "template": "filepaths"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-f",
+                        "--force"
+                    ],
+                    "description": "force re-reading the target files/directories (overrides the \"parent\" flag)"
+                },
+                {
+                    "name": [
+                        "-H",
+                        "--host"
+                    ],
+                    "description": "set the `hostname` for the snapshot manually. To prevent an expensive rescan use the \"parent\" flag",
+                    "args": {
+                        "name": "host"
+                    }
+                },
+                {
+                    "name": "--hostname",
+                    "description": "set the `hostname` for the snapshot manually",
+                    "args": {
+                        "name": "hostname"
+                    }
+                },
+                {
+                    "name": "--iexclude",
+                    "description": "same as --exclude `pattern` but ignores the casing of filenames",
+                    "args": {
+                        "name": "iexclude"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--iexclude-file",
+                    "description": "same as --exclude-file but ignores casing of `file`names in patterns",
+                    "args": {
+                        "name": "iexclude-file",
+                        "template": "filepaths"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--ignore-ctime",
+                    "description": "ignore ctime changes when checking for modified files"
+                },
+                {
+                    "name": "--ignore-inode",
+                    "description": "ignore inode number changes when checking for modified files"
+                },
+                {
+                    "name": [
+                        "-x",
+                        "--one-file-system"
+                    ],
+                    "description": "exclude other file systems, don't cross filesystem boundaries and subvolumes"
+                },
+                {
+                    "name": "--parent",
+                    "description": "use this parent `snapshot` (default: last snapshot in the repo that has the same target files/directories)",
+                    "args": {
+                        "name": "parent",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--stdin",
+                    "description": "read backup from stdin"
+                },
+                {
+                    "name": "--stdin-filename",
+                    "description": "`filename` to use when reading from stdin",
+                    "args": {
+                        "name": "stdin-filename",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--tag",
+                    "description": "add `tags` for the new snapshot in the format `tag[,tag,...]` (can be specified multiple times)",
+                    "args": {
+                        "name": "tag"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--time",
+                    "description": "`time` of the backup (ex. '2012-11-01 22:08:41') (default: now)",
+                    "args": {
+                        "name": "time"
+                    }
+                },
+                {
+                    "name": "--with-atime",
+                    "description": "store the atime for all files and directories"
+                }
+            ]
+        },
+        {
+            "name": "cache",
+            "description": "Operate on local cache directories",
+            "options": [
+                {
+                    "name": "--cleanup",
+                    "description": "remove old cache directories"
+                },
+                {
+                    "name": "--max-age",
+                    "description": "max age in `days` for cache directories to be considered old",
+                    "args": {
+                        "name": "max-age"
+                    }
+                },
+                {
+                    "name": "--no-size",
+                    "description": "do not output the size of the cache directories"
+                }
+            ]
+        },
+        {
+            "name": "cat",
+            "description": "Print internal objects to stdout"
+        },
+        {
+            "name": "check",
+            "description": "Check the repository for errors",
+            "options": [
+                {
+                    "name": "--check-unused",
+                    "description": "find unused blobs"
+                },
+                {
+                    "name": "--read-data",
+                    "description": "read all data blobs"
+                },
+                {
+                    "name": "--read-data-subset",
+                    "description": "read a `subset` of data packs, specified as 'n/t' for specific subset or either 'x%' or 'x.y%' for random subset",
+                    "args": {
+                        "name": "read-data-subset"
+                    }
+                },
+                {
+                    "name": "--with-cache",
+                    "description": "use the cache"
+                }
+            ]
+        },
+        {
+            "name": "copy",
+            "description": "Copy snapshots from one repository to another",
+            "options": [
+                {
+                    "name": [
+                        "-H",
+                        "--host"
+                    ],
+                    "description": "only consider snapshots for this `host`, when no snapshot ID is given (can be specified multiple times)",
+                    "args": {
+                        "name": "host"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--key-hint2",
+                    "description": "key ID of key to try decrypting the destination repository first (default: $RESTIC_KEY_HINT2)",
+                    "args": {
+                        "name": "key-hint2"
+                    }
+                },
+                {
+                    "name": "--password-command2",
+                    "description": "shell `command` to obtain the destination repository password from (default: $RESTIC_PASSWORD_COMMAND2)",
+                    "args": {
+                        "name": "password-command2"
+                    }
+                },
+                {
+                    "name": "--password-file2",
+                    "description": "`file` to read the destination repository password from (default: $RESTIC_PASSWORD_FILE2)",
+                    "args": {
+                        "name": "password-file2",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--path",
+                    "description": "only consider snapshots which include this (absolute) `path`, when no snapshot ID is given",
+                    "args": {
+                        "name": "path",
+                        "template": "filepaths"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--repo2",
+                    "description": "destination `repository` to copy snapshots to (default: $RESTIC_REPOSITORY2)",
+                    "args": {
+                        "name": "repo2"
+                    }
+                },
+                {
+                    "name": "--repository-file2",
+                    "description": "`file` from which to read the destination repository location to copy snapshots to (default: $RESTIC_REPOSITORY_FILE2)",
+                    "args": {
+                        "name": "repository-file2",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--tag",
+                    "description": "only consider snapshots which include this `taglist`, when no snapshot ID is given",
+                    "args": {
+                        "name": "tag"
+                    },
+                    "isRepeatable": true
+                }
+            ]
+        },
+        {
+            "name": "diff",
+            "description": "Show differences between two snapshots",
+            "options": [
+                {
+                    "name": "--metadata",
+                    "description": "print changes in metadata"
+                }
+            ]
+        },
+        {
+            "name": "dump",
+            "description": "Print a backed-up file to stdout",
+            "options": [
+                {
+                    "name": [
+                        "-a",
+                        "--archive"
+                    ],
+                    "description": "set archive `format` as \"tar\" or \"zip\"",
+                    "args": {
+                        "name": "archive"
+                    }
+                },
+                {
+                    "name": [
+                        "-H",
+                        "--host"
+                    ],
+                    "description": "only consider snapshots for this host when the snapshot ID is \"latest\" (can be specified multiple times)",
+                    "args": {
+                        "name": "host"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--path",
+                    "description": "only consider snapshots which include this (absolute) `path` for snapshot ID \"latest\"",
+                    "args": {
+                        "name": "path",
+                        "template": "filepaths"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--tag",
+                    "description": "only consider snapshots which include this `taglist` for snapshot ID \"latest\"",
+                    "args": {
+                        "name": "tag"
+                    },
+                    "isRepeatable": true
+                }
+            ]
+        },
+        {
+            "name": "find",
+            "description": "Find a file, a directory or restic IDs",
+            "options": [
+                {
+                    "name": "--blob",
+                    "description": "pattern is a blob-ID"
+                },
+                {
+                    "name": [
+                        "-H",
+                        "--host"
+                    ],
+                    "description": "only consider snapshots for this `host`, when no snapshot ID is given (can be specified multiple times)",
+                    "args": {
+                        "name": "host"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-i",
+                        "--ignore-case"
+                    ],
+                    "description": "ignore case for pattern"
+                },
+                {
+                    "name": [
+                        "-l",
+                        "--long"
+                    ],
+                    "description": "use a long listing format showing size and mode"
+                },
+                {
+                    "name": [
+                        "-N",
+                        "--newest"
+                    ],
+                    "description": "newest modification date/time",
+                    "args": {
+                        "name": "newest"
+                    }
+                },
+                {
+                    "name": [
+                        "-O",
+                        "--oldest"
+                    ],
+                    "description": "oldest modification date/time",
+                    "args": {
+                        "name": "oldest"
+                    }
+                },
+                {
+                    "name": "--pack",
+                    "description": "pattern is a pack-ID"
+                },
+                {
+                    "name": "--path",
+                    "description": "only consider snapshots which include this (absolute) `path`, when no snapshot-ID is given",
+                    "args": {
+                        "name": "path",
+                        "template": "filepaths"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--show-pack-id",
+                    "description": "display the pack-ID the blobs belong to (with --blob or --tree)"
+                },
+                {
+                    "name": [
+                        "-s",
+                        "--snapshot"
+                    ],
+                    "description": "snapshot `id` to search in (can be given multiple times)",
+                    "args": {
+                        "name": "snapshot"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--tag",
+                    "description": "only consider snapshots which include this `taglist`, when no snapshot-ID is given",
+                    "args": {
+                        "name": "tag"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--tree",
+                    "description": "pattern is a tree-ID"
+                }
+            ]
+        },
+        {
+            "name": "forget",
+            "description": "Remove snapshots from the repository",
+            "options": [
+                {
+                    "name": [
+                        "-c",
+                        "--compact"
+                    ],
+                    "description": "use compact output format"
+                },
+                {
+                    "name": [
+                        "-n",
+                        "--dry-run"
+                    ],
+                    "description": "do not delete anything, just print what would be done"
+                },
+                {
+                    "name": [
+                        "-g",
+                        "--group-by"
+                    ],
+                    "description": "string for grouping snapshots by host,paths,tags",
+                    "args": {
+                        "name": "group-by"
+                    }
+                },
+                {
+                    "name": "--host",
+                    "description": "only consider snapshots with the given `host` (can be specified multiple times)",
+                    "args": {
+                        "name": "host"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--hostname",
+                    "description": "only consider snapshots with the given `hostname` (can be specified multiple times)",
+                    "args": {
+                        "name": "hostname"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-d",
+                        "--keep-daily"
+                    ],
+                    "description": "keep the last `n` daily snapshots",
+                    "args": {
+                        "name": "keep-daily"
+                    }
+                },
+                {
+                    "name": [
+                        "-H",
+                        "--keep-hourly"
+                    ],
+                    "description": "keep the last `n` hourly snapshots",
+                    "args": {
+                        "name": "keep-hourly"
+                    }
+                },
+                {
+                    "name": [
+                        "-l",
+                        "--keep-last"
+                    ],
+                    "description": "keep the last `n` snapshots",
+                    "args": {
+                        "name": "keep-last"
+                    }
+                },
+                {
+                    "name": [
+                        "-m",
+                        "--keep-monthly"
+                    ],
+                    "description": "keep the last `n` monthly snapshots",
+                    "args": {
+                        "name": "keep-monthly"
+                    }
+                },
+                {
+                    "name": "--keep-tag",
+                    "description": "keep snapshots with this `taglist` (can be specified multiple times)",
+                    "args": {
+                        "name": "keep-tag"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-w",
+                        "--keep-weekly"
+                    ],
+                    "description": "keep the last `n` weekly snapshots",
+                    "args": {
+                        "name": "keep-weekly"
+                    }
+                },
+                {
+                    "name": "--keep-within",
+                    "description": "keep snapshots that are newer than `duration` (eg. 1y5m7d2h) relative to the latest snapshot",
+                    "args": {
+                        "name": "keep-within"
+                    }
+                },
+                {
+                    "name": "--keep-within-daily",
+                    "description": "keep daily snapshots that are newer than `duration` (eg. 1y5m7d2h) relative to the latest snapshot",
+                    "args": {
+                        "name": "keep-within-daily"
+                    }
+                },
+                {
+                    "name": "--keep-within-hourly",
+                    "description": "keep hourly snapshots that are newer than `duration` (eg. 1y5m7d2h) relative to the latest snapshot",
+                    "args": {
+                        "name": "keep-within-hourly"
+                    }
+                },
+                {
+                    "name": "--keep-within-monthly",
+                    "description": "keep monthly snapshots that are newer than `duration` (eg. 1y5m7d2h) relative to the latest snapshot",
+                    "args": {
+                        "name": "keep-within-monthly"
+                    }
+                },
+                {
+                    "name": "--keep-within-weekly",
+                    "description": "keep weekly snapshots that are newer than `duration` (eg. 1y5m7d2h) relative to the latest snapshot",
+                    "args": {
+                        "name": "keep-within-weekly"
+                    }
+                },
+                {
+                    "name": "--keep-within-yearly",
+                    "description": "keep yearly snapshots that are newer than `duration` (eg. 1y5m7d2h) relative to the latest snapshot",
+                    "args": {
+                        "name": "keep-within-yearly"
+                    }
+                },
+                {
+                    "name": [
+                        "-y",
+                        "--keep-yearly"
+                    ],
+                    "description": "keep the last `n` yearly snapshots",
+                    "args": {
+                        "name": "keep-yearly"
+                    }
+                },
+                {
+                    "name": "--max-repack-size",
+                    "description": "maximum `size` to repack (allowed suffixes: k/K, m/M, g/G, t/T)",
+                    "args": {
+                        "name": "max-repack-size"
+                    }
+                },
+                {
+                    "name": "--max-unused",
+                    "description": "tolerate given `limit` of unused data (absolute value in bytes with suffixes k/K, m/M, g/G, t/T, a value in % or the word 'unlimited')",
+                    "args": {
+                        "name": "max-unused"
+                    }
+                },
+                {
+                    "name": "--path",
+                    "description": "only consider snapshots which include this (absolute) `path` (can be specified multiple times)",
+                    "args": {
+                        "name": "path",
+                        "template": "filepaths"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--prune",
+                    "description": "automatically run the 'prune' command if snapshots have been removed"
+                },
+                {
+                    "name": "--repack-cacheable-only",
+                    "description": "only repack packs which are cacheable"
+                },
+                {
+                    "name": "--tag",
+                    "description": "only consider snapshots which include this `taglist` in the format `tag[,tag,...]` (can be specified multiple times)",
+                    "args": {
+                        "name": "tag"
+                    },
+                    "isRepeatable": true
+                }
+            ]
+        },
+        {
+            "name": "generate",
+            "description": "Generate manual pages and auto-completion files (bash, fish, zsh)",
+            "options": [
+                {
+                    "name": "--bash-completion",
+                    "description": "write bash completion `file`",
+                    "args": {
+                        "name": "bash-completion",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--fish-completion",
+                    "description": "write fish completion `file`",
+                    "args": {
+                        "name": "fish-completion",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--man",
+                    "description": "write man pages to `directory`",
+                    "args": {
+                        "name": "man",
+                        "template": "folders"
+                    }
+                },
+                {
+                    "name": "--zsh-completion",
+                    "description": "write zsh completion `file`",
+                    "args": {
+                        "name": "zsh-completion",
+                        "template": "filepaths"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "help",
+            "description": "Help about any command"
+        },
+        {
+            "name": "init",
+            "description": "Initialize a new repository",
+            "options": [
+                {
+                    "name": "--copy-chunker-params",
+                    "description": "copy chunker parameters from the secondary repository (useful with the copy command)"
+                },
+                {
+                    "name": "--key-hint2",
+                    "description": "key ID of key to try decrypting the secondary repository first (default: $RESTIC_KEY_HINT2)",
+                    "args": {
+                        "name": "key-hint2"
+                    }
+                },
+                {
+                    "name": "--password-command2",
+                    "description": "shell `command` to obtain the secondary repository password from (default: $RESTIC_PASSWORD_COMMAND2)",
+                    "args": {
+                        "name": "password-command2"
+                    }
+                },
+                {
+                    "name": "--password-file2",
+                    "description": "`file` to read the secondary repository password from (default: $RESTIC_PASSWORD_FILE2)",
+                    "args": {
+                        "name": "password-file2",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--repo2",
+                    "description": "secondary `repository` to copy chunker parameters from (default: $RESTIC_REPOSITORY2)",
+                    "args": {
+                        "name": "repo2"
+                    }
+                },
+                {
+                    "name": "--repository-file2",
+                    "description": "`file` from which to read the secondary repository location to copy chunker parameters from (default: $RESTIC_REPOSITORY_FILE2)",
+                    "args": {
+                        "name": "repository-file2",
+                        "template": "filepaths"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "key",
+            "description": "Manage keys (passwords)",
+            "options": [
+                {
+                    "name": "--host",
+                    "description": "the hostname for new keys",
+                    "args": {
+                        "name": "host"
+                    }
+                },
+                {
+                    "name": "--new-password-file",
+                    "description": "`file` from which to read the new password",
+                    "args": {
+                        "name": "new-password-file",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--user",
+                    "description": "the username for new keys",
+                    "args": {
+                        "name": "user"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "list",
+            "description": "List objects in the repository"
+        },
+        {
+            "name": "ls",
+            "description": "List files in a snapshot",
+            "options": [
+                {
+                    "name": [
+                        "-H",
+                        "--host"
+                    ],
+                    "description": "only consider snapshots for this `host`, when no snapshot ID is given (can be specified multiple times)",
+                    "args": {
+                        "name": "host"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-l",
+                        "--long"
+                    ],
+                    "description": "use a long listing format showing size and mode"
+                },
+                {
+                    "name": "--path",
+                    "description": "only consider snapshots which include this (absolute) `path`, when no snapshot ID is given",
+                    "args": {
+                        "name": "path",
+                        "template": "filepaths"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--recursive",
+                    "description": "include files in subfolders of the listed directories"
+                },
+                {
+                    "name": "--tag",
+                    "description": "only consider snapshots which include this `taglist`, when no snapshot ID is given",
+                    "args": {
+                        "name": "tag"
+                    },
+                    "isRepeatable": true
+                }
+            ]
+        },
+        {
+            "name": "migrate",
+            "description": "Apply migrations",
+            "options": [
+                {
+                    "name": [
+                        "-f",
+                        "--force"
+                    ],
+                    "description": "apply a migration a second time"
+                }
+            ]
+        },
+        {
+            "name": "mount",
+            "description": "Mount the repository",
+            "options": [
+                {
+                    "name": "--allow-other",
+                    "description": "allow other users to access the data in the mounted directory"
+                },
+                {
+                    "name": [
+                        "-H",
+                        "--host"
+                    ],
+                    "description": "only consider snapshots for this host (can be specified multiple times)",
+                    "args": {
+                        "name": "host"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--no-default-permissions",
+                    "description": "for 'allow-other', ignore Unix permissions and allow users to read all snapshot files"
+                },
+                {
+                    "name": "--owner-root",
+                    "description": "use 'root' as the owner of files and dirs"
+                },
+                {
+                    "name": "--path",
+                    "description": "only consider snapshots which include this (absolute) `path`",
+                    "args": {
+                        "name": "path",
+                        "template": "filepaths"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--snapshot-template",
+                    "description": "set `template` to use for snapshot dirs",
+                    "args": {
+                        "name": "snapshot-template"
+                    }
+                },
+                {
+                    "name": "--tag",
+                    "description": "only consider snapshots which include this `taglist`",
+                    "args": {
+                        "name": "tag"
+                    },
+                    "isRepeatable": true
+                }
+            ]
+        },
+        {
+            "name": "prune",
+            "description": "Remove unneeded data from the repository",
+            "options": [
+                {
+                    "name": [
+                        "-n",
+                        "--dry-run"
+                    ],
+                    "description": "do not modify the repository, just print what would be done"
+                },
+                {
+                    "name": "--max-repack-size",
+                    "description": "maximum `size` to repack (allowed suffixes: k/K, m/M, g/G, t/T)",
+                    "args": {
+                        "name": "max-repack-size"
+                    }
+                },
+                {
+                    "name": "--max-unused",
+                    "description": "tolerate given `limit` of unused data (absolute value in bytes with suffixes k/K, m/M, g/G, t/T, a value in % or the word 'unlimited')",
+                    "args": {
+                        "name": "max-unused"
+                    }
+                },
+                {
+                    "name": "--repack-cacheable-only",
+                    "description": "only repack packs which are cacheable"
+                }
+            ]
+        },
+        {
+            "name": "rebuild-index",
+            "description": "Build a new index",
+            "options": [
+                {
+                    "name": "--read-all-packs",
+                    "description": "read all pack files to generate new index from scratch"
+                }
+            ]
+        },
+        {
+            "name": "recover",
+            "description": "Recover data from the repository not referenced by snapshots"
+        },
+        {
+            "name": "restore",
+            "description": "Extract the data from a snapshot",
+            "options": [
+                {
+                    "name": [
+                        "-e",
+                        "--exclude"
+                    ],
+                    "description": "exclude a `pattern` (can be specified multiple times)",
+                    "args": {
+                        "name": "exclude"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-H",
+                        "--host"
+                    ],
+                    "description": "only consider snapshots for this host when the snapshot ID is \"latest\" (can be specified multiple times)",
+                    "args": {
+                        "name": "host"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--iexclude",
+                    "description": "same as `--exclude` but ignores the casing of filenames",
+                    "args": {
+                        "name": "iexclude"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--iinclude",
+                    "description": "same as `--include` but ignores the casing of filenames",
+                    "args": {
+                        "name": "iinclude"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-i",
+                        "--include"
+                    ],
+                    "description": "include a `pattern`, exclude everything else (can be specified multiple times)",
+                    "args": {
+                        "name": "include"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--path",
+                    "description": "only consider snapshots which include this (absolute) `path` for snapshot ID \"latest\"",
+                    "args": {
+                        "name": "path",
+                        "template": "filepaths"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--tag",
+                    "description": "only consider snapshots which include this `taglist` for snapshot ID \"latest\"",
+                    "args": {
+                        "name": "tag"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-t",
+                        "--target"
+                    ],
+                    "description": "directory to extract data to",
+                    "args": {
+                        "name": "target",
+                        "template": "folders"
+                    }
+                },
+                {
+                    "name": "--verify",
+                    "description": "verify restored files content"
+                }
+            ]
+        },
+        {
+            "name": "self-update",
+            "description": "Update the restic binary",
+            "options": [
+                {
+                    "name": "--output",
+                    "description": "Save the downloaded file as `filename` (default: running binary itself)",
+                    "args": {
+                        "name": "output",
+                        "template": "filepaths"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "snapshots",
+            "description": "List all snapshots",
+            "options": [
+                {
+                    "name": [
+                        "-c",
+                        "--compact"
+                    ],
+                    "description": "use compact output format"
+                },
+                {
+                    "name": [
+                        "-g",
+                        "--group-by"
+                    ],
+                    "description": "string for grouping snapshots by host,paths,tags",
+                    "args": {
+                        "name": "group-by"
+                    }
+                },
+                {
+                    "name": [
+                        "-H",
+                        "--host"
+                    ],
+                    "description": "only consider snapshots for this `host` (can be specified multiple times)",
+                    "args": {
+                        "name": "host"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--last",
+                    "description": "only show the last snapshot for each host and path"
+                },
+                {
+                    "name": "--latest",
+                    "description": "only show the last `n` snapshots for each host and path",
+                    "args": {
+                        "name": "latest",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--path",
+                    "description": "only consider snapshots for this `path` (can be specified multiple times)",
+                    "args": {
+                        "name": "path",
+                        "template": "filepaths"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--tag",
+                    "description": "only consider snapshots which include this `taglist` in the format `tag[,tag,...]` (can be specified multiple times)",
+                    "args": {
+                        "name": "tag"
+                    },
+                    "isRepeatable": true
+                }
+            ]
+        },
+        {
+            "name": "stats",
+            "description": "Scan the repository and show basic statistics",
+            "options": [
+                {
+                    "name": [
+                        "-H",
+                        "--host"
+                    ],
+                    "description": "only consider snapshots with the given `host` (can be specified multiple times)",
+                    "args": {
+                        "name": "host"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--mode",
+                    "description": "counting mode: restore-size (default), files-by-contents, blobs-per-file or raw-data",
+                    "args": {
+                        "name": "mode",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--path",
+                    "description": "only consider snapshots which include this (absolute) `path` (can be specified multiple times)",
+                    "args": {
+                        "name": "path",
+                        "template": "filepaths"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--tag",
+                    "description": "only consider snapshots which include this `taglist` in the format `tag[,tag,...]` (can be specified multiple times)",
+                    "args": {
+                        "name": "tag"
+                    },
+                    "isRepeatable": true
+                }
+            ]
+        },
+        {
+            "name": "tag",
+            "description": "Modify tags on snapshots",
+            "options": [
+                {
+                    "name": "--add",
+                    "description": "`tags` which will be added to the existing tags in the format `tag[,tag,...]` (can be given multiple times)",
+                    "args": {
+                        "name": "add"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": [
+                        "-H",
+                        "--host"
+                    ],
+                    "description": "only consider snapshots for this `host`, when no snapshot ID is given (can be specified multiple times)",
+                    "args": {
+                        "name": "host"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--path",
+                    "description": "only consider snapshots which include this (absolute) `path`, when no snapshot-ID is given",
+                    "args": {
+                        "name": "path",
+                        "template": "filepaths"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--remove",
+                    "description": "`tags` which will be removed from the existing tags in the format `tag[,tag,...]` (can be given multiple times)",
+                    "args": {
+                        "name": "remove"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--set",
+                    "description": "`tags` which will replace the existing tags in the format `tag[,tag,...]` (can be given multiple times)",
+                    "args": {
+                        "name": "set"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--tag",
+                    "description": "only consider snapshots which include this `taglist`, when no snapshot-ID is given",
+                    "args": {
+                        "name": "tag"
+                    },
+                    "isRepeatable": true
+                }
+            ]
+        },
+        {
+            "name": "unlock",
+            "description": "Remove locks other processes created",
+            "options": [
+                {
+                    "name": "--remove-all",
+                    "description": "remove all locks, even non-stale ones"
+                }
+            ]
+        },
+        {
+            "name": "version",
+            "description": "Print version information"
+        }
+    ],
+    "options": [
+        {
+            "name": "--cacert",
+            "description": "`file` to load root certificates from (default: use system certificates)",
+            "args": {
+                "name": "cacert",
+                "template": "filepaths"
+            },
+            "isPersistent": true,
+            "isRepeatable": true
+        },
+        {
+            "name": "--cache-dir",
+            "description": "set the cache `directory`. (default: use system default cache directory)",
+            "args": {
+                "name": "cache-dir",
+                "template": "folders"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "--cleanup-cache",
+            "description": "auto remove old cache directories",
+            "isPersistent": true
+        },
+        {
+            "name": "--insecure-tls",
+            "description": "skip TLS certificate verification when connecting to the repo (insecure)",
+            "isPersistent": true
+        },
+        {
+            "name": "--json",
+            "description": "set output mode to JSON for commands that support it",
+            "isPersistent": true
+        },
+        {
+            "name": "--key-hint",
+            "description": "`key` ID of key to try decrypting first (default: $RESTIC_KEY_HINT)",
+            "args": {
+                "name": "key-hint"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "--limit-download",
+            "description": "limits downloads to a maximum rate in KiB/s. (default: unlimited)",
+            "args": {
+                "name": "limit-download"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "--limit-upload",
+            "description": "limits uploads to a maximum rate in KiB/s. (default: unlimited)",
+            "args": {
+                "name": "limit-upload"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "--no-cache",
+            "description": "do not use a local cache",
+            "isPersistent": true
+        },
+        {
+            "name": "--no-lock",
+            "description": "do not lock the repository, this allows some operations on read-only repositories",
+            "isPersistent": true
+        },
+        {
+            "name": [
+                "-o",
+                "--option"
+            ],
+            "description": "set extended option (`key=value`, can be specified multiple times)",
+            "args": {
+                "name": "option"
+            },
+            "isPersistent": true,
+            "isRepeatable": true
+        },
+        {
+            "name": "--password-command",
+            "description": "shell `command` to obtain the repository password from (default: $RESTIC_PASSWORD_COMMAND)",
+            "args": {
+                "name": "password-command"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": [
+                "-p",
+                "--password-file"
+            ],
+            "description": "`file` to read the repository password from (default: $RESTIC_PASSWORD_FILE)",
+            "args": {
+                "name": "password-file",
+                "template": "filepaths"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": [
+                "-q",
+                "--quiet"
+            ],
+            "description": "do not output comprehensive progress report",
+            "isPersistent": true
+        },
+        {
+            "name": [
+                "-r",
+                "--repo"
+            ],
+            "description": "`repository` to backup to or restore from (default: $RESTIC_REPOSITORY)",
+            "args": {
+                "name": "repo"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "--repository-file",
+            "description": "`file` to read the repository location from (default: $RESTIC_REPOSITORY_FILE)",
+            "args": {
+                "name": "repository-file",
+                "template": "filepaths"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "--tls-client-cert",
+            "description": "path to a `file` containing PEM encoded TLS client certificate and private key",
+            "args": {
+                "name": "tls-client-cert",
+                "template": "filepaths"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "be verbose (specify multiple times or a level using --verbose=`n`, max level/times is 3)",
+            "args": {
+                "name": "verbose",
+                "isOptional": true
+            },
+            "isPersistent": true,
+            "isRepeatable": true
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "help for restic"
+        }
+    ]
+}

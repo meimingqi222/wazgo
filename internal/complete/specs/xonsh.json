@@ -1,0 +1,91 @@
+{
+    "name": "xonsh",
+    "description": "Python-powered shell",
+    "options": [
+        {
+            "name": "-D",
+            "description": "Define an environment variable",
+            "args": {
+                "name": "D"
+            }
+        },
+        {
+            "name": "-c",
+            "description": "Run a single command and exit.",
+            "args": {
+                "name": "c"
+            }
+        },
+        {
+            "name": "--cache-everything",
+            "description": "Use a cache, even for interactive commands."
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Show help and exit."
+        },
+        {
+            "name": [
+                "-i",
+                "--interactive"
+            ],
+            "description": "Force running in interactive mode."
+        },
+        {
+            "name": "--load-origin-env",
+            "description": "Load origin environment variables that were saved before running xonsh by using --save-origin-env"
+        },
+        {
+            "name": [
+                "-l",
+                "--login"
+            ],
+            "description": "Run as a login shell."
+        },
+        {
+            "name": "--no-env",
+            "description": "Do not inherit parent environment variables."
+        },
+        {
+            "name": "--no-rc",
+            "description": "Do not load the .xonshrc files."
+        },
+        {
+            "name": "--no-script-cache",
+            "description": "Do not cache scripts as they are run."
+        },
+        {
+            "name": "--rc",
+            "description": "The xonshrc files to load",
+            "args": {
+                "name": "rc",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--save-origin-env",
+            "description": "Save origin environment variables before running xonsh"
+        },
+        {
+            "name": "--shell-type",
+            "description": "What kind of shell should be used.",
+            "args": {
+                "name": "shell-type"
+            }
+        },
+        {
+            "name": "--timings",
+            "description": "Prints timing information before the prompt is shown."
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "Show version information and exit."
+        }
+    ]
+}

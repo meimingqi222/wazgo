@@ -1,0 +1,133 @@
+{
+    "name": "cal",
+    "description": "display a calendar",
+    "options": [
+        {
+            "name": "--color",
+            "description": "colorize messages",
+            "args": {
+                "name": "color",
+                "isOptional": true
+            }
+        },
+        {
+            "name": [
+                "-c",
+                "--columns"
+            ],
+            "description": "amount of columns to use",
+            "args": {
+                "name": "columns"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "display this help"
+        },
+        {
+            "name": "--iso",
+            "description": "alias for --reform=iso"
+        },
+        {
+            "name": [
+                "-j",
+                "--julian"
+            ],
+            "description": "use day-of-year for all calendars"
+        },
+        {
+            "name": [
+                "-m",
+                "--monday"
+            ],
+            "description": "Monday as first day of week"
+        },
+        {
+            "name": [
+                "-n",
+                "--months"
+            ],
+            "description": "show num months starting with date's month",
+            "args": {
+                "name": "months"
+            }
+        },
+        {
+            "name": [
+                "-1",
+                "--one"
+            ],
+            "description": "show only a single month (default)"
+        },
+        {
+            "name": "--reform",
+            "description": "Gregorian reform date",
+            "args": {
+                "name": "reform"
+            }
+        },
+        {
+            "name": [
+                "-S",
+                "--span"
+            ],
+            "description": "span the date when displaying multiple months"
+        },
+        {
+            "name": [
+                "-s",
+                "--sunday"
+            ],
+            "description": "Sunday as first day of week"
+        },
+        {
+            "name": [
+                "-3",
+                "--three"
+            ],
+            "description": "show three months spanning the date"
+        },
+        {
+            "name": [
+                "-Y",
+                "--twelve"
+            ],
+            "description": "show the next twelve months"
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "display version"
+        },
+        {
+            "name": [
+                "-v",
+                "--vertical"
+            ],
+            "description": "show day vertically instead of line"
+        },
+        {
+            "name": [
+                "-w",
+                "--week"
+            ],
+            "description": "show US or ISO-8601 week numbers",
+            "args": {
+                "name": "week",
+                "isOptional": true
+            }
+        },
+        {
+            "name": [
+                "-y",
+                "--year"
+            ],
+            "description": "show the whole year"
+        }
+    ]
+}

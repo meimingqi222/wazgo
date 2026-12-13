@@ -1,0 +1,642 @@
+{
+    "name": "port",
+    "description": "MacPorts package manager",
+    "subcommands": [
+        {
+            "name": "activate",
+            "description": "Activate the installed port"
+        },
+        {
+            "name": "build",
+            "description": "Build a port"
+        },
+        {
+            "name": "bump",
+            "description": "Update checksums and revision for a new version"
+        },
+        {
+            "name": "cat",
+            "description": "Print the contents of a Portfile"
+        },
+        {
+            "name": "cd",
+            "description": "Change to the directory containing a port"
+        },
+        {
+            "name": "checksum",
+            "description": "Compute checksums of distribution files"
+        },
+        {
+            "name": "clean",
+            "description": "Clean files used for building a port",
+            "options": [
+                {
+                    "name": "--all",
+                    "description": "Remove all build files (dist, archive, logs, work)"
+                },
+                {
+                    "name": "--archive",
+                    "description": "Remove temporary archives"
+                },
+                {
+                    "name": "--dist",
+                    "description": "Remove downloaded files"
+                },
+                {
+                    "name": "--logs",
+                    "description": "Remove log files"
+                },
+                {
+                    "name": "--work",
+                    "description": "Remove the work directory (default)"
+                }
+            ]
+        },
+        {
+            "name": "configure",
+            "description": "Run configure process for a port"
+        },
+        {
+            "name": "contents",
+            "description": "List files installed by a port",
+            "options": [
+                {
+                    "name": "--size",
+                    "description": "Print file sizes"
+                },
+                {
+                    "name": "--units",
+                    "description": "Size unit (B, K, Ki, Mi, Gi, kB, MB, GB)",
+                    "args": {
+                        "name": "units"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "deactivate",
+            "description": "Deactivate the installed port"
+        },
+        {
+            "name": "dependents",
+            "description": "List installed ports that depend on a port"
+        },
+        {
+            "name": "deps",
+            "description": "List dependencies of a port",
+            "options": [
+                {
+                    "name": "--index",
+                    "description": "Use cached port index instead of Portfile"
+                },
+                {
+                    "name": "--no-build",
+                    "description": "Exclude build-time dependencies"
+                },
+                {
+                    "name": "--no-test",
+                    "description": "Exclude test dependencies"
+                }
+            ]
+        },
+        {
+            "name": "destroot",
+            "description": "Install a port to a temporary directory"
+        },
+        {
+            "name": "diagnose",
+            "description": "Check for common issues in the user's environment",
+            "options": [
+                {
+                    "name": "--quiet",
+                    "description": "Only display warnings and errors"
+                }
+            ]
+        },
+        {
+            "name": "dir",
+            "description": "Display the path to the directory containing a port"
+        },
+        {
+            "name": "distcheck",
+            "description": "Check if distfiles have not changed and can be fetched"
+        },
+        {
+            "name": "distfiles",
+            "description": "Display each distfile, its checksums, and fetch URLs"
+        },
+        {
+            "name": "dmg",
+            "description": "Create a disk image containing a macOS package of a port"
+        },
+        {
+            "name": "echo",
+            "description": "Write arguments after expansion of pseudo-portnames and selectors"
+        },
+        {
+            "name": "edit",
+            "description": "Open a Portfile with the default editor",
+            "options": [
+                {
+                    "name": "--editor",
+                    "description": "Specify the editor to use",
+                    "args": {
+                        "name": "editor"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "extract",
+            "description": "Extract distribution files for a port"
+        },
+        {
+            "name": "fetch",
+            "description": "Fetch distribution files for a port"
+        },
+        {
+            "name": "file",
+            "description": "Display the path to the Portfile for a port"
+        },
+        {
+            "name": "gohome",
+            "description": "Open the home page for a port in the default browser"
+        },
+        {
+            "name": "help",
+            "description": "Display usage information for an action"
+        },
+        {
+            "name": "info",
+            "description": "Display meta-information about a port",
+            "options": [
+                {
+                    "name": "--category",
+                    "description": "Display category"
+                },
+                {
+                    "name": "--depends",
+                    "description": "Display dependencies"
+                },
+                {
+                    "name": "--fullname",
+                    "description": "Display full name with version"
+                },
+                {
+                    "name": "--homepage",
+                    "description": "Display homepage"
+                },
+                {
+                    "name": "--index",
+                    "description": "Use cached port index"
+                },
+                {
+                    "name": "--line",
+                    "description": "Output in single-line format"
+                },
+                {
+                    "name": "--maintainer",
+                    "description": "Display maintainer"
+                },
+                {
+                    "name": "--pretty",
+                    "description": "Pretty-print output"
+                }
+            ]
+        },
+        {
+            "name": "install",
+            "description": "Install and activate a port",
+            "options": [
+                {
+                    "name": "--no-rev-upgrade",
+                    "description": "Do not run rev-upgrade after install"
+                },
+                {
+                    "name": "--unrequested",
+                    "description": "Mark as unrequested (like a dependency)"
+                }
+            ]
+        },
+        {
+            "name": "installed",
+            "description": "List installed ports and their activation status"
+        },
+        {
+            "name": "lint",
+            "description": "Verify a Portfile conforms to MacPorts standards",
+            "options": [
+                {
+                    "name": "--nitpick",
+                    "description": "Enable nitpick mode for stricter checks"
+                }
+            ]
+        },
+        {
+            "name": "list",
+            "description": "List available ports"
+        },
+        {
+            "name": "livecheck",
+            "description": "Check if software has been updated since the Portfile was last modified"
+        },
+        {
+            "name": "load",
+            "description": "Load a port's daemon via launchctl"
+        },
+        {
+            "name": "location",
+            "description": "Print the install location of a port"
+        },
+        {
+            "name": "log",
+            "description": "Parse and show log files for a port",
+            "options": [
+                {
+                    "name": "--phase",
+                    "description": "Filter log by phase",
+                    "args": {
+                        "name": "phase"
+                    }
+                },
+                {
+                    "name": "--verbosity",
+                    "description": "Filter log by verbosity level",
+                    "args": {
+                        "name": "verbosity"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "logfile",
+            "description": "Display the path to the log file for a port"
+        },
+        {
+            "name": "mdmg",
+            "description": "Create a disk image containing a metapackage of a port and dependencies"
+        },
+        {
+            "name": "mirror",
+            "description": "Create or update a local mirror of distfiles",
+            "options": [
+                {
+                    "name": "--new",
+                    "description": "Only mirror distfiles not already present"
+                }
+            ]
+        },
+        {
+            "name": "mpkg",
+            "description": "Create a macOS installer metapackage of a port and dependencies"
+        },
+        {
+            "name": "notes",
+            "description": "Display notes for a port"
+        },
+        {
+            "name": "outdated",
+            "description": "List installed ports that need an upgrade"
+        },
+        {
+            "name": "patch",
+            "description": "Apply required patches to a port"
+        },
+        {
+            "name": "pkg",
+            "description": "Create a macOS installer package of a port"
+        },
+        {
+            "name": "provides",
+            "description": "Determine which port owns a given file"
+        },
+        {
+            "name": "rdependents",
+            "description": "Recursively list installed ports that depend on a port",
+            "options": [
+                {
+                    "name": "--full",
+                    "description": "Show every dependent in full traversal"
+                }
+            ]
+        },
+        {
+            "name": "rdeps",
+            "description": "Recursively list dependencies of a port",
+            "options": [
+                {
+                    "name": "--full",
+                    "description": "Show every dependency in full traversal"
+                },
+                {
+                    "name": "--index",
+                    "description": "Use cached port index"
+                },
+                {
+                    "name": "--no-build",
+                    "description": "Exclude build-time dependencies"
+                },
+                {
+                    "name": "--no-test",
+                    "description": "Exclude test dependencies"
+                }
+            ]
+        },
+        {
+            "name": "reclaim",
+            "description": "Reclaim disk space by uninstalling inactive ports",
+            "options": [
+                {
+                    "name": "--disable-reminders",
+                    "description": "Disable regular reclaim reminders"
+                },
+                {
+                    "name": "--enable-reminders",
+                    "description": "Enable regular reclaim reminders"
+                }
+            ]
+        },
+        {
+            "name": "reload",
+            "description": "Reload a port's daemon via launchctl"
+        },
+        {
+            "name": "rev-upgrade",
+            "description": "Check for broken binaries and rebuild ports",
+            "options": [
+                {
+                    "name": "--id-loadcmd-check",
+                    "description": "Run id-loadcmd check"
+                }
+            ]
+        },
+        {
+            "name": "search",
+            "description": "Search for ports by name or description",
+            "options": [
+                {
+                    "name": "--case-sensitive",
+                    "description": "Case-sensitive search"
+                },
+                {
+                    "name": "--category",
+                    "description": "Search in categories"
+                },
+                {
+                    "name": "--description",
+                    "description": "Search in descriptions"
+                },
+                {
+                    "name": "--exact",
+                    "description": "Match literal string exactly"
+                },
+                {
+                    "name": "--glob",
+                    "description": "Treat search string as glob pattern (default)"
+                },
+                {
+                    "name": "--homepage",
+                    "description": "Search in homepages"
+                },
+                {
+                    "name": "--line",
+                    "description": "Output in single-line format"
+                },
+                {
+                    "name": "--maintainer",
+                    "description": "Search by maintainer"
+                },
+                {
+                    "name": "--name",
+                    "description": "Search only port names"
+                },
+                {
+                    "name": "--regex",
+                    "description": "Treat search string as regular expression"
+                }
+            ]
+        },
+        {
+            "name": "select",
+            "description": "Select a default version for a group",
+            "options": [
+                {
+                    "name": "--list",
+                    "description": "List available versions for a group"
+                },
+                {
+                    "name": "--set",
+                    "description": "Set a version for a group"
+                },
+                {
+                    "name": "--show",
+                    "description": "Show the current version for a group"
+                },
+                {
+                    "name": "--summary",
+                    "description": "Show a summary of all groups"
+                }
+            ]
+        },
+        {
+            "name": "selfupdate",
+            "description": "Update MacPorts system, ports tree, and base tools",
+            "options": [
+                {
+                    "name": "--no-sync",
+                    "description": "Only update MacPorts itself, do not update ports tree"
+                }
+            ]
+        },
+        {
+            "name": "setrequested",
+            "description": "Mark a port as requested"
+        },
+        {
+            "name": "sync",
+            "description": "Sync the ports tree from the MacPorts rsync server"
+        },
+        {
+            "name": "test",
+            "description": "Test a port"
+        },
+        {
+            "name": "uninstall",
+            "description": "Deactivate and uninstall a port",
+            "options": [
+                {
+                    "name": "--follow-dependencies",
+                    "description": "Also uninstall unneeded dependency ports"
+                },
+                {
+                    "name": "--follow-dependents",
+                    "description": "Recursively uninstall dependent ports first"
+                },
+                {
+                    "name": "--no-exec",
+                    "description": "Do not run uninstall hooks"
+                }
+            ]
+        },
+        {
+            "name": "unload",
+            "description": "Unload a port's daemon via launchctl"
+        },
+        {
+            "name": "unsetrequested",
+            "description": "Mark a port as unrequested"
+        },
+        {
+            "name": "upgrade",
+            "description": "Upgrade a port and its dependencies",
+            "options": [
+                {
+                    "name": "--enforce-variants",
+                    "description": "Upgrade even if not outdated to change variants"
+                },
+                {
+                    "name": "--force",
+                    "description": "Always consider ports outdated"
+                },
+                {
+                    "name": "--no-replace",
+                    "description": "Do not install replacement ports"
+                }
+            ]
+        },
+        {
+            "name": "url",
+            "description": "Display the URL for the path of a port"
+        },
+        {
+            "name": "variants",
+            "description": "List available variants for a port"
+        },
+        {
+            "name": "version",
+            "description": "Display the release number of the installed MacPorts infrastructure"
+        },
+        {
+            "name": "work",
+            "description": "Display the path to the work directory for a port"
+        }
+    ],
+    "options": [
+        {
+            "name": [
+                "-c",
+                "--auto-clean"
+            ],
+            "description": "Autoclean mode (clean after install)"
+        },
+        {
+            "name": [
+                "-b",
+                "--binary-only"
+            ],
+            "description": "Binary-only mode (install from archives)"
+        },
+        {
+            "name": [
+                "-d",
+                "--debug"
+            ],
+            "description": "Debug mode (implies -v)"
+        },
+        {
+            "name": [
+                "-y",
+                "--dry-run"
+            ],
+            "description": "Dry run (compute steps but do not execute)"
+        },
+        {
+            "name": [
+                "-f",
+                "--force"
+            ],
+            "description": "Force mode (ignore state file)"
+        },
+        {
+            "name": [
+                "-k",
+                "--keep"
+            ],
+            "description": "Keep mode (do not autoclean)"
+        },
+        {
+            "name": [
+                "-D",
+                "--location"
+            ],
+            "description": "Change to directory before processing",
+            "args": {
+                "name": "location",
+                "template": "folders"
+            }
+        },
+        {
+            "name": [
+                "-n",
+                "--no-follow-dependencies"
+            ],
+            "description": "Do not follow dependencies"
+        },
+        {
+            "name": [
+                "-N",
+                "--noninteractive"
+            ],
+            "description": "Non-interactive mode"
+        },
+        {
+            "name": [
+                "-p",
+                "--proceed"
+            ],
+            "description": "Proceed despite errors"
+        },
+        {
+            "name": [
+                "-q",
+                "--quiet"
+            ],
+            "description": "Quiet mode (suppress informational messages)"
+        },
+        {
+            "name": [
+                "-s",
+                "--source-only"
+            ],
+            "description": "Source-only mode (build from source)"
+        },
+        {
+            "name": [
+                "-t",
+                "--trace"
+            ],
+            "description": "Enable trace mode debug facilities"
+        },
+        {
+            "name": [
+                "-u",
+                "--uninstall-inactive"
+            ],
+            "description": "Uninstall inactive ports when upgrading"
+        },
+        {
+            "name": [
+                "-R",
+                "--upgrade-dependents"
+            ],
+            "description": "Also upgrade dependents"
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "Verbose mode"
+        }
+    ]
+}

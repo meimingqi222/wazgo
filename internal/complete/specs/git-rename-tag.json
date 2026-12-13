@@ -1,0 +1,10 @@
+{
+    "name": "git-rename-tag",
+    "description": "Rename a tag locally and remotely",
+    "options": [
+        {
+            "name": "--help",
+            "description": "show help"
+        }
+    ]
+}

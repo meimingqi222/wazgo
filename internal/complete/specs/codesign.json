@@ -1,0 +1,159 @@
+{
+    "name": "codesign",
+    "description": "create and manipulate code signatures",
+    "options": [
+        {
+            "name": "--all-architectures",
+            "description": "Sign or verify all architectures"
+        },
+        {
+            "name": [
+                "-a",
+                "--arch"
+            ],
+            "description": "Architecture to sign or verify",
+            "args": {
+                "name": "arch"
+            }
+        },
+        {
+            "name": "--bundle-version",
+            "description": "Bundle version string",
+            "args": {
+                "name": "bundle-version"
+            }
+        },
+        {
+            "name": "--check-notarization",
+            "description": "Check notarization status"
+        },
+        {
+            "name": "--deep",
+            "description": "Recursively sign nested code (deprecated for signing)"
+        },
+        {
+            "name": [
+                "-D",
+                "--detached"
+            ],
+            "description": "Use detached signature file",
+            "args": {
+                "name": "detached",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--detached-database",
+            "description": "Use detached signature with database"
+        },
+        {
+            "name": [
+                "-d",
+                "--display"
+            ],
+            "description": "Display the code signature"
+        },
+        {
+            "name": "--entitlements",
+            "description": "Path to entitlements plist",
+            "args": {
+                "name": "entitlements",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-f",
+                "--force"
+            ],
+            "description": "Replace any existing signature"
+        },
+        {
+            "name": "--force-library-entitlements",
+            "description": "Force library entitlements"
+        },
+        {
+            "name": "--generate-entitlement-der",
+            "description": "Generate entitlement DER"
+        },
+        {
+            "name": [
+                "-h",
+                "--hosting"
+            ],
+            "description": "Display hosting paths"
+        },
+        {
+            "name": [
+                "-i",
+                "--identifier"
+            ],
+            "description": "Identifier to use for code signing",
+            "args": {
+                "name": "identifier"
+            }
+        },
+        {
+            "name": [
+                "-o",
+                "--options"
+            ],
+            "description": "Signing options (flags comma-separated)",
+            "args": {
+                "name": "options"
+            }
+        },
+        {
+            "name": [
+                "-P",
+                "--pagesize"
+            ],
+            "description": "Page size for detached signing",
+            "args": {
+                "name": "pagesize"
+            }
+        },
+        {
+            "name": "--remove-signature",
+            "description": "Remove the existing signature"
+        },
+        {
+            "name": [
+                "-r",
+                "--requirements"
+            ],
+            "description": "Requirements for signing or verification",
+            "args": {
+                "name": "requirements"
+            }
+        },
+        {
+            "name": [
+                "-s",
+                "--sign"
+            ],
+            "description": "Sign the code with the given identity",
+            "args": {
+                "name": "sign"
+            }
+        },
+        {
+            "name": [
+                "-R",
+                "--test-requirement"
+            ],
+            "description": "Test requirement string or file",
+            "args": {
+                "name": "test-requirement",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "Verbose mode (set multiple times for more verbosity). Also used for verification mode"
+        }
+    ]
+}

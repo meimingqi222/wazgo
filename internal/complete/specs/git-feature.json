@@ -1,0 +1,63 @@
+{
+    "name": "git-feature",
+    "description": "Create/Merge a feature branch",
+    "subcommands": [
+        {
+            "name": "finish",
+            "description": "Merge and delete a feature branch",
+            "options": [
+                {
+                    "name": "--help",
+                    "description": "show help"
+                },
+                {
+                    "name": "--squash",
+                    "description": "Squash merge on finish"
+                }
+            ]
+        }
+    ],
+    "options": [
+        {
+            "name": [
+                "-a",
+                "--alias"
+            ],
+            "description": "Branch prefix, default: feature",
+            "args": {
+                "name": "alias"
+            }
+        },
+        {
+            "name": "--from",
+            "description": "Start point for branch",
+            "args": {
+                "name": "from"
+            }
+        },
+        {
+            "name": "--help",
+            "description": "show help"
+        },
+        {
+            "name": [
+                "-r",
+                "--remote"
+            ],
+            "description": "Remote tracking, defaults to origin",
+            "args": {
+                "name": "remote"
+            }
+        },
+        {
+            "name": [
+                "-s",
+                "--separator"
+            ],
+            "description": "Separator, default: /",
+            "args": {
+                "name": "separator"
+            }
+        }
+    ]
+}

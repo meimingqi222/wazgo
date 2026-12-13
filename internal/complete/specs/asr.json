@@ -1,0 +1,76 @@
+{
+    "name": "asr",
+    "description": "Apple Software Restore",
+    "subcommands": [
+        {
+            "name": "help",
+            "description": "Display help"
+        },
+        {
+            "name": "imagescan",
+            "description": "Scan an image for ASR"
+        },
+        {
+            "name": "restore",
+            "description": "Restore a disk image to a target",
+            "options": [
+                {
+                    "name": "--erase",
+                    "description": "Erase the target before restoring"
+                },
+                {
+                    "name": "--format",
+                    "description": "Format for the target volume",
+                    "args": {
+                        "name": "format"
+                    }
+                },
+                {
+                    "name": "--noverify",
+                    "description": "Skip verification of the source image"
+                },
+                {
+                    "name": "--puppetstrings",
+                    "description": "Print puppet strings for scriptability"
+                },
+                {
+                    "name": "--source",
+                    "description": "Source image to restore from",
+                    "args": {
+                        "name": "source"
+                    }
+                },
+                {
+                    "name": "--target",
+                    "description": "Target device to restore to",
+                    "args": {
+                        "name": "target"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "server",
+            "description": "Serve a source over the network",
+            "options": [
+                {
+                    "name": "--source",
+                    "description": "Source image to serve",
+                    "args": {
+                        "name": "source"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "version",
+            "description": "Display version"
+        }
+    ],
+    "options": [
+        {
+            "name": "-h",
+            "description": "Display help"
+        }
+    ]
+}

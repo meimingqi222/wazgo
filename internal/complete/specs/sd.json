@@ -1,0 +1,62 @@
+{
+    "name": "sd",
+    "description": "Intuitive find & replace CLI",
+    "options": [
+        {
+            "name": [
+                "-A",
+                "--across"
+            ],
+            "description": "Process each input as a whole rather than line by line"
+        },
+        {
+            "name": [
+                "-F",
+                "--fixed-strings"
+            ],
+            "description": "Treat FIND and REPLACE_WITH args as literal strings"
+        },
+        {
+            "name": [
+                "-f",
+                "--flags"
+            ],
+            "description": "Regex flags. May be combined",
+            "args": {
+                "name": "flags"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Print help (see a summary with '-h')"
+        },
+        {
+            "name": [
+                "-n",
+                "--max-replacements"
+            ],
+            "description": "Limit the number of replacements that can occur per file. 0 indicates unlimited replacements",
+            "args": {
+                "name": "max-replacements",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-p",
+                "--preview"
+            ],
+            "description": "Display changes in a human reviewable format (the specifics of the format are likely to change in the future)"
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "Print version"
+        }
+    ]
+}

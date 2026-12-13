@@ -1,0 +1,20 @@
+{
+    "name": "git-setup",
+    "description": "Set up a git repository, add all files, and make an initial commit",
+    "options": [
+        {
+            "name": "--help",
+            "description": "show help"
+        },
+        {
+            "name": [
+                "-m",
+                "--message"
+            ],
+            "description": "Initial commit message",
+            "args": {
+                "name": "message"
+            }
+        }
+    ]
+}

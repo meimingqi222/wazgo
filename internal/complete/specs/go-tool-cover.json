@@ -1,0 +1,62 @@
+{
+    "name": "go-tool-cover",
+    "description": "analyze coverage profiles",
+    "options": [
+        {
+            "name": "-V",
+            "description": "print version and exit"
+        },
+        {
+            "name": "-func",
+            "description": "output coverage profile information for each function",
+            "args": {
+                "name": "func"
+            }
+        },
+        {
+            "name": "-html",
+            "description": "generate HTML representation of coverage profile",
+            "args": {
+                "name": "html"
+            }
+        },
+        {
+            "name": "-mode",
+            "description": "coverage mode: set, count, atomic",
+            "args": {
+                "name": "mode"
+            }
+        },
+        {
+            "name": "-o",
+            "description": "file for output",
+            "args": {
+                "name": "o",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-outfilelist",
+            "description": "file containing list of output files (one per line) if -pkgcfg is in use",
+            "args": {
+                "name": "outfilelist",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-pkgcfg",
+            "description": "enable full-package instrumentation mode using params from specified config file",
+            "args": {
+                "name": "pkgcfg",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-var",
+            "description": "name of coverage variable to generate",
+            "args": {
+                "name": "var"
+            }
+        }
+    ]
+}

@@ -1,0 +1,21 @@
+{
+    "name": "ebook-convert",
+    "description": "Convert an e-book from one format to another",
+    "options": [
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "show this help message and exit"
+        },
+        {
+            "name": "--list-recipes",
+            "description": "List builtin recipe names. You can create an e-book from a"
+        },
+        {
+            "name": "--version",
+            "description": "show program's version number and exit"
+        }
+    ]
+}

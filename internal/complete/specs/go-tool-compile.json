@@ -1,0 +1,396 @@
+{
+    "name": "go-tool-compile",
+    "description": "compiles a single Go packag",
+    "options": [
+        {
+            "name": "-%",
+            "description": "debug non-static initializers"
+        },
+        {
+            "name": "-+",
+            "description": "compiling runtime"
+        },
+        {
+            "name": "-B",
+            "description": "disable bounds checking"
+        },
+        {
+            "name": "-C",
+            "description": "disable printing of columns in error messages"
+        },
+        {
+            "name": "-D",
+            "description": "set relative path for local imports",
+            "args": {
+                "name": "D",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-E",
+            "description": "debug symbol export"
+        },
+        {
+            "name": "-I",
+            "description": "add directory to import search path",
+            "args": {
+                "name": "I",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "-K",
+            "description": "debug missing line numbers"
+        },
+        {
+            "name": "-L",
+            "description": "also show actual source file names in error messages for positions affected by //line directives"
+        },
+        {
+            "name": "-N",
+            "description": "disable optimizations"
+        },
+        {
+            "name": "-S",
+            "description": "print assembly listing"
+        },
+        {
+            "name": "-V",
+            "description": "print version and exit"
+        },
+        {
+            "name": "-W",
+            "description": "debug parse tree after type checking"
+        },
+        {
+            "name": "-asan",
+            "description": "build code compatible with C/C++ address sanitizer"
+        },
+        {
+            "name": "-asmhdr",
+            "description": "write assembly header to file",
+            "args": {
+                "name": "asmhdr",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-bench",
+            "description": "append benchmark times to file",
+            "args": {
+                "name": "bench",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-blockprofile",
+            "description": "write block profile to file",
+            "args": {
+                "name": "blockprofile",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-buildid",
+            "description": "record id as the build id in the export metadata",
+            "args": {
+                "name": "buildid"
+            }
+        },
+        {
+            "name": "-c",
+            "description": "concurrency during compilation (1 means no concurrency) (default 12)",
+            "args": {
+                "name": "c"
+            }
+        },
+        {
+            "name": "-clobberdead",
+            "description": "clobber dead stack slots (for debugging)"
+        },
+        {
+            "name": "-clobberdeadreg",
+            "description": "clobber dead registers (for debugging)"
+        },
+        {
+            "name": "-complete",
+            "description": "compiling complete package (no C or assembly)"
+        },
+        {
+            "name": "-coveragecfg",
+            "description": "read coverage configuration from file",
+            "args": {
+                "name": "coveragecfg",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-cpuprofile",
+            "description": "write cpu profile to file",
+            "args": {
+                "name": "cpuprofile",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-d",
+            "description": "enable debugging settings; try -d help",
+            "args": {
+                "name": "d"
+            }
+        },
+        {
+            "name": "-dwarf",
+            "description": "generate DWARF symbols (default true)"
+        },
+        {
+            "name": "-dwarfbasentries",
+            "description": "use base address selection entries in DWARF (default true)"
+        },
+        {
+            "name": "-dwarflocationlists",
+            "description": "add location lists to DWARF in optimized mode (default true)"
+        },
+        {
+            "name": "-dynlink",
+            "description": "support references to Go symbols defined in other shared libraries"
+        },
+        {
+            "name": "-e",
+            "description": "no limit on number of errors reported"
+        },
+        {
+            "name": "-embedcfg",
+            "description": "read go:embed configuration from file",
+            "args": {
+                "name": "embedcfg",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-env",
+            "description": "environment in effect",
+            "args": {
+                "name": "env"
+            }
+        },
+        {
+            "name": "-errorurl",
+            "description": "pass URL to the linker for embedding in binary",
+            "args": {
+                "name": "errorurl"
+            }
+        },
+        {
+            "name": "-gendwarfinl",
+            "description": "generate DWARF inline info records (default 2)",
+            "args": {
+                "name": "gendwarfinl"
+            }
+        },
+        {
+            "name": "-goversion",
+            "description": "required version of the runtime",
+            "args": {
+                "name": "goversion"
+            }
+        },
+        {
+            "name": "-h",
+            "description": "halt on error"
+        },
+        {
+            "name": "-importcfg",
+            "description": "read import configuration from file",
+            "args": {
+                "name": "importcfg",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-installsuffix",
+            "description": "set pkg directory suffix",
+            "args": {
+                "name": "installsuffix",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "-j",
+            "description": "debug runtime-initialized variables"
+        },
+        {
+            "name": "-json",
+            "description": "version,file for JSON compiler/optimizer detail output",
+            "args": {
+                "name": "json",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-l",
+            "description": "disable inlining"
+        },
+        {
+            "name": "-lang",
+            "description": "Go language version source code expects",
+            "args": {
+                "name": "lang"
+            }
+        },
+        {
+            "name": "-linkobj",
+            "description": "write linker-specific object to file",
+            "args": {
+                "name": "linkobj",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-linkshared",
+            "description": "generate code that will be linked against Go shared libraries"
+        },
+        {
+            "name": "-live",
+            "description": "debug liveness analysis"
+        },
+        {
+            "name": "-m",
+            "description": "print optimization decisions"
+        },
+        {
+            "name": "-memprofile",
+            "description": "write memory profile to file",
+            "args": {
+                "name": "memprofile",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-memprofilerate",
+            "description": "set runtime.MemProfileRate to rate",
+            "args": {
+                "name": "memprofilerate"
+            }
+        },
+        {
+            "name": "-msan",
+            "description": "build code compatible with C/C++ memory sanitizer"
+        },
+        {
+            "name": "-mutexprofile",
+            "description": "write mutex profile to file",
+            "args": {
+                "name": "mutexprofile",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-nolocalimports",
+            "description": "reject local (relative) imports"
+        },
+        {
+            "name": "-o",
+            "description": "write output to file",
+            "args": {
+                "name": "o",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-oldcomparable",
+            "description": "enable old comparable semantics"
+        },
+        {
+            "name": "-p",
+            "description": "set expected package import path",
+            "args": {
+                "name": "p",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-pack",
+            "description": "write to file.a instead of file.o"
+        },
+        {
+            "name": "-pgoprofile",
+            "description": "read profile from file",
+            "args": {
+                "name": "pgoprofile",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-r",
+            "description": "debug generated wrappers"
+        },
+        {
+            "name": "-race",
+            "description": "enable race detector"
+        },
+        {
+            "name": "-shared",
+            "description": "generate code that can be linked into a shared library"
+        },
+        {
+            "name": "-smallframes",
+            "description": "reduce the size limit for stack allocated objects"
+        },
+        {
+            "name": "-spectre",
+            "description": "enable spectre mitigations in list (all, index, ret)",
+            "args": {
+                "name": "spectre"
+            }
+        },
+        {
+            "name": "-std",
+            "description": "compiling standard library"
+        },
+        {
+            "name": "-symabis",
+            "description": "read symbol ABIs from file",
+            "args": {
+                "name": "symabis",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-t",
+            "description": "enable tracing for debugging the compiler"
+        },
+        {
+            "name": "-traceprofile",
+            "description": "write an execution trace to file",
+            "args": {
+                "name": "traceprofile",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-trimpath",
+            "description": "remove prefix from recorded source file paths",
+            "args": {
+                "name": "trimpath",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-u",
+            "description": "emit error line numbers"
+        },
+        {
+            "name": "-v",
+            "description": "increase debug verbosity"
+        },
+        {
+            "name": "-w",
+            "description": "debug type checking"
+        },
+        {
+            "name": "-wb",
+            "description": "enable write barrier (default true)"
+        }
+    ]
+}

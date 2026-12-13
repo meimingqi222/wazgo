@@ -1,0 +1,482 @@
+{
+    "name": "buildctl",
+    "description": "build utility",
+    "subcommands": [
+        {
+            "name": [
+                "build",
+                "b"
+            ],
+            "description": "build",
+            "options": [
+                {
+                    "name": "--allow",
+                    "description": "Allow extra privileged entitlement",
+                    "args": {
+                        "name": "allow"
+                    }
+                },
+                {
+                    "name": "--debug-json-cache-metrics",
+                    "description": "Where to output json cache metrics",
+                    "args": {
+                        "name": "debug-json-cache-metrics"
+                    }
+                },
+                {
+                    "name": "--export-cache",
+                    "description": "Export build cache",
+                    "args": {
+                        "name": "export-cache"
+                    }
+                },
+                {
+                    "name": "--frontend",
+                    "description": "Define frontend used for build",
+                    "args": {
+                        "name": "frontend"
+                    }
+                },
+                {
+                    "name": "--import-cache",
+                    "description": "Import build cache",
+                    "args": {
+                        "name": "import-cache"
+                    }
+                },
+                {
+                    "name": "--local",
+                    "description": "Allow build access to the local directory",
+                    "args": {
+                        "name": "local",
+                        "template": "folders"
+                    }
+                },
+                {
+                    "name": "--metadata-file",
+                    "description": "Output build metadata (e.g., image digest) to a file as JSON",
+                    "args": {
+                        "name": "metadata-file",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--no-cache",
+                    "description": "Disable cache for all the vertices"
+                },
+                {
+                    "name": "--oci-layout",
+                    "description": "Allow build access to the local OCI layout",
+                    "args": {
+                        "name": "oci-layout"
+                    }
+                },
+                {
+                    "name": "--opt",
+                    "description": "Define custom options for frontend",
+                    "args": {
+                        "name": "opt"
+                    }
+                },
+                {
+                    "name": [
+                        "-o",
+                        "--output"
+                    ],
+                    "description": "Define exports for build result",
+                    "args": {
+                        "name": "output"
+                    }
+                },
+                {
+                    "name": "--progress",
+                    "description": "Set type of progress",
+                    "args": {
+                        "name": "progress"
+                    }
+                },
+                {
+                    "name": "--ref-file",
+                    "description": "Write build ref to a file",
+                    "args": {
+                        "name": "ref-file",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--registry-auth-tlscontext",
+                    "description": "Overwrite TLS configuration when authenticating with registries",
+                    "args": {
+                        "name": "registry-auth-tlscontext"
+                    }
+                },
+                {
+                    "name": "--secret",
+                    "description": "Secret value exposed to the build",
+                    "args": {
+                        "name": "secret"
+                    }
+                },
+                {
+                    "name": "--source-policy-file",
+                    "description": "Read source policy file from a JSON file",
+                    "args": {
+                        "name": "source-policy-file",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--ssh",
+                    "description": "Allow forwarding SSH agent or a raw Unix socket to the builder",
+                    "args": {
+                        "name": "ssh"
+                    }
+                },
+                {
+                    "name": "--trace",
+                    "description": "Path to trace file",
+                    "args": {
+                        "name": "trace",
+                        "template": "filepaths"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "debug",
+            "description": "debug utilities",
+            "subcommands": [
+                {
+                    "name": "ctl",
+                    "description": "control build records",
+                    "options": [
+                        {
+                            "name": "--delete",
+                            "description": "Delete build record"
+                        },
+                        {
+                            "name": "--pin",
+                            "description": "Pin build so it will not be garbage collected"
+                        },
+                        {
+                            "name": "--unpin",
+                            "description": "Unpin build so it will be garbage collected"
+                        }
+                    ]
+                },
+                {
+                    "name": "dump-llb",
+                    "description": "dump LLB in human-readable format",
+                    "options": [
+                        {
+                            "name": "--dot",
+                            "description": "Output dot format"
+                        }
+                    ]
+                },
+                {
+                    "name": "dump-metadata",
+                    "description": "dump the meta in human-readable format",
+                    "options": [
+                        {
+                            "name": "--root",
+                            "description": "path to state directory",
+                            "args": {
+                                "name": "root",
+                                "template": "folders"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "get",
+                    "description": "retrieve a blob from contentstore"
+                },
+                {
+                    "name": "histories",
+                    "description": "list build records",
+                    "options": [
+                        {
+                            "name": "--format",
+                            "description": "Format the output using the given Go template",
+                            "args": {
+                                "name": "format"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "info",
+                    "description": "display internal information",
+                    "options": [
+                        {
+                            "name": "--format",
+                            "description": "Format the output using the given Go template",
+                            "args": {
+                                "name": "format"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "logs",
+                    "description": "display build logs",
+                    "options": [
+                        {
+                            "name": "--progress",
+                            "description": "progress output type",
+                            "args": {
+                                "name": "progress"
+                            }
+                        },
+                        {
+                            "name": "--trace",
+                            "description": "show opentelemetry trace"
+                        }
+                    ]
+                },
+                {
+                    "name": "monitor",
+                    "description": "display build events",
+                    "options": [
+                        {
+                            "name": "--completed",
+                            "description": "show completed builds"
+                        },
+                        {
+                            "name": "--ref",
+                            "description": "show events for a specific build",
+                            "args": {
+                                "name": "ref"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "workers",
+                    "description": "list workers",
+                    "options": [
+                        {
+                            "name": [
+                                "-f",
+                                "--filter"
+                            ],
+                            "description": "containerd-style filter string slice",
+                            "args": {
+                                "name": "filter"
+                            }
+                        },
+                        {
+                            "name": "--format",
+                            "description": "Format the output using the given Go template",
+                            "args": {
+                                "name": "format"
+                            }
+                        },
+                        {
+                            "name": [
+                                "-v",
+                                "--verbose"
+                            ],
+                            "description": "Verbose output"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "du",
+            "description": "disk usage",
+            "options": [
+                {
+                    "name": [
+                        "-f",
+                        "--filter"
+                    ],
+                    "description": "Filter records",
+                    "args": {
+                        "name": "filter"
+                    }
+                },
+                {
+                    "name": "--format",
+                    "description": "Format the output using the given Go template",
+                    "args": {
+                        "name": "format"
+                    }
+                },
+                {
+                    "name": [
+                        "-v",
+                        "--verbose"
+                    ],
+                    "description": "Verbose output"
+                }
+            ]
+        },
+        {
+            "name": [
+                "help",
+                "h"
+            ],
+            "description": "Shows a list of commands or help for one command"
+        },
+        {
+            "name": "prune",
+            "description": "clean up build cache",
+            "options": [
+                {
+                    "name": "--all",
+                    "description": "Include internal/frontend references"
+                },
+                {
+                    "name": [
+                        "-f",
+                        "--filter"
+                    ],
+                    "description": "Filter records",
+                    "args": {
+                        "name": "filter"
+                    }
+                },
+                {
+                    "name": "--format",
+                    "description": "Format the output using the given Go template",
+                    "args": {
+                        "name": "format"
+                    }
+                },
+                {
+                    "name": "--free-storage",
+                    "description": "Keep free data below this limit",
+                    "args": {
+                        "name": "free-storage"
+                    }
+                },
+                {
+                    "name": "--keep-duration",
+                    "description": "Keep data newer than this limit",
+                    "args": {
+                        "name": "keep-duration"
+                    }
+                },
+                {
+                    "name": "--keep-storage",
+                    "description": "Keep data below this limit",
+                    "args": {
+                        "name": "keep-storage"
+                    }
+                },
+                {
+                    "name": "--keep-storage-min",
+                    "description": "Always allow data above this limit",
+                    "args": {
+                        "name": "keep-storage-min"
+                    }
+                },
+                {
+                    "name": [
+                        "-v",
+                        "--verbose"
+                    ],
+                    "description": "Verbose output"
+                }
+            ]
+        },
+        {
+            "name": "prune-histories",
+            "description": "clean up build histories",
+            "options": [
+                {
+                    "name": "--format",
+                    "description": "Format the output using the given Go template",
+                    "args": {
+                        "name": "format"
+                    }
+                }
+            ]
+        }
+    ],
+    "options": [
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "show help",
+            "isPersistent": true
+        },
+        {
+            "name": "--addr",
+            "description": "buildkitd address",
+            "args": {
+                "name": "addr"
+            }
+        },
+        {
+            "name": "--debug",
+            "description": "enable debug output in logs"
+        },
+        {
+            "name": "--log-format",
+            "description": "log formatter",
+            "args": {
+                "name": "log-format"
+            }
+        },
+        {
+            "name": "--timeout",
+            "description": "timeout backend connection after value seconds",
+            "args": {
+                "name": "timeout"
+            }
+        },
+        {
+            "name": "--tlscacert",
+            "description": "CA certificate for validation",
+            "args": {
+                "name": "tlscacert"
+            }
+        },
+        {
+            "name": "--tlscert",
+            "description": "client certificate",
+            "args": {
+                "name": "tlscert"
+            }
+        },
+        {
+            "name": "--tlsdir",
+            "description": "directory containing CA certificate, client certificate, and client key",
+            "args": {
+                "name": "tlsdir",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "--tlskey",
+            "description": "client key",
+            "args": {
+                "name": "tlskey"
+            }
+        },
+        {
+            "name": "--tlsservername",
+            "description": "buildkitd server name for certificate validation",
+            "args": {
+                "name": "tlsservername"
+            }
+        },
+        {
+            "name": [
+                "-v",
+                "--version"
+            ],
+            "description": "print the version"
+        },
+        {
+            "name": "--wait",
+            "description": "block RPCs until the connection becomes available"
+        }
+    ]
+}

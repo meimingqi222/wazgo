@@ -1,0 +1,28 @@
+{
+    "name": "goweight",
+    "description": "A tool to analyze and troubleshoot a Go binary size",
+    "options": [
+        {
+            "name": "--help",
+            "description": "Show context-sensitive help"
+        },
+        {
+            "name": [
+                "-j",
+                "--json"
+            ],
+            "description": "Output json"
+        },
+        {
+            "name": "--tags",
+            "description": "Build tags",
+            "args": {
+                "name": "tags"
+            }
+        },
+        {
+            "name": "--version",
+            "description": "Show application version"
+        }
+    ]
+}

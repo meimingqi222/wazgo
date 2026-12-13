@@ -1,0 +1,126 @@
+{
+    "name": "firefox",
+    "description": "Firefox Browser",
+    "options": [
+        {
+            "name": "-P",
+            "description": "Start with <profile>.",
+            "args": {
+                "name": "P"
+            }
+        },
+        {
+            "name": "--ProfileManager",
+            "description": "Start with ProfileManager."
+        },
+        {
+            "name": "--allow-downgrade",
+            "description": "Allows downgrading a profile."
+        },
+        {
+            "name": "--browser",
+            "description": "Open a browser window."
+        },
+        {
+            "name": "--devtools",
+            "description": "Open DevTools on initial load."
+        },
+        {
+            "name": "--display",
+            "description": "X display to use",
+            "args": {
+                "name": "display"
+            }
+        },
+        {
+            "name": "--first-startup",
+            "description": "Run post-install actions before opening a new window."
+        },
+        {
+            "name": "--full-version",
+            "description": "Print Firefox version, build and platform build ids."
+        },
+        {
+            "name": "--headless",
+            "description": "Run without a GUI."
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Print this message."
+        },
+        {
+            "name": "--jsconsole",
+            "description": "Open the Browser Console."
+        },
+        {
+            "name": "--migration",
+            "description": "Start with migration wizard."
+        },
+        {
+            "name": "--new-instance",
+            "description": "Open new instance, not a new window in running instance."
+        },
+        {
+            "name": "--new-tab",
+            "description": "Open <url> in a new tab.",
+            "args": {
+                "name": "new-tab"
+            }
+        },
+        {
+            "name": "--no-remote",
+            "description": "Do not accept or send remote commands"
+        },
+        {
+            "name": "--preferences",
+            "description": "Open Preferences dialog."
+        },
+        {
+            "name": "--profile",
+            "description": "Start with profile at <path>.",
+            "args": {
+                "name": "profile",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--safe-mode",
+            "description": "Disables extensions and themes for this session."
+        },
+        {
+            "name": "--search",
+            "description": "Search <term> with your default search engine.",
+            "args": {
+                "name": "search"
+            }
+        },
+        {
+            "name": "--ssb",
+            "description": "Open a site specific browser for <uri>.",
+            "args": {
+                "name": "ssb"
+            }
+        },
+        {
+            "name": "--start-debugger-server",
+            "description": "Start the devtools server",
+            "args": {
+                "name": "start-debugger-server"
+            }
+        },
+        {
+            "name": "--sync",
+            "description": "Make X calls synchronous"
+        },
+        {
+            "name": [
+                "-v",
+                "--version"
+            ],
+            "description": "Print Firefox version."
+        }
+    ]
+}

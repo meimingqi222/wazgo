@@ -1,0 +1,264 @@
+{
+    "name": "ibtool",
+    "description": "Interface Builder compile tool",
+    "options": [
+        {
+            "name": "--all",
+            "description": "include all information in plist output"
+        },
+        {
+            "name": "--bundle",
+            "description": "load the bundle at the specified path",
+            "args": {
+                "name": "bundle",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--cocoatouch-compiler-mode",
+            "description": "UIKit compilation mode: toolchain or simulator",
+            "args": {
+                "name": "cocoatouch-compiler-mode"
+            }
+        },
+        {
+            "name": "--companion-strings-file",
+            "description": "specify locale:stringsFile for a compiled document",
+            "args": {
+                "name": "companion-strings-file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--compile",
+            "description": "compile the input file and write to path",
+            "args": {
+                "name": "compile",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--connections",
+            "description": "include the document's connections",
+            "args": {
+                "name": "connections"
+            }
+        },
+        {
+            "name": "--convert",
+            "description": "rename class old to new",
+            "args": {
+                "name": "convert"
+            }
+        },
+        {
+            "name": "--enable-auto-layout",
+            "description": "enable Auto Layout in the document"
+        },
+        {
+            "name": "--errors",
+            "description": "include document errors in plist output"
+        },
+        {
+            "name": "--export",
+            "description": "export specified properties for each object",
+            "args": {
+                "name": "export"
+            }
+        },
+        {
+            "name": "--export-strings-file",
+            "description": "extract localizable strings into a strings file",
+            "args": {
+                "name": "export-strings-file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--export-xliff",
+            "description": "extract localizable strings into an XLIFF document",
+            "args": {
+                "name": "export-xliff"
+            }
+        },
+        {
+            "name": "--flatten",
+            "description": "when combined with --compile, set to NO for runnable and editable",
+            "args": {
+                "name": "flatten"
+            }
+        },
+        {
+            "name": "--hierarchy",
+            "description": "include the document's hierarchy",
+            "args": {
+                "name": "hierarchy"
+            }
+        },
+        {
+            "name": "--import",
+            "description": "apply property values from a plist to objects with matching IDs",
+            "args": {
+                "name": "import"
+            }
+        },
+        {
+            "name": "--import-strings-file",
+            "description": "replace document's localizable strings with translations from file",
+            "args": {
+                "name": "import-strings-file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--import-xliff",
+            "description": "replace document's localizable strings with translations from XLIFF",
+            "args": {
+                "name": "import-xliff"
+            }
+        },
+        {
+            "name": "--incremental-file",
+            "description": "specify the translated document for incremental localization",
+            "args": {
+                "name": "incremental-file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--localizable-all",
+            "description": "include all localizable attributes"
+        },
+        {
+            "name": "--localizable-geometry",
+            "description": "include localizable geometry"
+        },
+        {
+            "name": "--localizable-other",
+            "description": "include localizable attributes (non-string, non-geometry)"
+        },
+        {
+            "name": "--localizable-stringarrays",
+            "description": "include localizable to-many relationship strings"
+        },
+        {
+            "name": "--localizable-strings",
+            "description": "include non-empty localizable strings"
+        },
+        {
+            "name": "--localizable-to-many-relationships",
+            "description": "include localizable to-many relationships"
+        },
+        {
+            "name": "--localize-incremental",
+            "description": "consolidate structural and localization changes"
+        },
+        {
+            "name": "--module",
+            "description": "specify the module name for Swift custom classes",
+            "args": {
+                "name": "module"
+            }
+        },
+        {
+            "name": "--notices",
+            "description": "include document notices in plist output"
+        },
+        {
+            "name": "--objects",
+            "description": "include the document's objects keyed by object ID"
+        },
+        {
+            "name": "--output-format",
+            "description": "output format: xml1, binary1, or human-readable-text",
+            "args": {
+                "name": "output-format"
+            }
+        },
+        {
+            "name": "--plugin",
+            "description": "load the plug-in located at pluginPath",
+            "args": {
+                "name": "plugin"
+            }
+        },
+        {
+            "name": "--plugin-dir",
+            "description": "load all valid plug-ins found in the first level of pluginPath",
+            "args": {
+                "name": "plugin-dir",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "--previous-file",
+            "description": "specify the Interface Builder document from the previous iteration",
+            "args": {
+                "name": "previous-file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--reference-external-strings-file",
+            "description": "make Base.lproj files reference external strings files"
+        },
+        {
+            "name": "--remove-plugin-dependencies",
+            "description": "remove dependencies on IB 3 plug-ins"
+        },
+        {
+            "name": "--source-language",
+            "description": "source language for XLIFF export",
+            "args": {
+                "name": "source-language"
+            }
+        },
+        {
+            "name": "--strip",
+            "description": "remove design-time content from a NIB, writing to path",
+            "args": {
+                "name": "strip",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--target-language",
+            "description": "target language for XLIFF export",
+            "args": {
+                "name": "target-language"
+            }
+        },
+        {
+            "name": "--update-constraints",
+            "description": "adjust constraint constants of misplaced objects"
+        },
+        {
+            "name": "--update-frames",
+            "description": "adjust frames of misplaced/ambiguous objects"
+        },
+        {
+            "name": "--upgrade",
+            "description": "upgrade the document to the latest document type"
+        },
+        {
+            "name": "--version",
+            "description": "print version of ibtool"
+        },
+        {
+            "name": "--version-history",
+            "description": "print the IB/System Version used when document was last saved"
+        },
+        {
+            "name": "--warnings",
+            "description": "include document warnings in plist output"
+        },
+        {
+            "name": "--write",
+            "description": "write the resulting Interface Builder document to path",
+            "args": {
+                "name": "write",
+                "template": "filepaths"
+            }
+        }
+    ]
+}

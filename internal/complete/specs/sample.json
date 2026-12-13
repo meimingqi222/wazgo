@@ -1,0 +1,30 @@
+{
+    "name": "sample",
+    "description": "profile a process during a time interval",
+    "options": [
+        {
+            "name": "-e",
+            "description": "Executable"
+        },
+        {
+            "name": "-f",
+            "description": "File to save output to",
+            "args": {
+                "name": "f",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-fullPaths",
+            "description": "Show full paths"
+        },
+        {
+            "name": "-mayDie",
+            "description": "Process may die during sampling"
+        },
+        {
+            "name": "-wait",
+            "description": "Wait for the process to start"
+        }
+    ]
+}

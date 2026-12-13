@@ -1,0 +1,10 @@
+{
+    "name": "git-coauthor",
+    "description": "Add a co-author to the last commit",
+    "options": [
+        {
+            "name": "--help",
+            "description": "show help"
+        }
+    ]
+}

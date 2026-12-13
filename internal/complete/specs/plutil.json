@@ -1,0 +1,181 @@
+{
+    "name": "plutil",
+    "description": "property list utility",
+    "options": [
+        {
+            "name": "-append",
+            "description": "Append the value to an array"
+        },
+        {
+            "name": "-array",
+            "description": "Use an empty array"
+        },
+        {
+            "name": "-bool",
+            "description": "Use a Boolean value",
+            "args": {
+                "name": "bool"
+            }
+        },
+        {
+            "name": "-convert",
+            "description": "Convert the property list to the given format",
+            "args": {
+                "name": "convert"
+            }
+        },
+        {
+            "name": "-create",
+            "description": "Create an empty property list",
+            "args": {
+                "name": "create"
+            }
+        },
+        {
+            "name": "-data",
+            "description": "Use base64-encoded data",
+            "args": {
+                "name": "data"
+            }
+        },
+        {
+            "name": "-date",
+            "description": "Use a date in XML property list format",
+            "args": {
+                "name": "date"
+            }
+        },
+        {
+            "name": "-dictionary",
+            "description": "Use an empty dictionary"
+        },
+        {
+            "name": "-e",
+            "description": "Set the output file extension",
+            "args": {
+                "name": "e",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-expect",
+            "description": "Require the value at the key path to have this type",
+            "args": {
+                "name": "expect",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-extract",
+            "description": "Extract the value at a key path in the given format",
+            "args": {
+                "name": "extract",
+                "template": "filepaths"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "-float",
+            "description": "Use a floating-point value",
+            "args": {
+                "name": "float"
+            }
+        },
+        {
+            "name": "-header",
+            "description": "Create a header when converting to Objective-C"
+        },
+        {
+            "name": "-help",
+            "description": "Display usage information"
+        },
+        {
+            "name": "-insert",
+            "description": "Insert a value at a key path",
+            "args": {
+                "name": "insert",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-integer",
+            "description": "Use an integer value",
+            "args": {
+                "name": "integer"
+            }
+        },
+        {
+            "name": "-json",
+            "description": "Use a JSON fragment",
+            "args": {
+                "name": "json"
+            }
+        },
+        {
+            "name": "-lint",
+            "description": "Check property list syntax"
+        },
+        {
+            "name": "-n",
+            "description": "Omit the trailing newline"
+        },
+        {
+            "name": "-o",
+            "description": "Specify the output file",
+            "args": {
+                "name": "o",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-p",
+            "description": "Print a human-readable representation"
+        },
+        {
+            "name": "-r",
+            "description": "Pretty-print JSON output"
+        },
+        {
+            "name": "-remove",
+            "description": "Remove the value at a key path",
+            "args": {
+                "name": "remove",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-replace",
+            "description": "Replace the value at a key path",
+            "args": {
+                "name": "replace",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-s",
+            "description": "Be silent on success"
+        },
+        {
+            "name": "-string",
+            "description": "Use a string value",
+            "args": {
+                "name": "string"
+            }
+        },
+        {
+            "name": "-type",
+            "description": "Print the type of the value at a key path",
+            "args": {
+                "name": "type",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-xml",
+            "description": "Use an XML property list fragment",
+            "args": {
+                "name": "xml"
+            }
+        }
+    ]
+}

@@ -1,0 +1,126 @@
+{
+    "name": "fish",
+    "description": "the friendly interactive shell",
+    "options": [
+        {
+            "name": [
+                "-c",
+                "--command"
+            ],
+            "description": "Evaluate  the  specified  commands  instead  of  reading  from the commandline",
+            "args": {
+                "name": "command"
+            }
+        },
+        {
+            "name": [
+                "-d",
+                "--debug"
+            ],
+            "description": "Enables debug output and specify a pattern for matching debug categories",
+            "args": {
+                "name": "debug"
+            }
+        },
+        {
+            "name": [
+                "-o",
+                "--debug-output"
+            ],
+            "description": "Specifies a file path to receive the debug output",
+            "args": {
+                "name": "debug-output",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-f",
+                "--features"
+            ],
+            "description": "Enables one or more comma-separated feature flags",
+            "args": {
+                "name": "features"
+            }
+        },
+        {
+            "name": [
+                "-C",
+                "--init-command"
+            ],
+            "description": "Evaluate specified commands after reading the configuration",
+            "args": {
+                "name": "init-command"
+            }
+        },
+        {
+            "name": [
+                "-i",
+                "--interactive"
+            ],
+            "description": "The shell is interactive"
+        },
+        {
+            "name": [
+                "-l",
+                "--login"
+            ],
+            "description": "Act as if invoked as a login shell"
+        },
+        {
+            "name": [
+                "-N",
+                "--no-config"
+            ],
+            "description": "Do not read configuration files"
+        },
+        {
+            "name": [
+                "-n",
+                "--no-execute"
+            ],
+            "description": "Do not execute any commands, only perform syntax checking"
+        },
+        {
+            "name": "--print-debug-categories",
+            "description": "Print all debug categories, and then exit"
+        },
+        {
+            "name": "--print-rusage-self",
+            "description": "When fish exits, output stats from getrusage"
+        },
+        {
+            "name": [
+                "-P",
+                "--private"
+            ],
+            "description": "Enables private mode"
+        },
+        {
+            "name": [
+                "-p",
+                "--profile"
+            ],
+            "description": "when fish exits, output timing information on all executed commands to the specified file",
+            "args": {
+                "name": "profile",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--profile-startup",
+            "description": "Will write timing for fish startup to specified file",
+            "args": {
+                "name": "profile-startup",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-v",
+                "--version"
+            ],
+            "description": "Print version and exit"
+        }
+    ]
+}

@@ -1,0 +1,70 @@
+{
+    "name": "gitui",
+    "description": "blazing fast terminal-ui for git",
+    "options": [
+        {
+            "name": "--bugreport",
+            "description": "Generate a bug report",
+            "args": {
+                "name": "bugreport"
+            }
+        },
+        {
+            "name": [
+                "-d",
+                "--directory"
+            ],
+            "description": "Set the git directory",
+            "args": {
+                "name": "directory",
+                "template": "folders"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Print help information"
+        },
+        {
+            "name": [
+                "-l",
+                "--logging"
+            ],
+            "description": "Stores logging output into a cache directory"
+        },
+        {
+            "name": "--polling",
+            "description": "Poll folder for changes instead of using file system events"
+        },
+        {
+            "name": [
+                "-t",
+                "--theme"
+            ],
+            "description": "Set the color theme",
+            "args": {
+                "name": "theme"
+            }
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "Print version information"
+        },
+        {
+            "name": [
+                "-w",
+                "--workdir"
+            ],
+            "description": "Set the working directory",
+            "args": {
+                "name": "workdir",
+                "template": "folders"
+            }
+        }
+    ]
+}

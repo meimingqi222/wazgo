@@ -1,0 +1,14 @@
+{
+    "name": "groups",
+    "description": "display current group names",
+    "options": [
+        {
+            "name": "--help",
+            "description": "display this help and exit"
+        },
+        {
+            "name": "--version",
+            "description": "output version information and exit"
+        }
+    ]
+}

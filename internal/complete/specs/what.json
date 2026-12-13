@@ -1,0 +1,14 @@
+{
+    "name": "what",
+    "description": "show what versions of object modules were used to construct a file",
+    "options": [
+        {
+            "name": "-q",
+            "description": "Only output the match text"
+        },
+        {
+            "name": "-s",
+            "description": "Stop searching after the first match"
+        }
+    ]
+}

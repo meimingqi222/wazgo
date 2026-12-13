@@ -1,0 +1,419 @@
+{
+    "name": "n-m3u8dl-re",
+    "description": "Cross-Platform, modern and powerful stream downloader for MPD/M3U8/ISM",
+    "options": [
+        {
+            "name": "-?",
+            "description": "Show help and usage information"
+        },
+        {
+            "name": "--ad-keyword",
+            "description": "Set URL keywords (regular expressions) for AD segments",
+            "args": {
+                "name": "ad-keyword"
+            }
+        },
+        {
+            "name": "--allow-hls-multi-ext-map",
+            "description": "Allow multiple #EXT-X-MAP in HLS (experimental)"
+        },
+        {
+            "name": "--append-url-params",
+            "description": "Add Params of input Url to segments, useful for some websites, such as kakao.com"
+        },
+        {
+            "name": "--auto-select",
+            "description": "Automatically selects the best tracks of all types"
+        },
+        {
+            "name": "--auto-subtitle-fix",
+            "description": "Automatically fix subtitles"
+        },
+        {
+            "name": "--base-url",
+            "description": "Set BaseURL",
+            "args": {
+                "name": "base-url"
+            }
+        },
+        {
+            "name": "--binary-merge",
+            "description": "Binary merge"
+        },
+        {
+            "name": "--check-segments-count",
+            "description": "Check if the actual number of segments downloaded matches the expected number"
+        },
+        {
+            "name": [
+                "-mt",
+                "--concurrent-download"
+            ],
+            "description": "Concurrently download the selected audio, video and subtitles"
+        },
+        {
+            "name": "--custom-hls-iv",
+            "description": "Set the HLS decryption iv",
+            "args": {
+                "name": "custom-hls-iv"
+            }
+        },
+        {
+            "name": "--custom-hls-key",
+            "description": "Set the HLS decryption key",
+            "args": {
+                "name": "custom-hls-key"
+            }
+        },
+        {
+            "name": "--custom-hls-method",
+            "description": "Set HLS encryption method",
+            "args": {
+                "name": "custom-hls-method"
+            }
+        },
+        {
+            "name": "--custom-proxy",
+            "description": "Set web request proxy",
+            "args": {
+                "name": "custom-proxy"
+            }
+        },
+        {
+            "name": "--custom-range",
+            "description": "Download only part of the segments",
+            "args": {
+                "name": "custom-range"
+            }
+        },
+        {
+            "name": "--decryption-binary-path",
+            "description": "Full path to the tool used for MP4 decryption",
+            "args": {
+                "name": "decryption-binary-path",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--decryption-engine",
+            "description": "Set the third-party program used for decryption",
+            "args": {
+                "name": "decryption-engine"
+            }
+        },
+        {
+            "name": "--del-after-done",
+            "description": "Delete temporary files when done"
+        },
+        {
+            "name": "--disable-update-check",
+            "description": "Disable version update check"
+        },
+        {
+            "name": "--download-retry-count",
+            "description": "The number of retries when download segment error",
+            "args": {
+                "name": "download-retry-count"
+            }
+        },
+        {
+            "name": [
+                "-da",
+                "--drop-audio"
+            ],
+            "description": "Drop audio streams by regular expressions",
+            "args": {
+                "name": "drop-audio"
+            }
+        },
+        {
+            "name": [
+                "-ds",
+                "--drop-subtitle"
+            ],
+            "description": "Drop subtitle streams by regular expressions",
+            "args": {
+                "name": "drop-subtitle"
+            }
+        },
+        {
+            "name": [
+                "-dv",
+                "--drop-video"
+            ],
+            "description": "Drop video streams by regular expressions",
+            "args": {
+                "name": "drop-video"
+            }
+        },
+        {
+            "name": "--ffmpeg-binary-path",
+            "description": "Full path to the ffmpeg binary",
+            "args": {
+                "name": "ffmpeg-binary-path",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--force-ansi-console",
+            "description": "Force assuming the terminal is ANSI-compatible and interactive"
+        },
+        {
+            "name": [
+                "-H",
+                "--header"
+            ],
+            "description": "Pass custom header(s) to server",
+            "args": {
+                "name": "header"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Show help and usage information"
+        },
+        {
+            "name": "--http-request-timeout",
+            "description": "Timeout duration for HTTP requests (in seconds)",
+            "args": {
+                "name": "http-request-timeout"
+            }
+        },
+        {
+            "name": "--key",
+            "description": "Set decryption key(s) to mp4decrypt/shaka-packager/ffmpeg",
+            "args": {
+                "name": "key"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--key-text-file",
+            "description": "Set the kid-key file, the program will search the KEY with KID from the file",
+            "args": {
+                "name": "key-text-file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--live-fix-vtt-by-audio",
+            "description": "Correct VTT sub by reading the start time of the audio file"
+        },
+        {
+            "name": "--live-keep-segments",
+            "description": "Keep segments when recording a live (liveRealTimeMerge enabled)"
+        },
+        {
+            "name": "--live-perform-as-vod",
+            "description": "Download live streams as vod"
+        },
+        {
+            "name": "--live-pipe-mux",
+            "description": "Real-time muxing to TS file through pipeline + ffmpeg (liveRealTimeMerge enabled)"
+        },
+        {
+            "name": "--live-real-time-merge",
+            "description": "Real-time merge into file when recording live"
+        },
+        {
+            "name": "--live-record-limit",
+            "description": "Recording time limit when recording live",
+            "args": {
+                "name": "live-record-limit"
+            }
+        },
+        {
+            "name": "--live-take-count",
+            "description": "Manually set the number of segments downloaded for the first time when recording live",
+            "args": {
+                "name": "live-take-count"
+            }
+        },
+        {
+            "name": "--live-wait-time",
+            "description": "Manually set the live playlist refresh interval",
+            "args": {
+                "name": "live-wait-time"
+            }
+        },
+        {
+            "name": "--log-level",
+            "description": "Set log level",
+            "args": {
+                "name": "log-level"
+            }
+        },
+        {
+            "name": [
+                "-R",
+                "--max-speed"
+            ],
+            "description": "Set speed limit",
+            "args": {
+                "name": "max-speed"
+            }
+        },
+        {
+            "name": "--morehelp",
+            "description": "Set more help info about one option",
+            "args": {
+                "name": "morehelp"
+            }
+        },
+        {
+            "name": "--mp4-real-time-decryption",
+            "description": "Decrypt MP4 segments in real time"
+        },
+        {
+            "name": [
+                "-M",
+                "--mux-after-done"
+            ],
+            "description": "When all works is done, try to mux the downloaded streams",
+            "args": {
+                "name": "mux-after-done"
+            }
+        },
+        {
+            "name": "--mux-import",
+            "description": "When MuxAfterDone enabled, allow to import local media files",
+            "args": {
+                "name": "mux-import",
+                "template": "filepaths"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--no-ansi-color",
+            "description": "Remove ANSI colors"
+        },
+        {
+            "name": "--no-date-info",
+            "description": "Date information is not written during muxing"
+        },
+        {
+            "name": "--no-log",
+            "description": "Disable log file output"
+        },
+        {
+            "name": "--save-dir",
+            "description": "Set output directory",
+            "args": {
+                "name": "save-dir",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "--save-name",
+            "description": "Set output filename",
+            "args": {
+                "name": "save-name",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-sa",
+                "--select-audio"
+            ],
+            "description": "Select audio streams by regular expressions",
+            "args": {
+                "name": "select-audio"
+            }
+        },
+        {
+            "name": [
+                "-ss",
+                "--select-subtitle"
+            ],
+            "description": "Select subtitle streams by regular expressions",
+            "args": {
+                "name": "select-subtitle"
+            }
+        },
+        {
+            "name": [
+                "-sv",
+                "--select-video"
+            ],
+            "description": "Select video streams by regular expressions",
+            "args": {
+                "name": "select-video"
+            }
+        },
+        {
+            "name": "--skip-download",
+            "description": "Skip download"
+        },
+        {
+            "name": "--skip-merge",
+            "description": "Skip segments merge"
+        },
+        {
+            "name": "--sub-format",
+            "description": "Subtitle output format",
+            "args": {
+                "name": "sub-format"
+            }
+        },
+        {
+            "name": "--sub-only",
+            "description": "Select only subtitle tracks"
+        },
+        {
+            "name": "--task-start-at",
+            "description": "Task execution will not start before this time",
+            "args": {
+                "name": "task-start-at"
+            }
+        },
+        {
+            "name": "--thread-count",
+            "description": "Set download thread count",
+            "args": {
+                "name": "thread-count"
+            }
+        },
+        {
+            "name": "--tmp-dir",
+            "description": "Set temporary file directory",
+            "args": {
+                "name": "tmp-dir",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "--ui-language",
+            "description": "Set UI language",
+            "args": {
+                "name": "ui-language"
+            }
+        },
+        {
+            "name": "--urlprocessor-args",
+            "description": "Give these arguments to the URL Processors.",
+            "args": {
+                "name": "urlprocessor-args"
+            }
+        },
+        {
+            "name": "--use-ffmpeg-concat-demuxer",
+            "description": "When merging with ffmpeg, use the concat demuxer instead of the concat protocol"
+        },
+        {
+            "name": "--use-system-proxy",
+            "description": "Use system default proxy"
+        },
+        {
+            "name": "--version",
+            "description": "Show version information"
+        },
+        {
+            "name": "--write-meta-json",
+            "description": "Write meta json after parsed"
+        }
+    ]
+}

@@ -1,0 +1,56 @@
+{
+    "name": "bless",
+    "description": "set volume bootable and startup options",
+    "options": [
+        {
+            "name": "--bootBlocks",
+            "description": "Bless with boot blocks"
+        },
+        {
+            "name": "--bootinfo",
+            "description": "Create boot info files"
+        },
+        {
+            "name": "--file",
+            "description": "Specify the file to boot",
+            "args": {
+                "name": "file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--folder",
+            "description": "Specify the folder to bless",
+            "args": {
+                "name": "folder",
+                "template": "folders"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Display usage information"
+        },
+        {
+            "name": "--mount",
+            "description": "Mount the volume"
+        },
+        {
+            "name": "--setBoot",
+            "description": "Set the boot volume"
+        },
+        {
+            "name": "--unmount",
+            "description": "Unmount the volume"
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "Verbose mode"
+        }
+    ]
+}

@@ -1,0 +1,30 @@
+{
+    "name": "git-sed",
+    "description": "Run grep and replace patterns in files",
+    "options": [
+        {
+            "name": [
+                "-c",
+                "--commit"
+            ],
+            "description": "Commit changes"
+        },
+        {
+            "name": [
+                "-f",
+                "--flags"
+            ],
+            "description": "sed regex flags",
+            "args": {
+                "name": "flags"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "show help"
+        }
+    ]
+}

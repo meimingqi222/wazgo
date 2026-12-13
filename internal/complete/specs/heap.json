@@ -1,0 +1,42 @@
+{
+    "name": "heap",
+    "description": "list all malloc-allocated buffers in a process's heap",
+    "options": [
+        {
+            "name": "--addresses",
+            "description": "Show addresses"
+        },
+        {
+            "name": "--guessNonObjects",
+            "description": "Guess non-object allocations"
+        },
+        {
+            "name": "--noContent",
+            "description": "No content"
+        },
+        {
+            "name": "-s",
+            "description": "Sort by size"
+        },
+        {
+            "name": "--showSizes",
+            "description": "Show sizes"
+        },
+        {
+            "name": "--sortBySize",
+            "description": "Sort by size"
+        },
+        {
+            "name": "--sumObjectFields",
+            "description": "Sum object fields"
+        },
+        {
+            "name": "-z",
+            "description": "Show zones"
+        },
+        {
+            "name": "--zones",
+            "description": "Show zones"
+        }
+    ]
+}

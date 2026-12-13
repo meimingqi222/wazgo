@@ -1,0 +1,127 @@
+{
+    "name": "ftpd",
+    "description": "File Transfer Protocol daemon",
+    "options": [
+        {
+            "name": [
+                "-A",
+                "--anonymous-only"
+            ],
+            "description": "server configured for anonymous service only"
+        },
+        {
+            "name": [
+                "-a",
+                "--auth"
+            ],
+            "description": "use AUTH for authentication",
+            "args": {
+                "name": "auth"
+            }
+        },
+        {
+            "name": [
+                "-D",
+                "--daemon"
+            ],
+            "description": "start the ftpd standalone"
+        },
+        {
+            "name": [
+                "-d",
+                "--debug"
+            ],
+            "description": "debug mode"
+        },
+        {
+            "name": [
+                "-?",
+                "--help"
+            ],
+            "description": "give this help list"
+        },
+        {
+            "name": [
+                "-4",
+                "--ipv4"
+            ],
+            "description": "restrict daemon to IPv4"
+        },
+        {
+            "name": [
+                "-6",
+                "--ipv6"
+            ],
+            "description": "restrict daemon to IPv6"
+        },
+        {
+            "name": [
+                "-l",
+                "--logging"
+            ],
+            "description": "increase verbosity of syslog messages"
+        },
+        {
+            "name": [
+                "-T",
+                "--max-timeout"
+            ],
+            "description": "set maximum value of timeout allowed",
+            "args": {
+                "name": "max-timeout"
+            }
+        },
+        {
+            "name": [
+                "-q",
+                "--no-version"
+            ],
+            "description": "do not display version in banner"
+        },
+        {
+            "name": "--non-rfc2577",
+            "description": "neglect RFC 2577 by giving info on missing users"
+        },
+        {
+            "name": [
+                "-p",
+                "--pidfile"
+            ],
+            "description": "change default location of pidfile",
+            "args": {
+                "name": "pidfile"
+            }
+        },
+        {
+            "name": [
+                "-t",
+                "--timeout"
+            ],
+            "description": "set default idle timeout",
+            "args": {
+                "name": "timeout"
+            }
+        },
+        {
+            "name": [
+                "-u",
+                "--umask"
+            ],
+            "description": "set default umask",
+            "args": {
+                "name": "umask"
+            }
+        },
+        {
+            "name": "--usage",
+            "description": "give a short usage message"
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "print program version"
+        }
+    ]
+}

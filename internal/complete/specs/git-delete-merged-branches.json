@@ -1,0 +1,10 @@
+{
+    "name": "git-delete-merged-branches",
+    "description": "Delete branches that are listed in git branch --merged",
+    "options": [
+        {
+            "name": "--help",
+            "description": "show help"
+        }
+    ]
+}

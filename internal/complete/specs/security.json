@@ -1,0 +1,2148 @@
+{
+    "name": "security",
+    "description": "keychain and certificate management",
+    "subcommands": [
+        {
+            "name": "add-certificates",
+            "description": "Add certificates to a keychain",
+            "options": [
+                {
+                    "name": [
+                        "-k",
+                        "--keychain"
+                    ],
+                    "description": "Use keychain rather than the default keychain",
+                    "args": {
+                        "name": "keychain"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "add-generic-password",
+            "description": "Add a generic password item",
+            "options": [
+                {
+                    "name": [
+                        "-a",
+                        "--account"
+                    ],
+                    "description": "Specify account name (required)",
+                    "args": {
+                        "name": "account"
+                    }
+                },
+                {
+                    "name": [
+                        "-A",
+                        "--allow-all"
+                    ],
+                    "description": "Allow any application to access without warning"
+                },
+                {
+                    "name": [
+                        "-G",
+                        "--attribute"
+                    ],
+                    "description": "Specify generic attribute value",
+                    "args": {
+                        "name": "attribute"
+                    }
+                },
+                {
+                    "name": [
+                        "-j",
+                        "--comment"
+                    ],
+                    "description": "Specify comment string",
+                    "args": {
+                        "name": "comment"
+                    }
+                },
+                {
+                    "name": [
+                        "-c",
+                        "--creator"
+                    ],
+                    "description": "Specify item creator (four-character code)",
+                    "args": {
+                        "name": "creator"
+                    }
+                },
+                {
+                    "name": [
+                        "-D",
+                        "--kind"
+                    ],
+                    "description": "Specify kind (default: application password)",
+                    "args": {
+                        "name": "kind"
+                    }
+                },
+                {
+                    "name": [
+                        "-l",
+                        "--label"
+                    ],
+                    "description": "Specify label (default: service name)",
+                    "args": {
+                        "name": "label"
+                    }
+                },
+                {
+                    "name": [
+                        "-w",
+                        "--password"
+                    ],
+                    "description": "Specify password to be added",
+                    "args": {
+                        "name": "password"
+                    }
+                },
+                {
+                    "name": [
+                        "-s",
+                        "--service"
+                    ],
+                    "description": "Specify service name (required)",
+                    "args": {
+                        "name": "service"
+                    }
+                },
+                {
+                    "name": [
+                        "-T",
+                        "--tool"
+                    ],
+                    "description": "Specify an application which may access this item",
+                    "args": {
+                        "name": "tool"
+                    }
+                },
+                {
+                    "name": [
+                        "-C",
+                        "--type"
+                    ],
+                    "description": "Specify item type (four-character code)",
+                    "args": {
+                        "name": "type"
+                    }
+                },
+                {
+                    "name": [
+                        "-U",
+                        "--update"
+                    ],
+                    "description": "Update item if it already exists"
+                }
+            ]
+        },
+        {
+            "name": "add-internet-password",
+            "description": "Add an internet password item",
+            "options": [
+                {
+                    "name": [
+                        "-a",
+                        "--account"
+                    ],
+                    "description": "Specify account name (required)",
+                    "args": {
+                        "name": "account"
+                    }
+                },
+                {
+                    "name": [
+                        "-A",
+                        "--allow-all"
+                    ],
+                    "description": "Allow any application to access without warning"
+                },
+                {
+                    "name": [
+                        "-t",
+                        "--auth-type"
+                    ],
+                    "description": "Specify authentication type (default: dflt)",
+                    "args": {
+                        "name": "auth-type"
+                    }
+                },
+                {
+                    "name": [
+                        "-j",
+                        "--comment"
+                    ],
+                    "description": "Specify comment string",
+                    "args": {
+                        "name": "comment"
+                    }
+                },
+                {
+                    "name": [
+                        "-c",
+                        "--creator"
+                    ],
+                    "description": "Specify item creator (four-character code)",
+                    "args": {
+                        "name": "creator"
+                    }
+                },
+                {
+                    "name": [
+                        "-d",
+                        "--domain"
+                    ],
+                    "description": "Specify security domain string",
+                    "args": {
+                        "name": "domain"
+                    }
+                },
+                {
+                    "name": [
+                        "-D",
+                        "--kind"
+                    ],
+                    "description": "Specify kind (default: application password)",
+                    "args": {
+                        "name": "kind"
+                    }
+                },
+                {
+                    "name": [
+                        "-l",
+                        "--label"
+                    ],
+                    "description": "Specify label (default: service name)",
+                    "args": {
+                        "name": "label"
+                    }
+                },
+                {
+                    "name": [
+                        "-w",
+                        "--password"
+                    ],
+                    "description": "Specify password to be added",
+                    "args": {
+                        "name": "password"
+                    }
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--path"
+                    ],
+                    "description": "Specify path string",
+                    "args": {
+                        "name": "path",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-P",
+                        "--port"
+                    ],
+                    "description": "Specify port number",
+                    "args": {
+                        "name": "port"
+                    }
+                },
+                {
+                    "name": [
+                        "-r",
+                        "--protocol"
+                    ],
+                    "description": "Specify protocol (four-character code)",
+                    "args": {
+                        "name": "protocol"
+                    }
+                },
+                {
+                    "name": [
+                        "-s",
+                        "--server"
+                    ],
+                    "description": "Specify server name (required)",
+                    "args": {
+                        "name": "server"
+                    }
+                },
+                {
+                    "name": [
+                        "-T",
+                        "--tool"
+                    ],
+                    "description": "Specify an application which may access this item",
+                    "args": {
+                        "name": "tool"
+                    }
+                },
+                {
+                    "name": [
+                        "-C",
+                        "--type"
+                    ],
+                    "description": "Specify item type (four-character code)",
+                    "args": {
+                        "name": "type"
+                    }
+                },
+                {
+                    "name": [
+                        "-U",
+                        "--update"
+                    ],
+                    "description": "Update item if it already exists"
+                }
+            ]
+        },
+        {
+            "name": "add-trusted-cert",
+            "description": "Add trusted certificate(s)",
+            "options": [
+                {
+                    "name": [
+                        "-d",
+                        "--admin"
+                    ],
+                    "description": "Add to admin cert store (default: user)"
+                },
+                {
+                    "name": [
+                        "-e",
+                        "--allowed-error"
+                    ],
+                    "description": "Allowed error (integer, certExpired, hostnameMismatch)",
+                    "args": {
+                        "name": "allowed-error"
+                    }
+                },
+                {
+                    "name": [
+                        "-a",
+                        "--app-path"
+                    ],
+                    "description": "Specify application constraint",
+                    "args": {
+                        "name": "app-path",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-D",
+                        "--default"
+                    ],
+                    "description": "Add default setting instead of per-cert setting"
+                },
+                {
+                    "name": [
+                        "-u",
+                        "--key-usage"
+                    ],
+                    "description": "Specify key usage (integer)",
+                    "args": {
+                        "name": "key-usage"
+                    }
+                },
+                {
+                    "name": [
+                        "-k",
+                        "--keychain"
+                    ],
+                    "description": "Specify keychain to which cert is added",
+                    "args": {
+                        "name": "keychain"
+                    }
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--policy"
+                    ],
+                    "description": "Policy constraint: ssl, smime, codeSign, etc.",
+                    "args": {
+                        "name": "policy"
+                    }
+                },
+                {
+                    "name": [
+                        "-s",
+                        "--policy-string"
+                    ],
+                    "description": "Specify policy-specific string",
+                    "args": {
+                        "name": "policy-string"
+                    }
+                },
+                {
+                    "name": [
+                        "-r",
+                        "--result-type"
+                    ],
+                    "description": "trustRoot, trustAsRoot, deny, or unspecified",
+                    "args": {
+                        "name": "result-type"
+                    }
+                },
+                {
+                    "name": [
+                        "-i",
+                        "--settings-in"
+                    ],
+                    "description": "Input trust settings file (default: user domain)",
+                    "args": {
+                        "name": "settings-in",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-o",
+                        "--settings-out"
+                    ],
+                    "description": "Output trust settings file (default: user domain)",
+                    "args": {
+                        "name": "settings-out",
+                        "template": "filepaths"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "authorizationdb",
+            "description": "Make changes to the authorization policy database"
+        },
+        {
+            "name": "authorize",
+            "description": "Perform authorization operations",
+            "options": [
+                {
+                    "name": [
+                        "-d",
+                        "--destroy"
+                    ],
+                    "description": "Destroy acquired rights"
+                },
+                {
+                    "name": [
+                        "-e",
+                        "--externalize"
+                    ],
+                    "description": "Externalize authref to stdout"
+                },
+                {
+                    "name": [
+                        "-i",
+                        "--internalize"
+                    ],
+                    "description": "Internalize authref passed on stdin"
+                },
+                {
+                    "name": [
+                        "-l",
+                        "--least-privileged"
+                    ],
+                    "description": "Operate in least privileged mode"
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--partial-rights"
+                    ],
+                    "description": "Allow returning partial rights"
+                },
+                {
+                    "name": [
+                        "-P",
+                        "--pre-authorize"
+                    ],
+                    "description": "Pre-authorize rights only"
+                },
+                {
+                    "name": [
+                        "-u",
+                        "--user-interaction"
+                    ],
+                    "description": "Allow user interaction"
+                },
+                {
+                    "name": [
+                        "-w",
+                        "--wait"
+                    ],
+                    "description": "Wait while holding AuthorizationRef until stdout is closed"
+                }
+            ]
+        },
+        {
+            "name": "cms",
+            "description": "Create or decode CMS messages",
+            "options": [
+                {
+                    "name": [
+                        "-u",
+                        "--cert-usage"
+                    ],
+                    "description": "Set type of certificate usage (0-11)",
+                    "args": {
+                        "name": "cert-usage"
+                    }
+                },
+                {
+                    "name": [
+                        "-c",
+                        "--content"
+                    ],
+                    "description": "Use this detached content file (decode)",
+                    "args": {
+                        "name": "content",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-C",
+                        "--create-encrypted"
+                    ],
+                    "description": "Create a CMS encrypted message"
+                },
+                {
+                    "name": [
+                        "-E",
+                        "--create-enveloped"
+                    ],
+                    "description": "Create a CMS enveloped message"
+                },
+                {
+                    "name": [
+                        "-S",
+                        "--create-signed"
+                    ],
+                    "description": "Create a CMS signed message"
+                },
+                {
+                    "name": [
+                        "-D",
+                        "--decode"
+                    ],
+                    "description": "Decode a CMS message"
+                },
+                {
+                    "name": [
+                        "-Y",
+                        "--enc-key-pref"
+                    ],
+                    "description": "Include an EncryptionKeyPreference attribute (encode)",
+                    "args": {
+                        "name": "enc-key-pref"
+                    }
+                },
+                {
+                    "name": [
+                        "-e",
+                        "--envelope"
+                    ],
+                    "description": "Specify envelope file",
+                    "args": {
+                        "name": "envelope",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-H",
+                        "--hash-algorithm"
+                    ],
+                    "description": "Hash algorithm (encode, default: SHA1)",
+                    "args": {
+                        "name": "hash-algorithm"
+                    }
+                },
+                {
+                    "name": [
+                        "-h",
+                        "--headers"
+                    ],
+                    "description": "Generate email headers with info (decode)",
+                    "args": {
+                        "name": "headers"
+                    }
+                },
+                {
+                    "name": [
+                        "-i",
+                        "--input"
+                    ],
+                    "description": "Use infile as source of data (default: stdin)",
+                    "args": {
+                        "name": "input"
+                    }
+                },
+                {
+                    "name": [
+                        "-k",
+                        "--keychain"
+                    ],
+                    "description": "Specify keychain to use",
+                    "args": {
+                        "name": "keychain"
+                    }
+                },
+                {
+                    "name": [
+                        "-T",
+                        "--no-content"
+                    ],
+                    "description": "Do not include content in CMS message (encode)"
+                },
+                {
+                    "name": [
+                        "-o",
+                        "--output"
+                    ],
+                    "description": "Use outfile as destination of data (default: stdout)",
+                    "args": {
+                        "name": "output"
+                    }
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--password"
+                    ],
+                    "description": "Use password as key db password",
+                    "args": {
+                        "name": "password"
+                    }
+                },
+                {
+                    "name": [
+                        "-r",
+                        "--recipients"
+                    ],
+                    "description": "Create envelope for recipients (encode)",
+                    "args": {
+                        "name": "recipients"
+                    }
+                },
+                {
+                    "name": [
+                        "-N",
+                        "--signer"
+                    ],
+                    "description": "Use certificate named for signing (encode)",
+                    "args": {
+                        "name": "signer"
+                    }
+                },
+                {
+                    "name": [
+                        "-G",
+                        "--signing-time"
+                    ],
+                    "description": "Include a signing time attribute (encode)"
+                },
+                {
+                    "name": [
+                        "-s",
+                        "--single-byte"
+                    ],
+                    "description": "Pass data a single byte at a time to CMS"
+                },
+                {
+                    "name": [
+                        "-P",
+                        "--smime-capabilities"
+                    ],
+                    "description": "Include SMIMECapabilities attribute (encode)"
+                },
+                {
+                    "name": [
+                        "-Z",
+                        "--subject-key-id"
+                    ],
+                    "description": "Find a certificate by subject key ID (encode)",
+                    "args": {
+                        "name": "subject-key-id"
+                    }
+                },
+                {
+                    "name": [
+                        "-n",
+                        "--suppress-content"
+                    ],
+                    "description": "Suppress output of content (decode)"
+                },
+                {
+                    "name": [
+                        "-v",
+                        "--verbose"
+                    ],
+                    "description": "Print debugging information"
+                }
+            ]
+        },
+        {
+            "name": "create-db",
+            "description": "Create a db using the DL",
+            "options": [
+                {
+                    "name": [
+                        "-a",
+                        "--autocommit-off"
+                    ],
+                    "description": "Turn off autocommit"
+                },
+                {
+                    "name": [
+                        "-g",
+                        "--dl"
+                    ],
+                    "description": "Use AppleDL (default) or AppleCspDL",
+                    "args": {
+                        "name": "dl"
+                    }
+                },
+                {
+                    "name": [
+                        "-m",
+                        "--mode"
+                    ],
+                    "description": "Set the file permissions to mode",
+                    "args": {
+                        "name": "mode",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-o",
+                        "--openparams"
+                    ],
+                    "description": "Force using openparams argument"
+                }
+            ]
+        },
+        {
+            "name": "create-keychain",
+            "description": "Create keychains",
+            "options": [
+                {
+                    "name": [
+                        "-p",
+                        "--password"
+                    ],
+                    "description": "Use password for the keychains being created",
+                    "args": {
+                        "name": "password"
+                    }
+                },
+                {
+                    "name": [
+                        "-P",
+                        "--prompt-password"
+                    ],
+                    "description": "Prompt for password using SecurityAgent"
+                }
+            ]
+        },
+        {
+            "name": "create-keypair",
+            "description": "Create an asymmetric key pair",
+            "options": [
+                {
+                    "name": [
+                        "-a",
+                        "--algorithm"
+                    ],
+                    "description": "Algorithm: rsa, dh, dsa, or fee (default: rsa)",
+                    "args": {
+                        "name": "algorithm"
+                    }
+                },
+                {
+                    "name": [
+                        "-A",
+                        "--allow-all"
+                    ],
+                    "description": "Allow any application to access without warning"
+                },
+                {
+                    "name": [
+                        "-d",
+                        "--days"
+                    ],
+                    "description": "Make key valid for specified days from today",
+                    "args": {
+                        "name": "days"
+                    }
+                },
+                {
+                    "name": [
+                        "-k",
+                        "--keychain"
+                    ],
+                    "description": "Use specified keychain instead of default",
+                    "args": {
+                        "name": "keychain"
+                    }
+                },
+                {
+                    "name": [
+                        "-s",
+                        "--size"
+                    ],
+                    "description": "Keysize in bits (default: 512)",
+                    "args": {
+                        "name": "size"
+                    }
+                },
+                {
+                    "name": [
+                        "-T",
+                        "--tool"
+                    ],
+                    "description": "Specify an application which may access this key",
+                    "args": {
+                        "name": "tool"
+                    }
+                },
+                {
+                    "name": [
+                        "-f",
+                        "--valid-from"
+                    ],
+                    "description": "Make key valid from specified date",
+                    "args": {
+                        "name": "valid-from"
+                    }
+                },
+                {
+                    "name": [
+                        "-t",
+                        "--valid-to"
+                    ],
+                    "description": "Make key valid to specified date",
+                    "args": {
+                        "name": "valid-to"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "default-keychain",
+            "description": "Display or set the default keychain",
+            "options": [
+                {
+                    "name": [
+                        "-d",
+                        "--domain"
+                    ],
+                    "description": "Use the specified preference domain",
+                    "args": {
+                        "name": "domain"
+                    }
+                },
+                {
+                    "name": [
+                        "-s",
+                        "--set"
+                    ],
+                    "description": "Set the default keychain",
+                    "args": {
+                        "name": "set"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "delete-certificate",
+            "description": "Delete a certificate from a keychain",
+            "options": [
+                {
+                    "name": [
+                        "-Z",
+                        "--hash"
+                    ],
+                    "description": "Specify certificate to delete by SHA-1 hash",
+                    "args": {
+                        "name": "hash"
+                    }
+                },
+                {
+                    "name": [
+                        "-c",
+                        "--name"
+                    ],
+                    "description": "Specify certificate to delete by common name",
+                    "args": {
+                        "name": "name"
+                    }
+                },
+                {
+                    "name": [
+                        "-t",
+                        "--trust"
+                    ],
+                    "description": "Also delete user trust settings for this certificate"
+                }
+            ]
+        },
+        {
+            "name": "delete-generic-password",
+            "description": "Delete a generic password item",
+            "options": [
+                {
+                    "name": [
+                        "-a",
+                        "--account"
+                    ],
+                    "description": "Match account string",
+                    "args": {
+                        "name": "account"
+                    }
+                },
+                {
+                    "name": [
+                        "-G",
+                        "--attribute"
+                    ],
+                    "description": "Match value string",
+                    "args": {
+                        "name": "attribute"
+                    }
+                },
+                {
+                    "name": [
+                        "-j",
+                        "--comment"
+                    ],
+                    "description": "Match comment string",
+                    "args": {
+                        "name": "comment"
+                    }
+                },
+                {
+                    "name": [
+                        "-c",
+                        "--creator"
+                    ],
+                    "description": "Match creator (four-character code)",
+                    "args": {
+                        "name": "creator"
+                    }
+                },
+                {
+                    "name": [
+                        "-D",
+                        "--kind"
+                    ],
+                    "description": "Match kind string",
+                    "args": {
+                        "name": "kind"
+                    }
+                },
+                {
+                    "name": [
+                        "-l",
+                        "--label"
+                    ],
+                    "description": "Match label string",
+                    "args": {
+                        "name": "label"
+                    }
+                },
+                {
+                    "name": [
+                        "-s",
+                        "--service"
+                    ],
+                    "description": "Match service string",
+                    "args": {
+                        "name": "service"
+                    }
+                },
+                {
+                    "name": [
+                        "-C",
+                        "--type"
+                    ],
+                    "description": "Match type (four-character code)",
+                    "args": {
+                        "name": "type"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "delete-internet-password",
+            "description": "Delete an internet password item",
+            "options": [
+                {
+                    "name": [
+                        "-a",
+                        "--account"
+                    ],
+                    "description": "Match account string",
+                    "args": {
+                        "name": "account"
+                    }
+                },
+                {
+                    "name": [
+                        "-t",
+                        "--auth-type"
+                    ],
+                    "description": "Match authentication type",
+                    "args": {
+                        "name": "auth-type"
+                    }
+                },
+                {
+                    "name": [
+                        "-j",
+                        "--comment"
+                    ],
+                    "description": "Match comment string",
+                    "args": {
+                        "name": "comment"
+                    }
+                },
+                {
+                    "name": [
+                        "-c",
+                        "--creator"
+                    ],
+                    "description": "Match creator (four-character code)",
+                    "args": {
+                        "name": "creator"
+                    }
+                },
+                {
+                    "name": [
+                        "-d",
+                        "--domain"
+                    ],
+                    "description": "Match security domain string",
+                    "args": {
+                        "name": "domain"
+                    }
+                },
+                {
+                    "name": [
+                        "-D",
+                        "--kind"
+                    ],
+                    "description": "Match kind string",
+                    "args": {
+                        "name": "kind"
+                    }
+                },
+                {
+                    "name": [
+                        "-l",
+                        "--label"
+                    ],
+                    "description": "Match label string",
+                    "args": {
+                        "name": "label"
+                    }
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--path"
+                    ],
+                    "description": "Match path string",
+                    "args": {
+                        "name": "path",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-P",
+                        "--port"
+                    ],
+                    "description": "Match port number",
+                    "args": {
+                        "name": "port"
+                    }
+                },
+                {
+                    "name": [
+                        "-r",
+                        "--protocol"
+                    ],
+                    "description": "Match protocol (four-character code)",
+                    "args": {
+                        "name": "protocol"
+                    }
+                },
+                {
+                    "name": [
+                        "-s",
+                        "--server"
+                    ],
+                    "description": "Match server string",
+                    "args": {
+                        "name": "server"
+                    }
+                },
+                {
+                    "name": [
+                        "-C",
+                        "--type"
+                    ],
+                    "description": "Match type (four-character code)",
+                    "args": {
+                        "name": "type"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "delete-keychain",
+            "description": "Delete keychains and remove them from the search list"
+        },
+        {
+            "name": "dump-keychain",
+            "description": "Dump the contents of one or more keychains",
+            "options": [
+                {
+                    "name": [
+                        "-a",
+                        "--acl"
+                    ],
+                    "description": "Dump access control list of items"
+                },
+                {
+                    "name": [
+                        "-d",
+                        "--data"
+                    ],
+                    "description": "Dump decrypted data of items"
+                },
+                {
+                    "name": [
+                        "-i",
+                        "--interactive"
+                    ],
+                    "description": "Interactive access control list editing mode"
+                },
+                {
+                    "name": [
+                        "-r",
+                        "--raw"
+                    ],
+                    "description": "Dump raw encrypted data of items"
+                }
+            ]
+        },
+        {
+            "name": "dump-trust-settings",
+            "description": "Display contents of trust settings",
+            "options": [
+                {
+                    "name": [
+                        "-d",
+                        "--admin"
+                    ],
+                    "description": "Display trusted admin certs (default: user)"
+                },
+                {
+                    "name": [
+                        "-s",
+                        "--system"
+                    ],
+                    "description": "Display trusted system certs (default: user)"
+                }
+            ]
+        },
+        {
+            "name": "error",
+            "description": "Display a descriptive message for error codes"
+        },
+        {
+            "name": "execute-with-privileges",
+            "description": "Execute tool with privileges"
+        },
+        {
+            "name": "export",
+            "description": "Export items from a keychain",
+            "options": [
+                {
+                    "name": [
+                        "-f",
+                        "--format"
+                    ],
+                    "description": "Format: openssl, bsafe, pkcs7, pkcs8, pkcs12, x509, etc.",
+                    "args": {
+                        "name": "format"
+                    }
+                },
+                {
+                    "name": [
+                        "-k",
+                        "--keychain"
+                    ],
+                    "description": "Specify keychain from which item(s) will be exported",
+                    "args": {
+                        "name": "keychain"
+                    }
+                },
+                {
+                    "name": [
+                        "-o",
+                        "--output"
+                    ],
+                    "description": "Write output data to outfile (default: stdout)",
+                    "args": {
+                        "name": "output"
+                    }
+                },
+                {
+                    "name": [
+                        "-P",
+                        "--passphrase"
+                    ],
+                    "description": "Specify wrapping passphrase immediately",
+                    "args": {
+                        "name": "passphrase"
+                    }
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--pem-armour"
+                    ],
+                    "description": "PEM armour applied to output data"
+                },
+                {
+                    "name": [
+                        "-t",
+                        "--type"
+                    ],
+                    "description": "Type: certs, allKeys, pubKeys, privKeys, identities, all",
+                    "args": {
+                        "name": "type"
+                    }
+                },
+                {
+                    "name": [
+                        "-w",
+                        "--wrap"
+                    ],
+                    "description": "Private keys are to be wrapped on export"
+                }
+            ]
+        },
+        {
+            "name": "find-certificate",
+            "description": "Find a certificate item",
+            "options": [
+                {
+                    "name": [
+                        "-a",
+                        "--all"
+                    ],
+                    "description": "Find all matching certificates, not just the first"
+                },
+                {
+                    "name": [
+                        "-e",
+                        "--email"
+                    ],
+                    "description": "Match on email address when searching",
+                    "args": {
+                        "name": "email"
+                    }
+                },
+                {
+                    "name": [
+                        "-m",
+                        "--email-addresses"
+                    ],
+                    "description": "Show the email addresses in the certificate"
+                },
+                {
+                    "name": [
+                        "-Z",
+                        "--hash"
+                    ],
+                    "description": "Print SHA-1 hash of the certificate"
+                },
+                {
+                    "name": [
+                        "-c",
+                        "--name"
+                    ],
+                    "description": "Match on name when searching",
+                    "args": {
+                        "name": "name"
+                    }
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--pem"
+                    ],
+                    "description": "Output certificate in PEM format"
+                }
+            ]
+        },
+        {
+            "name": "find-generic-password",
+            "description": "Find a generic password item",
+            "options": [
+                {
+                    "name": [
+                        "-a",
+                        "--account"
+                    ],
+                    "description": "Match account string",
+                    "args": {
+                        "name": "account"
+                    }
+                },
+                {
+                    "name": [
+                        "-G",
+                        "--attribute"
+                    ],
+                    "description": "Match value string",
+                    "args": {
+                        "name": "attribute"
+                    }
+                },
+                {
+                    "name": [
+                        "-j",
+                        "--comment"
+                    ],
+                    "description": "Match comment string",
+                    "args": {
+                        "name": "comment"
+                    }
+                },
+                {
+                    "name": [
+                        "-c",
+                        "--creator"
+                    ],
+                    "description": "Match creator (four-character code)",
+                    "args": {
+                        "name": "creator"
+                    }
+                },
+                {
+                    "name": [
+                        "-g",
+                        "--get-password"
+                    ],
+                    "description": "Display the password for the item found"
+                },
+                {
+                    "name": [
+                        "-D",
+                        "--kind"
+                    ],
+                    "description": "Match kind string",
+                    "args": {
+                        "name": "kind"
+                    }
+                },
+                {
+                    "name": [
+                        "-l",
+                        "--label"
+                    ],
+                    "description": "Match label string",
+                    "args": {
+                        "name": "label"
+                    }
+                },
+                {
+                    "name": [
+                        "-w",
+                        "--password-only"
+                    ],
+                    "description": "Display the password only for the item found"
+                },
+                {
+                    "name": [
+                        "-s",
+                        "--service"
+                    ],
+                    "description": "Match service string",
+                    "args": {
+                        "name": "service"
+                    }
+                },
+                {
+                    "name": [
+                        "-C",
+                        "--type"
+                    ],
+                    "description": "Match type (four-character code)",
+                    "args": {
+                        "name": "type"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "find-identity",
+            "description": "Find an identity (certificate + private key)",
+            "options": [
+                {
+                    "name": [
+                        "-p",
+                        "--policy"
+                    ],
+                    "description": "Specify policy (basic, ssl-client, ssl-server, smime, etc.)",
+                    "args": {
+                        "name": "policy"
+                    }
+                },
+                {
+                    "name": [
+                        "-s",
+                        "--string"
+                    ],
+                    "description": "Specify optional policy-specific string",
+                    "args": {
+                        "name": "string"
+                    }
+                },
+                {
+                    "name": [
+                        "-v",
+                        "--valid-only"
+                    ],
+                    "description": "Show valid identities only (default: show all)"
+                }
+            ]
+        },
+        {
+            "name": "find-internet-password",
+            "description": "Find an internet password item",
+            "options": [
+                {
+                    "name": [
+                        "-a",
+                        "--account"
+                    ],
+                    "description": "Match account string",
+                    "args": {
+                        "name": "account"
+                    }
+                },
+                {
+                    "name": [
+                        "-t",
+                        "--auth-type"
+                    ],
+                    "description": "Match authentication type",
+                    "args": {
+                        "name": "auth-type"
+                    }
+                },
+                {
+                    "name": [
+                        "-j",
+                        "--comment"
+                    ],
+                    "description": "Match comment string",
+                    "args": {
+                        "name": "comment"
+                    }
+                },
+                {
+                    "name": [
+                        "-c",
+                        "--creator"
+                    ],
+                    "description": "Match creator (four-character code)",
+                    "args": {
+                        "name": "creator"
+                    }
+                },
+                {
+                    "name": [
+                        "-d",
+                        "--domain"
+                    ],
+                    "description": "Match security domain string",
+                    "args": {
+                        "name": "domain"
+                    }
+                },
+                {
+                    "name": [
+                        "-g",
+                        "--get-password"
+                    ],
+                    "description": "Display the password for the item found"
+                },
+                {
+                    "name": [
+                        "-D",
+                        "--kind"
+                    ],
+                    "description": "Match kind string",
+                    "args": {
+                        "name": "kind"
+                    }
+                },
+                {
+                    "name": [
+                        "-l",
+                        "--label"
+                    ],
+                    "description": "Match label string",
+                    "args": {
+                        "name": "label"
+                    }
+                },
+                {
+                    "name": [
+                        "-w",
+                        "--password-only"
+                    ],
+                    "description": "Display the password only for the item found"
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--path"
+                    ],
+                    "description": "Match path string",
+                    "args": {
+                        "name": "path",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": [
+                        "-P",
+                        "--port"
+                    ],
+                    "description": "Match port number",
+                    "args": {
+                        "name": "port"
+                    }
+                },
+                {
+                    "name": [
+                        "-r",
+                        "--protocol"
+                    ],
+                    "description": "Match protocol (four-character code)",
+                    "args": {
+                        "name": "protocol"
+                    }
+                },
+                {
+                    "name": [
+                        "-s",
+                        "--server"
+                    ],
+                    "description": "Match server string",
+                    "args": {
+                        "name": "server"
+                    }
+                },
+                {
+                    "name": [
+                        "-C",
+                        "--type"
+                    ],
+                    "description": "Match type (four-character code)",
+                    "args": {
+                        "name": "type"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "get-identity-preference",
+            "description": "Get the preferred identity for a service",
+            "options": [
+                {
+                    "name": [
+                        "-c",
+                        "--common-name"
+                    ],
+                    "description": "Print common name of the preferred identity certificate"
+                },
+                {
+                    "name": [
+                        "-Z",
+                        "--hash"
+                    ],
+                    "description": "Print SHA-1 hash of the preferred identity certificate"
+                },
+                {
+                    "name": [
+                        "-u",
+                        "--key-usage"
+                    ],
+                    "description": "Specify key usage (optional)",
+                    "args": {
+                        "name": "key-usage"
+                    }
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--pem"
+                    ],
+                    "description": "Output identity certificate in PEM format"
+                },
+                {
+                    "name": [
+                        "-s",
+                        "--service"
+                    ],
+                    "description": "Specify service (URL, RFC822 email, DNS host, or other)",
+                    "args": {
+                        "name": "service"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "help",
+            "description": "Show all commands or usage for a command"
+        },
+        {
+            "name": "import",
+            "description": "Import items into a keychain",
+            "options": [
+                {
+                    "name": [
+                        "-A",
+                        "--allow-all"
+                    ],
+                    "description": "Allow any application to access imported key without warning"
+                },
+                {
+                    "name": [
+                        "-a",
+                        "--attribute"
+                    ],
+                    "description": "Specify optional extended attribute name and value",
+                    "args": {
+                        "name": "attribute"
+                    }
+                },
+                {
+                    "name": [
+                        "-f",
+                        "--format"
+                    ],
+                    "description": "Format: openssl, bsafe, raw, pkcs7, pkcs8, pkcs12, x509, etc.",
+                    "args": {
+                        "name": "format"
+                    }
+                },
+                {
+                    "name": [
+                        "-k",
+                        "--keychain"
+                    ],
+                    "description": "Specify keychain into which item(s) will be imported",
+                    "args": {
+                        "name": "keychain"
+                    }
+                },
+                {
+                    "name": [
+                        "-x",
+                        "--non-extractable"
+                    ],
+                    "description": "Private keys are non-extractable after being imported"
+                },
+                {
+                    "name": [
+                        "-P",
+                        "--passphrase"
+                    ],
+                    "description": "Specify unwrapping passphrase immediately",
+                    "args": {
+                        "name": "passphrase"
+                    }
+                },
+                {
+                    "name": [
+                        "-T",
+                        "--tool"
+                    ],
+                    "description": "Specify an application which may access imported key",
+                    "args": {
+                        "name": "tool"
+                    }
+                },
+                {
+                    "name": [
+                        "-t",
+                        "--type"
+                    ],
+                    "description": "Type: cert, pub, priv, session, agg",
+                    "args": {
+                        "name": "type"
+                    }
+                },
+                {
+                    "name": [
+                        "-w",
+                        "--wrap"
+                    ],
+                    "description": "Private keys are wrapped and must be unwrapped on import"
+                }
+            ]
+        },
+        {
+            "name": "install-mds",
+            "description": "Install or re-install the MDS database"
+        },
+        {
+            "name": "leaks",
+            "description": "Run leaks on this process",
+            "options": [
+                {
+                    "name": "--cycles",
+                    "description": "Use a stricter algorithm"
+                },
+                {
+                    "name": "--exclude",
+                    "description": "Ignore leaks called from symbol",
+                    "args": {
+                        "name": "exclude"
+                    }
+                },
+                {
+                    "name": "--nocontext",
+                    "description": "Withhold hex dumps of leaked memory"
+                },
+                {
+                    "name": "--nostacks",
+                    "description": "Do not show stack traces of leaked memory"
+                }
+            ]
+        },
+        {
+            "name": "list-keychains",
+            "description": "Display or manipulate the keychain search list",
+            "options": [
+                {
+                    "name": [
+                        "-d",
+                        "--domain"
+                    ],
+                    "description": "Use the specified preference domain",
+                    "args": {
+                        "name": "domain"
+                    }
+                },
+                {
+                    "name": [
+                        "-s",
+                        "--set"
+                    ],
+                    "description": "Set the search list to the specified keychains",
+                    "args": {
+                        "name": "set"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "lock-keychain",
+            "description": "Lock a keychain",
+            "options": [
+                {
+                    "name": [
+                        "-a",
+                        "--all"
+                    ],
+                    "description": "Lock all keychains"
+                }
+            ]
+        },
+        {
+            "name": "login-keychain",
+            "description": "Display or set the login keychain",
+            "options": [
+                {
+                    "name": [
+                        "-d",
+                        "--domain"
+                    ],
+                    "description": "Use the specified preference domain",
+                    "args": {
+                        "name": "domain"
+                    }
+                },
+                {
+                    "name": [
+                        "-s",
+                        "--set"
+                    ],
+                    "description": "Set the login keychain",
+                    "args": {
+                        "name": "set"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "remove-trusted-cert",
+            "description": "Remove trusted certificate(s)",
+            "options": [
+                {
+                    "name": [
+                        "-d",
+                        "--admin"
+                    ],
+                    "description": "Remove from admin cert store (default: user)"
+                },
+                {
+                    "name": [
+                        "-D",
+                        "--default"
+                    ],
+                    "description": "Remove Default Root Cert setting instead of actual cert setting"
+                }
+            ]
+        },
+        {
+            "name": "set-identity-preference",
+            "description": "Set the preferred identity for a service",
+            "options": [
+                {
+                    "name": [
+                        "-Z",
+                        "--hash"
+                    ],
+                    "description": "Specify identity by SHA-1 hash of certificate",
+                    "args": {
+                        "name": "hash"
+                    }
+                },
+                {
+                    "name": [
+                        "-c",
+                        "--identity"
+                    ],
+                    "description": "Specify identity by common name of the certificate",
+                    "args": {
+                        "name": "identity"
+                    }
+                },
+                {
+                    "name": [
+                        "-u",
+                        "--key-usage"
+                    ],
+                    "description": "Specify key usage (optional)",
+                    "args": {
+                        "name": "key-usage"
+                    }
+                },
+                {
+                    "name": [
+                        "-n",
+                        "--no-identity"
+                    ],
+                    "description": "Specify no identity (clears existing preference)"
+                },
+                {
+                    "name": [
+                        "-s",
+                        "--service"
+                    ],
+                    "description": "Specify service (URL, RFC822 email, DNS host, or other)",
+                    "args": {
+                        "name": "service"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "set-keychain-password",
+            "description": "Set password for a keychain",
+            "options": [
+                {
+                    "name": [
+                        "-o",
+                        "--old-password"
+                    ],
+                    "description": "Old keychain password",
+                    "args": {
+                        "name": "old-password"
+                    }
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--password"
+                    ],
+                    "description": "New keychain password",
+                    "args": {
+                        "name": "password"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "set-keychain-settings",
+            "description": "Set settings for a keychain",
+            "options": [
+                {
+                    "name": [
+                        "-u",
+                        "--lock-after-timeout"
+                    ],
+                    "description": "Lock keychain after timeout interval"
+                },
+                {
+                    "name": [
+                        "-l",
+                        "--lock-on-sleep"
+                    ],
+                    "description": "Lock keychain when the system sleeps"
+                },
+                {
+                    "name": [
+                        "-t",
+                        "--timeout"
+                    ],
+                    "description": "Timeout interval in seconds (omit for no timeout)",
+                    "args": {
+                        "name": "timeout"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "show-keychain-info",
+            "description": "Show the settings for a keychain"
+        },
+        {
+            "name": "trust-settings-export",
+            "description": "Export trust settings",
+            "options": [
+                {
+                    "name": [
+                        "-d",
+                        "--admin"
+                    ],
+                    "description": "Export admin Trust Settings (default: user)"
+                },
+                {
+                    "name": [
+                        "-s",
+                        "--system"
+                    ],
+                    "description": "Export system Trust Settings (default: user)"
+                }
+            ]
+        },
+        {
+            "name": "trust-settings-import",
+            "description": "Import trust settings",
+            "options": [
+                {
+                    "name": [
+                        "-d",
+                        "--admin"
+                    ],
+                    "description": "Import admin Trust Settings (default: user)"
+                }
+            ]
+        },
+        {
+            "name": "unlock-keychain",
+            "description": "Unlock a keychain",
+            "options": [
+                {
+                    "name": [
+                        "-p",
+                        "--password"
+                    ],
+                    "description": "Use password to unlock the keychain",
+                    "args": {
+                        "name": "password"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "user-trust-settings-enable",
+            "description": "Display or manipulate user-level trust settings",
+            "options": [
+                {
+                    "name": [
+                        "-d",
+                        "--disable"
+                    ],
+                    "description": "Disable user-level Trust Settings"
+                },
+                {
+                    "name": [
+                        "-e",
+                        "--enable"
+                    ],
+                    "description": "Enable user-level Trust Settings"
+                }
+            ]
+        },
+        {
+            "name": "verify-cert",
+            "description": "Verify certificate(s)",
+            "options": [
+                {
+                    "name": [
+                        "-c",
+                        "--cert"
+                    ],
+                    "description": "Certificate to verify (DER or PEM)",
+                    "args": {
+                        "name": "cert"
+                    }
+                },
+                {
+                    "name": [
+                        "-e",
+                        "--email"
+                    ],
+                    "description": "Specify email address for smime policy",
+                    "args": {
+                        "name": "email"
+                    }
+                },
+                {
+                    "name": [
+                        "-k",
+                        "--keychain"
+                    ],
+                    "description": "Keychain for intermediate certs",
+                    "args": {
+                        "name": "keychain"
+                    }
+                },
+                {
+                    "name": [
+                        "-l",
+                        "--leaf-is-ca"
+                    ],
+                    "description": "Leaf certificate is a CA cert"
+                },
+                {
+                    "name": [
+                        "-L",
+                        "--local-only"
+                    ],
+                    "description": "Use local certificates only (no network fetch)"
+                },
+                {
+                    "name": [
+                        "-n",
+                        "--no-keychains"
+                    ],
+                    "description": "Avoid searching any keychains"
+                },
+                {
+                    "name": [
+                        "-p",
+                        "--policy"
+                    ],
+                    "description": "Verification policy (default: basic)",
+                    "args": {
+                        "name": "policy"
+                    }
+                },
+                {
+                    "name": [
+                        "-q",
+                        "--quiet"
+                    ],
+                    "description": "Quiet, no stdout or stderr"
+                },
+                {
+                    "name": [
+                        "-r",
+                        "--root-cert"
+                    ],
+                    "description": "Root certificate (DER or PEM)",
+                    "args": {
+                        "name": "root-cert"
+                    }
+                },
+                {
+                    "name": [
+                        "-s",
+                        "--ssl-host"
+                    ],
+                    "description": "Specify SSL host name for ssl policy",
+                    "args": {
+                        "name": "ssl-host"
+                    }
+                }
+            ]
+        }
+    ],
+    "options": [
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Display usage information"
+        },
+        {
+            "name": [
+                "-i",
+                "--interactive"
+            ],
+            "description": "Run in interactive mode"
+        },
+        {
+            "name": [
+                "-l",
+                "--leaks"
+            ],
+            "description": "Run leaks on exit"
+        },
+        {
+            "name": [
+                "-p",
+                "--prompt"
+            ],
+            "description": "Set the interactive prompt",
+            "args": {
+                "name": "prompt"
+            }
+        },
+        {
+            "name": [
+                "-q",
+                "--quiet"
+            ],
+            "description": "Less verbose output"
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "More verbose output"
+        }
+    ]
+}

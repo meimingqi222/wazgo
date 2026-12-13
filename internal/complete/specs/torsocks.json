@@ -1,0 +1,65 @@
+{
+    "name": "torsocks",
+    "description": "Shell wrapper to simplify the use of the torsocks(8) library to transparently torify an application",
+    "options": [
+        {
+            "name": [
+                "-d",
+                "--debug"
+            ],
+            "description": "Set debug mode."
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Show this help"
+        },
+        {
+            "name": [
+                "-i",
+                "--isolate"
+            ],
+            "description": "Automatic tor isolation. Can't be used with -u/-p"
+        },
+        {
+            "name": [
+                "-p",
+                "--pass"
+            ],
+            "description": "Password for the SOCKS5 authentication",
+            "args": {
+                "name": "pass"
+            }
+        },
+        {
+            "name": [
+                "-P",
+                "--port"
+            ],
+            "description": "Specify Tor port",
+            "args": {
+                "name": "port"
+            }
+        },
+        {
+            "name": "--shell",
+            "description": "Spawn a torified shell"
+        },
+        {
+            "name": [
+                "-u",
+                "--user"
+            ],
+            "description": "Username for the SOCKS5 authentication",
+            "args": {
+                "name": "user"
+            }
+        },
+        {
+            "name": "--version",
+            "description": "Show version"
+        }
+    ]
+}

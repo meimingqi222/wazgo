@@ -1,0 +1,378 @@
+{
+    "name": "dagger",
+    "description": "The Dagger CLI provides a command-line interface to Dagger.",
+    "subcommands": [
+        {
+            "name": "call",
+            "description": "Call a module function",
+            "options": [
+                {
+                    "name": "--focus",
+                    "description": "Only show output for focused commands",
+                    "isPersistent": true
+                },
+                {
+                    "name": "--json",
+                    "description": "Present result as JSON",
+                    "isPersistent": true
+                },
+                {
+                    "name": [
+                        "-m",
+                        "--mod"
+                    ],
+                    "description": "Path to dagger.json config file for the module or a directory containing that file. Either local path (e.g. \"/path/to/some/dir\") or a github repo (e.g. \"github.com/dagger/dagger/path/to/some/subdir\")",
+                    "args": {
+                        "name": "mod",
+                        "template": "folders"
+                    },
+                    "isPersistent": true
+                },
+                {
+                    "name": [
+                        "-o",
+                        "--output"
+                    ],
+                    "description": "Path in the host to save the result to",
+                    "args": {
+                        "name": "output",
+                        "template": "filepaths"
+                    },
+                    "isPersistent": true
+                }
+            ]
+        },
+        {
+            "name": "completion",
+            "description": "Generate the autocompletion script for the specified shell",
+            "subcommands": [
+                {
+                    "name": "bash",
+                    "description": "Generate the autocompletion script for bash",
+                    "options": [
+                        {
+                            "name": "--no-descriptions",
+                            "description": "disable completion descriptions"
+                        }
+                    ]
+                },
+                {
+                    "name": "fish",
+                    "description": "Generate the autocompletion script for fish",
+                    "options": [
+                        {
+                            "name": "--no-descriptions",
+                            "description": "disable completion descriptions"
+                        }
+                    ]
+                },
+                {
+                    "name": "powershell",
+                    "description": "Generate the autocompletion script for powershell",
+                    "options": [
+                        {
+                            "name": "--no-descriptions",
+                            "description": "disable completion descriptions"
+                        }
+                    ]
+                },
+                {
+                    "name": "zsh",
+                    "description": "Generate the autocompletion script for zsh",
+                    "options": [
+                        {
+                            "name": "--no-descriptions",
+                            "description": "disable completion descriptions"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "config",
+            "description": "Get or set the configuration of a Dagger module",
+            "options": [
+                {
+                    "name": "--focus",
+                    "description": "Only show output for focused commands",
+                    "isPersistent": true
+                },
+                {
+                    "name": [
+                        "-m",
+                        "--mod"
+                    ],
+                    "description": "Path to dagger.json config file for the module or a directory containing that file. Either local path (e.g. \"/path/to/some/dir\") or a github repo (e.g. \"github.com/dagger/dagger/path/to/some/subdir\")",
+                    "args": {
+                        "name": "mod",
+                        "template": "folders"
+                    },
+                    "isPersistent": true
+                }
+            ]
+        },
+        {
+            "name": "develop",
+            "description": "Setup or update all the resources needed to develop on a module locally",
+            "options": [
+                {
+                    "name": "--focus",
+                    "description": "Only show output for focused commands",
+                    "isPersistent": true
+                },
+                {
+                    "name": [
+                        "-m",
+                        "--mod"
+                    ],
+                    "description": "Path to dagger.json config file for the module or a directory containing that file. Either local path (e.g. \"/path/to/some/dir\") or a github repo (e.g. \"github.com/dagger/dagger/path/to/some/subdir\")",
+                    "args": {
+                        "name": "mod",
+                        "template": "folders"
+                    },
+                    "isPersistent": true
+                },
+                {
+                    "name": "--sdk",
+                    "description": "New SDK for the module",
+                    "args": {
+                        "name": "sdk"
+                    }
+                },
+                {
+                    "name": "--source",
+                    "description": "Directory to store the module implementation source code in",
+                    "args": {
+                        "name": "source",
+                        "template": "folders"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "functions",
+            "description": "List available functions",
+            "options": [
+                {
+                    "name": "--focus",
+                    "description": "Only show output for focused commands",
+                    "isPersistent": true
+                },
+                {
+                    "name": [
+                        "-m",
+                        "--mod"
+                    ],
+                    "description": "Path to dagger.json config file for the module or a directory containing that file. Either local path (e.g. \"/path/to/some/dir\") or a github repo (e.g. \"github.com/dagger/dagger/path/to/some/subdir\")",
+                    "args": {
+                        "name": "mod",
+                        "template": "folders"
+                    },
+                    "isPersistent": true
+                }
+            ]
+        },
+        {
+            "name": "help",
+            "description": "Help about any command"
+        },
+        {
+            "name": "init",
+            "description": "Initialize a new Dagger module",
+            "options": [
+                {
+                    "name": "--license",
+                    "description": "License identifier to generate - see https://spdx.org/licenses/",
+                    "args": {
+                        "name": "license"
+                    }
+                },
+                {
+                    "name": "--name",
+                    "description": "Name of the new module (defaults to parent directory name)",
+                    "args": {
+                        "name": "name",
+                        "template": "folders"
+                    }
+                },
+                {
+                    "name": "--sdk",
+                    "description": "Optionally initialize module for development in the given SDK",
+                    "args": {
+                        "name": "sdk"
+                    }
+                },
+                {
+                    "name": "--source",
+                    "description": "Directory to store the module implementation source code in (defaults to \"dagger/ if \"--sdk\" is provided)",
+                    "args": {
+                        "name": "source",
+                        "template": "folders"
+                    }
+                }
+            ]
+        },
+        {
+            "name": [
+                "install",
+                "use"
+            ],
+            "description": "Add a new dependency to a Dagger module",
+            "options": [
+                {
+                    "name": "--focus",
+                    "description": "Only show output for focused commands"
+                },
+                {
+                    "name": [
+                        "-m",
+                        "--mod"
+                    ],
+                    "description": "Path to dagger.json config file for the module or a directory containing that file. Either local path (e.g. \"/path/to/some/dir\") or a github repo (e.g. \"github.com/dagger/dagger/path/to/some/subdir\")",
+                    "args": {
+                        "name": "mod",
+                        "template": "folders"
+                    }
+                },
+                {
+                    "name": [
+                        "-n",
+                        "--name"
+                    ],
+                    "description": "Name to use for the dependency in the module. Defaults to the name of the module being installed.",
+                    "args": {
+                        "name": "name"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "login",
+            "description": "Log in to Dagger Cloud"
+        },
+        {
+            "name": "logout",
+            "description": "Log out from Dagger Cloud"
+        },
+        {
+            "name": [
+                "query",
+                "q"
+            ],
+            "description": "Send API queries to a dagger engine",
+            "options": [
+                {
+                    "name": "--focus",
+                    "description": "Only show output for focused commands",
+                    "isPersistent": true
+                },
+                {
+                    "name": [
+                        "-m",
+                        "--mod"
+                    ],
+                    "description": "Path to dagger.json config file for the module or a directory containing that file. Either local path (e.g. \"/path/to/some/dir\") or a github repo (e.g. \"github.com/dagger/dagger/path/to/some/subdir\")",
+                    "args": {
+                        "name": "mod",
+                        "template": "folders"
+                    },
+                    "isPersistent": true
+                },
+                {
+                    "name": "--doc",
+                    "description": "Read query from file (defaults to reading from stdin)",
+                    "args": {
+                        "name": "doc",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--var",
+                    "description": "List of query variables, in key=value format",
+                    "args": {
+                        "name": "var"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "--var-json",
+                    "description": "Query variables in JSON format (overrides --var)",
+                    "args": {
+                        "name": "var-json"
+                    }
+                }
+            ]
+        },
+        {
+            "name": [
+                "run",
+                "r"
+            ],
+            "description": "Run a command in a Dagger session",
+            "options": [
+                {
+                    "name": "--cleanup-timeout",
+                    "description": "max duration to wait between SIGTERM and SIGKILL on interrupt",
+                    "args": {
+                        "name": "cleanup-timeout"
+                    }
+                },
+                {
+                    "name": "--focus",
+                    "description": "Only show output for focused commands."
+                }
+            ]
+        },
+        {
+            "name": "version",
+            "description": "Print dagger version"
+        }
+    ],
+    "options": [
+        {
+            "name": "--api",
+            "description": "Dagger Cloud API URL",
+            "args": {
+                "name": "api"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": "--debug",
+            "description": "Show more information for debugging",
+            "isPersistent": true
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Print usage",
+            "isPersistent": true
+        },
+        {
+            "name": "--progress",
+            "description": "progress output format (auto, plain, tty)",
+            "args": {
+                "name": "progress"
+            },
+            "isPersistent": true
+        },
+        {
+            "name": [
+                "-s",
+                "--silent"
+            ],
+            "description": "disable terminal UI and progress output",
+            "isPersistent": true
+        },
+        {
+            "name": "--workdir",
+            "description": "The host workdir loaded into dagger",
+            "args": {
+                "name": "workdir"
+            },
+            "isPersistent": true
+        }
+    ]
+}

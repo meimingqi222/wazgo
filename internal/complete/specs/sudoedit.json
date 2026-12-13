@@ -1,0 +1,136 @@
+{
+    "name": "sudoedit",
+    "description": "edit files as another user",
+    "options": [
+        {
+            "name": [
+                "-A",
+                "--askpass"
+            ],
+            "description": "use a helper program for password prompting"
+        },
+        {
+            "name": [
+                "-B",
+                "--bell"
+            ],
+            "description": "ring bell when prompting"
+        },
+        {
+            "name": [
+                "-D",
+                "--chdir"
+            ],
+            "description": "change the working directory before running command",
+            "args": {
+                "name": "chdir",
+                "template": "folders"
+            }
+        },
+        {
+            "name": [
+                "-R",
+                "--chroot"
+            ],
+            "description": "change the root directory before running command",
+            "args": {
+                "name": "chroot",
+                "template": "folders"
+            }
+        },
+        {
+            "name": [
+                "-C",
+                "--close-from"
+            ],
+            "description": "close all file descriptors >= num",
+            "args": {
+                "name": "close-from",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-T",
+                "--command-timeout"
+            ],
+            "description": "terminate command after the specified time limit",
+            "args": {
+                "name": "command-timeout"
+            }
+        },
+        {
+            "name": [
+                "-g",
+                "--group"
+            ],
+            "description": "run command as the specified group name or ID",
+            "args": {
+                "name": "group"
+            }
+        },
+        {
+            "name": "--help",
+            "description": "display help message and exit"
+        },
+        {
+            "name": [
+                "-h",
+                "--host"
+            ],
+            "description": "run command on host (if supported by plugin)",
+            "args": {
+                "name": "host"
+            }
+        },
+        {
+            "name": [
+                "-n",
+                "--non-interactive"
+            ],
+            "description": "non-interactive mode, no prompts are used"
+        },
+        {
+            "name": [
+                "-p",
+                "--prompt"
+            ],
+            "description": "use the specified password prompt",
+            "args": {
+                "name": "prompt"
+            }
+        },
+        {
+            "name": [
+                "-k",
+                "--reset-timestamp"
+            ],
+            "description": "invalidate timestamp file"
+        },
+        {
+            "name": [
+                "-S",
+                "--stdin"
+            ],
+            "description": "read password from standard input"
+        },
+        {
+            "name": [
+                "-u",
+                "--user"
+            ],
+            "description": "run command (or edit file) as specified user name or ID",
+            "args": {
+                "name": "user",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "display version information and exit"
+        }
+    ]
+}

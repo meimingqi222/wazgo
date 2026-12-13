@@ -1,0 +1,229 @@
+{
+    "name": "networksetup",
+    "description": "configuration tool for network settings",
+    "options": [
+        {
+            "name": "--detectnewhardware",
+            "description": "Detect new hardware ports"
+        },
+        {
+            "name": "--getadditionalroutes",
+            "description": "Get additional IPv4 routes for network service",
+            "args": {
+                "name": "getadditionalroutes"
+            }
+        },
+        {
+            "name": "--getairportnetwork",
+            "description": "Get the current AirPort network for hardware port",
+            "args": {
+                "name": "getairportnetwork"
+            }
+        },
+        {
+            "name": "--getcomputername",
+            "description": "Get the computer name",
+            "args": {
+                "name": "getcomputername"
+            }
+        },
+        {
+            "name": "--getdnsservers",
+            "description": "Get DNS servers for a network service",
+            "args": {
+                "name": "getdnsservers"
+            }
+        },
+        {
+            "name": "--getinfo",
+            "description": "Get information about a network service",
+            "args": {
+                "name": "getinfo"
+            }
+        },
+        {
+            "name": "--getmacaddress",
+            "description": "Get the MAC address for a hardware port",
+            "args": {
+                "name": "getmacaddress"
+            }
+        },
+        {
+            "name": "--getnetworkserviceenabled",
+            "description": "Get the enabled status of a network service",
+            "args": {
+                "name": "getnetworkserviceenabled"
+            }
+        },
+        {
+            "name": "--getproxybypassdomains",
+            "description": "Get proxy bypass domains for a network service",
+            "args": {
+                "name": "getproxybypassdomains"
+            }
+        },
+        {
+            "name": "--getsecurewebproxy",
+            "description": "Get secure web proxy for a network service",
+            "args": {
+                "name": "getsecurewebproxy"
+            }
+        },
+        {
+            "name": "--getsocksfirewallproxy",
+            "description": "Get SOCKS firewall proxy for a network service",
+            "args": {
+                "name": "getsocksfirewallproxy"
+            }
+        },
+        {
+            "name": "--getv6additionalroutes",
+            "description": "Get additional IPv6 routes for network service",
+            "args": {
+                "name": "getv6additionalroutes"
+            }
+        },
+        {
+            "name": "--getwebproxy",
+            "description": "Get web proxy for a network service",
+            "args": {
+                "name": "getwebproxy"
+            }
+        },
+        {
+            "name": "--listWirelessPorts",
+            "description": "List wireless ports"
+        },
+        {
+            "name": "--listallhardwareports",
+            "description": "List all hardware ports"
+        },
+        {
+            "name": "--listallnetworkservices",
+            "description": "List all network services"
+        },
+        {
+            "name": "--listnetworkserviceorder",
+            "description": "List network services in order"
+        },
+        {
+            "name": "--setadditionalroutes",
+            "description": "Set additional IPv4 routes for a network service",
+            "args": {
+                "name": "setadditionalroutes"
+            }
+        },
+        {
+            "name": "--setbootp",
+            "description": "Set BOOTP configuration for a network service",
+            "args": {
+                "name": "setbootp"
+            }
+        },
+        {
+            "name": "--setcomputername",
+            "description": "Set the computer name",
+            "args": {
+                "name": "setcomputername"
+            }
+        },
+        {
+            "name": "--setdhcp",
+            "description": "Set DHCP configuration for a network service",
+            "args": {
+                "name": "setdhcp"
+            }
+        },
+        {
+            "name": "--setdnsservers",
+            "description": "Set DNS servers for a network service",
+            "args": {
+                "name": "setdnsservers"
+            }
+        },
+        {
+            "name": "--setftpproxy",
+            "description": "Set FTP proxy for a network service",
+            "args": {
+                "name": "setftpproxy"
+            }
+        },
+        {
+            "name": "--setmanual",
+            "description": "Set manual IP configuration for a network service",
+            "args": {
+                "name": "setmanual"
+            }
+        },
+        {
+            "name": "--setmanualwithdhcprouter",
+            "description": "Set manual IP with DHCP router for a network service",
+            "args": {
+                "name": "setmanualwithdhcprouter"
+            }
+        },
+        {
+            "name": "--setnetworkserviceenabled",
+            "description": "Enable or disable a network service (on/off)",
+            "args": {
+                "name": "setnetworkserviceenabled"
+            }
+        },
+        {
+            "name": "--setproxybypassdomains",
+            "description": "Set proxy bypass domains for a network service",
+            "args": {
+                "name": "setproxybypassdomains"
+            }
+        },
+        {
+            "name": "--setsecurewebproxy",
+            "description": "Set secure web proxy for a network service",
+            "args": {
+                "name": "setsecurewebproxy"
+            }
+        },
+        {
+            "name": "--setsocksfirewallproxy",
+            "description": "Set SOCKS firewall proxy for a network service",
+            "args": {
+                "name": "setsocksfirewallproxy"
+            }
+        },
+        {
+            "name": "--setv6automatic",
+            "description": "Set IPv6 to automatic for a network service",
+            "args": {
+                "name": "setv6automatic"
+            }
+        },
+        {
+            "name": "--setv6linklocal",
+            "description": "Set IPv6 to link-local for a network service",
+            "args": {
+                "name": "setv6linklocal"
+            }
+        },
+        {
+            "name": "--setv6manual",
+            "description": "Set IPv6 manual configuration for a network service",
+            "args": {
+                "name": "setv6manual"
+            }
+        },
+        {
+            "name": "--setv6off",
+            "description": "Disable IPv6 for a network service",
+            "args": {
+                "name": "setv6off"
+            }
+        },
+        {
+            "name": "--setwebproxy",
+            "description": "Set web proxy for a network service",
+            "args": {
+                "name": "setwebproxy"
+            }
+        }
+    ]
+}

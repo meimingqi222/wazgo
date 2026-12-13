@@ -1,0 +1,31 @@
+{
+    "name": "git-delete-gone-branches",
+    "description": "Delete local branches whose remote-tracking branch has been deleted",
+    "options": [
+        {
+            "name": [
+                "-n",
+                "--dry-run"
+            ],
+            "description": "Preview only"
+        },
+        {
+            "name": [
+                "-f",
+                "--force"
+            ],
+            "description": "Skip confirmation"
+        },
+        {
+            "name": "--help",
+            "description": "show help"
+        },
+        {
+            "name": [
+                "-p",
+                "--prune"
+            ],
+            "description": "Run git fetch --prune first"
+        }
+    ]
+}

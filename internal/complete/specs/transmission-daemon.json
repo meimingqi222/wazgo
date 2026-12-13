@@ -1,0 +1,317 @@
+{
+    "name": "transmission-daemon",
+    "description": "A daemon-based BitTorrent client",
+    "options": [
+        {
+            "name": [
+                "-a",
+                "--allowed"
+            ],
+            "description": "Allow RPC access to a comma-delimited whiteliste of IP addresses",
+            "args": {
+                "name": "allowed"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": [
+                "-t",
+                "--auth"
+            ],
+            "description": "Require clients to authenticate themselves"
+        },
+        {
+            "name": [
+                "-i",
+                "--bind-address-ipv4"
+            ],
+            "description": "Listen for IPv4 connections on a specific address",
+            "args": {
+                "name": "bind-address-ipv4"
+            }
+        },
+        {
+            "name": [
+                "-I",
+                "--bind-address-ipv6"
+            ],
+            "description": "Listen for IPv6 connections on a specific address",
+            "args": {
+                "name": "bind-address-ipv6"
+            }
+        },
+        {
+            "name": [
+                "-b",
+                "--blocklist"
+            ],
+            "description": "Enable peer blocklists"
+        },
+        {
+            "name": [
+                "-g",
+                "--config-dir"
+            ],
+            "description": "Directory to look for configuratinon files in",
+            "args": {
+                "name": "config-dir",
+                "template": "folders"
+            }
+        },
+        {
+            "name": [
+                "-o",
+                "--dht"
+            ],
+            "description": "Enable distributed hash table"
+        },
+        {
+            "name": [
+                "-w",
+                "--download-dir"
+            ],
+            "description": "Where to save downloaded data",
+            "args": {
+                "name": "download-dir",
+                "template": "folders"
+            }
+        },
+        {
+            "name": [
+                "-d",
+                "--dump"
+            ],
+            "description": "Dump transmission-daemon's settings to stderr"
+        },
+        {
+            "name": [
+                "-ep",
+                "--encryption-preferred"
+            ],
+            "description": "Prefer encrypted peer connections"
+        },
+        {
+            "name": [
+                "-er",
+                "--encryption-required"
+            ],
+            "description": "Encrypt all peer connections"
+        },
+        {
+            "name": [
+                "-et",
+                "--encryption-tolerated"
+            ],
+            "description": "Prefer unencrypted peer connections"
+        },
+        {
+            "name": [
+                "-f",
+                "--foreground"
+            ],
+            "description": "Run in the foreground and print errors to stderr"
+        },
+        {
+            "name": "-gsr",
+            "description": "All torrents, unless overriden by a per-torrent setting, should seed until this ratio",
+            "args": {
+                "name": "gsr"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Prints a short usage summary"
+        },
+        {
+            "name": "--incomplete-dir",
+            "description": "When adding new torrents, store their contents in directory until torrent is done",
+            "args": {
+                "name": "incomplete-dir",
+                "template": "folders"
+            }
+        },
+        {
+            "name": "--log-debug",
+            "description": "Show error, info, and debug messages"
+        },
+        {
+            "name": "--log-error",
+            "description": "Show error messages"
+        },
+        {
+            "name": "--log-info",
+            "description": "Show error and info messages"
+        },
+        {
+            "name": [
+                "-e",
+                "--logfile"
+            ],
+            "description": "Where to send log output",
+            "args": {
+                "name": "logfile"
+            }
+        },
+        {
+            "name": [
+                "-T",
+                "--no-auth"
+            ],
+            "description": "Don't require authentication from clients"
+        },
+        {
+            "name": [
+                "-B",
+                "--no-blocklist"
+            ],
+            "description": "Disable peer blocklists"
+        },
+        {
+            "name": [
+                "-O",
+                "--no-dht"
+            ],
+            "description": "Disable distributed hash table"
+        },
+        {
+            "name": [
+                "-GSR",
+                "--no-global-seedratio"
+            ],
+            "description": "All torrents, unless overriden by a per-torrent setting, should seed regardless of ratio"
+        },
+        {
+            "name": "--no-incomplete-dir",
+            "description": "Don't store incomplete torrents in a different directory"
+        },
+        {
+            "name": [
+                "-M",
+                "--no-portmap"
+            ],
+            "description": "Disable portmapping"
+        },
+        {
+            "name": "--no-utp",
+            "description": "Disable uTP for peer connections"
+        },
+        {
+            "name": "-C",
+            "description": "Do not watch for new .torrent files"
+        },
+        {
+            "name": [
+                "-v",
+                "--password"
+            ],
+            "description": "Client authentication password",
+            "args": {
+                "name": "password"
+            }
+        },
+        {
+            "name": "--paused",
+            "description": "Pause all torrents on startup"
+        },
+        {
+            "name": [
+                "-L",
+                "--peerlimit-global"
+            ],
+            "description": "Overall peer limit",
+            "args": {
+                "name": "peerlimit-global"
+            }
+        },
+        {
+            "name": [
+                "-l",
+                "--peerlimit-torrent"
+            ],
+            "description": "Peer limit per torrent",
+            "args": {
+                "name": "peerlimit-torrent"
+            }
+        },
+        {
+            "name": [
+                "-P",
+                "--peerport"
+            ],
+            "description": "Set the port to listen for incoming peers",
+            "args": {
+                "name": "peerport"
+            }
+        },
+        {
+            "name": [
+                "-x",
+                "--pid-file"
+            ],
+            "description": "Name of the daemon PID file",
+            "args": {
+                "name": "pid-file",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-p",
+                "--port"
+            ],
+            "description": "Port to open and listen for RPC requests on",
+            "args": {
+                "name": "port"
+            }
+        },
+        {
+            "name": [
+                "-m",
+                "--portmap"
+            ],
+            "description": "Enable port mapping via NAT-PMP or UPnP"
+        },
+        {
+            "name": [
+                "-r",
+                "--rpc-bind-address"
+            ],
+            "description": "Listen for RPC connections on a specific IPv4 or IPv6 address",
+            "args": {
+                "name": "rpc-bind-address"
+            }
+        },
+        {
+            "name": [
+                "-u",
+                "--username"
+            ],
+            "description": "Client authentication username",
+            "args": {
+                "name": "username"
+            }
+        },
+        {
+            "name": "--utp",
+            "description": "Enable uTP for peer connections"
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "Show version number and exit"
+        },
+        {
+            "name": "-c",
+            "description": "Directory to watch for new .torrent files to be added",
+            "args": {
+                "name": "c",
+                "template": "folders"
+            }
+        }
+    ]
+}

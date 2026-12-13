@@ -1,0 +1,4774 @@
+{
+    "name": "gm",
+    "description": "command-line utility to create, edit, compare, convert, or display images",
+    "subcommands": [
+        {
+            "name": "animate",
+            "description": "animate a sequence of images",
+            "options": [
+                {
+                    "name": "-authenticate",
+                    "description": "decrypt image with this password",
+                    "args": {
+                        "name": "authenticate"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-backdrop",
+                    "description": "display image centered on a backdrop",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-background",
+                    "description": "the background color",
+                    "args": {
+                        "name": "background"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-bordercolor",
+                    "description": "the border color",
+                    "args": {
+                        "name": "bordercolor"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-borderwidth",
+                    "description": "the border width",
+                    "args": {
+                        "name": "borderwidth"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-colormap",
+                    "description": "Shared or Private",
+                    "args": {
+                        "name": "colormap"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-colors",
+                    "description": "preferred number of colors in the image",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-colorspace",
+                    "description": "alternate image colorspace",
+                    "args": {
+                        "name": "colorspace"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-debug",
+                    "description": "display copious debugging information",
+                    "args": {
+                        "name": "debug"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-define",
+                    "description": "Coder/decoder specific options",
+                    "args": {
+                        "name": "define"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-delay",
+                    "description": "display the next image after pausing",
+                    "args": {
+                        "name": "delay"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-density",
+                    "description": "horizontal and vertical density of the image",
+                    "args": {
+                        "name": "density"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-depth",
+                    "description": "image depth",
+                    "args": {
+                        "name": "depth"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-display",
+                    "description": "display image to this X server",
+                    "args": {
+                        "name": "display"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-dither",
+                    "description": "apply Floyd/Steinberg error diffusion to image",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-font",
+                    "description": "use this font when annotating the image with text",
+                    "args": {
+                        "name": "font"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-foreground",
+                    "description": "define the foreground color",
+                    "args": {
+                        "name": "foreground"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-gamma",
+                    "description": "level of gamma correction",
+                    "args": {
+                        "name": "gamma"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-geometry",
+                    "description": "preferred size and location of the cropped image",
+                    "args": {
+                        "name": "geometry"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-help",
+                    "description": "print program options"
+                },
+                {
+                    "name": "-iconGeometry",
+                    "description": "specify the icon geometry",
+                    "args": {
+                        "name": "iconGeometry"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-iconic",
+                    "description": "iconic animation",
+                    "args": {
+                        "name": "iconic"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-interlace",
+                    "description": "None, Line, Plane, or Partition",
+                    "args": {
+                        "name": "interlace"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-limit",
+                    "description": "Disk, File, Map, Memory, Pixels, Width, Height, Threads, Read, or Write resource limit",
+                    "args": {
+                        "name": "limit",
+                        "template": "filepaths"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-log",
+                    "description": "format of debugging information",
+                    "args": {
+                        "name": "log"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-map",
+                    "description": "display image using this Standard Colormap",
+                    "args": {
+                        "name": "map"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-matte",
+                    "description": "store matte channel if the image has one",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-mattecolor",
+                    "description": "specify the color to be used with the -frame option",
+                    "args": {
+                        "name": "mattecolor"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-monitor",
+                    "description": "show progress indication",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-monochrome",
+                    "description": "transform image to black and white",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-name",
+                    "description": "name an image",
+                    "args": {
+                        "name": "name"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-noop",
+                    "description": "do not apply options to image",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-pause",
+                    "description": "seconds to pause before reanimating",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-remote",
+                    "description": "execute a command in a remote display process",
+                    "args": {
+                        "name": "remote"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-rotate",
+                    "description": "apply Paeth rotation to the image",
+                    "args": {
+                        "name": "rotate"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-sampling-factor",
+                    "description": "horizontal and vertical sampling factors",
+                    "args": {
+                        "name": "sampling-factor"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-scenes",
+                    "description": "image scene range",
+                    "args": {
+                        "name": "scenes"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-shared-memory",
+                    "description": "use shared memory",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-size",
+                    "description": "width and height of image",
+                    "args": {
+                        "name": "size"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-title",
+                    "description": "assign title to displayed image",
+                    "args": {
+                        "name": "title"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-treedepth",
+                    "description": "color tree depth",
+                    "args": {
+                        "name": "treedepth"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-trim",
+                    "description": "trim image edges",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-type",
+                    "description": "image type",
+                    "args": {
+                        "name": "type"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-verbose",
+                    "description": "print detailed information about the image"
+                },
+                {
+                    "name": "-version",
+                    "description": "print version information"
+                },
+                {
+                    "name": "-virtual-pixel",
+                    "description": "Constant, Edge, Mirror, or Tile",
+                    "args": {
+                        "name": "virtual-pixel"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-visual",
+                    "description": "display image using this visual type",
+                    "args": {
+                        "name": "visual"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-window",
+                    "description": "display image to background of this window",
+                    "args": {
+                        "name": "window"
+                    },
+                    "isRepeatable": true
+                }
+            ]
+        },
+        {
+            "name": "batch",
+            "description": "issue multiple commands in interactive or batch mode",
+            "options": [
+                {
+                    "name": "-echo",
+                    "description": "echo command back to standard out",
+                    "args": {
+                        "name": "echo"
+                    }
+                },
+                {
+                    "name": "-escape",
+                    "description": "force use Unix or Windows escape format for command line argument parsing",
+                    "args": {
+                        "name": "escape"
+                    }
+                },
+                {
+                    "name": "-fail",
+                    "description": "when feedback is on, output the designated text if the command returns error",
+                    "args": {
+                        "name": "fail"
+                    }
+                },
+                {
+                    "name": "-feedback",
+                    "description": "print text (see -pass and -fail options) feedback after each command to indicate the result",
+                    "args": {
+                        "name": "feedback"
+                    }
+                },
+                {
+                    "name": "-help",
+                    "description": "print program options"
+                },
+                {
+                    "name": "-pass",
+                    "description": "when feedback is on, output the designated text if the command executed successfully",
+                    "args": {
+                        "name": "pass"
+                    }
+                },
+                {
+                    "name": "-prompt",
+                    "description": "use the given text as command prompt",
+                    "args": {
+                        "name": "prompt"
+                    }
+                },
+                {
+                    "name": "-stop-on-error",
+                    "description": "when turned on, batch execution quits prematurely when any command returns error",
+                    "args": {
+                        "name": "stop-on-error"
+                    }
+                },
+                {
+                    "name": "-tap-mode",
+                    "description": "Enables or disables Test Anything Protocol (TAP) output for test results",
+                    "args": {
+                        "name": "tap-mode"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "benchmark",
+            "description": "benchmark one of the other command",
+            "options": [
+                {
+                    "name": "-concurrent",
+                    "description": "run multiple commands in parallel"
+                },
+                {
+                    "name": "-duration",
+                    "description": "duration to run benchmark (in seconds)",
+                    "args": {
+                        "name": "duration"
+                    }
+                },
+                {
+                    "name": "-iterations",
+                    "description": "number of command iterations per benchmark",
+                    "args": {
+                        "name": "iterations"
+                    }
+                },
+                {
+                    "name": "-rawcsv",
+                    "description": "CSV output (threads,iterations,user_time,elapsed_time)"
+                },
+                {
+                    "name": "-stepthreads",
+                    "description": "step benchmark with increasing number of threads",
+                    "args": {
+                        "name": "stepthreads"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "compare",
+            "description": "compare two images",
+            "options": [
+                {
+                    "name": "-authenticate",
+                    "description": "decrypt image with this password",
+                    "args": {
+                        "name": "authenticate"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-auto-orient",
+                    "description": "orient (rotate) images so they are upright",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-colorspace",
+                    "description": "alternate image colorspace",
+                    "args": {
+                        "name": "colorspace"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-compress",
+                    "description": "image compression type",
+                    "args": {
+                        "name": "compress"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-debug",
+                    "description": "display copious debugging information",
+                    "args": {
+                        "name": "debug"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-define",
+                    "description": "coder/decoder specific options",
+                    "args": {
+                        "name": "define"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-density",
+                    "description": "horizontal and vertical density of the image",
+                    "args": {
+                        "name": "density"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-depth",
+                    "description": "image depth",
+                    "args": {
+                        "name": "depth"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-display",
+                    "description": "get image or font from this X server",
+                    "args": {
+                        "name": "display"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-endian",
+                    "description": "multibyte word order (LSB, MSB, or Native)",
+                    "args": {
+                        "name": "endian"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-file",
+                    "description": "write difference image to this file",
+                    "args": {
+                        "name": "file",
+                        "template": "filepaths"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-help",
+                    "description": "print program options"
+                },
+                {
+                    "name": "-highlight-color",
+                    "description": "color to use when annotating difference pixels",
+                    "args": {
+                        "name": "highlight-color"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-highlight-style",
+                    "description": "pixel highlight style (assign, threshold, tint, xor)",
+                    "args": {
+                        "name": "highlight-style"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-interlace",
+                    "description": "None, Line, Plane, or Partition",
+                    "args": {
+                        "name": "interlace"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-limit",
+                    "description": "Disk, File, Map, Memory, Pixels, Width, Height, Threads, Read, or Write resource limit",
+                    "args": {
+                        "name": "limit",
+                        "template": "filepaths"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-log",
+                    "description": "format of debugging information",
+                    "args": {
+                        "name": "log"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-matte",
+                    "description": "store matte channel if the image has one",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-maximum-error",
+                    "description": "maximum total difference before returning error",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-metric",
+                    "description": "comparison metric (MAE, MSE, PAE, PSNR, RMSE)",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-monitor",
+                    "description": "show progress indication",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-sampling-factor",
+                    "description": "horizontal and vertical sampling factors",
+                    "args": {
+                        "name": "sampling-factor"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-size",
+                    "description": "width and height of image",
+                    "args": {
+                        "name": "size"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-type",
+                    "description": "image type",
+                    "args": {
+                        "name": "type"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-verbose",
+                    "description": "print detailed information about the image"
+                },
+                {
+                    "name": "-version",
+                    "description": "print version information"
+                }
+            ]
+        },
+        {
+            "name": "composite",
+            "description": "composite images together",
+            "options": [
+                {
+                    "name": "-affine",
+                    "description": "affine transform matrix",
+                    "args": {
+                        "name": "affine"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-authenticate",
+                    "description": "decrypt image with this password",
+                    "args": {
+                        "name": "authenticate"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-blue-primary",
+                    "description": "chomaticity blue primary point",
+                    "args": {
+                        "name": "blue-primary"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-colors",
+                    "description": "preferred number of colors in the image",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-colorspace",
+                    "description": "alternate image colorspace",
+                    "args": {
+                        "name": "colorspace"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-comment",
+                    "description": "annotate image with comment",
+                    "args": {
+                        "name": "comment"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-compose",
+                    "description": "composite operator",
+                    "args": {
+                        "name": "compose"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-compress",
+                    "description": "image compression type",
+                    "args": {
+                        "name": "compress"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-debug",
+                    "description": "display copious debugging information",
+                    "args": {
+                        "name": "debug"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-define",
+                    "description": "Coder/decoder specific options",
+                    "args": {
+                        "name": "define"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-density",
+                    "description": "horizontal and vertical density of the image",
+                    "args": {
+                        "name": "density"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-depth",
+                    "description": "image depth",
+                    "args": {
+                        "name": "depth"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-displace",
+                    "description": "shift image pixels defined by a displacement map",
+                    "args": {
+                        "name": "displace"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-display",
+                    "description": "get image or font from this X server",
+                    "args": {
+                        "name": "display"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-dispose",
+                    "description": "Undefined, None, Background, Previous",
+                    "args": {
+                        "name": "dispose"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-dissolve",
+                    "description": "dissolve the two images a given percent",
+                    "args": {
+                        "name": "dissolve"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-dither",
+                    "description": "apply Floyd/Steinberg error diffusion to image",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-encoding",
+                    "description": "text encoding type",
+                    "args": {
+                        "name": "encoding"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-endian",
+                    "description": "multibyte word order (LSB, MSB, or Native)",
+                    "args": {
+                        "name": "endian"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-filter",
+                    "description": "use this filter when resizing an image",
+                    "args": {
+                        "name": "filter"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-flag",
+                    "description": "affine transform image",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-font",
+                    "description": "render text with this font",
+                    "args": {
+                        "name": "font"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-geometry",
+                    "description": "location of the composite image",
+                    "args": {
+                        "name": "geometry"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-gravity",
+                    "description": "which direction to gravitate towards",
+                    "args": {
+                        "name": "gravity"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-green-primary",
+                    "description": "chomaticity green primary point",
+                    "args": {
+                        "name": "green-primary"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-help",
+                    "description": "print program options"
+                },
+                {
+                    "name": "-interlace",
+                    "description": "None, Line, Plane, or Partition",
+                    "args": {
+                        "name": "interlace"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-label",
+                    "description": "ssign a label to an image",
+                    "args": {
+                        "name": "label"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-limit",
+                    "description": "Disk, File, Map, Memory, Pixels, Width, Height, Threads, Read, or Write resource limit",
+                    "args": {
+                        "name": "limit",
+                        "template": "filepaths"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-log",
+                    "description": "format of debugging information",
+                    "args": {
+                        "name": "log"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-matte",
+                    "description": "store matte channel if the image has one",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-monitor",
+                    "description": "show progress indication",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-monochrome",
+                    "description": "transform image to black and white",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-negate",
+                    "description": "replace every pixel with its complementary color ",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-page",
+                    "description": "size and location of an image canvas",
+                    "args": {
+                        "name": "page"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-profile",
+                    "description": "add ICM or IPTC information profile to image",
+                    "args": {
+                        "name": "profile"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-quality",
+                    "description": "JPEG/MIFF/PNG compression level",
+                    "args": {
+                        "name": "quality"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-recolor",
+                    "description": "apply a color translation matrix to image channels",
+                    "args": {
+                        "name": "recolor"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-red-primary",
+                    "description": "chomaticity red primary point",
+                    "args": {
+                        "name": "red-primary"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-repage",
+                    "description": "adjust current page offsets by geometry",
+                    "args": {
+                        "name": "repage"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-resize",
+                    "description": "resize the image",
+                    "args": {
+                        "name": "resize"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-rotate",
+                    "description": "apply Paeth rotation to the image",
+                    "args": {
+                        "name": "rotate"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-sampling-factor",
+                    "description": "horizontal and vertical sampling factors",
+                    "args": {
+                        "name": "sampling-factor"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-scene",
+                    "description": "image scene number",
+                    "args": {
+                        "name": "scene"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-set",
+                    "description": "set image attribute",
+                    "args": {
+                        "name": "set"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-sharpen",
+                    "description": "sharpen the image",
+                    "args": {
+                        "name": "sharpen"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-size",
+                    "description": "width and height of image",
+                    "args": {
+                        "name": "size"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-stegano",
+                    "description": "hide watermark within an image",
+                    "args": {
+                        "name": "stegano"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-stereo",
+                    "description": "combine two image to create a stereo anaglyph",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-strip",
+                    "description": "strip all profiles and text attributes from image",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-thumbnail",
+                    "description": "resize the image (optimized for thumbnails)",
+                    "args": {
+                        "name": "thumbnail"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-tile",
+                    "description": "repeat composite operation across image",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-treedepth",
+                    "description": "color tree depth",
+                    "args": {
+                        "name": "treedepth"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-type",
+                    "description": "image type",
+                    "args": {
+                        "name": "type"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-units",
+                    "description": "PixelsPerInch, PixelsPerCentimeter, or Undefined",
+                    "args": {
+                        "name": "units"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-unsharp",
+                    "description": "sharpen the image",
+                    "args": {
+                        "name": "unsharp"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-verbose",
+                    "description": "print detailed information about the image"
+                },
+                {
+                    "name": "-version",
+                    "description": "print version information"
+                },
+                {
+                    "name": "-virtual-pixel",
+                    "description": "Constant, Edge, Mirror, or Tile",
+                    "args": {
+                        "name": "virtual-pixel"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-watermark",
+                    "description": "percent brightness and saturation of a watermark",
+                    "args": {
+                        "name": "watermark"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-white-point",
+                    "description": "chomaticity white point",
+                    "args": {
+                        "name": "white-point"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-write",
+                    "description": "write image to this file",
+                    "args": {
+                        "name": "write",
+                        "template": "filepaths"
+                    },
+                    "isRepeatable": true
+                }
+            ]
+        },
+        {
+            "name": "conjure",
+            "description": "execute a Magick Scripting Language (MSL) XML script",
+            "options": [
+                {
+                    "name": "-debug",
+                    "description": "display copious debugging information",
+                    "args": {
+                        "name": "debug"
+                    }
+                },
+                {
+                    "name": "-help",
+                    "description": "print program options"
+                },
+                {
+                    "name": "-log",
+                    "description": "format of debugging information",
+                    "args": {
+                        "name": "log"
+                    }
+                },
+                {
+                    "name": "-verbose",
+                    "description": "print detailed information about the image"
+                },
+                {
+                    "name": "-version",
+                    "description": "print version information"
+                }
+            ]
+        },
+        {
+            "name": "convert",
+            "description": "convert an image or sequence of images",
+            "options": [
+                {
+                    "name": "-adjoin",
+                    "description": "join images into a single multi-image file",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-affine",
+                    "description": "affine transform matrix",
+                    "args": {
+                        "name": "affine"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-antialias",
+                    "description": "remove pixel-aliasing",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-append",
+                    "description": "append an image sequence",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-asc-cdl",
+                    "description": "apply ASC CDL transform",
+                    "args": {
+                        "name": "asc-cdl"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-authenticate",
+                    "description": "decrypt image with this password",
+                    "args": {
+                        "name": "authenticate"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-auto-orient",
+                    "description": "orient (rotate) image so it is upright",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-average",
+                    "description": "average an image sequence",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-background",
+                    "description": "background color",
+                    "args": {
+                        "name": "background"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-black-threshold",
+                    "description": "pixels below the threshold become black",
+                    "args": {
+                        "name": "black-threshold"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-blue-primary",
+                    "description": "chomaticity blue primary point",
+                    "args": {
+                        "name": "blue-primary"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-blur",
+                    "description": "blur the image",
+                    "args": {
+                        "name": "blur"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-border",
+                    "description": "surround image with a border of color",
+                    "args": {
+                        "name": "border"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-bordercolor",
+                    "description": "border color",
+                    "args": {
+                        "name": "bordercolor"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-box",
+                    "description": "set the color of the annotation bounding box",
+                    "args": {
+                        "name": "box"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-channel",
+                    "description": "extract a particular color channel from image",
+                    "args": {
+                        "name": "channel"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-charcoal",
+                    "description": "simulate a charcoal drawing",
+                    "args": {
+                        "name": "charcoal"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-chop",
+                    "description": "remove pixels from the image interior",
+                    "args": {
+                        "name": "chop"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-clip",
+                    "description": "apply first clipping path if the image has one",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-clippath",
+                    "description": "apply named clipping path if the image has one",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-coalesce",
+                    "description": "merge a sequence of images",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-colorize",
+                    "description": "colorize the image with the fill color",
+                    "args": {
+                        "name": "colorize"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-colors",
+                    "description": "preferred number of colors in the image",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-colorspace",
+                    "description": "alternate image colorspace",
+                    "args": {
+                        "name": "colorspace"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-comment",
+                    "description": "annotate image with comment",
+                    "args": {
+                        "name": "comment"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-compose",
+                    "description": "composite operator",
+                    "args": {
+                        "name": "compose"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-compress",
+                    "description": "image compression type",
+                    "args": {
+                        "name": "compress"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-contrast",
+                    "description": "enhance or reduce the image contrast",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-convolve",
+                    "description": "convolve image with the specified convolution kernel",
+                    "args": {
+                        "name": "convolve"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-crop",
+                    "description": "preferred size and location of the cropped image",
+                    "args": {
+                        "name": "crop"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-cycle",
+                    "description": "cycle the image colormap",
+                    "args": {
+                        "name": "cycle"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-debug",
+                    "description": "display copious debugging information",
+                    "args": {
+                        "name": "debug"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-deconstruct",
+                    "description": "break down an image sequence into constituent parts",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-define",
+                    "description": "Coder/decoder specific options",
+                    "args": {
+                        "name": "define"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-delay",
+                    "description": "display the next image after pausing",
+                    "args": {
+                        "name": "delay"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-density",
+                    "description": "horizontal and vertical density of the image",
+                    "args": {
+                        "name": "density"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-depth",
+                    "description": "image depth",
+                    "args": {
+                        "name": "depth"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-despeckle",
+                    "description": "reduce the speckles within an image",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-display",
+                    "description": "get image or font from this X server",
+                    "args": {
+                        "name": "display"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-dispose",
+                    "description": "Undefined, None, Background, Previous",
+                    "args": {
+                        "name": "dispose"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-dither",
+                    "description": "apply Floyd/Steinberg error diffusion to image",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-draw",
+                    "description": "annotate the image with a graphic primitive",
+                    "args": {
+                        "name": "draw"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-edge",
+                    "description": "apply a filter to detect edges in the image",
+                    "args": {
+                        "name": "edge"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-emboss",
+                    "description": "emboss an image",
+                    "args": {
+                        "name": "emboss"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-encoding",
+                    "description": "text encoding type",
+                    "args": {
+                        "name": "encoding"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-endian",
+                    "description": "multibyte word order (LSB, MSB, or Native)",
+                    "args": {
+                        "name": "endian"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-enhance",
+                    "description": "apply a digital filter to enhance a noisy image",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-equalize",
+                    "description": "perform histogram equalization to an image",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-extent",
+                    "description": "composite image on background color canvas image",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-fill",
+                    "description": "color to use when filling a graphic primitive",
+                    "args": {
+                        "name": "fill"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-filter",
+                    "description": "use this filter when resizing an image",
+                    "args": {
+                        "name": "filter"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-flatten",
+                    "description": "flatten a sequence of images",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-flip",
+                    "description": "flip image in the vertical direction",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-flop",
+                    "description": "flop image in the horizontal direction",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-font",
+                    "description": "render text with this font",
+                    "args": {
+                        "name": "font"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-format",
+                    "description": "output formatted image info for 'info:' format",
+                    "args": {
+                        "name": "format"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-frame",
+                    "description": "surround image with an ornamental border",
+                    "args": {
+                        "name": "frame"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-fuzz",
+                    "description": "colors within this distance are considered equal",
+                    "args": {
+                        "name": "fuzz"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-gamma",
+                    "description": "level of gamma correction",
+                    "args": {
+                        "name": "gamma"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-gaussian",
+                    "description": "gaussian blur an image",
+                    "args": {
+                        "name": "gaussian"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-geometry",
+                    "description": "preferred size or location of the image",
+                    "args": {
+                        "name": "geometry"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-gravity",
+                    "description": "horizontal and vertical text/object placement",
+                    "args": {
+                        "name": "gravity"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-green-primary",
+                    "description": "chomaticity green primary point",
+                    "args": {
+                        "name": "green-primary"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-hald-clut",
+                    "description": "apply a Hald CLUT to the image",
+                    "args": {
+                        "name": "hald-clut"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-help",
+                    "description": "print program options",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-implode",
+                    "description": "implode image pixels about the center",
+                    "args": {
+                        "name": "implode"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-intent",
+                    "description": "Absolute, Perceptual, Relative, or Saturation",
+                    "args": {
+                        "name": "intent"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-interlace",
+                    "description": "None, Line, Plane, or Partition",
+                    "args": {
+                        "name": "interlace"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-label",
+                    "description": "assign a label to an image",
+                    "args": {
+                        "name": "label"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-lat",
+                    "description": "local adaptive thresholding",
+                    "args": {
+                        "name": "lat"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-level",
+                    "description": "adjust the level of image contrast",
+                    "args": {
+                        "name": "level"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-limit",
+                    "description": "Disk, File, Map, Memory, Pixels, Width, Height, Threads, Read, or Write resource limit",
+                    "args": {
+                        "name": "limit",
+                        "template": "filepaths"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-linewidth",
+                    "description": "the line width for subsequent draw operations",
+                    "args": {
+                        "name": "linewidth"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-list",
+                    "description": "Color, Delegate, Format, Magic, Module, Resource, or Type",
+                    "args": {
+                        "name": "list"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-log",
+                    "description": "format of debugging information",
+                    "args": {
+                        "name": "log"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-loop",
+                    "description": "add Netscape loop extension to your GIF animation",
+                    "args": {
+                        "name": "loop"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-magnify",
+                    "description": "interpolate image to double size",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-map",
+                    "description": "transform image colors to match this set of colors",
+                    "args": {
+                        "name": "map"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-mask",
+                    "description": "set the image clip mask",
+                    "args": {
+                        "name": "mask"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-matte",
+                    "description": "store matte channel if the image has one",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-mattecolor",
+                    "description": "specify the color to be used with the -frame option",
+                    "args": {
+                        "name": "mattecolor"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-median",
+                    "description": "apply a median filter to the image",
+                    "args": {
+                        "name": "median"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-minify",
+                    "description": "interpolate the image to half size",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-modulate",
+                    "description": "vary the brightness, saturation, and hue",
+                    "args": {
+                        "name": "modulate"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-monitor",
+                    "description": "show progress indication",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-monochrome",
+                    "description": "transform image to black and white",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-morph",
+                    "description": "morph an image sequence",
+                    "args": {
+                        "name": "morph"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-mosaic",
+                    "description": "create a mosaic from an image sequence",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-motion-blur",
+                    "description": "simulate motion blur",
+                    "args": {
+                        "name": "motion-blur"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-negate",
+                    "description": "replace every pixel with its complementary color ",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-noise",
+                    "description": "add or reduce noise in an image",
+                    "args": {
+                        "name": "noise"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-noop",
+                    "description": "do not apply options to image",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-normalize",
+                    "description": "transform image to span the full range of colors",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-opaque",
+                    "description": "change this color to the fill color",
+                    "args": {
+                        "name": "opaque"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-operator",
+                    "description": "apply a mathematical or bitwise operator to channel",
+                    "args": {
+                        "name": "operator"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-ordered-dither",
+                    "description": "ordered dither the image",
+                    "args": {
+                        "name": "ordered-dither"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-orient",
+                    "description": "set image orientation attribute",
+                    "args": {
+                        "name": "orient"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-page",
+                    "description": "size and location of an image canvas",
+                    "args": {
+                        "name": "page"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-paint",
+                    "description": "simulate an oil painting",
+                    "args": {
+                        "name": "paint"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-ping",
+                    "description": "efficiently determine image attributes",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-pointsize",
+                    "description": "font point size",
+                    "args": {
+                        "name": "pointsize"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-preview",
+                    "description": "image preview type",
+                    "args": {
+                        "name": "preview"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-profile",
+                    "description": "add ICM or IPTC information profile to image",
+                    "args": {
+                        "name": "profile"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-quality",
+                    "description": "JPEG/MIFF/PNG compression level",
+                    "args": {
+                        "name": "quality"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-raise",
+                    "description": "lighten/darken image edges to create a 3-D effect",
+                    "args": {
+                        "name": "raise"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-random-threshold",
+                    "description": "random threshold the image",
+                    "args": {
+                        "name": "random-threshold"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-recolor",
+                    "description": "apply a color translation matrix to image channels",
+                    "args": {
+                        "name": "recolor"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-red-primary",
+                    "description": "chomaticity red primary point",
+                    "args": {
+                        "name": "red-primary"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-region",
+                    "description": "apply options to a portion of the image",
+                    "args": {
+                        "name": "region"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-render",
+                    "description": "render vector graphics",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-repage",
+                    "description": "adjust current page offsets by geometry",
+                    "args": {
+                        "name": "repage"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-resample",
+                    "description": "resample to horizontal and vertical resolution",
+                    "args": {
+                        "name": "resample"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-resize",
+                    "description": "resize the image",
+                    "args": {
+                        "name": "resize"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-roll",
+                    "description": "roll an image vertically or horizontally",
+                    "args": {
+                        "name": "roll"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-rotate",
+                    "description": "apply Paeth rotation to the image",
+                    "args": {
+                        "name": "rotate"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-sample",
+                    "description": "scale image with pixel sampling",
+                    "args": {
+                        "name": "sample"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-sampling-factor",
+                    "description": "horizontal and vertical sampling factors",
+                    "args": {
+                        "name": "sampling-factor"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-scale",
+                    "description": "scale the image",
+                    "args": {
+                        "name": "scale"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-scene",
+                    "description": "image scene number",
+                    "args": {
+                        "name": "scene"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-seed",
+                    "description": "pseudo-random number generator seed value",
+                    "args": {
+                        "name": "seed"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-segment",
+                    "description": "segment an image",
+                    "args": {
+                        "name": "segment"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-set",
+                    "description": "set image attribute",
+                    "args": {
+                        "name": "set"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-shade",
+                    "description": "shade the image using a distant light source",
+                    "args": {
+                        "name": "shade"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-sharpen",
+                    "description": "sharpen the image",
+                    "args": {
+                        "name": "sharpen"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-shave",
+                    "description": "shave pixels from the image edges",
+                    "args": {
+                        "name": "shave"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-shear",
+                    "description": "slide one edge of the image along the X or Y axis",
+                    "args": {
+                        "name": "shear"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-size",
+                    "description": "width and height of image",
+                    "args": {
+                        "name": "size"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-solarize",
+                    "description": "negate all pixels above the threshold level",
+                    "args": {
+                        "name": "solarize"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-spread",
+                    "description": "displace image pixels by a random amount",
+                    "args": {
+                        "name": "spread"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-strip",
+                    "description": "strip all profiles and text attributes from image",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-stroke",
+                    "description": "graphic primitive stroke color",
+                    "args": {
+                        "name": "stroke"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-strokewidth",
+                    "description": "graphic primitive stroke width",
+                    "args": {
+                        "name": "strokewidth"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-swirl",
+                    "description": "swirl image pixels about the center",
+                    "args": {
+                        "name": "swirl"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-texture",
+                    "description": "name of texture to tile onto the image background",
+                    "args": {
+                        "name": "texture"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-threshold",
+                    "description": "threshold the image",
+                    "args": {
+                        "name": "threshold"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-thumbnail",
+                    "description": "resize the image (optimized for thumbnails)",
+                    "args": {
+                        "name": "thumbnail"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-tile",
+                    "description": "tile image when filling a graphic primitive",
+                    "args": {
+                        "name": "tile"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-transform",
+                    "description": "affine transform image",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-transparent",
+                    "description": "make this color transparent within the image",
+                    "args": {
+                        "name": "transparent"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-treedepth",
+                    "description": "color tree depth",
+                    "args": {
+                        "name": "treedepth"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-trim",
+                    "description": "trim image edges",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-type",
+                    "description": "image type",
+                    "args": {
+                        "name": "type"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-undercolor",
+                    "description": "annotation bounding box color",
+                    "args": {
+                        "name": "undercolor"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-units",
+                    "description": "PixelsPerInch, PixelsPerCentimeter, or Undefined",
+                    "args": {
+                        "name": "units"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-unsharp",
+                    "description": "sharpen the image",
+                    "args": {
+                        "name": "unsharp"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-verbose",
+                    "description": "print detailed information about the image"
+                },
+                {
+                    "name": "-version",
+                    "description": "print version information"
+                },
+                {
+                    "name": "-view",
+                    "description": "FlashPix viewing transforms",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-virtual-pixel",
+                    "description": "Constant, Edge, Mirror, or Tile",
+                    "args": {
+                        "name": "virtual-pixel"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-wave",
+                    "description": "alter an image along a sine wave",
+                    "args": {
+                        "name": "wave"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-white-point",
+                    "description": "chomaticity white point",
+                    "args": {
+                        "name": "white-point"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-white-threshold",
+                    "description": "pixels above the threshold become white",
+                    "args": {
+                        "name": "white-threshold"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-write",
+                    "description": "write image to this file",
+                    "args": {
+                        "name": "write",
+                        "template": "filepaths"
+                    },
+                    "isRepeatable": true
+                }
+            ]
+        },
+        {
+            "name": "display",
+            "description": "display an image on a workstation running X",
+            "options": [
+                {
+                    "name": "-authenticate",
+                    "description": "decrypt image with this password",
+                    "args": {
+                        "name": "authenticate"
+                    }
+                },
+                {
+                    "name": "-backdrop",
+                    "description": "display image centered on a backdrop",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-border",
+                    "description": "surround image with a border of color",
+                    "args": {
+                        "name": "border"
+                    }
+                },
+                {
+                    "name": "-colormap",
+                    "description": "Shared or Private",
+                    "args": {
+                        "name": "colormap"
+                    }
+                },
+                {
+                    "name": "-colors",
+                    "description": "preferred number of colors in the image",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-colorspace",
+                    "description": "alternate image colorspace",
+                    "args": {
+                        "name": "colorspace"
+                    }
+                },
+                {
+                    "name": "-comment",
+                    "description": "annotate image with comment",
+                    "args": {
+                        "name": "comment"
+                    }
+                },
+                {
+                    "name": "-compress",
+                    "description": "image compression type",
+                    "args": {
+                        "name": "compress"
+                    }
+                },
+                {
+                    "name": "-contrast",
+                    "description": "enhance or reduce the image contrast",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-crop",
+                    "description": "preferred size and location of the cropped image",
+                    "args": {
+                        "name": "crop"
+                    }
+                },
+                {
+                    "name": "-debug",
+                    "description": "display copious debugging information",
+                    "args": {
+                        "name": "debug"
+                    }
+                },
+                {
+                    "name": "-define",
+                    "description": "Coder/decoder specific options",
+                    "args": {
+                        "name": "define"
+                    }
+                },
+                {
+                    "name": "-delay",
+                    "description": "display the next image after pausing",
+                    "args": {
+                        "name": "delay"
+                    }
+                },
+                {
+                    "name": "-density",
+                    "description": "horizontal and vertical density of the image",
+                    "args": {
+                        "name": "density"
+                    }
+                },
+                {
+                    "name": "-depth",
+                    "description": "image depth",
+                    "args": {
+                        "name": "depth"
+                    }
+                },
+                {
+                    "name": "-despeckle",
+                    "description": "reduce the speckles within an image",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-display",
+                    "description": "display image to this X server",
+                    "args": {
+                        "name": "display"
+                    }
+                },
+                {
+                    "name": "-dispose",
+                    "description": "Undefined, None, Background, Previous",
+                    "args": {
+                        "name": "dispose"
+                    }
+                },
+                {
+                    "name": "-dither",
+                    "description": "apply Floyd/Steinberg error diffusion to image",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-edge",
+                    "description": "apply a filter to detect edges in the image",
+                    "args": {
+                        "name": "edge"
+                    }
+                },
+                {
+                    "name": "-endian",
+                    "description": "multibyte word order (LSB, MSB, or Native)",
+                    "args": {
+                        "name": "endian"
+                    }
+                },
+                {
+                    "name": "-enhance",
+                    "description": "apply a digital filter to enhance a noisy image",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-filter",
+                    "description": "use this filter when resizing an image",
+                    "args": {
+                        "name": "filter"
+                    }
+                },
+                {
+                    "name": "-flip",
+                    "description": "flip image in the vertical direction",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-flop",
+                    "description": "flop image in the horizontal direction",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-frame",
+                    "description": "surround image with an ornamental border",
+                    "args": {
+                        "name": "frame"
+                    }
+                },
+                {
+                    "name": "-gamma",
+                    "description": "level of gamma correction",
+                    "args": {
+                        "name": "gamma"
+                    }
+                },
+                {
+                    "name": "-geometry",
+                    "description": "preferred size and location of the Image window",
+                    "args": {
+                        "name": "geometry"
+                    }
+                },
+                {
+                    "name": "-help",
+                    "description": "print program options"
+                },
+                {
+                    "name": "-immutable",
+                    "description": "displayed image cannot be modified",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-interlace",
+                    "description": "None, Line, Plane, or Partition",
+                    "args": {
+                        "name": "interlace"
+                    }
+                },
+                {
+                    "name": "-label",
+                    "description": "assign a label to an image",
+                    "args": {
+                        "name": "label"
+                    }
+                },
+                {
+                    "name": "-limit",
+                    "description": "Disk, File, Map, Memory, Pixels, Width, Height or Threads resource limit",
+                    "args": {
+                        "name": "limit",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "-log",
+                    "description": "format of debugging information",
+                    "args": {
+                        "name": "log"
+                    }
+                },
+                {
+                    "name": "-map",
+                    "description": "display image using this Standard Colormap",
+                    "args": {
+                        "name": "map"
+                    }
+                },
+                {
+                    "name": "-matte",
+                    "description": "store matte channel if the image has one",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-monitor",
+                    "description": "show progress indication",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-monochrome",
+                    "description": "transform image to black and white",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-negate",
+                    "description": "replace every pixel with its complementary color",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-noop",
+                    "description": "do not apply options to image",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-page",
+                    "description": "size and location of an image canvas",
+                    "args": {
+                        "name": "page"
+                    }
+                },
+                {
+                    "name": "-quality",
+                    "description": "JPEG/MIFF/PNG compression level",
+                    "args": {
+                        "name": "quality"
+                    }
+                },
+                {
+                    "name": "-raise",
+                    "description": "lighten/darken image edges to create a 3-D effect",
+                    "args": {
+                        "name": "raise"
+                    }
+                },
+                {
+                    "name": "-remote",
+                    "description": "execute a command in an remote display process",
+                    "args": {
+                        "name": "remote"
+                    }
+                },
+                {
+                    "name": "-roll",
+                    "description": "roll an image vertically or horizontally",
+                    "args": {
+                        "name": "roll"
+                    }
+                },
+                {
+                    "name": "-rotate",
+                    "description": "apply Paeth rotation to the image",
+                    "args": {
+                        "name": "rotate"
+                    }
+                },
+                {
+                    "name": "-sample",
+                    "description": "scale image with pixel sampling",
+                    "args": {
+                        "name": "sample"
+                    }
+                },
+                {
+                    "name": "-sampling-factor",
+                    "description": "horizontal and vertical sampling factors",
+                    "args": {
+                        "name": "sampling-factor"
+                    }
+                },
+                {
+                    "name": "-scenes",
+                    "description": "image scene range",
+                    "args": {
+                        "name": "scenes"
+                    }
+                },
+                {
+                    "name": "-segment",
+                    "description": "segment an image",
+                    "args": {
+                        "name": "segment"
+                    }
+                },
+                {
+                    "name": "-set",
+                    "description": "set image attribute",
+                    "args": {
+                        "name": "set"
+                    }
+                },
+                {
+                    "name": "-sharpen",
+                    "description": "sharpen the image",
+                    "args": {
+                        "name": "sharpen"
+                    }
+                },
+                {
+                    "name": "-size",
+                    "description": "width and height of image",
+                    "args": {
+                        "name": "size"
+                    }
+                },
+                {
+                    "name": "-texture",
+                    "description": "name of texture to tile onto the image background",
+                    "args": {
+                        "name": "texture"
+                    }
+                },
+                {
+                    "name": "-treedepth",
+                    "description": "color tree depth",
+                    "args": {
+                        "name": "treedepth"
+                    }
+                },
+                {
+                    "name": "-trim",
+                    "description": "trim image edges",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-type",
+                    "description": "image type",
+                    "args": {
+                        "name": "type"
+                    }
+                },
+                {
+                    "name": "-update",
+                    "description": "detect when image file is modified and redisplay",
+                    "args": {
+                        "name": "update",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "-verbose",
+                    "description": "print detailed information about the image"
+                },
+                {
+                    "name": "-version",
+                    "description": "print version information"
+                },
+                {
+                    "name": "-virtual-pixel",
+                    "description": "Constant, Edge, Mirror, or Tile",
+                    "args": {
+                        "name": "virtual-pixel"
+                    }
+                },
+                {
+                    "name": "-window",
+                    "description": "display image to background of this window",
+                    "args": {
+                        "name": "window"
+                    }
+                },
+                {
+                    "name": "-window_group",
+                    "description": "exit program when this window id is destroyed",
+                    "args": {
+                        "name": "window_group"
+                    }
+                },
+                {
+                    "name": "-write",
+                    "description": "write image to a file",
+                    "args": {
+                        "name": "write",
+                        "template": "filepaths"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "help",
+            "description": "obtain usage message for named command"
+        },
+        {
+            "name": "identify",
+            "description": "describe an image or image sequence",
+            "options": [
+                {
+                    "name": "-debug",
+                    "description": "display copious debugging information",
+                    "args": {
+                        "name": "debug"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-define",
+                    "description": "Coder/decoder specific options",
+                    "args": {
+                        "name": "define"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-density",
+                    "description": "horizontal and vertical density of the image",
+                    "args": {
+                        "name": "density"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-depth",
+                    "description": "image depth",
+                    "args": {
+                        "name": "depth"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-format",
+                    "description": "output formatted image characteristics",
+                    "args": {
+                        "name": "format"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-help",
+                    "description": "print program options"
+                },
+                {
+                    "name": "-interlace",
+                    "description": "None, Line, Plane, or Partition",
+                    "args": {
+                        "name": "interlace"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-log",
+                    "description": "format of debugging information",
+                    "args": {
+                        "name": "log"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-monitor",
+                    "description": "show progress indication",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-ping",
+                    "description": "efficiently determine image attributes",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-sampling-factor",
+                    "description": "horizontal and vertical sampling factors",
+                    "args": {
+                        "name": "sampling-factor"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-size",
+                    "description": "width and height of image",
+                    "args": {
+                        "name": "size"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-verbose",
+                    "description": "print detailed information about the image"
+                },
+                {
+                    "name": "-version",
+                    "description": "print version information"
+                },
+                {
+                    "name": "-virtual-pixel",
+                    "description": "Constant, Edge, Mirror, or Tile",
+                    "args": {
+                        "name": "virtual-pixel"
+                    },
+                    "isRepeatable": true
+                }
+            ]
+        },
+        {
+            "name": "import",
+            "description": "capture an application or X server screen",
+            "options": [
+                {
+                    "name": "-adjoin",
+                    "description": "join images into a single multi-image file",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-border",
+                    "description": "include image borders in the output image",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-colors",
+                    "description": "preferred number of colors in the image",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-colorspace",
+                    "description": "alternate image colorspace",
+                    "args": {
+                        "name": "colorspace"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-comment",
+                    "description": "annotate image with comment",
+                    "args": {
+                        "name": "comment"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-compress",
+                    "description": "image compression type",
+                    "args": {
+                        "name": "compress"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-crop",
+                    "description": "preferred size and location of the cropped image",
+                    "args": {
+                        "name": "crop"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-debug",
+                    "description": "display copious debugging information",
+                    "args": {
+                        "name": "debug"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-define",
+                    "description": "Coder/decoder specific options",
+                    "args": {
+                        "name": "define"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-delay",
+                    "description": "display the next image after pausing",
+                    "args": {
+                        "name": "delay"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-density",
+                    "description": "horizontal and vertical density of the image",
+                    "args": {
+                        "name": "density"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-depth",
+                    "description": "image depth",
+                    "args": {
+                        "name": "depth"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-descend",
+                    "description": "obtain image by descending window hierarchy",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-display",
+                    "description": "X server to contact",
+                    "args": {
+                        "name": "display"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-dispose",
+                    "description": "Undefined, None, Background, Previous",
+                    "args": {
+                        "name": "dispose"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-dither",
+                    "description": "apply Floyd/Steinberg error diffusion to image",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-encoding",
+                    "description": "text encoding type",
+                    "args": {
+                        "name": "encoding"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-endian",
+                    "description": "multibyte word order (LSB, MSB, or Native)",
+                    "args": {
+                        "name": "endian"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-frame",
+                    "description": "include window manager frame",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-geometry",
+                    "description": "preferred size or location of the image",
+                    "args": {
+                        "name": "geometry"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-help",
+                    "description": "program options"
+                },
+                {
+                    "name": "-interlace",
+                    "description": "None, Line, Plane, or Partition",
+                    "args": {
+                        "name": "interlace"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-label",
+                    "description": "assign a label to an image",
+                    "args": {
+                        "name": "label"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-limit",
+                    "description": "Disk, File, Map, Memory, Pixels, Width, Height or Threads resource limit",
+                    "args": {
+                        "name": "limit",
+                        "template": "filepaths"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-log",
+                    "description": "format of debugging information",
+                    "args": {
+                        "name": "log"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-monitor",
+                    "description": "show progress indication",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-monochrome",
+                    "description": "image to black and white",
+                    "args": {
+                        "name": "monochrome"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-negate",
+                    "description": "replace every pixel with its complementary color ",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-page",
+                    "description": "size and location of an image canvas",
+                    "args": {
+                        "name": "page"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-pause",
+                    "description": "seconds delay between snapshots",
+                    "args": {
+                        "name": "pause"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-pointsize",
+                    "description": "font point size",
+                    "args": {
+                        "name": "pointsize"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-quality",
+                    "description": "JPEG/MIFF/PNG compression level",
+                    "args": {
+                        "name": "quality"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-resize",
+                    "description": "resize the image",
+                    "args": {
+                        "name": "resize"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-rotate",
+                    "description": "apply Paeth rotation to the image",
+                    "args": {
+                        "name": "rotate"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-sampling-factor",
+                    "description": "horizontal and vertical sampling factors",
+                    "args": {
+                        "name": "sampling-factor"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-scene",
+                    "description": "image scene number",
+                    "args": {
+                        "name": "scene"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-screen",
+                    "description": "select image from root window",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-set",
+                    "description": "set image attribute",
+                    "args": {
+                        "name": "set"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-silent",
+                    "description": "operate silently, i.e. don't ring any bells ",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-snaps",
+                    "description": "number of screen snapshots",
+                    "args": {
+                        "name": "snaps"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-thumbnail",
+                    "description": "resize the image (optimized for thumbnails)",
+                    "args": {
+                        "name": "thumbnail"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-transparent",
+                    "description": "make this color transparent within the image",
+                    "args": {
+                        "name": "transparent"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-treedepth",
+                    "description": "color tree depth",
+                    "args": {
+                        "name": "treedepth"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-trim",
+                    "description": "trim image edges",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-type",
+                    "description": "image type",
+                    "args": {
+                        "name": "type"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-verbose",
+                    "description": "detailed information about the image"
+                },
+                {
+                    "name": "-version",
+                    "description": "version information"
+                },
+                {
+                    "name": "-virtual-pixel",
+                    "description": "Constant, Edge, Mirror, or Tile",
+                    "args": {
+                        "name": "virtual-pixel"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-window",
+                    "description": "select window with this id or name",
+                    "args": {
+                        "name": "window"
+                    },
+                    "isRepeatable": true
+                }
+            ]
+        },
+        {
+            "name": "mogrify",
+            "description": "transform an image or sequence of images",
+            "options": [
+                {
+                    "name": "-affine",
+                    "description": "affine transform matrix",
+                    "args": {
+                        "name": "affine"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-antialias",
+                    "description": "remove pixel-aliasing",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-asc-cdl",
+                    "description": "apply ASC CDL transform",
+                    "args": {
+                        "name": "asc-cdl"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-authenticate",
+                    "description": "decrypt image with this password",
+                    "args": {
+                        "name": "authenticate"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-auto-orient",
+                    "description": "orient (rotate) image so it is upright",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-background",
+                    "description": "background color",
+                    "args": {
+                        "name": "background"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-black-threshold",
+                    "description": "pixels below the threshold become black",
+                    "args": {
+                        "name": "black-threshold"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-blue-primary",
+                    "description": "chomaticity blue primary point",
+                    "args": {
+                        "name": "blue-primary"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-blur",
+                    "description": "blur the image",
+                    "args": {
+                        "name": "blur"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-border",
+                    "description": "surround image with a border of color",
+                    "args": {
+                        "name": "border"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-bordercolor",
+                    "description": "border color",
+                    "args": {
+                        "name": "bordercolor"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-box",
+                    "description": "set the color of the annotation bounding box",
+                    "args": {
+                        "name": "box"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-channel",
+                    "description": "extract a particular color channel from image",
+                    "args": {
+                        "name": "channel"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-charcoal",
+                    "description": "simulate a charcoal drawing",
+                    "args": {
+                        "name": "charcoal"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-chop",
+                    "description": "remove pixels from the image interior",
+                    "args": {
+                        "name": "chop"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-colorize",
+                    "description": "colorize the image with the fill color",
+                    "args": {
+                        "name": "colorize"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-colors",
+                    "description": "preferred number of colors in the image",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-colorspace",
+                    "description": "alternate image colorspace",
+                    "args": {
+                        "name": "colorspace"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-comment",
+                    "description": "annotate image with comment",
+                    "args": {
+                        "name": "comment"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-compose",
+                    "description": "composite operator",
+                    "args": {
+                        "name": "compose"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-compress",
+                    "description": "image compression type",
+                    "args": {
+                        "name": "compress"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-contrast",
+                    "description": "enhance or reduce the image contrast",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-convolve",
+                    "description": "convolve image with the specified convolution kernel",
+                    "args": {
+                        "name": "convolve"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-create-directories",
+                    "description": "create output directories if required",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-crop",
+                    "description": "preferred size and location of the cropped image",
+                    "args": {
+                        "name": "crop"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-cycle",
+                    "description": "cycle the image colormap",
+                    "args": {
+                        "name": "cycle"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-debug",
+                    "description": "display copious debugging information",
+                    "args": {
+                        "name": "debug"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-define",
+                    "description": "Coder/decoder specific options",
+                    "args": {
+                        "name": "define"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-delay",
+                    "description": "display the next image after pausing",
+                    "args": {
+                        "name": "delay"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-density",
+                    "description": "horizontal and vertical density of the image",
+                    "args": {
+                        "name": "density"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-depth",
+                    "description": "image depth",
+                    "args": {
+                        "name": "depth"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-despeckle",
+                    "description": "reduce the speckles within an image",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-display",
+                    "description": "get image or font from this X server",
+                    "args": {
+                        "name": "display"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-dispose",
+                    "description": "Undefined, None, Background, Previous",
+                    "args": {
+                        "name": "dispose"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-dither",
+                    "description": "apply Floyd/Steinberg error diffusion to image",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-draw",
+                    "description": "annotate the image with a graphic primitive",
+                    "args": {
+                        "name": "draw"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-edge",
+                    "description": "apply a filter to detect edges in the image",
+                    "args": {
+                        "name": "edge"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-emboss",
+                    "description": "emboss an image",
+                    "args": {
+                        "name": "emboss"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-encoding",
+                    "description": "text encoding type",
+                    "args": {
+                        "name": "encoding"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-endian",
+                    "description": "multibyte word order (LSB, MSB, or Native)",
+                    "args": {
+                        "name": "endian"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-enhance",
+                    "description": "apply a digital filter to enhance a noisy image",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-equalize",
+                    "description": "perform histogram equalization to an image",
+                    "args": {
+                        "name": "equalize"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-extent",
+                    "description": "composite image on background color canvas image",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-fill",
+                    "description": "color to use when filling a graphic primitive",
+                    "args": {
+                        "name": "fill"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-filter",
+                    "description": "use this filter when resizing an image",
+                    "args": {
+                        "name": "filter"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-flip",
+                    "description": "flip image in the vertical direction",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-flop",
+                    "description": "flop image in the horizontal direction",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-font",
+                    "description": "render text with this font",
+                    "args": {
+                        "name": "font"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-format",
+                    "description": "image format type",
+                    "args": {
+                        "name": "format"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-frame",
+                    "description": "surround image with an ornamental border",
+                    "args": {
+                        "name": "frame"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-fuzz",
+                    "description": "colors within this distance are considered equal",
+                    "args": {
+                        "name": "fuzz"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-gamma",
+                    "description": "level of gamma correction",
+                    "args": {
+                        "name": "gamma"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-gaussian",
+                    "description": "gaussian blur an image",
+                    "args": {
+                        "name": "gaussian"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-geometry",
+                    "description": "preferred size or location of the image",
+                    "args": {
+                        "name": "geometry"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-gravity",
+                    "description": "horizontal and vertical text/object placement",
+                    "args": {
+                        "name": "gravity"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-green-primary",
+                    "description": "chomaticity green primary point",
+                    "args": {
+                        "name": "green-primary"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-hald-clut",
+                    "description": "apply a Hald CLUT to the image",
+                    "args": {
+                        "name": "hald-clut"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-help",
+                    "description": "print program options"
+                },
+                {
+                    "name": "-implode",
+                    "description": "implode image pixels about the center",
+                    "args": {
+                        "name": "implode"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-interlace",
+                    "description": "None, Line, Plane, or Partition",
+                    "args": {
+                        "name": "interlace"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-label",
+                    "description": "assign a label to an image",
+                    "args": {
+                        "name": "label"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-lat",
+                    "description": "local adaptive thresholding",
+                    "args": {
+                        "name": "lat"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-level",
+                    "description": "adjust the level of image contrast",
+                    "args": {
+                        "name": "level"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-limit",
+                    "description": "Disk, File, Map, Memory, Pixels, Width, Height or Threads resource limit",
+                    "args": {
+                        "name": "limit",
+                        "template": "filepaths"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-linewidth",
+                    "description": "the line width for subsequent draw operations",
+                    "args": {
+                        "name": "linewidth"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-list",
+                    "description": "Color, Delegate, Format, Magic, Module, Resource, or Type",
+                    "args": {
+                        "name": "list"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-log",
+                    "description": "format of debugging information",
+                    "args": {
+                        "name": "log"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-loop",
+                    "description": "add Netscape loop extension to your GIF animation",
+                    "args": {
+                        "name": "loop"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-magnify",
+                    "description": "interpolate image to double size",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-map",
+                    "description": "transform image colors to match this set of colors",
+                    "args": {
+                        "name": "map"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-mask",
+                    "description": "set the image clip mask",
+                    "args": {
+                        "name": "mask"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-matte",
+                    "description": "store matte channel if the image has one",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-mattecolor",
+                    "description": "specify the color to be used with the -frame option",
+                    "args": {
+                        "name": "mattecolor"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-median",
+                    "description": "apply a median filter to the image",
+                    "args": {
+                        "name": "median"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-minify",
+                    "description": "interpolate the image to half size",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-modulate",
+                    "description": "vary the brightness, saturation, and hue",
+                    "args": {
+                        "name": "modulate"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-monitor",
+                    "description": "show progress indication",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-monochrome",
+                    "description": "transform image to black and white",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-motion-blur",
+                    "description": "simulate motion blur",
+                    "args": {
+                        "name": "motion-blur"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-negate",
+                    "description": "replace every pixel with its complementary color",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-noise",
+                    "description": "add or reduce noise in an image",
+                    "args": {
+                        "name": "noise"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-noop",
+                    "description": "do not apply options to image",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-normalize",
+                    "description": "transform image to span the full range of colors",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-opaque",
+                    "description": "change this color to the fill color",
+                    "args": {
+                        "name": "opaque"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-operator",
+                    "description": "apply a mathematical or bitwise operator to channel",
+                    "args": {
+                        "name": "operator"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-ordered-dither",
+                    "description": "ordered dither the image",
+                    "args": {
+                        "name": "ordered-dither"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-orient",
+                    "description": "set image orientation attribute",
+                    "args": {
+                        "name": "orient"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-output-directory",
+                    "description": "write output files to directory",
+                    "args": {
+                        "name": "output-directory",
+                        "template": "folders"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-page",
+                    "description": "size and location of an image canvas",
+                    "args": {
+                        "name": "page"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-paint",
+                    "description": "simulate an oil painting",
+                    "args": {
+                        "name": "paint"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-pointsize",
+                    "description": "font point size",
+                    "args": {
+                        "name": "pointsize"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-preserve-timestamp",
+                    "description": "preserve original timestamps of the file",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-profile",
+                    "description": "add ICM or IPTC information profile to image",
+                    "args": {
+                        "name": "profile"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-quality",
+                    "description": "JPEG/MIFF/PNG compression level",
+                    "args": {
+                        "name": "quality"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-raise",
+                    "description": "lighten/darken image edges to create a 3-D effect",
+                    "args": {
+                        "name": "raise"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-random-threshold",
+                    "description": "random threshold the image",
+                    "args": {
+                        "name": "random-threshold"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-recolor",
+                    "description": "apply a color translation matrix to image channels",
+                    "args": {
+                        "name": "recolor"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-red-primary",
+                    "description": "chomaticity red primary point",
+                    "args": {
+                        "name": "red-primary"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-region",
+                    "description": "apply options to a portion of the image",
+                    "args": {
+                        "name": "region"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-render",
+                    "description": "render vector graphics",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-repage",
+                    "description": "adjust current page offsets by geometry",
+                    "args": {
+                        "name": "repage"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-resample",
+                    "description": "resample to horizontal and vertical resolution",
+                    "args": {
+                        "name": "resample"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-resize",
+                    "description": "preferred size or location of the image",
+                    "args": {
+                        "name": "resize"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-roll",
+                    "description": "roll an image vertically or horizontally",
+                    "args": {
+                        "name": "roll"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-rotate",
+                    "description": "apply Paeth rotation to the image",
+                    "args": {
+                        "name": "rotate"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-sample",
+                    "description": "scale image with pixel sampling",
+                    "args": {
+                        "name": "sample"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-sampling-factor",
+                    "description": "horizontal and vertical sampling factors",
+                    "args": {
+                        "name": "sampling-factor"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-scale",
+                    "description": "scale the image",
+                    "args": {
+                        "name": "scale"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-scene",
+                    "description": "image scene number",
+                    "args": {
+                        "name": "scene"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-seed",
+                    "description": "pseudo-random number generator seed value",
+                    "args": {
+                        "name": "seed"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-segment",
+                    "description": "segment an image",
+                    "args": {
+                        "name": "segment"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-set",
+                    "description": "set image attribute",
+                    "args": {
+                        "name": "set"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-shade",
+                    "description": "shade the image using a distant light source",
+                    "args": {
+                        "name": "shade"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-sharpen",
+                    "description": "sharpen the image",
+                    "args": {
+                        "name": "sharpen"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-shave",
+                    "description": "shave pixels from the image edges",
+                    "args": {
+                        "name": "shave"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-shear",
+                    "description": "slide one edge of the image along the X or Y axis",
+                    "args": {
+                        "name": "shear"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-size",
+                    "description": "width and height of image",
+                    "args": {
+                        "name": "size"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-solarize",
+                    "description": "negate all pixels above the threshold level",
+                    "args": {
+                        "name": "solarize"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-spread",
+                    "description": "displace image pixels by a random amount",
+                    "args": {
+                        "name": "spread"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-strip",
+                    "description": "strip all profiles and text attributes from image",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-stroke",
+                    "description": "graphic primitive stroke color",
+                    "args": {
+                        "name": "stroke"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-strokewidth",
+                    "description": "graphic primitive stroke width",
+                    "args": {
+                        "name": "strokewidth"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-swirl",
+                    "description": "swirl image pixels about the center",
+                    "args": {
+                        "name": "swirl"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-texture",
+                    "description": "name of texture to tile onto the image background",
+                    "args": {
+                        "name": "texture"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-threshold",
+                    "description": "threshold the image",
+                    "args": {
+                        "name": "threshold"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-thumbnail",
+                    "description": "resize the image (optimized for thumbnails)",
+                    "args": {
+                        "name": "thumbnail"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-tile",
+                    "description": "tile image when filling a graphic primitive",
+                    "args": {
+                        "name": "tile"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-transform",
+                    "description": "affine transform image",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-transparent",
+                    "description": "make this color transparent within the image",
+                    "args": {
+                        "name": "transparent"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-treedepth",
+                    "description": "color tree depth",
+                    "args": {
+                        "name": "treedepth"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-trim",
+                    "description": "trim image edges",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-type",
+                    "description": "image type",
+                    "args": {
+                        "name": "type"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-undercolor",
+                    "description": "annotation bounding box color",
+                    "args": {
+                        "name": "undercolor"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-units",
+                    "description": "PixelsPerInch, PixelsPerCentimeter, or Undefined",
+                    "args": {
+                        "name": "units"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-unsharp",
+                    "description": "sharpen the image",
+                    "args": {
+                        "name": "unsharp"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-verbose",
+                    "description": "print detailed information about the image"
+                },
+                {
+                    "name": "-version",
+                    "description": "print version information"
+                },
+                {
+                    "name": "-view",
+                    "description": "FlashPix viewing transforms",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-virtual-pixel",
+                    "description": "Constant, Edge, Mirror, or Tile",
+                    "args": {
+                        "name": "virtual-pixel"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-wave",
+                    "description": "alter an image along a sine wave",
+                    "args": {
+                        "name": "wave"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-white-point",
+                    "description": "chomaticity white point",
+                    "args": {
+                        "name": "white-point"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-white-threshold",
+                    "description": "pixels above the threshold become white",
+                    "args": {
+                        "name": "white-threshold"
+                    },
+                    "isRepeatable": true
+                }
+            ]
+        },
+        {
+            "name": "montage",
+            "description": "create a composite image (in a grid) from separate images",
+            "options": [
+                {
+                    "name": "-adjoin",
+                    "description": "join images into a single multi-image file",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-affine",
+                    "description": "affine transform matrix",
+                    "args": {
+                        "name": "affine"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-authenticate",
+                    "description": "decrypt image with this password",
+                    "args": {
+                        "name": "authenticate"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-background",
+                    "description": "background color",
+                    "args": {
+                        "name": "background"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-blue-primary",
+                    "description": "chomaticity blue primary point",
+                    "args": {
+                        "name": "blue-primary"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-blur",
+                    "description": "apply a filter to blur the image",
+                    "args": {
+                        "name": "blur"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-bordercolor",
+                    "description": "border color",
+                    "args": {
+                        "name": "bordercolor"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-borderwidth",
+                    "description": "border width",
+                    "args": {
+                        "name": "borderwidth"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-colors",
+                    "description": "preferred number of colors in the image",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-colorspace",
+                    "description": "alternate image colorsapce",
+                    "args": {
+                        "name": "colorspace"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-comment",
+                    "description": "annotate image with comment",
+                    "args": {
+                        "name": "comment"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-compose",
+                    "description": "composite operator",
+                    "args": {
+                        "name": "compose"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-compress",
+                    "description": "image compression type",
+                    "args": {
+                        "name": "compress"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-crop",
+                    "description": "preferred size and location of the cropped image",
+                    "args": {
+                        "name": "crop"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-debug",
+                    "description": "display copious debugging information",
+                    "args": {
+                        "name": "debug"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-define",
+                    "description": "Coder/decoder specific options",
+                    "args": {
+                        "name": "define"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-density",
+                    "description": "horizontal and vertical density of the image",
+                    "args": {
+                        "name": "density"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-depth",
+                    "description": "image depth",
+                    "args": {
+                        "name": "depth"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-display",
+                    "description": "query font from this X server",
+                    "args": {
+                        "name": "display"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-dispose",
+                    "description": "Undefined, None, Background, Previous",
+                    "args": {
+                        "name": "dispose"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-dither",
+                    "description": "apply Floyd/Steinberg error diffusion to image",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-draw",
+                    "description": "annotate the image with a graphic primitive",
+                    "args": {
+                        "name": "draw"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-encoding",
+                    "description": "text encoding type",
+                    "args": {
+                        "name": "encoding"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-endian",
+                    "description": "multibyte word order (LSB, MSB, or Native)",
+                    "args": {
+                        "name": "endian"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-fill",
+                    "description": "color to use when filling a graphic primitive",
+                    "args": {
+                        "name": "fill"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-filter",
+                    "description": "use this filter when resizing an image",
+                    "args": {
+                        "name": "filter"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-flip",
+                    "description": "flip image in the vertical direction",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-flop",
+                    "description": "flop image in the horizontal direction",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-font",
+                    "description": "font to use when annotating with text",
+                    "args": {
+                        "name": "font"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-format",
+                    "description": "output formatted image characteristics",
+                    "args": {
+                        "name": "format"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-frame",
+                    "description": "surround image with an ornamental border",
+                    "args": {
+                        "name": "frame"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-gamma",
+                    "description": "level of gamma correction",
+                    "args": {
+                        "name": "gamma"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-geometry",
+                    "description": "preferred tile and border sizes",
+                    "args": {
+                        "name": "geometry"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-gravity",
+                    "description": "which direction to gravitate towards",
+                    "args": {
+                        "name": "gravity"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-green-primary",
+                    "description": "chomaticity green primary point",
+                    "args": {
+                        "name": "green-primary"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-help",
+                    "description": "print program options",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-interlace",
+                    "description": "None, Line, Plane, or Partition",
+                    "args": {
+                        "name": "interlace"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-label",
+                    "description": "assign a label to an image",
+                    "args": {
+                        "name": "label"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-limit",
+                    "description": "Disk, File, Map, Memory, Pixels, Width, Height or Threads resource limit",
+                    "args": {
+                        "name": "limit",
+                        "template": "filepaths"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-log",
+                    "description": "format of debugging information",
+                    "args": {
+                        "name": "log"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-matte",
+                    "description": "store matte channel if the image has one",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-mattecolor",
+                    "description": "color to be used with the -frame option",
+                    "args": {
+                        "name": "mattecolor"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-mode",
+                    "description": "Frame, Unframe, or Concatenate",
+                    "args": {
+                        "name": "mode"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-monitor",
+                    "description": "show progress indication",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-monochrome",
+                    "description": "transform image to black and white",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-noop",
+                    "description": "do not apply options to image",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-page",
+                    "description": "size and location of an image canvas",
+                    "args": {
+                        "name": "page"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-pointsize",
+                    "description": "font point size",
+                    "args": {
+                        "name": "pointsize"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-quality",
+                    "description": "JPEG/MIFF/PNG compression level",
+                    "args": {
+                        "name": "quality"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-red-primary",
+                    "description": "chomaticity red primary point",
+                    "args": {
+                        "name": "red-primary"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-repage",
+                    "description": "adjust current page offsets by geometry",
+                    "args": {
+                        "name": "repage"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-resize",
+                    "description": "resize the image",
+                    "args": {
+                        "name": "resize"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-rotate",
+                    "description": "apply Paeth rotation to the image",
+                    "args": {
+                        "name": "rotate"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-sampling-factor",
+                    "description": "horizontal and vertical sampling factors",
+                    "args": {
+                        "name": "sampling-factor"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-scenes",
+                    "description": "image scene range",
+                    "args": {
+                        "name": "scenes"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-set",
+                    "description": "set image attribute",
+                    "args": {
+                        "name": "set"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-shadow",
+                    "description": "add a shadow beneath a tile to simulate depth",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-sharpen",
+                    "description": "sharpen the image",
+                    "args": {
+                        "name": "sharpen"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-size",
+                    "description": "width and height of image",
+                    "args": {
+                        "name": "size"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-strip",
+                    "description": "strip all profiles and text attributes from image",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-stroke",
+                    "description": "color to use when stroking a graphic primitive",
+                    "args": {
+                        "name": "stroke"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-strokewidth",
+                    "description": "stroke (line) width",
+                    "args": {
+                        "name": "strokewidth"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-texture",
+                    "description": "name of texture to tile onto the image background",
+                    "args": {
+                        "name": "texture"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-thumbnail",
+                    "description": "resize the image (optimized for thumbnails)",
+                    "args": {
+                        "name": "thumbnail"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-tile",
+                    "description": "number of tiles per row and column",
+                    "args": {
+                        "name": "tile"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-title",
+                    "description": "thumbnail title",
+                    "args": {
+                        "name": "title"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-transform",
+                    "description": "affine transform image",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-transparent",
+                    "description": "make this color transparent within the image",
+                    "args": {
+                        "name": "transparent"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-treedepth",
+                    "description": "color tree depth",
+                    "args": {
+                        "name": "treedepth"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-trim",
+                    "description": "trim image edges",
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-type",
+                    "description": "image type",
+                    "args": {
+                        "name": "type"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-verbose",
+                    "description": "print detailed information about the image"
+                },
+                {
+                    "name": "-version",
+                    "description": "print version information"
+                },
+                {
+                    "name": "-virtual-pixel",
+                    "description": "Constant, Edge, Mirror, or Tile",
+                    "args": {
+                        "name": "virtual-pixel"
+                    },
+                    "isRepeatable": true
+                },
+                {
+                    "name": "-white-point",
+                    "description": "chomaticity white point",
+                    "args": {
+                        "name": "white-point"
+                    },
+                    "isRepeatable": true
+                }
+            ]
+        },
+        {
+            "name": "time",
+            "description": "time one of the other commands"
+        },
+        {
+            "name": "version",
+            "description": "obtain release version"
+        }
+    ],
+    "options": [
+        {
+            "name": "-help",
+            "description": "program options"
+        },
+        {
+            "name": "-version",
+            "description": "print version information"
+        }
+    ]
+}

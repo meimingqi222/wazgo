@@ -1,0 +1,73 @@
+{
+    "name": "cargo-upgrade",
+    "description": "Update dependencies as recorded in the local lock file",
+    "options": [
+        {
+            "name": "--all",
+            "description": "[deprecated in favor of `--workspace`]"
+        },
+        {
+            "name": "--allow-prerelease",
+            "description": "Include prerelease versions when fetching from crates.io (e.g. 0.6.0-alpha')"
+        },
+        {
+            "name": "--dry-run",
+            "description": "Print changes to be made without making them"
+        },
+        {
+            "name": "--exclude",
+            "description": "Crates to exclude and not upgrade",
+            "args": {
+                "name": "exclude"
+            }
+        },
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Prints help information"
+        },
+        {
+            "name": "--manifest-path",
+            "description": "Path to the manifest to upgrade",
+            "args": {
+                "name": "manifest-path",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--offline",
+            "description": "Run without accessing the network"
+        },
+        {
+            "name": [
+                "-p",
+                "--package"
+            ],
+            "description": "Package id of the crate to add this dependency to",
+            "args": {
+                "name": "package"
+            }
+        },
+        {
+            "name": "--skip-compatible",
+            "description": "Only update a dependency if the new version is semver incompatible"
+        },
+        {
+            "name": "--to-lockfile",
+            "description": "Upgrade all packages to the version in the lockfile"
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "Prints version information"
+        },
+        {
+            "name": "--workspace",
+            "description": "Upgrade all packages in the workspace"
+        }
+    ]
+}

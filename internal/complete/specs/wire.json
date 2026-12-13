@@ -1,0 +1,94 @@
+{
+    "name": "wire",
+    "description": "Compile-time Dependency Injection for Go",
+    "subcommands": [
+        {
+            "name": "commands",
+            "description": "list all command names"
+        },
+        {
+            "name": "diff",
+            "description": "output a diff between existing wire_gen.go files and what gen would generate",
+            "options": [
+                {
+                    "name": "-header_file",
+                    "description": "path to file to insert as a header in wire_gen.go",
+                    "args": {
+                        "name": "header_file",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "-tags",
+                    "description": "append build tags to the default wirebuild",
+                    "args": {
+                        "name": "tags"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "flags",
+            "description": "describe all known top-level flags"
+        },
+        {
+            "name": "gen",
+            "description": "generate the wire_gen.go file for each package",
+            "options": [
+                {
+                    "name": "-header_file",
+                    "description": "path to file to insert as a header in wire_gen.go",
+                    "args": {
+                        "name": "header_file",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "-output_file_prefix",
+                    "description": "string to prepend to output file names.",
+                    "args": {
+                        "name": "output_file_prefix",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "-tags",
+                    "description": "append build tags to the default wirebuild",
+                    "args": {
+                        "name": "tags"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "help",
+            "description": "describe subcommands and their syntax"
+        },
+        {
+            "name": "show",
+            "description": "describe all top-level provider sets",
+            "options": [
+                {
+                    "name": "-tags",
+                    "description": "append build tags to the default wirebuild",
+                    "args": {
+                        "name": "tags"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "wire",
+            "description": "print any Wire errors found",
+            "options": [
+                {
+                    "name": "-tags",
+                    "description": "append build tags to the default wirebuild",
+                    "args": {
+                        "name": "tags"
+                    }
+                }
+            ]
+        }
+    ]
+}

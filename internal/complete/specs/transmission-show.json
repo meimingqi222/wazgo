@@ -1,0 +1,34 @@
+{
+    "name": "transmission-show",
+    "description": "A command-line utility to show .torrent file metadata",
+    "options": [
+        {
+            "name": [
+                "-h",
+                "--help"
+            ],
+            "description": "Show a short help page and exit"
+        },
+        {
+            "name": [
+                "-m",
+                "--magnet"
+            ],
+            "description": "Show a magnet link for the specified .torrent file"
+        },
+        {
+            "name": [
+                "-s",
+                "--scrape"
+            ],
+            "description": "Ask the torrent's trackers how many peers are in the torrent's swarm"
+        },
+        {
+            "name": [
+                "-V",
+                "--version"
+            ],
+            "description": "Show version number and exit"
+        }
+    ]
+}

@@ -1,0 +1,48 @@
+{
+    "name": "dtrace",
+    "description": "Dynamic tracing framework",
+    "options": [
+        {
+            "name": "-c",
+            "description": "Run command",
+            "args": {
+                "name": "c"
+            }
+        },
+        {
+            "name": "-h",
+            "description": "Display help"
+        },
+        {
+            "name": "-o",
+            "description": "Output file",
+            "args": {
+                "name": "o",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-p",
+            "description": "Process ID",
+            "args": {
+                "name": "p"
+            }
+        },
+        {
+            "name": "-q",
+            "description": "Quiet mode"
+        },
+        {
+            "name": "-s",
+            "description": "Script file",
+            "args": {
+                "name": "s",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "-v",
+            "description": "Verbose mode"
+        }
+    ]
+}

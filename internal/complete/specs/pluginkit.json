@@ -1,0 +1,62 @@
+{
+    "name": "pluginkit",
+    "description": "plugin plug-in extension pluginkit",
+    "options": [
+        {
+            "name": "--a",
+            "description": "Add plugins at file location"
+        },
+        {
+            "name": "--all-versions",
+            "description": "Find all versions of a given plug-in"
+        },
+        {
+            "name": "--duplicates",
+            "description": "Find all physical instances"
+        },
+        {
+            "name": "--election",
+            "description": "Apply user election setting",
+            "args": {
+                "name": "election"
+            }
+        },
+        {
+            "name": "--identifier",
+            "description": "Plug-in identifier to match",
+            "args": {
+                "name": "identifier"
+            }
+        },
+        {
+            "name": "--match",
+            "description": "Scan all registered plug-ins"
+        },
+        {
+            "name": "--platform",
+            "description": "Plug-in platform",
+            "args": {
+                "name": "platform"
+            }
+        },
+        {
+            "name": "--protocol",
+            "description": "Plug-in protocol to match",
+            "args": {
+                "name": "protocol"
+            }
+        },
+        {
+            "name": "--r",
+            "description": "Remove plugins at file location"
+        },
+        {
+            "name": "--verbose",
+            "description": "Verbose"
+        },
+        {
+            "name": "--version",
+            "description": "Version"
+        }
+    ]
+}

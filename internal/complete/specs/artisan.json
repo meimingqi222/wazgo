@@ -1,0 +1,3936 @@
+{
+    "name": "artisan",
+    "description": "Artisan is the command line interface included with Laravel",
+    "subcommands": [
+        {
+            "name": "_complete",
+            "description": "Internal command to provide shell completion suggestions",
+            "options": [
+                {
+                    "name": "--api-version",
+                    "description": "The API version of the completion script",
+                    "args": {
+                        "name": "api-version"
+                    }
+                },
+                {
+                    "name": "--current",
+                    "description": "The index of the \"input\" array that the cursor is in (e.g. COMP_CWORD)",
+                    "args": {
+                        "name": "current"
+                    }
+                },
+                {
+                    "name": "--input",
+                    "description": "An array of input tokens (e.g. COMP_WORDS or argv)",
+                    "args": {
+                        "name": "input"
+                    }
+                },
+                {
+                    "name": "--shell",
+                    "description": "The shell type (\"bash\", \"fish\", \"zsh\")",
+                    "args": {
+                        "name": "shell"
+                    }
+                },
+                {
+                    "name": "--symfony",
+                    "description": "deprecated",
+                    "args": {
+                        "name": "symfony"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "about",
+            "description": "Display basic information about your application",
+            "options": [
+                {
+                    "name": "--json",
+                    "description": "Output the information as JSON"
+                },
+                {
+                    "name": "--only",
+                    "description": "The section to display",
+                    "args": {
+                        "name": "only"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "auth:clear-resets",
+            "description": "Flush expired password reset tokens"
+        },
+        {
+            "name": "breeze:install",
+            "description": "Install the Breeze controllers and resources",
+            "options": [
+                {
+                    "name": "--composer",
+                    "description": "Absolute path to the Composer binary which should be used to install packages",
+                    "args": {
+                        "name": "composer",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--dark",
+                    "description": "Indicate that dark mode support should be installed"
+                },
+                {
+                    "name": "--pest",
+                    "description": "Indicate that Pest should be installed"
+                },
+                {
+                    "name": "--ssr",
+                    "description": "Indicates if Inertia SSR support should be installed"
+                },
+                {
+                    "name": "--typescript",
+                    "description": "Indicates if TypeScript is preferred for the Inertia stack"
+                }
+            ]
+        },
+        {
+            "name": "cache:clear",
+            "description": "Flush the application cache",
+            "options": [
+                {
+                    "name": "--tags",
+                    "description": "The cache tags you would like to clear",
+                    "args": {
+                        "name": "tags"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "cache:forget",
+            "description": "Remove an item from the cache"
+        },
+        {
+            "name": "cache:prune-stale-tags",
+            "description": "Prune stale cache tags from the cache (Redis only)"
+        },
+        {
+            "name": "cashier:webhook",
+            "description": "Create the Stripe webhook to interact with Cashier.",
+            "options": [
+                {
+                    "name": "--api-version",
+                    "description": "The Stripe API version the webhook should use",
+                    "args": {
+                        "name": "api-version"
+                    }
+                },
+                {
+                    "name": "--disabled",
+                    "description": "Immediately disable the webhook after creation"
+                },
+                {
+                    "name": "--url",
+                    "description": "The URL endpoint for the webhook",
+                    "args": {
+                        "name": "url"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "channel:list",
+            "description": "List all registered private broadcast channels"
+        },
+        {
+            "name": "clear-compiled",
+            "description": "Remove the compiled class file"
+        },
+        {
+            "name": "completion",
+            "description": "Dump the shell completion script",
+            "options": [
+                {
+                    "name": "--debug",
+                    "description": "Tail the completion debug log"
+                }
+            ]
+        },
+        {
+            "name": "config:cache",
+            "description": "Create a cache file for faster configuration loading"
+        },
+        {
+            "name": "config:clear",
+            "description": "Remove the configuration cache file"
+        },
+        {
+            "name": "config:publish",
+            "description": "Publish configuration files to your application",
+            "options": [
+                {
+                    "name": "--all",
+                    "description": "Publish all configuration files"
+                },
+                {
+                    "name": "--force",
+                    "description": "Overwrite any existing configuration files"
+                }
+            ]
+        },
+        {
+            "name": "config:show",
+            "description": "Display all of the values for a given configuration file or key"
+        },
+        {
+            "name": "db",
+            "description": "Start a new database CLI session",
+            "options": [
+                {
+                    "name": "--read",
+                    "description": "Connect to the read connection"
+                },
+                {
+                    "name": "--write",
+                    "description": "Connect to the write connection"
+                }
+            ]
+        },
+        {
+            "name": "db:monitor",
+            "description": "Monitor the number of connections on the specified database",
+            "options": [
+                {
+                    "name": "--databases",
+                    "description": "The database connections to monitor",
+                    "args": {
+                        "name": "databases"
+                    }
+                },
+                {
+                    "name": "--max",
+                    "description": "The maximum number of connections that can be open before an event is dispatched",
+                    "args": {
+                        "name": "max"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "db:seed",
+            "description": "Seed the database with records",
+            "options": [
+                {
+                    "name": "--class",
+                    "description": "The class name of the root seeder",
+                    "args": {
+                        "name": "class"
+                    }
+                },
+                {
+                    "name": "--database",
+                    "description": "The database connection to seed",
+                    "args": {
+                        "name": "database"
+                    }
+                },
+                {
+                    "name": "--force",
+                    "description": "Force the operation to run when in production"
+                }
+            ]
+        },
+        {
+            "name": "db:show",
+            "description": "Display information about the given database",
+            "options": [
+                {
+                    "name": "--counts",
+                    "description": "Show the table row count <bg=red;options=bold> Note: This can be slow on large databases </>"
+                },
+                {
+                    "name": "--database",
+                    "description": "The database connection",
+                    "args": {
+                        "name": "database"
+                    }
+                },
+                {
+                    "name": "--json",
+                    "description": "Output the database information as JSON"
+                },
+                {
+                    "name": "--types",
+                    "description": "Show the user defined types"
+                },
+                {
+                    "name": "--views",
+                    "description": "Show the database views <bg=red;options=bold> Note: This can be slow on large databases </>"
+                }
+            ]
+        },
+        {
+            "name": "db:table",
+            "description": "Display information about the given database table",
+            "options": [
+                {
+                    "name": "--database",
+                    "description": "The database connection",
+                    "args": {
+                        "name": "database"
+                    }
+                },
+                {
+                    "name": "--json",
+                    "description": "Output the table information as JSON"
+                }
+            ]
+        },
+        {
+            "name": "db:wipe",
+            "description": "Drop all tables, views, and types",
+            "options": [
+                {
+                    "name": "--database",
+                    "description": "The database connection to use",
+                    "args": {
+                        "name": "database"
+                    }
+                },
+                {
+                    "name": "--drop-types",
+                    "description": "Drop all tables and types (Postgres only)"
+                },
+                {
+                    "name": "--drop-views",
+                    "description": "Drop all tables and views"
+                },
+                {
+                    "name": "--force",
+                    "description": "Force the operation to run when in production"
+                }
+            ]
+        },
+        {
+            "name": "docs",
+            "description": "Access the Laravel documentation"
+        },
+        {
+            "name": "down",
+            "description": "Put the application into maintenance / demo mode",
+            "options": [
+                {
+                    "name": "--redirect",
+                    "description": "The path that users should be redirected to",
+                    "args": {
+                        "name": "redirect",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--refresh",
+                    "description": "The number of seconds after which the browser may refresh",
+                    "args": {
+                        "name": "refresh"
+                    }
+                },
+                {
+                    "name": "--render",
+                    "description": "The view that should be prerendered for display during maintenance mode",
+                    "args": {
+                        "name": "render"
+                    }
+                },
+                {
+                    "name": "--retry",
+                    "description": "The number of seconds after which the request may be retried",
+                    "args": {
+                        "name": "retry"
+                    }
+                },
+                {
+                    "name": "--secret",
+                    "description": "The secret phrase that may be used to bypass maintenance mode",
+                    "args": {
+                        "name": "secret"
+                    }
+                },
+                {
+                    "name": "--status",
+                    "description": "The status code that should be used when returning the maintenance mode response",
+                    "args": {
+                        "name": "status"
+                    }
+                },
+                {
+                    "name": "--with-secret",
+                    "description": "Generate a random secret phrase that may be used to bypass maintenance mode"
+                }
+            ]
+        },
+        {
+            "name": "dusk",
+            "description": "Run the Dusk tests for the application",
+            "options": [
+                {
+                    "name": "--browse",
+                    "description": "Open a browser instead of using headless mode"
+                },
+                {
+                    "name": "--without-tty",
+                    "description": "Disable output to TTY"
+                }
+            ]
+        },
+        {
+            "name": "dusk:chrome-driver",
+            "description": "Install the ChromeDriver binary",
+            "options": [
+                {
+                    "name": "--all",
+                    "description": "Install a ChromeDriver binary for every OS"
+                },
+                {
+                    "name": "--detect",
+                    "description": "Detect the installed Chrome / Chromium version"
+                },
+                {
+                    "name": "--proxy",
+                    "description": "The proxy to download the binary through (example: \"tcp://127.0.0.1:9000\")",
+                    "args": {
+                        "name": "proxy"
+                    }
+                },
+                {
+                    "name": "--ssl-no-verify",
+                    "description": "Bypass SSL certificate verification when installing through a proxy"
+                }
+            ]
+        },
+        {
+            "name": "dusk:component",
+            "description": "Create a new Dusk component class"
+        },
+        {
+            "name": "dusk:fails",
+            "description": "Run the failing Dusk tests from the last run and stop on failure",
+            "options": [
+                {
+                    "name": "--browse",
+                    "description": "Open a browser instead of using headless mode"
+                },
+                {
+                    "name": "--pest",
+                    "description": "Run the tests using Pest"
+                },
+                {
+                    "name": "--without-tty",
+                    "description": "Disable output to TTY"
+                }
+            ]
+        },
+        {
+            "name": "dusk:install",
+            "description": "Install Dusk into the application",
+            "options": [
+                {
+                    "name": "--proxy",
+                    "description": "The proxy to download the binary through (example: \"tcp://127.0.0.1:9000\")",
+                    "args": {
+                        "name": "proxy"
+                    }
+                },
+                {
+                    "name": "--ssl-no-verify",
+                    "description": "Bypass SSL certificate verification when installing through a proxy"
+                }
+            ]
+        },
+        {
+            "name": "dusk:make",
+            "description": "Create a new Dusk test class"
+        },
+        {
+            "name": "dusk:page",
+            "description": "Create a new Dusk page class"
+        },
+        {
+            "name": "dusk:purge",
+            "description": "Purge dusk test debugging files"
+        },
+        {
+            "name": "env",
+            "description": "Display the current framework environment"
+        },
+        {
+            "name": "env:decrypt",
+            "description": "Decrypt an environment file",
+            "options": [
+                {
+                    "name": "--cipher",
+                    "description": "The encryption cipher",
+                    "args": {
+                        "name": "cipher"
+                    }
+                },
+                {
+                    "name": "--env",
+                    "description": "The environment to be decrypted",
+                    "args": {
+                        "name": "env"
+                    }
+                },
+                {
+                    "name": "--filename",
+                    "description": "Filename of the decrypted file",
+                    "args": {
+                        "name": "filename",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--force",
+                    "description": "Overwrite the existing environment file"
+                },
+                {
+                    "name": "--key",
+                    "description": "The encryption key",
+                    "args": {
+                        "name": "key"
+                    }
+                },
+                {
+                    "name": "--path",
+                    "description": "Path to write the decrypted file",
+                    "args": {
+                        "name": "path",
+                        "template": "filepaths"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "env:encrypt",
+            "description": "Encrypt an environment file",
+            "options": [
+                {
+                    "name": "--cipher",
+                    "description": "The encryption cipher",
+                    "args": {
+                        "name": "cipher"
+                    }
+                },
+                {
+                    "name": "--env",
+                    "description": "The environment to be encrypted",
+                    "args": {
+                        "name": "env"
+                    }
+                },
+                {
+                    "name": "--force",
+                    "description": "Overwrite the existing encrypted environment file"
+                },
+                {
+                    "name": "--key",
+                    "description": "The encryption key",
+                    "args": {
+                        "name": "key"
+                    }
+                },
+                {
+                    "name": "--prune",
+                    "description": "Delete the original environment file"
+                }
+            ]
+        },
+        {
+            "name": "event:cache",
+            "description": "Discover and cache the application's events and listeners"
+        },
+        {
+            "name": "event:clear",
+            "description": "Clear all cached events and listeners"
+        },
+        {
+            "name": "event:generate",
+            "description": "Generate the missing events and listeners based on registration"
+        },
+        {
+            "name": "event:list",
+            "description": "List the application's events and listeners",
+            "options": [
+                {
+                    "name": "--event",
+                    "description": "Filter the events by name",
+                    "args": {
+                        "name": "event"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "fortify:install",
+            "description": "Install all of the Fortify resources"
+        },
+        {
+            "name": "help",
+            "description": "Help about any command"
+        },
+        {
+            "name": "horizon",
+            "description": "Start a master supervisor in the foreground",
+            "options": [
+                {
+                    "name": "--environment",
+                    "description": "The environment name",
+                    "args": {
+                        "name": "environment"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "horizon:clear",
+            "description": "Delete all of the jobs from the specified queue",
+            "options": [
+                {
+                    "name": "--force",
+                    "description": "Force the operation to run when in production"
+                },
+                {
+                    "name": "--queue",
+                    "description": "The name of the queue to clear",
+                    "args": {
+                        "name": "queue"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "horizon:clear-metrics",
+            "description": "Delete metrics for all jobs and queues"
+        },
+        {
+            "name": "horizon:continue",
+            "description": "Instruct the master supervisor to continue processing jobs"
+        },
+        {
+            "name": "horizon:continue-supervisor",
+            "description": "Instruct the supervisor to continue processing jobs"
+        },
+        {
+            "name": "horizon:forget",
+            "description": "Delete a failed queue job",
+            "options": [
+                {
+                    "name": "--all",
+                    "description": "Delete all failed jobs"
+                }
+            ]
+        },
+        {
+            "name": "horizon:install",
+            "description": "Install all of the Horizon resources"
+        },
+        {
+            "name": "horizon:list",
+            "description": "List all of the deployed machines"
+        },
+        {
+            "name": "horizon:pause",
+            "description": "Pause the master supervisor"
+        },
+        {
+            "name": "horizon:pause-supervisor",
+            "description": "Pause a supervisor"
+        },
+        {
+            "name": "horizon:publish",
+            "description": "Publish all of the Horizon resources"
+        },
+        {
+            "name": "horizon:purge",
+            "description": "Terminate any rogue Horizon processes",
+            "options": [
+                {
+                    "name": "--signal",
+                    "description": "The signal to send to the rogue processes",
+                    "args": {
+                        "name": "signal"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "horizon:snapshot",
+            "description": "Store a snapshot of the queue metrics"
+        },
+        {
+            "name": "horizon:status",
+            "description": "Get the current status of Horizon"
+        },
+        {
+            "name": "horizon:supervisor",
+            "description": "Start a new supervisor",
+            "options": [
+                {
+                    "name": "--auto-scaling-strategy",
+                    "description": "If supervisor should scale by jobs or time to complete",
+                    "args": {
+                        "name": "auto-scaling-strategy"
+                    }
+                },
+                {
+                    "name": "--backoff",
+                    "description": "The number of seconds to wait before retrying a job that encountered an uncaught exception",
+                    "args": {
+                        "name": "backoff"
+                    }
+                },
+                {
+                    "name": "--balance",
+                    "description": "The balancing strategy the supervisor should apply",
+                    "args": {
+                        "name": "balance"
+                    }
+                },
+                {
+                    "name": "--balance-cooldown",
+                    "description": "The number of seconds to wait in between auto-scaling attempts",
+                    "args": {
+                        "name": "balance-cooldown"
+                    }
+                },
+                {
+                    "name": "--balance-max-shift",
+                    "description": "The maximum number of processes to increase or decrease per one scaling",
+                    "args": {
+                        "name": "balance-max-shift"
+                    }
+                },
+                {
+                    "name": "--delay",
+                    "description": "The number of seconds to delay failed jobs (Deprecated)",
+                    "args": {
+                        "name": "delay"
+                    }
+                },
+                {
+                    "name": "--force",
+                    "description": "Force the worker to run even in maintenance mode"
+                },
+                {
+                    "name": "--max-jobs",
+                    "description": "The number of jobs to process before stopping a child process",
+                    "args": {
+                        "name": "max-jobs"
+                    }
+                },
+                {
+                    "name": "--max-processes",
+                    "description": "The maximum number of total workers to start",
+                    "args": {
+                        "name": "max-processes"
+                    }
+                },
+                {
+                    "name": "--max-time",
+                    "description": "The maximum number of seconds a child process should run",
+                    "args": {
+                        "name": "max-time"
+                    }
+                },
+                {
+                    "name": "--memory",
+                    "description": "The memory limit in megabytes",
+                    "args": {
+                        "name": "memory"
+                    }
+                },
+                {
+                    "name": "--min-processes",
+                    "description": "The minimum number of workers to assign per queue",
+                    "args": {
+                        "name": "min-processes"
+                    }
+                },
+                {
+                    "name": "--nice",
+                    "description": "The process priority",
+                    "args": {
+                        "name": "nice"
+                    }
+                },
+                {
+                    "name": "--parent-id",
+                    "description": "The parent process ID",
+                    "args": {
+                        "name": "parent-id"
+                    }
+                },
+                {
+                    "name": "--paused",
+                    "description": "Start the supervisor in a paused state"
+                },
+                {
+                    "name": "--queue",
+                    "description": "The names of the queues to work",
+                    "args": {
+                        "name": "queue"
+                    }
+                },
+                {
+                    "name": "--rest",
+                    "description": "Number of seconds to rest between jobs",
+                    "args": {
+                        "name": "rest"
+                    }
+                },
+                {
+                    "name": "--sleep",
+                    "description": "Number of seconds to sleep when no job is available",
+                    "args": {
+                        "name": "sleep"
+                    }
+                },
+                {
+                    "name": "--timeout",
+                    "description": "The number of seconds a child process can run",
+                    "args": {
+                        "name": "timeout"
+                    }
+                },
+                {
+                    "name": "--tries",
+                    "description": "Number of times to attempt a job before logging it failed",
+                    "args": {
+                        "name": "tries"
+                    }
+                },
+                {
+                    "name": "--workers-name",
+                    "description": "The name that should be assigned to the workers",
+                    "args": {
+                        "name": "workers-name"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "horizon:supervisors",
+            "description": "List all of the supervisors"
+        },
+        {
+            "name": "horizon:terminate",
+            "description": "Terminate the master supervisor so it can be restarted",
+            "options": [
+                {
+                    "name": "--wait",
+                    "description": "Wait for all workers to terminate"
+                }
+            ]
+        },
+        {
+            "name": "horizon:timeout",
+            "description": "Get the maximum timeout for the given environment"
+        },
+        {
+            "name": "horizon:work",
+            "description": "Start processing jobs on the queue as a daemon",
+            "options": [
+                {
+                    "name": "--backoff",
+                    "description": "The number of seconds to wait before retrying a job that encountered an uncaught exception",
+                    "args": {
+                        "name": "backoff"
+                    }
+                },
+                {
+                    "name": "--daemon",
+                    "description": "Run the worker in daemon mode (Deprecated)"
+                },
+                {
+                    "name": "--delay",
+                    "description": "The number of seconds to delay failed jobs (Deprecated)",
+                    "args": {
+                        "name": "delay"
+                    }
+                },
+                {
+                    "name": "--force",
+                    "description": "Force the worker to run even in maintenance mode"
+                },
+                {
+                    "name": "--max-jobs",
+                    "description": "The number of jobs to process before stopping",
+                    "args": {
+                        "name": "max-jobs"
+                    }
+                },
+                {
+                    "name": "--max-time",
+                    "description": "The maximum number of seconds the worker should run",
+                    "args": {
+                        "name": "max-time"
+                    }
+                },
+                {
+                    "name": "--memory",
+                    "description": "The memory limit in megabytes",
+                    "args": {
+                        "name": "memory"
+                    }
+                },
+                {
+                    "name": "--name",
+                    "description": "The name of the worker",
+                    "args": {
+                        "name": "name"
+                    }
+                },
+                {
+                    "name": "--once",
+                    "description": "Only process the next job on the queue"
+                },
+                {
+                    "name": "--queue",
+                    "description": "The names of the queues to work",
+                    "args": {
+                        "name": "queue"
+                    }
+                },
+                {
+                    "name": "--rest",
+                    "description": "Number of seconds to rest between jobs",
+                    "args": {
+                        "name": "rest"
+                    }
+                },
+                {
+                    "name": "--sleep",
+                    "description": "Number of seconds to sleep when no job is available",
+                    "args": {
+                        "name": "sleep"
+                    }
+                },
+                {
+                    "name": "--stop-when-empty",
+                    "description": "Stop when the queue is empty"
+                },
+                {
+                    "name": "--supervisor",
+                    "description": "The name of the supervisor the worker belongs to",
+                    "args": {
+                        "name": "supervisor"
+                    }
+                },
+                {
+                    "name": "--timeout",
+                    "description": "The number of seconds a child process can run",
+                    "args": {
+                        "name": "timeout"
+                    }
+                },
+                {
+                    "name": "--tries",
+                    "description": "Number of times to attempt a job before logging it failed",
+                    "args": {
+                        "name": "tries"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "inertia:middleware",
+            "description": "Create a new Inertia middleware",
+            "options": [
+                {
+                    "name": "--force",
+                    "description": "Create the class even if the Middleware already exists"
+                }
+            ]
+        },
+        {
+            "name": "inertia:start-ssr",
+            "description": "Start the Inertia SSR server",
+            "options": [
+                {
+                    "name": "--runtime",
+                    "description": "The runtime to use (`node` or `bun`)",
+                    "args": {
+                        "name": "runtime"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "inertia:stop-ssr",
+            "description": "Stop the Inertia SSR server"
+        },
+        {
+            "name": "inspire",
+            "description": "Display an inspiring quote"
+        },
+        {
+            "name": "install:api",
+            "description": "Create an API routes file and install Laravel Sanctum or Laravel Passport",
+            "options": [
+                {
+                    "name": "--composer",
+                    "description": "Absolute path to the Composer binary which should be used to install packages",
+                    "args": {
+                        "name": "composer",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--force",
+                    "description": "Overwrite any existing API routes file"
+                },
+                {
+                    "name": "--passport",
+                    "description": "Install Laravel Passport instead of Laravel Sanctum"
+                },
+                {
+                    "name": "--without-migration-prompt",
+                    "description": "Do not prompt to run pending migrations"
+                }
+            ]
+        },
+        {
+            "name": "install:broadcasting",
+            "description": "Create a broadcasting channel routes file",
+            "options": [
+                {
+                    "name": "--composer",
+                    "description": "Absolute path to the Composer binary which should be used to install packages",
+                    "args": {
+                        "name": "composer",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--force",
+                    "description": "Overwrite any existing broadcasting routes file"
+                },
+                {
+                    "name": "--without-node",
+                    "description": "Do not prompt to install Node dependencies"
+                },
+                {
+                    "name": "--without-reverb",
+                    "description": "Do not prompt to install Laravel Reverb"
+                }
+            ]
+        },
+        {
+            "name": "jetstream:install",
+            "description": "Install the Jetstream components and resources",
+            "options": [
+                {
+                    "name": "--api",
+                    "description": "Indicates if API support should be installed"
+                },
+                {
+                    "name": "--composer",
+                    "description": "Absolute path to the Composer binary which should be used to install packages",
+                    "args": {
+                        "name": "composer",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--dark",
+                    "description": "Indicate that dark mode support should be installed"
+                },
+                {
+                    "name": "--pest",
+                    "description": "Indicates if Pest should be installed"
+                },
+                {
+                    "name": "--ssr",
+                    "description": "Indicates if Inertia SSR support should be installed"
+                },
+                {
+                    "name": "--teams",
+                    "description": "Indicates if team support should be installed"
+                },
+                {
+                    "name": "--verification",
+                    "description": "Indicates if email verification support should be installed"
+                }
+            ]
+        },
+        {
+            "name": "key:generate",
+            "description": "Set the application key",
+            "options": [
+                {
+                    "name": "--force",
+                    "description": "Force the operation to run when in production"
+                },
+                {
+                    "name": "--show",
+                    "description": "Display the key instead of modifying files"
+                }
+            ]
+        },
+        {
+            "name": "lang:publish",
+            "description": "Publish all language files that are available for customization",
+            "options": [
+                {
+                    "name": "--existing",
+                    "description": "Publish and overwrite only the files that have already been published"
+                },
+                {
+                    "name": "--force",
+                    "description": "Overwrite any existing files"
+                }
+            ]
+        },
+        {
+            "name": "list",
+            "description": "List commands",
+            "options": [
+                {
+                    "name": "--format",
+                    "description": "The output format (txt, xml, json, or md)",
+                    "args": {
+                        "name": "format"
+                    }
+                },
+                {
+                    "name": "--raw",
+                    "description": "To output raw command list"
+                },
+                {
+                    "name": "--short",
+                    "description": "To skip describing commands' arguments"
+                }
+            ]
+        },
+        {
+            "name": "livewire:attribute",
+            "description": "Create a new Livewire attribute class",
+            "options": [
+                {
+                    "name": "--force"
+                }
+            ]
+        },
+        {
+            "name": "livewire:configure-s3-upload-cleanup",
+            "description": "Configure temporary file upload s3 directory to automatically cleanup files older than 24hrs"
+        },
+        {
+            "name": "livewire:copy",
+            "description": "Copy a Livewire component",
+            "options": [
+                {
+                    "name": "--force"
+                },
+                {
+                    "name": "--inline"
+                },
+                {
+                    "name": "--test"
+                }
+            ]
+        },
+        {
+            "name": "livewire:cp",
+            "description": "Copy a Livewire component",
+            "options": [
+                {
+                    "name": "--force"
+                },
+                {
+                    "name": "--inline"
+                },
+                {
+                    "name": "--test"
+                }
+            ]
+        },
+        {
+            "name": "livewire:delete",
+            "description": "Delete a Livewire component",
+            "options": [
+                {
+                    "name": "--force"
+                },
+                {
+                    "name": "--inline"
+                },
+                {
+                    "name": "--test"
+                }
+            ]
+        },
+        {
+            "name": "livewire:form",
+            "description": "Create a new Livewire form class",
+            "options": [
+                {
+                    "name": "--force"
+                }
+            ]
+        },
+        {
+            "name": "livewire:layout",
+            "description": "Create a new app layout file",
+            "options": [
+                {
+                    "name": "--force"
+                },
+                {
+                    "name": "--stub",
+                    "description": "If you have several stubs, stored in subfolders",
+                    "args": {
+                        "name": "stub"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "livewire:make",
+            "description": "Create a new Livewire component",
+            "options": [
+                {
+                    "name": "--force"
+                },
+                {
+                    "name": "--inline"
+                },
+                {
+                    "name": "--pest"
+                },
+                {
+                    "name": "--stub",
+                    "description": "If you have several stubs, stored in subfolders",
+                    "args": {
+                        "name": "stub"
+                    }
+                },
+                {
+                    "name": "--test"
+                }
+            ]
+        },
+        {
+            "name": "livewire:move",
+            "description": "Move a Livewire component",
+            "options": [
+                {
+                    "name": "--force"
+                },
+                {
+                    "name": "--inline"
+                }
+            ]
+        },
+        {
+            "name": "livewire:mv",
+            "description": "Move a Livewire component",
+            "options": [
+                {
+                    "name": "--force"
+                },
+                {
+                    "name": "--inline"
+                }
+            ]
+        },
+        {
+            "name": "livewire:publish",
+            "description": "Publish Livewire configuration",
+            "options": [
+                {
+                    "name": "--assets",
+                    "description": "Indicates if Livewire's front-end assets should be published"
+                },
+                {
+                    "name": "--config",
+                    "description": "Indicates if Livewire's config file should be published"
+                },
+                {
+                    "name": "--pagination",
+                    "description": "Indicates if Livewire's pagination views should be published"
+                }
+            ]
+        },
+        {
+            "name": "livewire:rm",
+            "description": "Delete a Livewire component",
+            "options": [
+                {
+                    "name": "--force"
+                },
+                {
+                    "name": "--inline"
+                },
+                {
+                    "name": "--test"
+                }
+            ]
+        },
+        {
+            "name": "livewire:stubs",
+            "description": "Publish Livewire stubs"
+        },
+        {
+            "name": "livewire:touch",
+            "description": "Create a new Livewire component",
+            "options": [
+                {
+                    "name": "--force"
+                },
+                {
+                    "name": "--inline"
+                },
+                {
+                    "name": "--pest"
+                },
+                {
+                    "name": "--stub",
+                    "args": {
+                        "name": "stub"
+                    }
+                },
+                {
+                    "name": "--test"
+                }
+            ]
+        },
+        {
+            "name": "livewire:upgrade",
+            "description": "Interactive upgrade helper to migrate from v2 to v3",
+            "options": [
+                {
+                    "name": "--run-only",
+                    "args": {
+                        "name": "run-only"
+                    }
+                }
+            ]
+        },
+        {
+            "name": [
+                "make:cache-table",
+                "cache:table"
+            ],
+            "description": "Create a migration for the cache database table"
+        },
+        {
+            "name": "make:cast",
+            "description": "Create a new custom Eloquent cast class",
+            "options": [
+                {
+                    "name": "--force",
+                    "description": "Create the class even if the cast already exists"
+                },
+                {
+                    "name": "--inbound",
+                    "description": "Generate an inbound cast class"
+                }
+            ]
+        },
+        {
+            "name": "make:channel",
+            "description": "Create a new channel class",
+            "options": [
+                {
+                    "name": "--force",
+                    "description": "Create the class even if the channel already exists"
+                }
+            ]
+        },
+        {
+            "name": "make:class",
+            "description": "Create a new class",
+            "options": [
+                {
+                    "name": "--force",
+                    "description": "Create the class even if the class already exists"
+                },
+                {
+                    "name": "--invokable",
+                    "description": "Generate a single method, invokable class"
+                }
+            ]
+        },
+        {
+            "name": "make:command",
+            "description": "Create a new Artisan command",
+            "options": [
+                {
+                    "name": "--command",
+                    "description": "The terminal command that will be used to invoke the class",
+                    "args": {
+                        "name": "command"
+                    }
+                },
+                {
+                    "name": "--force",
+                    "description": "Create the class even if the console command already exists"
+                },
+                {
+                    "name": "--pest",
+                    "description": "Generate an accompanying Pest test for the Console command"
+                },
+                {
+                    "name": "--phpunit",
+                    "description": "Generate an accompanying PHPUnit test for the Console command"
+                },
+                {
+                    "name": "--test",
+                    "description": "Generate an accompanying Test test for the Console command"
+                }
+            ]
+        },
+        {
+            "name": "make:component",
+            "description": "Create a new view component class",
+            "options": [
+                {
+                    "name": "--force",
+                    "description": "Create the class even if the component already exists"
+                },
+                {
+                    "name": "--inline",
+                    "description": "Create a component that renders an inline view"
+                },
+                {
+                    "name": "--pest",
+                    "description": "Generate an accompanying Pest test for the Component"
+                },
+                {
+                    "name": "--phpunit",
+                    "description": "Generate an accompanying PHPUnit test for the Component"
+                },
+                {
+                    "name": "--test",
+                    "description": "Generate an accompanying Test test for the Component"
+                },
+                {
+                    "name": "--view",
+                    "description": "Create an anonymous component with only a view"
+                }
+            ]
+        },
+        {
+            "name": "make:controller",
+            "description": "Create a new controller class",
+            "options": [
+                {
+                    "name": "--api",
+                    "description": "Exclude the create and edit methods from the controller"
+                },
+                {
+                    "name": "--creatable",
+                    "description": "Indicate that a singleton resource should be creatable"
+                },
+                {
+                    "name": "--force",
+                    "description": "Create the class even if the controller already exists"
+                },
+                {
+                    "name": "--invokable",
+                    "description": "Generate a single method, invokable controller class"
+                },
+                {
+                    "name": "--model",
+                    "description": "Generate a resource controller for the given model",
+                    "args": {
+                        "name": "model"
+                    }
+                },
+                {
+                    "name": "--parent",
+                    "description": "Generate a nested resource controller class",
+                    "args": {
+                        "name": "parent"
+                    }
+                },
+                {
+                    "name": "--pest",
+                    "description": "Generate an accompanying Pest test for the Controller"
+                },
+                {
+                    "name": "--phpunit",
+                    "description": "Generate an accompanying PHPUnit test for the Controller"
+                },
+                {
+                    "name": "--requests",
+                    "description": "Generate FormRequest classes for store and update"
+                },
+                {
+                    "name": "--resource",
+                    "description": "Generate a resource controller class"
+                },
+                {
+                    "name": "--singleton",
+                    "description": "Generate a singleton resource controller class"
+                },
+                {
+                    "name": "--test",
+                    "description": "Generate an accompanying Test test for the Controller"
+                },
+                {
+                    "name": "--type",
+                    "description": "Manually specify the controller stub file to use",
+                    "args": {
+                        "name": "type",
+                        "template": "filepaths"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "make:enum",
+            "description": "Create a new enum",
+            "options": [
+                {
+                    "name": "--force",
+                    "description": "Create the enum even if the enum already exists"
+                },
+                {
+                    "name": "--int",
+                    "description": "Generate an integer backed enum."
+                },
+                {
+                    "name": "--string",
+                    "description": "Generate a string backed enum."
+                }
+            ]
+        },
+        {
+            "name": "make:event",
+            "description": "Create a new event class",
+            "options": [
+                {
+                    "name": "--force",
+                    "description": "Create the class even if the event already exists"
+                }
+            ]
+        },
+        {
+            "name": "make:exception",
+            "description": "Create a new custom exception class",
+            "options": [
+                {
+                    "name": "--force",
+                    "description": "Create the class even if the exception already exists"
+                },
+                {
+                    "name": "--render",
+                    "description": "Create the exception with an empty render method"
+                },
+                {
+                    "name": "--report",
+                    "description": "Create the exception with an empty report method"
+                }
+            ]
+        },
+        {
+            "name": "make:factory",
+            "description": "Create a new model factory",
+            "options": [
+                {
+                    "name": "--model",
+                    "description": "The name of the model",
+                    "args": {
+                        "name": "model"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "make:interface",
+            "description": "Create a new interface",
+            "options": [
+                {
+                    "name": "--force",
+                    "description": "Create the interface even if the interface already exists"
+                }
+            ]
+        },
+        {
+            "name": "make:job",
+            "description": "Create a new job class",
+            "options": [
+                {
+                    "name": "--force",
+                    "description": "Create the class even if the job already exists"
+                },
+                {
+                    "name": "--pest",
+                    "description": "Generate an accompanying Pest test for the Job"
+                },
+                {
+                    "name": "--phpunit",
+                    "description": "Generate an accompanying PHPUnit test for the Job"
+                },
+                {
+                    "name": "--sync",
+                    "description": "Indicates that job should be synchronous"
+                },
+                {
+                    "name": "--test",
+                    "description": "Generate an accompanying Test test for the Job"
+                }
+            ]
+        },
+        {
+            "name": "make:listener",
+            "description": "Create a new event listener class",
+            "options": [
+                {
+                    "name": "--event",
+                    "description": "The event class being listened for",
+                    "args": {
+                        "name": "event"
+                    }
+                },
+                {
+                    "name": "--force",
+                    "description": "Create the class even if the listener already exists"
+                },
+                {
+                    "name": "--pest",
+                    "description": "Generate an accompanying Pest test for the Listener"
+                },
+                {
+                    "name": "--phpunit",
+                    "description": "Generate an accompanying PHPUnit test for the Listener"
+                },
+                {
+                    "name": "--queued",
+                    "description": "Indicates the event listener should be queued"
+                },
+                {
+                    "name": "--test",
+                    "description": "Generate an accompanying Test test for the Listener"
+                }
+            ]
+        },
+        {
+            "name": "make:livewire",
+            "description": "Create a new Livewire component",
+            "options": [
+                {
+                    "name": "--force"
+                },
+                {
+                    "name": "--inline"
+                },
+                {
+                    "name": "--pest"
+                },
+                {
+                    "name": "--stub",
+                    "args": {
+                        "name": "stub"
+                    }
+                },
+                {
+                    "name": "--test"
+                }
+            ]
+        },
+        {
+            "name": "make:mail",
+            "description": "Create a new email class",
+            "options": [
+                {
+                    "name": "--force",
+                    "description": "Create the class even if the mailable already exists"
+                },
+                {
+                    "name": "--markdown",
+                    "description": "Create a new Markdown template for the mailable",
+                    "args": {
+                        "name": "markdown"
+                    }
+                },
+                {
+                    "name": "--pest",
+                    "description": "Generate an accompanying Pest test for the Mailable"
+                },
+                {
+                    "name": "--phpunit",
+                    "description": "Generate an accompanying PHPUnit test for the Mailable"
+                },
+                {
+                    "name": "--test",
+                    "description": "Generate an accompanying Test test for the Mailable"
+                },
+                {
+                    "name": "--view",
+                    "description": "Create a new Blade template for the mailable",
+                    "args": {
+                        "name": "view"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "make:middleware",
+            "description": "Create a new middleware class",
+            "options": [
+                {
+                    "name": "--pest",
+                    "description": "Generate an accompanying Pest test for the Middleware"
+                },
+                {
+                    "name": "--phpunit",
+                    "description": "Generate an accompanying PHPUnit test for the Middleware"
+                },
+                {
+                    "name": "--test",
+                    "description": "Generate an accompanying Test test for the Middleware"
+                }
+            ]
+        },
+        {
+            "name": "make:migration",
+            "description": "Create a new migration file",
+            "options": [
+                {
+                    "name": "--create",
+                    "description": "The table to be created",
+                    "args": {
+                        "name": "create"
+                    }
+                },
+                {
+                    "name": "--fullpath",
+                    "description": "Output the full path of the migration (Deprecated)"
+                },
+                {
+                    "name": "--path",
+                    "description": "The location where the migration file should be created",
+                    "args": {
+                        "name": "path",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--realpath",
+                    "description": "Indicate any provided migration file paths are pre-resolved absolute paths"
+                },
+                {
+                    "name": "--table",
+                    "description": "The table to migrate",
+                    "args": {
+                        "name": "table"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "make:model",
+            "description": "Create a new Eloquent model class",
+            "options": [
+                {
+                    "name": "--all",
+                    "description": "Generate a migration, seeder, factory, policy, resource controller, and form request classes for the model"
+                },
+                {
+                    "name": "--api",
+                    "description": "Indicates if the generated controller should be an API resource controller"
+                },
+                {
+                    "name": "--controller",
+                    "description": "Create a new controller for the model"
+                },
+                {
+                    "name": "--factory",
+                    "description": "Create a new factory for the model"
+                },
+                {
+                    "name": "--force",
+                    "description": "Create the class even if the model already exists"
+                },
+                {
+                    "name": "--migration",
+                    "description": "Create a new migration file for the model"
+                },
+                {
+                    "name": "--morph-pivot",
+                    "description": "Indicates if the generated model should be a custom polymorphic intermediate table model"
+                },
+                {
+                    "name": "--pest",
+                    "description": "Generate an accompanying Pest test for the Model"
+                },
+                {
+                    "name": "--phpunit",
+                    "description": "Generate an accompanying PHPUnit test for the Model"
+                },
+                {
+                    "name": "--pivot",
+                    "description": "Indicates if the generated model should be a custom intermediate table model"
+                },
+                {
+                    "name": "--policy",
+                    "description": "Create a new policy for the model"
+                },
+                {
+                    "name": "--requests",
+                    "description": "Create new form request classes and use them in the resource controller"
+                },
+                {
+                    "name": "--resource",
+                    "description": "Indicates if the generated controller should be a resource controller"
+                },
+                {
+                    "name": "--seed",
+                    "description": "Create a new seeder for the model"
+                },
+                {
+                    "name": "--test",
+                    "description": "Generate an accompanying Test test for the Model"
+                }
+            ]
+        },
+        {
+            "name": "make:notification",
+            "description": "Create a new notification class",
+            "options": [
+                {
+                    "name": "--force",
+                    "description": "Create the class even if the notification already exists"
+                },
+                {
+                    "name": "--markdown",
+                    "description": "Create a new Markdown template for the notification",
+                    "args": {
+                        "name": "markdown"
+                    }
+                },
+                {
+                    "name": "--pest",
+                    "description": "Generate an accompanying Pest test for the Notification"
+                },
+                {
+                    "name": "--phpunit",
+                    "description": "Generate an accompanying PHPUnit test for the Notification"
+                },
+                {
+                    "name": "--test",
+                    "description": "Generate an accompanying Test test for the Notification"
+                }
+            ]
+        },
+        {
+            "name": [
+                "make:notifications-table",
+                "notifications:table"
+            ],
+            "description": "Create a migration for the notifications table"
+        },
+        {
+            "name": "make:observer",
+            "description": "Create a new observer class",
+            "options": [
+                {
+                    "name": "--force",
+                    "description": "Create the class even if the observer already exists"
+                },
+                {
+                    "name": "--model",
+                    "description": "The model that the observer applies to",
+                    "args": {
+                        "name": "model"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "make:policy",
+            "description": "Create a new policy class",
+            "options": [
+                {
+                    "name": "--force",
+                    "description": "Create the class even if the policy already exists"
+                },
+                {
+                    "name": "--guard",
+                    "description": "The guard that the policy relies on",
+                    "args": {
+                        "name": "guard"
+                    }
+                },
+                {
+                    "name": "--model",
+                    "description": "The model that the policy applies to",
+                    "args": {
+                        "name": "model"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "make:provider",
+            "description": "Create a new service provider class",
+            "options": [
+                {
+                    "name": "--force",
+                    "description": "Create the class even if the provider already exists"
+                }
+            ]
+        },
+        {
+            "name": [
+                "make:queue-batches-table",
+                "queue:batches-table"
+            ],
+            "description": "Create a migration for the batches database table"
+        },
+        {
+            "name": [
+                "make:queue-failed-table",
+                "queue:failed-table"
+            ],
+            "description": "Create a migration for the failed queue jobs database table"
+        },
+        {
+            "name": [
+                "make:queue-table",
+                "queue:table"
+            ],
+            "description": "Create a migration for the queue jobs database table"
+        },
+        {
+            "name": "make:request",
+            "description": "Create a new form request class",
+            "options": [
+                {
+                    "name": "--force",
+                    "description": "Create the class even if the request already exists"
+                }
+            ]
+        },
+        {
+            "name": "make:resource",
+            "description": "Create a new resource",
+            "options": [
+                {
+                    "name": "--collection",
+                    "description": "Create a resource collection"
+                },
+                {
+                    "name": "--force",
+                    "description": "Create the class even if the resource already exists"
+                }
+            ]
+        },
+        {
+            "name": "make:rule",
+            "description": "Create a new validation rule",
+            "options": [
+                {
+                    "name": "--force",
+                    "description": "Create the class even if the rule already exists"
+                },
+                {
+                    "name": "--implicit",
+                    "description": "Generate an implicit rule"
+                }
+            ]
+        },
+        {
+            "name": "make:scope",
+            "description": "Create a new scope class",
+            "options": [
+                {
+                    "name": "--force",
+                    "description": "Create the class even if the scope already exists"
+                }
+            ]
+        },
+        {
+            "name": "make:seeder",
+            "description": "Create a new seeder class"
+        },
+        {
+            "name": [
+                "make:session-table",
+                "session:table"
+            ],
+            "description": "Create a migration for the session database table"
+        },
+        {
+            "name": "make:test",
+            "description": "Create a new test class",
+            "options": [
+                {
+                    "name": "--force",
+                    "description": "Create the test even if the test already exists"
+                },
+                {
+                    "name": "--pest",
+                    "description": "Create a Pest test"
+                },
+                {
+                    "name": "--phpunit",
+                    "description": "Create a PHPUnit test"
+                },
+                {
+                    "name": "--unit",
+                    "description": "Create a unit test"
+                }
+            ]
+        },
+        {
+            "name": "make:trait",
+            "description": "Create a new trait",
+            "options": [
+                {
+                    "name": "--force",
+                    "description": "Create the trait even if the trait already exists"
+                }
+            ]
+        },
+        {
+            "name": "make:view",
+            "description": "Create a new view",
+            "options": [
+                {
+                    "name": "--extension",
+                    "description": "The extension of the generated view",
+                    "args": {
+                        "name": "extension"
+                    }
+                },
+                {
+                    "name": "--force",
+                    "description": "Create the view even if the view already exists"
+                },
+                {
+                    "name": "--pest",
+                    "description": "Generate an accompanying Pest test for the View"
+                },
+                {
+                    "name": "--phpunit",
+                    "description": "Generate an accompanying PHPUnit test for the View"
+                },
+                {
+                    "name": "--test",
+                    "description": "Generate an accompanying Test test for the View"
+                }
+            ]
+        },
+        {
+            "name": "migrate",
+            "description": "Run the database migrations",
+            "options": [
+                {
+                    "name": "--database",
+                    "description": "The database connection to use",
+                    "args": {
+                        "name": "database"
+                    }
+                },
+                {
+                    "name": "--force",
+                    "description": "Force the operation to run when in production"
+                },
+                {
+                    "name": "--graceful",
+                    "description": "Return a successful exit code even if an error occurs"
+                },
+                {
+                    "name": "--isolated",
+                    "description": "Do not run the command if another instance of the command is already running",
+                    "args": {
+                        "name": "isolated"
+                    }
+                },
+                {
+                    "name": "--path",
+                    "description": "The path(s) to the migrations files to be executed",
+                    "args": {
+                        "name": "path",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--pretend",
+                    "description": "Dump the SQL queries that would be run"
+                },
+                {
+                    "name": "--realpath",
+                    "description": "Indicate any provided migration file paths are pre-resolved absolute paths"
+                },
+                {
+                    "name": "--schema-path",
+                    "description": "The path to a schema dump file",
+                    "args": {
+                        "name": "schema-path",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--seed",
+                    "description": "Indicates if the seed task should be re-run"
+                },
+                {
+                    "name": "--seeder",
+                    "description": "The class name of the root seeder",
+                    "args": {
+                        "name": "seeder"
+                    }
+                },
+                {
+                    "name": "--step",
+                    "description": "Force the migrations to be run so they can be rolled back individually"
+                }
+            ]
+        },
+        {
+            "name": "migrate:fresh",
+            "description": "Drop all tables and re-run all migrations",
+            "options": [
+                {
+                    "name": "--database",
+                    "description": "The database connection to use",
+                    "args": {
+                        "name": "database"
+                    }
+                },
+                {
+                    "name": "--drop-types",
+                    "description": "Drop all tables and types (Postgres only)"
+                },
+                {
+                    "name": "--drop-views",
+                    "description": "Drop all tables and views"
+                },
+                {
+                    "name": "--force",
+                    "description": "Force the operation to run when in production"
+                },
+                {
+                    "name": "--path",
+                    "description": "The path(s) to the migrations files to be executed",
+                    "args": {
+                        "name": "path",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--realpath",
+                    "description": "Indicate any provided migration file paths are pre-resolved absolute paths"
+                },
+                {
+                    "name": "--schema-path",
+                    "description": "The path to a schema dump file",
+                    "args": {
+                        "name": "schema-path",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--seed",
+                    "description": "Indicates if the seed task should be re-run"
+                },
+                {
+                    "name": "--seeder",
+                    "description": "The class name of the root seeder",
+                    "args": {
+                        "name": "seeder"
+                    }
+                },
+                {
+                    "name": "--step",
+                    "description": "Force the migrations to be run so they can be rolled back individually"
+                }
+            ]
+        },
+        {
+            "name": "migrate:install",
+            "description": "Create the migration repository",
+            "options": [
+                {
+                    "name": "--database",
+                    "description": "The database connection to use",
+                    "args": {
+                        "name": "database"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "migrate:refresh",
+            "description": "Reset and re-run all migrations",
+            "options": [
+                {
+                    "name": "--database",
+                    "description": "The database connection to use",
+                    "args": {
+                        "name": "database"
+                    }
+                },
+                {
+                    "name": "--force",
+                    "description": "Force the operation to run when in production"
+                },
+                {
+                    "name": "--path",
+                    "description": "The path(s) to the migrations files to be executed",
+                    "args": {
+                        "name": "path",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--realpath",
+                    "description": "Indicate any provided migration file paths are pre-resolved absolute paths"
+                },
+                {
+                    "name": "--seed",
+                    "description": "Indicates if the seed task should be re-run"
+                },
+                {
+                    "name": "--seeder",
+                    "description": "The class name of the root seeder",
+                    "args": {
+                        "name": "seeder"
+                    }
+                },
+                {
+                    "name": "--step",
+                    "description": "The number of migrations to be reverted & re-run",
+                    "args": {
+                        "name": "step"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "migrate:reset",
+            "description": "Rollback all database migrations",
+            "options": [
+                {
+                    "name": "--database",
+                    "description": "The database connection to use",
+                    "args": {
+                        "name": "database"
+                    }
+                },
+                {
+                    "name": "--force",
+                    "description": "Force the operation to run when in production"
+                },
+                {
+                    "name": "--path",
+                    "description": "The path(s) to the migrations files to be executed",
+                    "args": {
+                        "name": "path",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--pretend",
+                    "description": "Dump the SQL queries that would be run"
+                },
+                {
+                    "name": "--realpath",
+                    "description": "Indicate any provided migration file paths are pre-resolved absolute paths"
+                }
+            ]
+        },
+        {
+            "name": "migrate:rollback",
+            "description": "Rollback the last database migration",
+            "options": [
+                {
+                    "name": "--batch",
+                    "description": "The batch of migrations (identified by their batch number) to be reverted",
+                    "args": {
+                        "name": "batch"
+                    }
+                },
+                {
+                    "name": "--database",
+                    "description": "The database connection to use",
+                    "args": {
+                        "name": "database"
+                    }
+                },
+                {
+                    "name": "--force",
+                    "description": "Force the operation to run when in production"
+                },
+                {
+                    "name": "--path",
+                    "description": "The path(s) to the migrations files to be executed",
+                    "args": {
+                        "name": "path",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--pretend",
+                    "description": "Dump the SQL queries that would be run"
+                },
+                {
+                    "name": "--realpath",
+                    "description": "Indicate any provided migration file paths are pre-resolved absolute paths"
+                },
+                {
+                    "name": "--step",
+                    "description": "The number of migrations to be reverted",
+                    "args": {
+                        "name": "step"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "migrate:status",
+            "description": "Show the status of each migration",
+            "options": [
+                {
+                    "name": "--database",
+                    "description": "The database connection to use",
+                    "args": {
+                        "name": "database"
+                    }
+                },
+                {
+                    "name": "--path",
+                    "description": "The path(s) to the migrations files to use",
+                    "args": {
+                        "name": "path",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--pending",
+                    "description": "Only list pending migrations",
+                    "args": {
+                        "name": "pending"
+                    }
+                },
+                {
+                    "name": "--realpath",
+                    "description": "Indicate any provided migration file paths are pre-resolved absolute paths"
+                }
+            ]
+        },
+        {
+            "name": "model:prune",
+            "description": "Prune models that are no longer needed",
+            "options": [
+                {
+                    "name": "--chunk",
+                    "description": "The number of models to retrieve per chunk of models to be deleted",
+                    "args": {
+                        "name": "chunk"
+                    }
+                },
+                {
+                    "name": "--except",
+                    "description": "Class names of the models to be excluded from pruning",
+                    "args": {
+                        "name": "except"
+                    }
+                },
+                {
+                    "name": "--model",
+                    "description": "Class names of the models to be pruned",
+                    "args": {
+                        "name": "model"
+                    }
+                },
+                {
+                    "name": "--path",
+                    "description": "Absolute path(s) to directories where models are located",
+                    "args": {
+                        "name": "path",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--pretend",
+                    "description": "Display the number of prunable records found instead of deleting them"
+                }
+            ]
+        },
+        {
+            "name": "model:show",
+            "description": "Show information about an Eloquent model",
+            "options": [
+                {
+                    "name": "--database",
+                    "description": "The database connection to use",
+                    "args": {
+                        "name": "database"
+                    }
+                },
+                {
+                    "name": "--json",
+                    "description": "Output the model as JSON"
+                }
+            ]
+        },
+        {
+            "name": "nova:action",
+            "description": "Create a new action class",
+            "options": [
+                {
+                    "name": "--destructive",
+                    "description": "Indicate that the action deletes / destroys resources"
+                },
+                {
+                    "name": "--queued",
+                    "description": "Indicates the action should be queued"
+                }
+            ]
+        },
+        {
+            "name": "nova:asset",
+            "description": "Create a new asset"
+        },
+        {
+            "name": "nova:base-resource",
+            "description": "Create a new base resource class"
+        },
+        {
+            "name": "nova:card",
+            "description": "Create a new card"
+        },
+        {
+            "name": "nova:check-license",
+            "description": "Verify your Nova license key"
+        },
+        {
+            "name": "nova:custom-filter",
+            "description": "Create a new custom filter"
+        },
+        {
+            "name": "nova:dashboard",
+            "description": "Create a new dashboard."
+        },
+        {
+            "name": "nova:field",
+            "description": "Create a new field"
+        },
+        {
+            "name": "nova:filter",
+            "description": "Create a new filter class",
+            "options": [
+                {
+                    "name": "--boolean",
+                    "description": "Indicates if the generated filter should be a boolean filter"
+                },
+                {
+                    "name": "--date",
+                    "description": "Indicates if the generated filter should be a date filter"
+                }
+            ]
+        },
+        {
+            "name": "nova:install",
+            "description": "Install all of the Nova resources"
+        },
+        {
+            "name": "nova:lens",
+            "description": "Create a new lens class"
+        },
+        {
+            "name": "nova:partition",
+            "description": "Create a new metric (partition) class"
+        },
+        {
+            "name": "nova:progress",
+            "description": "Create a new metric (progress) class"
+        },
+        {
+            "name": "nova:publish",
+            "description": "Publish all of the Nova resources",
+            "options": [
+                {
+                    "name": "--force",
+                    "description": "Overwrite any existing files"
+                }
+            ]
+        },
+        {
+            "name": "nova:repeatable",
+            "description": "Create a new repeatable class",
+            "options": [
+                {
+                    "name": "--model",
+                    "description": "The model class being represented.",
+                    "args": {
+                        "name": "model"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "nova:resource",
+            "description": "Create a new resource class",
+            "options": [
+                {
+                    "name": "--model",
+                    "description": "The model class being represented.",
+                    "args": {
+                        "name": "model"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "nova:resource-tool",
+            "description": "Create a new resource tool"
+        },
+        {
+            "name": "nova:stubs",
+            "description": "Publish all stubs that are available for customization",
+            "options": [
+                {
+                    "name": "--force",
+                    "description": "Overwrite any existing files"
+                }
+            ]
+        },
+        {
+            "name": "nova:table",
+            "description": "Create a new metric (table) class"
+        },
+        {
+            "name": "nova:tool",
+            "description": "Create a new tool"
+        },
+        {
+            "name": "nova:translate",
+            "description": "Create translation files for Nova",
+            "options": [
+                {
+                    "name": "--force",
+                    "description": "Overwrite any existing files"
+                }
+            ]
+        },
+        {
+            "name": "nova:trend",
+            "description": "Create a new metric (trend) class"
+        },
+        {
+            "name": "nova:upgrade",
+            "description": "Upgrade Laravel Nova 3 to 4"
+        },
+        {
+            "name": "nova:user",
+            "description": "Create a new user"
+        },
+        {
+            "name": "nova:value",
+            "description": "Create a new metric (single value) class"
+        },
+        {
+            "name": "octane:frankenphp",
+            "description": "Start the Octane FrankenPHP server",
+            "options": [
+                {
+                    "name": "--admin-host",
+                    "description": "The host the admin server should be available on",
+                    "args": {
+                        "name": "admin-host"
+                    }
+                },
+                {
+                    "name": "--admin-port",
+                    "description": "The port the admin server should be available on",
+                    "args": {
+                        "name": "admin-port"
+                    }
+                },
+                {
+                    "name": "--caddyfile",
+                    "description": "The path to the FrankenPHP Caddyfile file",
+                    "args": {
+                        "name": "caddyfile",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--host",
+                    "description": "The IP address the server should bind to",
+                    "args": {
+                        "name": "host"
+                    }
+                },
+                {
+                    "name": "--http-redirect",
+                    "description": "Enable HTTP to HTTPS redirection (only enabled if --https is passed)"
+                },
+                {
+                    "name": "--https",
+                    "description": "Enable HTTPS, HTTP/2, and HTTP/3, and automatically generate and renew certificates"
+                },
+                {
+                    "name": "--log-level",
+                    "description": "Log messages at or above the specified log level",
+                    "args": {
+                        "name": "log-level"
+                    }
+                },
+                {
+                    "name": "--max-requests",
+                    "description": "The number of requests to process before reloading the server",
+                    "args": {
+                        "name": "max-requests"
+                    }
+                },
+                {
+                    "name": "--poll",
+                    "description": "Use file system polling while watching in order to watch files over a network"
+                },
+                {
+                    "name": "--port",
+                    "description": "The port the server should be available on",
+                    "args": {
+                        "name": "port"
+                    }
+                },
+                {
+                    "name": "--watch",
+                    "description": "Automatically reload the server when the application is modified"
+                },
+                {
+                    "name": "--workers",
+                    "description": "The number of workers that should be available to handle requests",
+                    "args": {
+                        "name": "workers"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "octane:install",
+            "description": "Install the Octane components and resources",
+            "options": [
+                {
+                    "name": "--server",
+                    "description": "The server that should be used to serve the application",
+                    "args": {
+                        "name": "server"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "octane:reload",
+            "description": "Reload the Octane workers",
+            "options": [
+                {
+                    "name": "--server",
+                    "description": "The server that is running the application",
+                    "args": {
+                        "name": "server"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "octane:roadrunner",
+            "description": "Start the Octane RoadRunner server",
+            "options": [
+                {
+                    "name": "--host",
+                    "description": "The IP address the server should bind to",
+                    "args": {
+                        "name": "host"
+                    }
+                },
+                {
+                    "name": "--log-level",
+                    "description": "Log messages at or above the specified log level",
+                    "args": {
+                        "name": "log-level"
+                    }
+                },
+                {
+                    "name": "--max-requests",
+                    "description": "The number of requests to process before reloading the server",
+                    "args": {
+                        "name": "max-requests"
+                    }
+                },
+                {
+                    "name": "--poll",
+                    "description": "Use file system polling while watching in order to watch files over a network"
+                },
+                {
+                    "name": "--port",
+                    "description": "The port the server should be available on",
+                    "args": {
+                        "name": "port"
+                    }
+                },
+                {
+                    "name": "--rpc-host",
+                    "description": "The RPC IP address the server should bind to",
+                    "args": {
+                        "name": "rpc-host"
+                    }
+                },
+                {
+                    "name": "--rpc-port",
+                    "description": "The RPC port the server should be available on",
+                    "args": {
+                        "name": "rpc-port"
+                    }
+                },
+                {
+                    "name": "--rr-config",
+                    "description": "The path to the RoadRunner .rr.yaml file",
+                    "args": {
+                        "name": "rr-config",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--watch",
+                    "description": "Automatically reload the server when the application is modified"
+                },
+                {
+                    "name": "--workers",
+                    "description": "The number of workers that should be available to handle requests",
+                    "args": {
+                        "name": "workers"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "octane:start",
+            "description": "Start the Octane server",
+            "options": [
+                {
+                    "name": "--admin-port",
+                    "description": "The port the admin server should be available on [FrankenPHP only]",
+                    "args": {
+                        "name": "admin-port"
+                    }
+                },
+                {
+                    "name": "--caddyfile",
+                    "description": "The path to the FrankenPHP Caddyfile file",
+                    "args": {
+                        "name": "caddyfile",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--host",
+                    "description": "The IP address the server should bind to",
+                    "args": {
+                        "name": "host"
+                    }
+                },
+                {
+                    "name": "--http-redirect",
+                    "description": "Enable HTTP to HTTPS redirection (only enabled if --https is passed) [FrankenPHP only]"
+                },
+                {
+                    "name": "--https",
+                    "description": "Enable HTTPS, HTTP/2, and HTTP/3, and automatically generate and renew certificates [FrankenPHP only]"
+                },
+                {
+                    "name": "--log-level",
+                    "description": "Log messages at or above the specified log level",
+                    "args": {
+                        "name": "log-level"
+                    }
+                },
+                {
+                    "name": "--max-requests",
+                    "description": "The number of requests to process before reloading the server",
+                    "args": {
+                        "name": "max-requests"
+                    }
+                },
+                {
+                    "name": "--poll",
+                    "description": "Use file system polling while watching in order to watch files over a network"
+                },
+                {
+                    "name": "--port",
+                    "description": "The port the server should be available on [default: \"8000\"]",
+                    "args": {
+                        "name": "port"
+                    }
+                },
+                {
+                    "name": "--rpc-host",
+                    "description": "The RPC IP address the server should bind to",
+                    "args": {
+                        "name": "rpc-host"
+                    }
+                },
+                {
+                    "name": "--rpc-port",
+                    "description": "The RPC port the server should be available on",
+                    "args": {
+                        "name": "rpc-port"
+                    }
+                },
+                {
+                    "name": "--rr-config",
+                    "description": "The path to the RoadRunner .rr.yaml file",
+                    "args": {
+                        "name": "rr-config",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--server",
+                    "description": "The server that should be used to serve the application",
+                    "args": {
+                        "name": "server"
+                    }
+                },
+                {
+                    "name": "--task-workers",
+                    "description": "The number of task workers that should be available to handle tasks",
+                    "args": {
+                        "name": "task-workers"
+                    }
+                },
+                {
+                    "name": "--watch",
+                    "description": "Automatically reload the server when the application is modified"
+                },
+                {
+                    "name": "--workers",
+                    "description": "The number of workers that should be available to handle requests",
+                    "args": {
+                        "name": "workers"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "octane:status",
+            "description": "Get the current status of the Octane server",
+            "options": [
+                {
+                    "name": "--server",
+                    "description": "The server that is running the application",
+                    "args": {
+                        "name": "server"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "octane:stop",
+            "description": "Stop the Octane server",
+            "options": [
+                {
+                    "name": "--server",
+                    "description": "The server that is running the application",
+                    "args": {
+                        "name": "server"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "octane:swoole",
+            "description": "Start the Octane Swoole server",
+            "options": [
+                {
+                    "name": "--host",
+                    "description": "The IP address the server should bind to",
+                    "args": {
+                        "name": "host"
+                    }
+                },
+                {
+                    "name": "--max-requests",
+                    "description": "The number of requests to process before reloading the server",
+                    "args": {
+                        "name": "max-requests"
+                    }
+                },
+                {
+                    "name": "--poll",
+                    "description": "Use file system polling while watching in order to watch files over a network"
+                },
+                {
+                    "name": "--port",
+                    "description": "The port the server should be available on",
+                    "args": {
+                        "name": "port"
+                    }
+                },
+                {
+                    "name": "--task-workers",
+                    "description": "The number of task workers that should be available to handle tasks",
+                    "args": {
+                        "name": "task-workers"
+                    }
+                },
+                {
+                    "name": "--watch",
+                    "description": "Automatically reload the server when the application is modified"
+                },
+                {
+                    "name": "--workers",
+                    "description": "The number of workers that should be available to handle requests",
+                    "args": {
+                        "name": "workers"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "optimize",
+            "description": "Cache framework bootstrap, configuration, and metadata to increase performance"
+        },
+        {
+            "name": "optimize:clear",
+            "description": "Remove the cached bootstrap files"
+        },
+        {
+            "name": "package:discover",
+            "description": "Rebuild the cached package manifest"
+        },
+        {
+            "name": "passport:client",
+            "description": "Create a client for issuing access tokens",
+            "options": [
+                {
+                    "name": "--client",
+                    "description": "Create a client credentials grant client"
+                },
+                {
+                    "name": "--name",
+                    "description": "The name of the client",
+                    "args": {
+                        "name": "name"
+                    }
+                },
+                {
+                    "name": "--password",
+                    "description": "Create a password grant client"
+                },
+                {
+                    "name": "--personal",
+                    "description": "Create a personal access token client"
+                },
+                {
+                    "name": "--provider",
+                    "description": "The name of the user provider",
+                    "args": {
+                        "name": "provider"
+                    }
+                },
+                {
+                    "name": "--public",
+                    "description": "Create a public client (Auth code grant type only)"
+                },
+                {
+                    "name": "--redirect_uri",
+                    "description": "The URI to redirect to after authorization",
+                    "args": {
+                        "name": "redirect_uri"
+                    }
+                },
+                {
+                    "name": "--user_id",
+                    "description": "The user ID the client should be assigned to",
+                    "args": {
+                        "name": "user_id"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "passport:hash",
+            "description": "Hash all of the existing secrets in the clients table",
+            "options": [
+                {
+                    "name": "--force",
+                    "description": "Force the operation to run without confirmation prompt"
+                }
+            ]
+        },
+        {
+            "name": "passport:install",
+            "description": "Run the commands necessary to prepare Passport for use",
+            "options": [
+                {
+                    "name": "--force",
+                    "description": "Overwrite keys they already exist"
+                },
+                {
+                    "name": "--length",
+                    "description": "The length of the private key",
+                    "args": {
+                        "name": "length"
+                    }
+                },
+                {
+                    "name": "--uuids",
+                    "description": "Use UUIDs for all client IDs"
+                }
+            ]
+        },
+        {
+            "name": "passport:keys",
+            "description": "Create the encryption keys for API authentication",
+            "options": [
+                {
+                    "name": "--force",
+                    "description": "Overwrite keys they already exist"
+                },
+                {
+                    "name": "--length",
+                    "description": "The length of the private key",
+                    "args": {
+                        "name": "length"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "passport:purge",
+            "description": "Purge revoked and / or expired tokens and authentication codes",
+            "options": [
+                {
+                    "name": "--expired",
+                    "description": "Only purge expired tokens and authentication codes"
+                },
+                {
+                    "name": "--hours",
+                    "description": "The number of hours to retain expired tokens",
+                    "args": {
+                        "name": "hours"
+                    }
+                },
+                {
+                    "name": "--revoked",
+                    "description": "Only purge revoked tokens and authentication codes"
+                }
+            ]
+        },
+        {
+            "name": "pennant:feature",
+            "description": "Create a new feature class",
+            "options": [
+                {
+                    "name": "--force",
+                    "description": "Create the class even if the feature already exists"
+                }
+            ]
+        },
+        {
+            "name": [
+                "pennant:purge",
+                "pennant:clear"
+            ],
+            "description": "Delete Pennant features from storage",
+            "options": [
+                {
+                    "name": "--except",
+                    "description": "The features that should be excluded from purging",
+                    "args": {
+                        "name": "except"
+                    }
+                },
+                {
+                    "name": "--except-registered",
+                    "description": "Purge all features except those registered"
+                },
+                {
+                    "name": "--store",
+                    "description": "The store to purge the features from",
+                    "args": {
+                        "name": "store"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "pulse:check",
+            "description": "Take a snapshot of the current server's pulse",
+            "options": [
+                {
+                    "name": "--once",
+                    "description": "Take a single snapshot"
+                }
+            ]
+        },
+        {
+            "name": [
+                "pulse:clear",
+                "pulse:purge"
+            ],
+            "description": "Delete all Pulse data from storage",
+            "options": [
+                {
+                    "name": "--force",
+                    "description": "Force the operation to run when in production"
+                },
+                {
+                    "name": "--type",
+                    "description": "Only clear the specified type(s)",
+                    "args": {
+                        "name": "type"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "pulse:restart",
+            "description": "Restart any running \"work\" and \"check\" commands"
+        },
+        {
+            "name": "pulse:work",
+            "description": "Process incoming Pulse data from the ingest stream",
+            "options": [
+                {
+                    "name": "--stop-when-empty",
+                    "description": "Stop when the stream is empty"
+                }
+            ]
+        },
+        {
+            "name": "queue:clear",
+            "description": "Delete all of the jobs from the specified queue",
+            "options": [
+                {
+                    "name": "--force",
+                    "description": "Force the operation to run when in production"
+                },
+                {
+                    "name": "--queue",
+                    "description": "The name of the queue to clear",
+                    "args": {
+                        "name": "queue"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "queue:failed",
+            "description": "List all of the failed queue jobs"
+        },
+        {
+            "name": "queue:flush",
+            "description": "Flush all of the failed queue jobs",
+            "options": [
+                {
+                    "name": "--hours",
+                    "description": "The number of hours to retain failed job data",
+                    "args": {
+                        "name": "hours"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "queue:forget",
+            "description": "Delete a failed queue job"
+        },
+        {
+            "name": "queue:listen",
+            "description": "Listen to a given queue",
+            "options": [
+                {
+                    "name": "--backoff",
+                    "description": "The number of seconds to wait before retrying a job that encountered an uncaught exception",
+                    "args": {
+                        "name": "backoff"
+                    }
+                },
+                {
+                    "name": "--delay",
+                    "description": "The number of seconds to delay failed jobs (Deprecated)",
+                    "args": {
+                        "name": "delay"
+                    }
+                },
+                {
+                    "name": "--force",
+                    "description": "Force the worker to run even in maintenance mode"
+                },
+                {
+                    "name": "--memory",
+                    "description": "The memory limit in megabytes",
+                    "args": {
+                        "name": "memory"
+                    }
+                },
+                {
+                    "name": "--name",
+                    "description": "The name of the worker",
+                    "args": {
+                        "name": "name"
+                    }
+                },
+                {
+                    "name": "--queue",
+                    "description": "The queue to listen on",
+                    "args": {
+                        "name": "queue"
+                    }
+                },
+                {
+                    "name": "--rest",
+                    "description": "Number of seconds to rest between jobs",
+                    "args": {
+                        "name": "rest"
+                    }
+                },
+                {
+                    "name": "--sleep",
+                    "description": "Number of seconds to sleep when no job is available",
+                    "args": {
+                        "name": "sleep"
+                    }
+                },
+                {
+                    "name": "--timeout",
+                    "description": "The number of seconds a child process can run",
+                    "args": {
+                        "name": "timeout"
+                    }
+                },
+                {
+                    "name": "--tries",
+                    "description": "Number of times to attempt a job before logging it failed",
+                    "args": {
+                        "name": "tries"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "queue:monitor",
+            "description": "Monitor the size of the specified queues",
+            "options": [
+                {
+                    "name": "--max",
+                    "description": "The maximum number of jobs that can be on the queue before an event is dispatched",
+                    "args": {
+                        "name": "max"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "queue:prune-batches",
+            "description": "Prune stale entries from the batches database",
+            "options": [
+                {
+                    "name": "--cancelled",
+                    "description": "The number of hours to retain cancelled batch data",
+                    "args": {
+                        "name": "cancelled"
+                    }
+                },
+                {
+                    "name": "--hours",
+                    "description": "The number of hours to retain batch data",
+                    "args": {
+                        "name": "hours"
+                    }
+                },
+                {
+                    "name": "--unfinished",
+                    "description": "The number of hours to retain unfinished batch data",
+                    "args": {
+                        "name": "unfinished"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "queue:prune-failed",
+            "description": "Prune stale entries from the failed jobs table",
+            "options": [
+                {
+                    "name": "--hours",
+                    "description": "The number of hours to retain failed jobs data",
+                    "args": {
+                        "name": "hours"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "queue:restart",
+            "description": "Restart queue worker daemons after their current job"
+        },
+        {
+            "name": "queue:retry",
+            "description": "Retry a failed queue job",
+            "options": [
+                {
+                    "name": "--queue",
+                    "description": "Retry all of the failed jobs for the specified queue",
+                    "args": {
+                        "name": "queue"
+                    }
+                },
+                {
+                    "name": "--range",
+                    "description": "Range of job IDs (numeric) to be retried (e.g. 1-5)",
+                    "args": {
+                        "name": "range"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "queue:retry-batch",
+            "description": "Retry the failed jobs for a batch",
+            "options": [
+                {
+                    "name": "--isolated",
+                    "description": "Do not run the command if another instance of the command is already running",
+                    "args": {
+                        "name": "isolated"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "queue:work",
+            "description": "Start processing jobs on the queue as a daemon",
+            "options": [
+                {
+                    "name": "--backoff",
+                    "description": "The number of seconds to wait before retrying a job that encountered an uncaught exception",
+                    "args": {
+                        "name": "backoff"
+                    }
+                },
+                {
+                    "name": "--daemon",
+                    "description": "Run the worker in daemon mode (Deprecated)"
+                },
+                {
+                    "name": "--delay",
+                    "description": "The number of seconds to delay failed jobs (Deprecated)",
+                    "args": {
+                        "name": "delay"
+                    }
+                },
+                {
+                    "name": "--force",
+                    "description": "Force the worker to run even in maintenance mode"
+                },
+                {
+                    "name": "--max-jobs",
+                    "description": "The number of jobs to process before stopping",
+                    "args": {
+                        "name": "max-jobs"
+                    }
+                },
+                {
+                    "name": "--max-time",
+                    "description": "The maximum number of seconds the worker should run",
+                    "args": {
+                        "name": "max-time"
+                    }
+                },
+                {
+                    "name": "--memory",
+                    "description": "The memory limit in megabytes",
+                    "args": {
+                        "name": "memory"
+                    }
+                },
+                {
+                    "name": "--name",
+                    "description": "The name of the worker",
+                    "args": {
+                        "name": "name"
+                    }
+                },
+                {
+                    "name": "--once",
+                    "description": "Only process the next job on the queue"
+                },
+                {
+                    "name": "--queue",
+                    "description": "The names of the queues to work",
+                    "args": {
+                        "name": "queue"
+                    }
+                },
+                {
+                    "name": "--rest",
+                    "description": "Number of seconds to rest between jobs",
+                    "args": {
+                        "name": "rest"
+                    }
+                },
+                {
+                    "name": "--sleep",
+                    "description": "Number of seconds to sleep when no job is available",
+                    "args": {
+                        "name": "sleep"
+                    }
+                },
+                {
+                    "name": "--stop-when-empty",
+                    "description": "Stop when the queue is empty"
+                },
+                {
+                    "name": "--timeout",
+                    "description": "The number of seconds a child process can run",
+                    "args": {
+                        "name": "timeout"
+                    }
+                },
+                {
+                    "name": "--tries",
+                    "description": "Number of times to attempt a job before logging it failed",
+                    "args": {
+                        "name": "tries"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "reverb:install",
+            "description": "Install the Reverb dependencies"
+        },
+        {
+            "name": "reverb:restart",
+            "description": "Restart the Reverb server"
+        },
+        {
+            "name": "reverb:start",
+            "description": "Start the Reverb server",
+            "options": [
+                {
+                    "name": "--debug",
+                    "description": "Indicates whether debug messages should be displayed in the terminal"
+                },
+                {
+                    "name": "--host",
+                    "description": "The IP address the server should bind to",
+                    "args": {
+                        "name": "host"
+                    }
+                },
+                {
+                    "name": "--hostname",
+                    "description": "The hostname the server is accessible from",
+                    "args": {
+                        "name": "hostname"
+                    }
+                },
+                {
+                    "name": "--port",
+                    "description": "The port the server should listen on",
+                    "args": {
+                        "name": "port"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "route:cache",
+            "description": "Create a route cache file for faster route registration"
+        },
+        {
+            "name": "route:clear",
+            "description": "Remove the route cache file"
+        },
+        {
+            "name": "route:list",
+            "description": "List all registered routes",
+            "options": [
+                {
+                    "name": "--domain",
+                    "description": "Filter the routes by domain",
+                    "args": {
+                        "name": "domain"
+                    }
+                },
+                {
+                    "name": "--except-path",
+                    "description": "Do not display the routes matching the given path pattern",
+                    "args": {
+                        "name": "except-path",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--except-vendor",
+                    "description": "Do not display routes defined by vendor packages"
+                },
+                {
+                    "name": "--json",
+                    "description": "Output the route list as JSON"
+                },
+                {
+                    "name": "--method",
+                    "description": "Filter the routes by method",
+                    "args": {
+                        "name": "method"
+                    }
+                },
+                {
+                    "name": "--name",
+                    "description": "Filter the routes by name",
+                    "args": {
+                        "name": "name"
+                    }
+                },
+                {
+                    "name": "--only-vendor",
+                    "description": "Only display routes defined by vendor packages"
+                },
+                {
+                    "name": "--path",
+                    "description": "Only show routes matching the given path pattern",
+                    "args": {
+                        "name": "path",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--reverse",
+                    "description": "Reverse the ordering of the routes"
+                },
+                {
+                    "name": "--sort",
+                    "description": "The column (domain, method, uri, name, action, middleware) to sort by",
+                    "args": {
+                        "name": "sort"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "sail:add",
+            "description": "Add a service to an existing Sail installation"
+        },
+        {
+            "name": "sail:install",
+            "description": "Install Laravel Sail's default Docker Compose file",
+            "options": [
+                {
+                    "name": "--devcontainer",
+                    "description": "Create a .devcontainer configuration directory"
+                },
+                {
+                    "name": "--with",
+                    "description": "The services that should be included in the installation",
+                    "args": {
+                        "name": "with"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "sail:publish",
+            "description": "Publish the Laravel Sail Docker files"
+        },
+        {
+            "name": "sanctum:prune-expired",
+            "description": "Prune tokens expired for more than specified number of hours",
+            "options": [
+                {
+                    "name": "--hours",
+                    "description": "The number of hours to retain expired Sanctum tokens",
+                    "args": {
+                        "name": "hours"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "schedule:clear-cache",
+            "description": "Delete the cached mutex files created by scheduler"
+        },
+        {
+            "name": "schedule:finish",
+            "description": "Handle the completion of a scheduled command"
+        },
+        {
+            "name": "schedule:interrupt",
+            "description": "Interrupt the current schedule run"
+        },
+        {
+            "name": "schedule:list",
+            "description": "List all scheduled tasks",
+            "options": [
+                {
+                    "name": "--next",
+                    "description": "Sort the listed tasks by their next due date"
+                },
+                {
+                    "name": "--timezone",
+                    "description": "The timezone that times should be displayed in",
+                    "args": {
+                        "name": "timezone"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "schedule:run",
+            "description": "Run the scheduled commands"
+        },
+        {
+            "name": "schedule:test",
+            "description": "Run a scheduled command",
+            "options": [
+                {
+                    "name": "--name",
+                    "description": "The name of the scheduled command to run",
+                    "args": {
+                        "name": "name"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "schedule:work",
+            "description": "Start the schedule worker",
+            "options": [
+                {
+                    "name": "--run-output-file",
+                    "description": "The file to direct <info>schedule:run</info> output to",
+                    "args": {
+                        "name": "run-output-file",
+                        "template": "filepaths"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "schema:dump",
+            "description": "Dump the given database schema",
+            "options": [
+                {
+                    "name": "--database",
+                    "description": "The database connection to use",
+                    "args": {
+                        "name": "database"
+                    }
+                },
+                {
+                    "name": "--path",
+                    "description": "The path where the schema dump file should be stored",
+                    "args": {
+                        "name": "path",
+                        "template": "filepaths"
+                    }
+                },
+                {
+                    "name": "--prune",
+                    "description": "Delete all existing migration files"
+                }
+            ]
+        },
+        {
+            "name": "scout:delete-all-indexes",
+            "description": "Delete all indexes"
+        },
+        {
+            "name": "scout:delete-index",
+            "description": "Delete an index"
+        },
+        {
+            "name": "scout:flush",
+            "description": "Flush all of the model's records from the index"
+        },
+        {
+            "name": "scout:import",
+            "description": "Import the given model into the search index",
+            "options": [
+                {
+                    "name": "--chunk",
+                    "description": "The number of records to import at a time (Defaults to configuration value: `scout.chunk.searchable`)",
+                    "args": {
+                        "name": "chunk"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "scout:index",
+            "description": "Create an index",
+            "options": [
+                {
+                    "name": "--key",
+                    "description": "The name of the primary key",
+                    "args": {
+                        "name": "key"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "scout:sync-index-settings",
+            "description": "Sync your configured index settings with your search engine (Meilisearch)"
+        },
+        {
+            "name": "serve",
+            "description": "Serve the application on the PHP development server",
+            "options": [
+                {
+                    "name": "--host",
+                    "description": "The host address to serve the application on",
+                    "args": {
+                        "name": "host"
+                    }
+                },
+                {
+                    "name": "--no-reload",
+                    "description": "Do not reload the development server on .env file changes"
+                },
+                {
+                    "name": "--port",
+                    "description": "The port to serve the application on",
+                    "args": {
+                        "name": "port"
+                    }
+                },
+                {
+                    "name": "--tries",
+                    "description": "The max number of ports to attempt to serve from",
+                    "args": {
+                        "name": "tries"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "spark:install",
+            "description": "Install all of the Spark resources"
+        },
+        {
+            "name": "storage:link",
+            "description": "Create the symbolic links configured for the application",
+            "options": [
+                {
+                    "name": "--force",
+                    "description": "Recreate existing symbolic links"
+                },
+                {
+                    "name": "--relative",
+                    "description": "Create the symbolic link using relative paths"
+                }
+            ]
+        },
+        {
+            "name": "storage:unlink",
+            "description": "Delete existing symbolic links configured for the application"
+        },
+        {
+            "name": "stub:publish",
+            "description": "Publish all stubs that are available for customization",
+            "options": [
+                {
+                    "name": "--existing",
+                    "description": "Publish and overwrite only the files that have already been published"
+                },
+                {
+                    "name": "--force",
+                    "description": "Overwrite any existing files"
+                }
+            ]
+        },
+        {
+            "name": "telescope:clear",
+            "description": "Delete all Telescope data from storage"
+        },
+        {
+            "name": "telescope:install",
+            "description": "Install all of the Telescope resources"
+        },
+        {
+            "name": "telescope:pause",
+            "description": "Pause all Telescope watchers"
+        },
+        {
+            "name": "telescope:prune",
+            "description": "Prune stale entries from the Telescope database",
+            "options": [
+                {
+                    "name": "--hours",
+                    "description": "The number of hours to retain Telescope data",
+                    "args": {
+                        "name": "hours"
+                    }
+                },
+                {
+                    "name": "--keep-exceptions",
+                    "description": "Retain exception data"
+                }
+            ]
+        },
+        {
+            "name": "telescope:publish",
+            "description": "Publish all of the Telescope resources",
+            "options": [
+                {
+                    "name": "--force",
+                    "description": "Overwrite any existing files"
+                }
+            ]
+        },
+        {
+            "name": "telescope:resume",
+            "description": "Unpause all Telescope watchers"
+        },
+        {
+            "name": "test",
+            "description": "Run the application tests",
+            "options": [
+                {
+                    "name": "--compact",
+                    "description": "Indicates whether the compact printer should be used"
+                },
+                {
+                    "name": "--coverage",
+                    "description": "Indicates whether code coverage information should be collected"
+                },
+                {
+                    "name": "--drop-databases",
+                    "description": "Indicates if the test databases should be dropped"
+                },
+                {
+                    "name": "--min",
+                    "description": "Indicates the minimum threshold enforcement for code coverage",
+                    "args": {
+                        "name": "min"
+                    }
+                },
+                {
+                    "name": "--parallel",
+                    "description": "Indicates if the tests should run in parallel"
+                },
+                {
+                    "name": "--profile",
+                    "description": "Lists top 10 slowest tests"
+                },
+                {
+                    "name": "--recreate-databases",
+                    "description": "Indicates if the test databases should be re-created"
+                },
+                {
+                    "name": "--without-databases",
+                    "description": "Indicates if database configuration should be performed"
+                },
+                {
+                    "name": "--without-tty",
+                    "description": "Disable output to TTY"
+                }
+            ]
+        },
+        {
+            "name": "tinker",
+            "description": "Interact with your application",
+            "options": [
+                {
+                    "name": "--execute",
+                    "description": "Execute the given code using Tinker",
+                    "args": {
+                        "name": "execute"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "ui",
+            "description": "Swap the front-end scaffolding for the application",
+            "options": [
+                {
+                    "name": "--auth",
+                    "description": "Install authentication UI scaffolding"
+                },
+                {
+                    "name": "--option",
+                    "description": "Pass an option to the preset command",
+                    "args": {
+                        "name": "option"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "ui:auth",
+            "description": "Scaffold basic login and registration views and routes",
+            "options": [
+                {
+                    "name": "--force",
+                    "description": "Overwrite existing views by default"
+                },
+                {
+                    "name": "--views",
+                    "description": "Only scaffold the authentication views"
+                }
+            ]
+        },
+        {
+            "name": "ui:controllers",
+            "description": "Scaffold the authentication controllers"
+        },
+        {
+            "name": "up",
+            "description": "Bring the application out of maintenance mode"
+        },
+        {
+            "name": "vendor:publish",
+            "description": "Publish any publishable assets from vendor packages",
+            "options": [
+                {
+                    "name": "--all",
+                    "description": "Publish assets for all service providers without prompt"
+                },
+                {
+                    "name": "--existing",
+                    "description": "Publish and overwrite only the files that have already been published"
+                },
+                {
+                    "name": "--force",
+                    "description": "Overwrite any existing files"
+                },
+                {
+                    "name": "--provider",
+                    "description": "The service provider that has assets you want to publish",
+                    "args": {
+                        "name": "provider"
+                    }
+                },
+                {
+                    "name": "--tag",
+                    "description": "One or many tags that have assets you want to publish",
+                    "args": {
+                        "name": "tag"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "view:cache",
+            "description": "Compile all of the application's Blade templates"
+        },
+        {
+            "name": "view:clear",
+            "description": "Clear all compiled view files"
+        }
+    ]
+}

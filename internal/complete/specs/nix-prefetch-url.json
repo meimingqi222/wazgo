@@ -1,0 +1,218 @@
+{
+    "name": "nix-prefetch-url",
+    "description": "download a file and print its hash into the Nix store",
+    "options": [
+        {
+            "name": "--arg",
+            "description": "Pass [name] [expr] to Nix functions",
+            "args": {
+                "name": "arg"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--arg-from-file",
+            "description": "Pass the contents of file as the argument name to Nix functions",
+            "args": {
+                "name": "arg-from-file",
+                "template": "filepaths"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--arg-from-stdin",
+            "description": "Pass the contents of stdin as the argument name to Nix functions",
+            "args": {
+                "name": "arg-from-stdin"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--argstr",
+            "description": "Pass [name] [string] to Nix functions",
+            "args": {
+                "name": "argstr"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": [
+                "-A",
+                "--attr"
+            ],
+            "description": "Fetch from a Nix expression attribute path",
+            "args": {
+                "name": "attr",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": "--cores",
+            "description": "Maximum number of CPU cores to use inside a build",
+            "args": {
+                "name": "cores"
+            }
+        },
+        {
+            "name": "--debug",
+            "description": "Set the logging verbosity level to 'debug'"
+        },
+        {
+            "name": "--eval-store",
+            "description": "The Nix store to use for evaluation",
+            "args": {
+                "name": "eval-store"
+            }
+        },
+        {
+            "name": "--executable",
+            "description": "Set the executable bit on the downloaded file"
+        },
+        {
+            "name": "--fallback",
+            "description": "Build from source if substitution fails"
+        },
+        {
+            "name": "--help",
+            "description": "Show usage information"
+        },
+        {
+            "name": "--impure",
+            "description": "Allow access to mutable paths and repositories"
+        },
+        {
+            "name": [
+                "-I",
+                "--include"
+            ],
+            "description": "Include paths",
+            "args": {
+                "name": "include"
+            }
+        },
+        {
+            "name": [
+                "-K",
+                "--keep-failed"
+            ],
+            "description": "Keep temporary directories of failed builds"
+        },
+        {
+            "name": [
+                "-k",
+                "--keep-going"
+            ],
+            "description": "Keep going after a build fails"
+        },
+        {
+            "name": "--log-format",
+            "description": "Set the format of log output",
+            "args": {
+                "name": "log-format"
+            }
+        },
+        {
+            "name": [
+                "-j",
+                "--max-jobs"
+            ],
+            "description": "Maximum number of parallel builds",
+            "args": {
+                "name": "max-jobs"
+            }
+        },
+        {
+            "name": "--max-silent-time",
+            "description": "Number of seconds of silence before a build is killed",
+            "args": {
+                "name": "max-silent-time"
+            }
+        },
+        {
+            "name": "--name",
+            "description": "Override the name of the file in the Nix store",
+            "args": {
+                "name": "name",
+                "template": "filepaths"
+            }
+        },
+        {
+            "name": [
+                "-Q",
+                "--no-build-output"
+            ],
+            "description": "Do not show build output"
+        },
+        {
+            "name": "--no-gc-warning",
+            "description": "Disable warnings about not using --add-root"
+        },
+        {
+            "name": "--option",
+            "description": "Set the Nix configuration setting name to value",
+            "args": {
+                "name": "option"
+            },
+            "isRepeatable": true
+        },
+        {
+            "name": "--override-flake",
+            "description": "Override the flake registries, redirecting original-ref to resolved-ref",
+            "args": {
+                "name": "override-flake"
+            }
+        },
+        {
+            "name": "--print-path",
+            "description": "Print the store path of the downloaded file"
+        },
+        {
+            "name": "--quiet",
+            "description": "Decrease the logging verbosity level"
+        },
+        {
+            "name": "--readonly-mode",
+            "description": "Do not write to the Nix store"
+        },
+        {
+            "name": "--repair",
+            "description": "During evaluation, rewrite missing or corrupted files in the Nix store"
+        },
+        {
+            "name": "--store",
+            "description": "The URL of the Nix store to use",
+            "args": {
+                "name": "store"
+            }
+        },
+        {
+            "name": "--timeout",
+            "description": "Number of seconds before a build is killed",
+            "args": {
+                "name": "timeout"
+            }
+        },
+        {
+            "name": "--type",
+            "description": "Use the specified cryptographic hash algorithm",
+            "args": {
+                "name": "type"
+            }
+        },
+        {
+            "name": "--unpack",
+            "description": "Unpack the archive and add the result to the Nix store"
+        },
+        {
+            "name": [
+                "-v",
+                "--verbose"
+            ],
+            "description": "Increase the logging verbosity level"
+        },
+        {
+            "name": "--version",
+            "description": "Show version information"
+        }
+    ]
+}
