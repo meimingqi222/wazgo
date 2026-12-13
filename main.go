@@ -369,6 +369,11 @@ type completionServerRequest struct {
 //   - Fast local prediction request: predict + TAB + base64(cwd) + TAB + base64(session) + TAB + base64(prefix)
 //     Response: base64(command\ttier\n) or empty line when no prediction matches
 func cmdCompleteServer(args []string) error {
+	// zsh asks for a dedicated process group so it can terminate generator
+	// children together with a hung server instead of only the server itself.
+	if os.Getenv("WAZGO_SERVER_PROCESS_GROUP") == "1" {
+		adoptProcessGroup()
+	}
 	fs := flag.NewFlagSet("complete-server", flag.ContinueOnError)
 	shell := fs.String("shell", "powershell", "shell syntax mode")
 	if err := fs.Parse(args); err != nil {
