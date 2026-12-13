@@ -1,0 +1,164 @@
+{
+  "name": "wazgo",
+  "description": "Warp-style command prediction and spec-driven completion for any terminal",
+  "options": [
+    {
+      "name": ["-h", "--help"],
+      "description": "Show usage help",
+      "isPersistent": true
+    }
+  ],
+  "subcommands": [
+    {
+      "name": "doctor",
+      "description": "Check installation, database, specs, aliases, and shell integration health",
+      "priority": 92
+    },
+    {
+      "name": "describe",
+      "description": "Explain the command, subcommand, option, or argument under the cursor",
+      "priority": 88,
+      "args": { "name": "line", "description": "Command line to inspect (after --)", "isVariadic": true },
+      "options": [
+        {
+          "name": "--shell",
+          "description": "Shell dialect for parsing",
+          "args": { "name": "shell", "suggestions": ["zsh", "bash", "fish", "powershell", "pwsh", "nushell"] }
+        }
+      ]
+    },
+    {
+      "name": "specs",
+      "description": "Validate custom completion specs or list all available specs",
+      "priority": 86,
+      "subcommands": [
+        {
+          "name": "validate",
+          "description": "Validate a custom JSON spec file or directory",
+          "priority": 90,
+          "args": { "name": "path", "isOptional": true, "template": ["filepaths", "folders"] }
+        },
+        {
+          "name": "list",
+          "description": "List all available built-in and custom command specs",
+          "priority": 80
+        }
+      ]
+    },
+    {
+      "name": "aliases",
+      "description": "List configured user aliases or sync aliases from your shell",
+      "priority": 85,
+      "subcommands": [
+        {
+          "name": "list",
+          "description": "List active user aliases from aliases.json and WAZGO_ALIASES",
+          "priority": 85
+        },
+        {
+          "name": "sync",
+          "description": "Import aliases from your shell into aliases.json",
+          "priority": 90,
+          "options": [
+            {
+              "name": "--shell",
+              "description": "Shell to import aliases from",
+              "args": { "name": "shell", "suggestions": ["pwsh", "powershell", "zsh", "bash", "fish"] }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ignore",
+      "description": "Block, list, or unignore specific commands from autosuggestions",
+      "priority": 84,
+      "args": { "name": "command", "isOptional": true, "isVariadic": true },
+      "options": [
+        { "name": "--list", "description": "List all ignored commands", "exclusiveOn": ["--remove"] },
+        { "name": "--remove", "description": "Remove a command from the ignore list", "exclusiveOn": ["--list"] }
+      ]
+    },
+    {
+      "name": "stats",
+      "description": "Show history command count, spec count, and LLM status",
+      "priority": 82
+    },
+    {
+      "name": "init",
+      "description": "Print the shell integration script",
+      "priority": 80,
+      "args": {
+        "name": "shell",
+        "suggestions": [
+          { "name": "powershell", "description": "PowerShell 7 / Windows PowerShell 5.1" },
+          { "name": "zsh", "description": "Zsh integration with persistent server" },
+          { "name": "bash", "description": "Bash integration" },
+          { "name": "fish", "description": "Fish integration" },
+          { "name": "nushell", "description": "Nushell external completer integration" }
+        ]
+      },
+      "options": [
+        { "name": "--extract-dir", "description": "Directory to write extracted PowerShell companion files", "args": { "name": "dir", "template": "folders" } }
+      ]
+    },
+    {
+      "name": "import",
+      "description": "Import existing shell history into the wazgo database",
+      "priority": 78,
+      "options": [
+        { "name": "--shell", "description": "Source shell history format", "args": { "name": "shell", "suggestions": ["zsh", "bash", "fish", "powershell"] } },
+        { "name": "--file", "description": "Explicit history file path", "args": { "name": "path", "template": "filepaths" } }
+      ]
+    },
+    {
+      "name": "complete",
+      "description": "Compute spec-driven completions for a command line",
+      "priority": 74,
+      "args": { "name": "line", "isVariadic": true },
+      "options": [
+        { "name": "--cwd", "description": "Working directory", "args": { "name": "dir", "template": "folders" } },
+        { "name": "--format", "description": "Output format", "args": { "name": "format", "suggestions": ["tsv", "simple"] } },
+        { "name": "--shell", "description": "Shell syntax mode", "args": { "name": "shell", "suggestions": ["zsh", "bash", "fish", "powershell", "pwsh", "nushell"] } }
+      ]
+    },
+    {
+      "name": "predict",
+      "description": "Predict the next command from history, sequences, workflows, or LLM",
+      "priority": 72,
+      "options": [
+        { "name": "--cwd", "description": "Working directory", "args": { "name": "dir", "template": "folders" } },
+        { "name": "--session", "description": "Session identifier", "args": { "name": "id" } },
+        { "name": "--prefix", "description": "Typed command prefix", "args": { "name": "prefix" } },
+        { "name": "--shell", "description": "Shell syntax mode", "args": { "name": "shell", "suggestions": ["zsh", "bash", "fish", "powershell", "pwsh"] } },
+        { "name": "--fast", "description": "Skip LLM tier and return local prediction only" },
+        { "name": "--tier", "description": "Print prediction tier after a tab" }
+      ]
+    },
+    {
+      "name": "record",
+      "description": "Record a completed command into history",
+      "args": { "name": "command", "isVariadic": true },
+      "options": [
+        { "name": "--cwd", "description": "Working directory", "args": { "name": "dir", "template": "folders" } },
+        { "name": "--session", "description": "Session identifier", "args": { "name": "id" } },
+        { "name": "--exit-code", "description": "Command exit code", "args": { "name": "code" } }
+      ]
+    },
+    {
+      "name": "complete-server",
+      "description": "Run the persistent stdin/stdout completion and prediction server",
+      "options": [
+        { "name": "--shell", "description": "Shell syntax mode", "args": { "name": "shell", "suggestions": ["powershell", "pwsh", "zsh", "bash", "fish"] } }
+      ]
+    },
+    {
+      "name": "session-id",
+      "description": "Print a new unique session ID"
+    },
+    {
+      "name": "help",
+      "description": "Show usage help"
+    }
+  ]
+}

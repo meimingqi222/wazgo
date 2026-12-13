@@ -62,6 +62,9 @@ type Engine struct {
 	Aliases map[string]string
 	// EnvProvider overrides os.Environ() when completing variable references.
 	EnvProvider func() []string
+	// CobraRunner optionally overrides process execution for Cobra `__complete`
+	// delegation (primarily for deterministic tests).
+	CobraRunner func(cmd string, args []string, cwd string) (string, bool)
 	// DisableCache turns off in-memory generator/directory TTL caching (useful in tests).
 	DisableCache bool
 }
@@ -309,8 +312,12 @@ func (e *Engine) argumentSuggestionsDepth(completed []string, trailingSpace bool
 	args := completed[1:]
 
 	if spec == nil {
-		// Unknown command: fall back to file completion.
-		return fileSuggestions(req.Cwd, query)
+		// Unknown command: try Cobra `__complete` delegation for known Cobra CLIs,
+		// otherwise fall back to file completion.
+		if cobraSugs, noFile := e.cobraCompleteSuggestions(cmd, args, query, req.Cwd); len(cobraSugs) > 0 || noFile {
+			return cobraSugs
+		}
+		return e.pathSuggestionsCached(req.Cwd, query, false)
 	}
 
 	st := &walkState{spec: spec, caseInsensitiveOptions: spec.AlwaysCaseInsensitive}
@@ -383,6 +390,11 @@ func (e *Engine) argumentSuggestionsDepth(completed []string, trailingSpace bool
 	// values alongside the positional completions instead of hiding either.
 	if st.pendingOpt != nil && len(st.pendingOpt.Args) > st.pendingArgIndex {
 		values := e.argValueSuggestions(cmdKey, &st.pendingOpt.Args[st.pendingArgIndex], query, req)
+		if len(values) == 0 {
+			if cobraSugs, _ := e.cobraCompleteSuggestions(cmd, args, query, req.Cwd); len(cobraSugs) > 0 {
+				values = cobraSugs
+			}
+		}
 		if !st.pendingOptional {
 			return values
 		}
@@ -431,9 +443,21 @@ func (e *Engine) argumentSuggestionsDepth(completed []string, trailingSpace bool
 	}
 	positional := positionalArg(st.spec, st.positionals)
 	if positional != nil {
-		out = append(out, e.argValueSuggestions(cmdKey, positional, query, req)...)
+		argVals := e.argValueSuggestions(cmdKey, positional, query, req)
+		if len(argVals) == 0 && !strings.HasPrefix(query, "-") {
+			if cobraSugs, _ := e.cobraCompleteSuggestions(cmd, args, query, req.Cwd); len(cobraSugs) > 0 {
+				argVals = cobraSugs
+			}
+		}
+		out = append(out, argVals...)
 	} else if len(st.spec.Subcommands) == 0 {
-		out = append(out, fileSuggestions(req.Cwd, query)...)
+		if !strings.HasPrefix(query, "-") {
+			if cobraSugs, noFile := e.cobraCompleteSuggestions(cmd, args, query, req.Cwd); len(cobraSugs) > 0 || noFile {
+				out = append(out, cobraSugs...)
+				return out
+			}
+		}
+		out = append(out, e.pathSuggestionsCached(req.Cwd, query, false)...)
 	}
 	return out
 }

@@ -222,3 +222,49 @@ func TestParseShellAliasOutput(t *testing.T) {
 		t.Fatalf("unexpected pwsh aliases: %+v", mp)
 	}
 }
+
+func TestCobraCompleteParsingAndFallback(t *testing.T) {
+	sugs, noFile, ok := parseCobraCompleteOutput("prod-api\tProduction API app\nstaging-api\tStaging API app\n:4\n")
+	if !ok || !noFile || len(sugs) != 2 {
+		t.Fatalf("unexpected parse result: sugs=%+v noFile=%v ok=%v", sugs, noFile, ok)
+	}
+	if sugs[0].Value != "prod-api" || sugs[0].Description != "Production API app" {
+		t.Fatalf("unexpected first suggestion: %+v", sugs[0])
+	}
+
+	// Directive 1 (Error) must be rejected.
+	if _, _, ok := parseCobraCompleteOutput("bad\n:1\n"); ok {
+		t.Fatalf("expected error directive :1 to be rejected")
+	}
+
+	// End-to-end Engine fallback for a Cobra CLI with no static arg suggestions.
+	eng := NewEngine(GlobalRegistry())
+	eng.DisableCache = true
+	called := false
+	eng.CobraRunner = func(cmd string, args []string, cwd string) (string, bool) {
+		called = true
+		if cmd != "argocd" || len(args) < 3 || args[0] != "__complete" {
+			t.Errorf("unexpected cobra args: cmd=%q args=%v", cmd, args)
+		}
+		return "payments-svc\tPayments microservice\nauth-svc\tAuth microservice\n:4\n", true
+	}
+
+	got := eng.Complete(Request{Line: "argocd app sync pay", Shell: "zsh"})
+	if !called {
+		t.Fatalf("expected CobraRunner to be invoked for argocd app sync")
+	}
+	if len(got) != 1 || got[0].Value != "payments-svc" {
+		t.Fatalf("expected payments-svc from Cobra fallback, got %+v", got)
+	}
+
+	// Unknown-to-spec Cobra CLI (e.g. istioctl) also gets delegated cleanly.
+	eng2 := NewEngine(&Registry{})
+	eng2.DisableCache = true
+	eng2.CobraRunner = func(cmd string, args []string, cwd string) (string, bool) {
+		return "analyze\tAnalyze Istio configuration\nproxy-status\tShow proxy sync status\n:4\n", true
+	}
+	got2 := eng2.Complete(Request{Line: "istioctl pro", Shell: "zsh"})
+	if len(got2) != 1 || got2[0].Value != "proxy-status" {
+		t.Fatalf("expected proxy-status from istioctl Cobra delegation, got %+v", got2)
+	}
+}

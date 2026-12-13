@@ -270,6 +270,17 @@ _wazgo_accept() {
     fi
 }
 
+# Accept full suggestion when cursor is at end of line, otherwise jump to end of line (Ctrl+E / End)
+_wazgo_accept_or_eol() {
+    if [[ -n "$_WAZGO_SUGGESTION" && "$CURSOR" -eq "${#BUFFER}" ]]; then
+        BUFFER="$_WAZGO_SUGGESTION"
+        CURSOR=${#BUFFER}
+        _wazgo_clear
+    else
+        zle .end-of-line
+    fi
+}
+
 # Accept one word (alt+f)
 _wazgo_accept_word() {
     if [[ -n "$_WAZGO_SUGGESTION" && "$_WAZGO_SUGGESTION" != "$BUFFER" ]]; then
@@ -300,6 +311,7 @@ _wazgo_send_break() {
 zle -N self-insert _wazgo_self_insert
 zle -N backward-delete-char _wazgo_backward_delete
 zle -N _wazgo_accept
+zle -N _wazgo_accept_or_eol
 zle -N _wazgo_accept_word
 zle -N accept-line _wazgo_accept_line
 zle -N send-break _wazgo_send_break
@@ -308,6 +320,10 @@ zle -N zle-line-pre-redraw _wazgo_pre_redraw
 
 bindkey '^[[C' _wazgo_accept
 bindkey '^[OC' _wazgo_accept
+bindkey '^E'   _wazgo_accept_or_eol
+bindkey '^[[F' _wazgo_accept_or_eol
+bindkey '^[OF' _wazgo_accept_or_eol
+bindkey '^[[4~' _wazgo_accept_or_eol
 bindkey '^[f'  _wazgo_accept_word
 
 # --- Spec-driven completion via compsys ---
