@@ -271,6 +271,7 @@ _wazgo_server_read_reply() {
     local -i count=0 sysread_status=0
     while (( EPOCHREALTIME < deadline )); do
         remaining=$(( deadline - EPOCHREALTIME ))
+        (( remaining <= 0 )) && break
         slice=$remaining
         (( slice > 0.02 )) && slice=0.02
         chunk=""
