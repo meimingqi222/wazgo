@@ -4,3 +4,6 @@ shell/*.bash text eol=lf
 shell/*.zsh text eol=lf
 shell/*.fish text eol=lf
 scripts/install.sh text eol=lf
+# Specs are packed into specs.zip byte-for-byte; keep them LF so a Windows
+# checkout produces the same archive (TestSpecsZipMatchesSourceDir).
+internal/complete/specs/*.json text eol=lf

@@ -14,8 +14,8 @@ import (
 )
 
 const (
-	maxAliasDepth   = 5
-	aliasCacheTTL   = 15 * time.Second
+	maxAliasDepth = 5
+	aliasCacheTTL = 15 * time.Second
 )
 
 var (

@@ -39,7 +39,7 @@ type Suggestion struct {
 
 // Request describes a completion invocation.
 type Request struct {
-	Line    string            // full input line up to the cursor
+	Line    string // full input line up to the cursor
 	Cwd     string
 	Shell   string            // optional syntax mode: powershell/pwsh/ps1, or POSIX shell syntax when empty
 	Aliases map[string]string // optional shell alias overrides for this request
