@@ -182,6 +182,11 @@ func commandOutputGenerator(spec commandOutputSpec) Generator {
 	}
 }
 
+func cleanWSLLine(line string) string {
+	line = strings.ReplaceAll(line, "\x00", "")
+	return strings.TrimSpace(line)
+}
+
 func linesToSuggestions(output, desc string) []Suggestion {
 	var out []Suggestion
 	for _, line := range strings.Split(output, "\n") {

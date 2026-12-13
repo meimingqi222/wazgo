@@ -97,6 +97,7 @@ _wazgo_prediction_ready() {
 # fall back to short-lived `wazgo` invocations.
 typeset -g _WAZGO_SRV_IN=""
 typeset -g _WAZGO_SRV_OUT=""
+typeset -g _WAZGO_SRV_READY=""
 typeset -g _WAZGO_US=$'\x1f'
 typeset -g _WAZGO_RS=$'\x1e'
 
@@ -109,6 +110,7 @@ _wazgo_server_stop() {
         exec {_WAZGO_SRV_IN}<&- 2>/dev/null
         _WAZGO_SRV_IN=""
     fi
+    _WAZGO_SRV_READY=""
 }
 
 _wazgo_server_start() {
@@ -117,18 +119,28 @@ _wazgo_server_start() {
     _wazgo_server_stop
     setopt local_options no_monitor no_notify
     coproc command wazgo complete-server --shell zsh 2>/dev/null || return 1
+    disown 2>/dev/null
     local in_fd out_fd
     exec {out_fd}>&p {in_fd}<&p 2>/dev/null || return 1
     # Detach zsh's shared coproc slot immediately so user coproc commands stay free.
-    coproc : 2>/dev/null
+    # Disown both coproc jobs; otherwise zsh prints done/broken-pipe noise at the prompt.
+    coproc : 2>/dev/null && disown 2>/dev/null
     _WAZGO_SRV_OUT="$out_fd"
     _WAZGO_SRV_IN="$in_fd"
+    _WAZGO_SRV_READY=""
     return 0
 }
+
+# Start warming the server outside ZLE; the first interactive query can then use
+# a generous timeout while the binary finishes its one-time startup.
+_wazgo_server_start 2>/dev/null || true
 
 _wazgo_server_query() {
     local frame="$1"
     local timeout="${2:-0.15}"
+    if [[ -z "$_WAZGO_SRV_READY" ]]; then
+        timeout=1.0
+    fi
     _WAZGO_SRV_REPLY=""
     [[ "${WAZGO_ZSH_SERVER:-1}" == "0" ]] && return 1
     _wazgo_server_start || return 1
@@ -141,6 +153,7 @@ _wazgo_server_query() {
         _wazgo_server_stop
         return 1
     fi
+    _WAZGO_SRV_READY=1
     return 0
 }
 
@@ -379,7 +392,9 @@ _wazgo_complete() {
     if _wazgo_server_query "complete-plain${_WAZGO_US}${PWD}${_WAZGO_US}${clean_line}" 0.35; then
         [[ -z "$_WAZGO_SRV_REPLY" ]] && return 1
         local -a recs
-        recs=("${(@s:$_WAZGO_RS:)_WAZGO_SRV_REPLY}")
+        # The p flag is required: without it zsh treats $_WAZGO_RS literally
+        # instead of expanding it as the record separator.
+        recs=("${(@ps:$_WAZGO_RS:)_WAZGO_SRV_REPLY}")
         local rec
         for rec in "${recs[@]}"; do
             [[ -z "$rec" ]] && continue
