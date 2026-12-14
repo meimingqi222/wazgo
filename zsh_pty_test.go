@@ -42,9 +42,14 @@ func buildWazgoPTYBinary(t *testing.T) string {
 }
 
 func zshPTYEnv(home, path string) []string {
+	lang := os.Getenv("LANG")
+	if !strings.Contains(strings.ToUpper(lang), "UTF-8") && !strings.Contains(strings.ToUpper(lang), "UTF8") {
+		lang = "en_US.UTF-8"
+	}
 	return []string{
 		"HOME=" + home,
 		"PATH=" + path,
+		"LANG=" + lang,
 		"TERM=xterm-256color",
 		"PS1=wazgo-test> ",
 		"WAZGO_OLLAMA=0",
@@ -871,4 +876,113 @@ func TestZshHungServerBacksOffAndCleansUpPTY(t *testing.T) {
 		t.Fatalf("fallback Tab completion missing with hung server:\n%s", z.plainSince(beforeTab))
 	}
 	assertNoZshServerJobNoise(t, z.output())
+}
+
+func TestZshPopupPreservesHighlightsWithSyntaxHighlighterPTY(t *testing.T) {
+	realBinary := buildWazgoPTYBinary(t)
+	home := t.TempDir()
+	z := startZshPTY(t, home, filepath.Dir(realBinary)+":/usr/bin:/bin:/usr/sbin:/sbin")
+
+	z.write("export WAZGO_ZSH_POPUP_THEME=light\r")
+	z.write("eval \"$(wazgo init zsh)\"; print -r -- \"INIT:$?\"\r")
+	if !z.waitFor("INIT:0", 3*time.Second) {
+		t.Fatalf("init did not succeed:\n%s", stripANSIPTY(z.output()))
+	}
+	// Simulate zsh-syntax-highlighting <=0.7.x loaded AFTER wazgo: it wraps
+	// wazgo's widgets and unconditionally resets region_highlight=().
+	z.write(`_zsh_highlight() { region_highlight=(); (( ${#BUFFER} >= 3 )) && region_highlight+=("0 3 fg=green"); }; ` +
+		`for w in _wazgo_menu_open _wazgo_menu_down _wazgo_menu_up _wazgo_self_insert; do ` +
+		`zle -A "$w" "orig-$w"; eval "_zsyh_$w() { zle orig-$w \"\$@\" && _zsh_highlight }"; zle -N "$w" "_zsyh_$w"; ` +
+		`done; print -r -- "ZSYH:0"` + "\r")
+	if !z.waitFor("ZSYH:0", 3*time.Second) {
+		t.Fatalf("fake syntax highlighter setup failed:\n%s", stripANSIPTY(z.output()))
+	}
+	z.waitQuiet(250*time.Millisecond, 2*time.Second)
+
+	beforeTab := z.outputLen()
+	z.write("git che")
+	time.Sleep(200 * time.Millisecond)
+	z.write("\t")
+	deadline := time.Now().Add(3 * time.Second)
+	for time.Now().Before(deadline) {
+		if strings.Contains(z.plainSince(beforeTab), "checkout") {
+			break
+		}
+		time.Sleep(20 * time.Millisecond)
+	}
+	z.waitQuiet(200*time.Millisecond, 2*time.Second)
+
+	tabRaw := z.outputSince(beforeTab)
+	if !strings.Contains(tabRaw, "▌") {
+		t.Fatalf("popup missing left selection accent bar:\n%s", stripANSIPTY(tabRaw))
+	}
+	if !strings.Contains(tabRaw, "\x1b[48;5;153m") {
+		t.Fatalf("popup selection background color was wiped by syntax highlighter:\n%q", tabRaw)
+	}
+	if !strings.Contains(tabRaw, "\x1b[48;5;255m") {
+		t.Fatalf("popup card background color was wiped by syntax highlighter:\n%q", tabRaw)
+	}
+	// Verify inline ghost preview on prompt line shows `git checkout`.
+	lines := renderMiniTerm(z.output(), 100, 30)
+	foundCheckout := false
+	for _, line := range lines {
+		if strings.Contains(line, "wazgo-test> git checkout") {
+			foundCheckout = true
+			break
+		}
+	}
+	if !foundCheckout {
+		t.Fatalf("expected inline ghost preview 'git checkout' on prompt line, got:\n%s", strings.Join(lines, "\n"))
+	}
+
+	// Move down to cherry-pick and verify highlight + inline preview both update and survive.
+	beforeDown := z.outputLen()
+	z.write("\x1b[B")
+	z.waitQuiet(250*time.Millisecond, 2*time.Second)
+	downRaw := z.outputSince(beforeDown)
+	if !strings.Contains(downRaw, "\x1b[48;5;153m") {
+		t.Fatalf("selection highlight missing after Down with syntax highlighter:\n%q", downRaw)
+	}
+	lines = renderMiniTerm(z.output(), 100, 30)
+	foundCherryPick := false
+	for _, line := range lines {
+		if strings.Contains(line, "wazgo-test> git cherry-pick") {
+			foundCherryPick = true
+			break
+		}
+	}
+	if !foundCherryPick {
+		t.Fatalf("expected inline ghost preview to update to 'git cherry-pick', got:\n%s", strings.Join(lines, "\n"))
+	}
+}
+
+func TestZshPopupDark256ColorContrastPTY(t *testing.T) {
+	realBinary := buildWazgoPTYBinary(t)
+	home := t.TempDir()
+	z := startZshPTY(t, home, filepath.Dir(realBinary)+":/usr/bin:/bin:/usr/sbin:/sbin")
+
+	z.write("unset COLORTERM; export WAZGO_ZSH_POPUP_THEME=dark\r")
+	z.write("eval \"$(wazgo init zsh)\"; print -r -- \"INIT:$?\"\r")
+	if !z.waitFor("INIT:0", 3*time.Second) {
+		t.Fatalf("init did not succeed:\n%s", stripANSIPTY(z.output()))
+	}
+	z.waitQuiet(250*time.Millisecond, 2*time.Second)
+
+	beforeTab := z.outputLen()
+	z.write("git che")
+	time.Sleep(150 * time.Millisecond)
+	z.write("\t")
+	deadline := time.Now().Add(3 * time.Second)
+	for time.Now().Before(deadline) {
+		if strings.Contains(z.plainSince(beforeTab), "checkout") {
+			break
+		}
+		time.Sleep(20 * time.Millisecond)
+	}
+	z.waitQuiet(200*time.Millisecond, 2*time.Second)
+
+	tabRaw := z.outputSince(beforeTab)
+	if !strings.Contains(tabRaw, "\x1b[48;5;24m") || !strings.Contains(tabRaw, "\x1b[48;5;235m") {
+		t.Fatalf("expected distinct dark 256-color selection (24) and card (235) backgrounds, got:\n%q", tabRaw)
+	}
 }

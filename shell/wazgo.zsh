@@ -28,8 +28,9 @@ _wazgo_clear_interrupted_ghost() {
         print -n -- $'\e7\e[A\e['$(( col + 1 ))$'G\e[J\e8' > /dev/tty 2>/dev/null
     fi
     _WAZGO_SUGGESTION=""
+    _WAZGO_GHOST_HL=""
     POSTDISPLAY=""
-    region_highlight=("${(@)region_highlight:#*fg=#6c6c6c*}")
+    region_highlight=("${(@)region_highlight:#*memo=wazgo-ghost*}")
 }
 
 _wazgo_preexec() {
@@ -39,6 +40,7 @@ _wazgo_preexec() {
 
 _wazgo_precmd() {
     local exit_code=$?
+    _wazgo_wrap_syntax_highlight
     (( exit_code == 130 )) && _wazgo_clear_interrupted_ghost
     # Ctrl+C reaches zsh as SIGINT, not as a key, and aborts the line without
     # running a widget, so an open popup stays drawn. zsh then starts the new
@@ -119,7 +121,8 @@ _wazgo_prediction_ready() {
     if [[ -z "${BUFFER// /}" && -z "$POSTDISPLAY" ]]; then
         _WAZGO_SUGGESTION="$pred"
         POSTDISPLAY="$pred"
-        region_highlight+=("0 ${#pred} fg=#6c6c6c")
+        _WAZGO_GHOST_HL="0 ${#pred} fg=$_WAZGO_GHOST_FG memo=wazgo-ghost"
+        region_highlight=("${(@)region_highlight:#*memo=wazgo-ghost*}" "$_WAZGO_GHOST_HL")
         zle -R 2>/dev/null
     fi
 }
@@ -330,15 +333,43 @@ add-zsh-hook zshexit _wazgo_server_stop
 
 # --- Ghost text prediction via ZLE ---
 typeset -g _WAZGO_SUGGESTION=""
+typeset -g _WAZGO_GHOST_HL=""
+typeset -g _WAZGO_GHOST_FG="244"
 typeset -g _WAZGO_SHOW_PROACTIVE=""
 typeset -g _WAZGO_MIN_CHARS=2
 typeset -g _WAZGO_LAST_BUFFER=""
 typeset -gi _WAZGO_LAST_CURSOR=0
+typeset -ga _WAZGO_MENU_HL
+
+_wazgo_apply_highlights() {
+    if [[ -n "$_WAZGO_MENU_ACTIVE" ]]; then
+        region_highlight=("${(@)region_highlight:#*memo=wazgo-*}" "${_WAZGO_MENU_HL[@]}")
+    elif [[ -n "$_WAZGO_GHOST_HL" && -n "$POSTDISPLAY" ]]; then
+        region_highlight=("${(@)region_highlight:#*memo=wazgo-*}" "$_WAZGO_GHOST_HL")
+    fi
+}
+
+# zsh-syntax-highlighting (<=0.7.x resets region_highlight=() unconditionally)
+# and fast-syntax-highlighting may be loaded before or after wazgo, including
+# deferred in precmd. Wrapping _zsh_highlight ensures POSTDISPLAY styling
+# (Tab popup card and inline ghost text) survives buffer highlighting.
+_wazgo_wrap_syntax_highlight() {
+    if (( ${+functions[_zsh_highlight]} )) && [[ "${functions[_zsh_highlight]}" != *"_wazgo_apply_highlights"* ]]; then
+        functions[_wazgo_orig_zsh_highlight]="${functions[_zsh_highlight]}"
+        _zsh_highlight() {
+            _wazgo_orig_zsh_highlight "$@"
+            local ret=$?
+            _wazgo_apply_highlights
+            return $ret
+        }
+    fi
+}
 
 _wazgo_suggest() {
     _WAZGO_SUGGESTION=""
+    _WAZGO_GHOST_HL=""
     POSTDISPLAY=""
-    region_highlight=("${(@)region_highlight:#*fg=#6c6c6c*}")
+    region_highlight=("${(@)region_highlight:#*memo=wazgo-ghost*}")
 
     local buf="$BUFFER"
     local prediction=""
@@ -378,7 +409,8 @@ _wazgo_suggest() {
         fi
         local start=${#BUFFER}
         local end=$((start + ${#POSTDISPLAY}))
-        region_highlight+=("$start $end fg=#6c6c6c")
+        _WAZGO_GHOST_HL="$start $end fg=$_WAZGO_GHOST_FG memo=wazgo-ghost"
+        region_highlight=("${(@)region_highlight:#*memo=wazgo-ghost*}" "$_WAZGO_GHOST_HL")
     fi
     _WAZGO_LAST_BUFFER="$BUFFER"
     _WAZGO_LAST_CURSOR=$CURSOR
@@ -386,21 +418,29 @@ _wazgo_suggest() {
 
 _wazgo_clear() {
     _WAZGO_SUGGESTION=""
+    _WAZGO_GHOST_HL=""
     POSTDISPLAY=""
-    region_highlight=("${(@)region_highlight:#*fg=#6c6c6c*}")
+    region_highlight=("${(@)region_highlight:#*memo=wazgo-ghost*}")
 }
 
 _wazgo_pre_redraw() {
+    _wazgo_wrap_syntax_highlight
     # The Tab popup owns POSTDISPLAY while open.
-    [[ -n "$_WAZGO_MENU_ACTIVE" ]] && return
+    if [[ -n "$_WAZGO_MENU_ACTIVE" ]]; then
+        _wazgo_apply_highlights
+        return
+    fi
     if [[ -n "$POSTDISPLAY" && "$BUFFER" != "$_WAZGO_LAST_BUFFER" ]]; then
         _wazgo_clear
+    elif [[ -n "$_WAZGO_GHOST_HL" && -n "$POSTDISPLAY" ]]; then
+        _wazgo_apply_highlights
     fi
     _WAZGO_LAST_BUFFER="$BUFFER"
     _WAZGO_LAST_CURSOR=$CURSOR
 }
 
 _wazgo_line_init() {
+    _wazgo_wrap_syntax_highlight
     # A popup left open by Ctrl+C (SIGINT aborts the line without a widget).
     _wazgo_menu_close
     _wazgo_register_pred_fd
@@ -657,16 +697,17 @@ _wazgo_menu_prompt_width() {
 }
 
 # Appends $1 to the popup text, highlighted with $2.
+# Note: zsh region_highlight expects `memo=...` as a space-separated 4th field.
 _wazgo_menu_put() {
     local -i s=${#out}
     out+="$1"
-    [[ -n "$2" ]] && hl+=("$(( base + s )) $(( base + ${#out} )) $2,memo=wazgo-menu")
+    [[ -n "$2" ]] && hl+=("$(( base + s )) $(( base + ${#out} )) $2 memo=wazgo-menu")
 }
 
 # Popup colours follow the terminal theme: each open asks the terminal for its
-# background (OSC 11, as vim and fzf do) and derives the card, selection,
-# border and text shades by blending that background toward black or white.
-# WAZGO_ZSH_POPUP_THEME=light|dark skips the query.
+# background (OSC 11, as vim and fzf do) and uses tuned palettes for both
+# 24-bit truecolor and 256-color terminals (such as macOS Terminal.app).
+# WAZGO_ZSH_POPUP_THEME=light|dark skips auto-detection.
 typeset -gA _WAZGO_MP
 typeset -g _WAZGO_MENU_BG="" _WAZGO_MENU_LIGHT=""
 typeset -gi _WAZGO_MENU_OSC=1
@@ -674,11 +715,13 @@ typeset -gi _WAZGO_MENU_OSC=1
 # REPLY = background colour as rrggbb, from the terminal.
 _wazgo_menu_query_bg() {
     setopt local_options extended_glob
+    # Apple Terminal does not answer OSC 11; skip to avoid waiting for timeout.
+    [[ "$TERM_PROGRAM" == "Apple_Terminal" ]] && { _WAZGO_MENU_OSC=0; return 1; }
     (( _WAZGO_MENU_OSC )) && [[ -t 1 && -w /dev/tty ]] || return 1
     local reply="" c x
     local -a rgb
     print -n $'\e]11;?\a' > /dev/tty
-    while read -rs -k 1 -t 0.2 c < /dev/tty; do
+    while read -rs -k 1 -t 0.06 c < /dev/tty; do
         reply+="$c"
         [[ "$c" == $'\a' || "$reply" == *$'\e\\' ]] && break
     done
@@ -707,35 +750,91 @@ _wazgo_mix() {
 }
 
 _wazgo_menu_palette() {
-    local bg="" to k
+    local bg=""
+    local -i tc=0
+    [[ "$COLORTERM" == (truecolor|24bit) ]] && tc=1
+
     case "${WAZGO_ZSH_POPUP_THEME:-auto}" in
         dark)  bg=1e1e1e ;;
-        light) bg=f7f7f7 ;;
+        light) bg=ffffff ;;
         *)     _wazgo_menu_query_bg && _WAZGO_MENU_BG="$REPLY"; bg="$_WAZGO_MENU_BG" ;;
     esac
     if [[ -z "$bg" ]]; then
         # COLORFGBG is "fg;bg" with ANSI indices; 7 and 15 are light backgrounds.
-        case "${COLORFGBG##*;}" in 7|15) bg=f7f7f7 ;; *) bg=1e1e1e ;; esac
+        case "${COLORFGBG##*;}" in
+            7|15) bg=ffffff ;;
+            0|8)  bg=1e1e1e ;;
+        esac
     fi
+    if [[ -z "$bg" && "$TERM_PROGRAM" == "Apple_Terminal" ]]; then
+        # Apple Terminal omits COLORFGBG and ignores OSC 11; inspect its profile once.
+        local prof=""
+        prof=$(command defaults read com.apple.Terminal "Default Window Settings" 2>/dev/null)
+        case "$prof" in
+            Basic|Novel|"Man Page"|"Silver Aerogel"|*Light*|*White*) bg=ffffff ;;
+            Pro|Homebrew|Ocean|Grass|"Red Sands"|*Dark*|*Night*|*Black*) bg=1e1e1e ;;
+            *)
+                if [[ "$(command defaults read -g AppleInterfaceStyle 2>/dev/null)" == "Dark" ]]; then
+                    bg=1e1e1e
+                else
+                    bg=ffffff
+                fi
+                ;;
+        esac
+        _WAZGO_MENU_BG="$bg"
+    fi
+    [[ -z "$bg" ]] && bg=1e1e1e
+
     local -i r=$(( 16#${bg[1,2]} )) g=$(( 16#${bg[3,4]} )) b=$(( 16#${bg[5,6]} ))
-    local -A pct
     if (( (299 * r + 587 * g + 114 * b) / 1000 > 140 )); then
-        _WAZGO_MENU_LIGHT=1 to=000000
-        pct=(card 4 border 22 thumb 45 desc 48 descsel 52 name 78 namesel 100 match 100)
-        _WAZGO_MP=(opt '#3a8a2e' dir '#2b6cb0' file '#9a6700' arg '#8250df' cmd '#6e7781')
-        _wazgo_mix "$bg" 2b6cb0 18; _WAZGO_MP[sel]="$REPLY"
-        _wazgo_mix "$bg" 3a8a2e 14; _WAZGO_MP[marked]="$REPLY"
+        _WAZGO_MENU_LIGHT=1
+        if (( tc )); then
+            _WAZGO_MP=(
+                accent '#2563eb'
+                name '#334155' namesel '#0f172a'
+                match '#0f172a' matchsel '#1d4ed8'
+                desc '#64748b' descsel '#334155' ghost '#94a3b8'
+                opt '#15803d' dir '#1d4ed8' file '#a16207' arg '#7e22ce' cmd '#475569'
+            )
+            _wazgo_mix "$bg" 000000 5;  _WAZGO_MP[card]="$REPLY"
+            _wazgo_mix "$bg" 000000 20; _WAZGO_MP[border]="$REPLY"
+            _wazgo_mix "$bg" 000000 45; _WAZGO_MP[thumb]="$REPLY"
+            _wazgo_mix "$bg" 2563eb 18; _WAZGO_MP[sel]="$REPLY"
+            _wazgo_mix "$bg" 16a34a 15; _WAZGO_MP[marked]="$REPLY"
+        else
+            # Hand-tuned xterm-256 light palette so card/selection contrast stays crisp.
+            _WAZGO_MP=(
+                card 255 border 250 thumb 244 sel 153 marked 151 accent 26
+                name 238 namesel 232 match 232 matchsel 25
+                desc 244 descsel 236 ghost 245
+                opt 28 dir 25 file 130 arg 91 cmd 242
+            )
+        fi
     else
-        _WAZGO_MENU_LIGHT="" to=ffffff
-        pct=(card 7 border 28 thumb 55 desc 50 descsel 70 name 78 namesel 100 match 100)
-        _WAZGO_MP=(opt '#98c379' dir '#61afef' file '#e5c07b' arg '#c678dd' cmd '#9da5b4')
-        _wazgo_mix "$bg" 61afef 28; _WAZGO_MP[sel]="$REPLY"
-        _wazgo_mix "$bg" 98c379 20; _WAZGO_MP[marked]="$REPLY"
+        _WAZGO_MENU_LIGHT=""
+        if (( tc )); then
+            _WAZGO_MP=(
+                accent '#60a5fa'
+                name '#d4d8df' namesel '#ffffff'
+                match '#ffffff' matchsel '#93c5fd'
+                desc '#7d8590' descsel '#cbd5e1' ghost '#7d8590'
+                opt '#86efac' dir '#7dd3fc' file '#fcd34d' arg '#d8b4fe' cmd '#9ca3af'
+            )
+            _wazgo_mix "$bg" ffffff 7;  _WAZGO_MP[card]="$REPLY"
+            _wazgo_mix "$bg" ffffff 24; _WAZGO_MP[border]="$REPLY"
+            _wazgo_mix "$bg" ffffff 52; _WAZGO_MP[thumb]="$REPLY"
+            _wazgo_mix "$bg" 3b82f6 28; _WAZGO_MP[sel]="$REPLY"
+            _wazgo_mix "$bg" 22c55e 22; _WAZGO_MP[marked]="$REPLY"
+        else
+            # Hand-tuned xterm-256 dark palette so nearcolor doesn't flatten sel into card.
+            _WAZGO_MP=(
+                card 235 border 240 thumb 246 sel 24 marked 22 accent 75
+                name 252 namesel 231 match 231 matchsel 153
+                desc 244 descsel 253 ghost 243
+                opt 114 dir 75 file 180 arg 176 cmd 246
+            )
+        fi
     fi
-    for k in ${(k)pct}; do
-        _wazgo_mix "$bg" "$to" "${pct[$k]}"
-        _WAZGO_MP[$k]="$REPLY"
-    done
 }
 
 _wazgo_menu_render() {
@@ -744,82 +843,137 @@ _wazgo_menu_render() {
     (( _WAZGO_MENU_SEL < _WAZGO_MENU_TOP )) && _WAZGO_MENU_TOP=_WAZGO_MENU_SEL
     (( _WAZGO_MENU_SEL >= _WAZGO_MENU_TOP + rows )) && _WAZGO_MENU_TOP=$(( _WAZGO_MENU_SEL - rows + 1 ))
 
-    # Column widths come from every candidate so scrolling doesn't resize the card.
-    local -i namew=4 descw=0 w
-    # Size from the best matches; a long fuzzy straggler far down the list
-    # should not stretch the card.
+    # Column widths come from top candidates so scrolling doesn't resize the card.
+    local -i namew=4 descw=0 w max_namew=28
     for (( i = 1; i <= n && i <= 40; i++ )); do
         w=${(m)#_WAZGO_CV[i]}; (( w > namew )) && namew=w
         w=${(m)#_WAZGO_CD[i]}; (( w > descw )) && descw=w
     done
-    (( namew > 26 )) && namew=26
-    (( descw > 44 )) && descw=44
-    # Row: │ + space + dot + space + name [+ 2 + desc] + space + │
-    local -i box=$(( 6 + namew + (descw ? 2 + descw : 0) ))
+    # Give paths/filenames plenty of room when there are no descriptions.
+    (( descw == 0 )) && max_namew=48
+    (( namew > max_namew )) && namew=max_namew
+    (( descw > 46 )) && descw=46
+    # Row: │ + bar + space + icon + space + name [+ 2 + desc] + space + │
+    local -i box=$(( 7 + namew + (descw ? 2 + descw : 0) ))
     if (( box > cols - 1 )); then
         (( descw -= box - (cols - 1) ))
         if (( descw < 8 )); then
             descw=0
-            namew=$(( cols - 7 )); (( namew < 4 )) && namew=4
+            namew=$(( cols - 8 )); (( namew < 4 )) && namew=4
         fi
-        box=$(( 6 + namew + (descw ? 2 + descw : 0) ))
+        box=$(( 7 + namew + (descw ? 2 + descw : 0) ))
     fi
 
-    # Align candidate names under the word being completed, like Warp.
+    # Align candidate names directly under the word being completed, like Warp.
     local token="${LBUFFER##*[[:space:]]}"
     local before="${LBUFFER%"$token"}"
-    local -i col
+    local -i col cursor_col
     if [[ "$before" == *$'\n'* ]]; then
         before="${before##*$'\n'}"; col=${(m)#before}
     else
         col=$(( _WAZGO_MENU_PW + ${(m)#before} ))
     fi
-    local -i left=$(( col % cols - 4 ))
+    if [[ "$LBUFFER" == *$'\n'* ]]; then
+        local tail="${LBUFFER##*$'\n'}"
+        cursor_col=${(m)#tail}
+    else
+        cursor_col=$(( _WAZGO_MENU_PW + ${(m)#LBUFFER} ))
+    fi
+    local -i left=$(( col % cols - 5 ))
     (( left > cols - 1 - box )) && left=$(( cols - 1 - box ))
     (( left < 0 )) && left=0
     local pad="${(l:left:: :)}"
 
-    local q="${${token#[\'\"]}:l}"
-    local out=$'\n' REPLY name desc bfg ch sel bg nfg dfg
+    local tok="${token#[\'\"]}"
+    local q="${tok:l}"
+    local out="" REPLY name desc icon bfg ch bg nfg mfg dfg
     local -a hl
-    local -i base=${#BUFFER} qi thumb0=0 thumb1=-1
+    local -i base=${#BUFFER} qi thumb0=0 thumb1=-1 sel
     if (( n > rows )); then
         thumb0=$(( (_WAZGO_MENU_TOP - 1) * rows / n ))
         thumb1=$(( thumb0 + (rows * rows + n - 1) / n - 1 ))
     fi
 
-    _wazgo_menu_put "$pad"
+    # Inline ghost preview of the selected candidate on the prompt line (Warp-style).
+    if [[ -z "$RBUFFER" ]]; then
+        local cur="${_WAZGO_CV[_WAZGO_MENU_SEL]}"
+        if [[ "${cur:l}" == "$q"* ]] && (( ${#cur} > ${#tok} )); then
+            local inline="${cur[${#tok}+1,-1]}"
+            local -i avail=$(( cols - (cursor_col % cols) - 1 ))
+            if (( avail > 0 )); then
+                _wazgo_menu_fit "$inline" avail
+                [[ -n "$REPLY" ]] && _wazgo_menu_put "$REPLY" "fg=${_WAZGO_MP[ghost]}"
+            fi
+        fi
+    fi
+
+    _wazgo_menu_put $'\n'"$pad"
     _wazgo_menu_put "╭${(l:box-2::─:)}╮" "fg=${_WAZGO_MP[border]}"
     for (( i = _WAZGO_MENU_TOP; i < _WAZGO_MENU_TOP + rows; i++ )); do
         sel=$(( i == _WAZGO_MENU_SEL ))
         if (( sel )); then
-            bg=${_WAZGO_MP[sel]} nfg="${_WAZGO_MP[namesel]},bold" dfg=${_WAZGO_MP[descsel]}
+            bg=${_WAZGO_MP[sel]} nfg="${_WAZGO_MP[namesel]},bold" mfg=${_WAZGO_MP[matchsel]} dfg=${_WAZGO_MP[descsel]}
         else
-            bg=${_WAZGO_MP[card]} nfg=${_WAZGO_MP[name]} dfg=${_WAZGO_MP[desc]}
+            bg=${_WAZGO_MP[card]} nfg=${_WAZGO_MP[name]} mfg=${_WAZGO_MP[match]} dfg=${_WAZGO_MP[desc]}
         fi
         case "${_WAZGO_CT[i]}" in
-            option)                 bfg=${_WAZGO_MP[opt]} ;;
-            directory)              bfg=${_WAZGO_MP[dir]} ;;
-            file)                   bfg=${_WAZGO_MP[file]} ;;
-            subcommand|command|'')  bfg=${_WAZGO_MP[cmd]} ;;
-            *)                      bfg=${_WAZGO_MP[arg]} ;;
+            option)                 bfg=${_WAZGO_MP[opt]}  icon="-" ;;
+            directory)              bfg=${_WAZGO_MP[dir]}  icon="/" ;;
+            file)                   bfg=${_WAZGO_MP[file]} icon="·" ;;
+            subcommand|command|'')  bfg=${_WAZGO_MP[cmd]}  icon="›" ;;
+            *)                      bfg=${_WAZGO_MP[arg]}  icon="◇" ;;
         esac
         _wazgo_menu_put $'\n'"$pad"
         _wazgo_menu_put "│" "fg=${_WAZGO_MP[border]}"
+        if (( sel )); then
+            _wazgo_menu_put "▌" "fg=${_WAZGO_MP[accent]},bg=$bg"
+        else
+            _wazgo_menu_put " " "bg=$bg"
+        fi
         _wazgo_menu_put " " "bg=$bg"
-        _wazgo_menu_put "●" "fg=$bfg,bg=$bg"
+        _wazgo_menu_put "$icon" "fg=$bfg,bg=$bg"
         _wazgo_menu_put " " "bg=$bg"
-        # Name: typed characters (prefix or fuzzy subsequence) in bold white.
+        # Candidate name: coalesce matched/unmatched spans for crisp, fast rendering.
         _wazgo_menu_fit "${_WAZGO_CV[i]}" namew; name="$REPLY"
-        qi=1
-        for (( j = 1; j <= ${#name}; j++ )); do
-            ch="${name[j]}"
-            if (( qi <= ${#q} )) && [[ "${ch:l}" == "${q[qi]}" ]]; then
-                _wazgo_menu_put "$ch" "fg=${_WAZGO_MP[match]},bg=$bg,bold"; (( qi++ ))
-            else
-                _wazgo_menu_put "$ch" "fg=$nfg,bg=$bg"
+        if [[ -n "$q" && "${name:l}" == "$q"* ]]; then
+            local -i qlen=${#q}
+            (( qlen > ${#name} )) && qlen=${#name}
+            _wazgo_menu_put "${name[1,qlen]}" "fg=$mfg,bg=$bg,bold"
+            (( ${#name} > qlen )) && _wazgo_menu_put "${name[qlen+1,-1]}" "fg=$nfg,bg=$bg"
+        elif [[ -n "$q" ]]; then
+            local run=""
+            local -i run_m=-1 is_m
+            qi=1
+            for (( j = 1; j <= ${#name}; j++ )); do
+                ch="${name[j]}"
+                if (( qi <= ${#q} )) && [[ "${ch:l}" == "${q[qi]}" ]]; then
+                    is_m=1; (( qi++ ))
+                else
+                    is_m=0
+                fi
+                if (( is_m != run_m )); then
+                    if [[ -n "$run" ]]; then
+                        if (( run_m )); then
+                            _wazgo_menu_put "$run" "fg=$mfg,bg=$bg,bold"
+                        else
+                            _wazgo_menu_put "$run" "fg=$nfg,bg=$bg"
+                        fi
+                    fi
+                    run="$ch" run_m=$is_m
+                else
+                    run+="$ch"
+                fi
+            done
+            if [[ -n "$run" ]]; then
+                if (( run_m )); then
+                    _wazgo_menu_put "$run" "fg=$mfg,bg=$bg,bold"
+                else
+                    _wazgo_menu_put "$run" "fg=$nfg,bg=$bg"
+                fi
             fi
-        done
+        else
+            _wazgo_menu_put "$name" "fg=$nfg,bg=$bg"
+        fi
         _wazgo_menu_put "${(l:namew-${(m)#name}:: :)}" "bg=$bg"
         if (( descw )); then
             _wazgo_menu_fit "${_WAZGO_CD[i]//[[:cntrl:]]/ }" descw; desc="$REPLY"
@@ -833,10 +987,14 @@ _wazgo_menu_render() {
         fi
     done
     _wazgo_menu_put $'\n'"$pad"
-    # Bottom border carries the position and the fzf hint when they fit.
-    local hint=" ⌃F fzf "
-    (( n > rows )) && hint=" $_WAZGO_MENU_SEL/$n ·$hint"
-    if (( ${(m)#hint} + 4 <= box - 2 )); then
+    # Bottom border carries the position and fzf hint when they fit.
+    local hint=""
+    (( n > rows )) && hint=" $_WAZGO_MENU_SEL/$n "
+    if (( ${+commands[fzf]} )); then
+        hint="${hint:+${hint% } · }^F fzf "
+        [[ "$hint" != " "* ]] && hint=" $hint"
+    fi
+    if [[ -n "$hint" ]] && (( ${(m)#hint} + 4 <= box - 2 )); then
         _wazgo_menu_put "╰${(l:box-3-${(m)#hint}::─:)}" "fg=${_WAZGO_MP[border]}"
         _wazgo_menu_put "$hint" "fg=${_WAZGO_MP[desc]}"
         _wazgo_menu_put "─╯" "fg=${_WAZGO_MP[border]}"
@@ -846,15 +1004,17 @@ _wazgo_menu_render() {
 
     POSTDISPLAY="$out"
     _WAZGO_MENU_LINES=$(( rows + 2 ))
-    region_highlight=("${(@)region_highlight:#*memo=wazgo-menu*}" "${hl[@]}")
+    _WAZGO_MENU_HL=("${hl[@]}")
+    region_highlight=("${(@)region_highlight:#*memo=wazgo-*}" "${_WAZGO_MENU_HL[@]}")
     zle -R
 }
 
 _wazgo_menu_close() {
     [[ -n "$_WAZGO_MENU_ACTIVE" ]] || return 0
     _WAZGO_MENU_ACTIVE=""
+    _WAZGO_MENU_HL=()
     POSTDISPLAY=""
-    region_highlight=("${(@)region_highlight:#*memo=wazgo-menu*}")
+    region_highlight=("${(@)region_highlight:#*memo=wazgo-*}")
     [[ "$KEYMAP" == wazgo-menu ]] && zle -K "${_WAZGO_MENU_KEYMAP:-main}"
     _WAZGO_LAST_BUFFER="$BUFFER"
 }
@@ -880,10 +1040,15 @@ elif [ -f "$v" ]; then bat --color=always --style=numbers --line-range=:300 "$v"
 elif git rev-parse --verify --quiet "$v" >/dev/null 2>&1; then git log --oneline --decorate --color=always -30 "$v"
 else printf "%s\n" {3} | sed "s/\x1b\[[0-9;]*m//g"; fi'
 
-# REPLY = 24-bit foreground escape for palette colour $1.
+# REPLY = foreground ANSI escape for palette colour $1 (#rrggbb or 256-color index).
 _wazgo_ansi_fg() {
-    local c="${_WAZGO_MP[$1]#\#}"
-    REPLY=$'\e[38;2;'"$(( 16#${c[1,2]} ));$(( 16#${c[3,4]} ));$(( 16#${c[5,6]} ))m"
+    local c="${_WAZGO_MP[$1]}"
+    if [[ "$c" == \#* ]]; then
+        c="${c#\#}"
+        REPLY=$'\e[38;2;'"$(( 16#${c[1,2]} ));$(( 16#${c[3,4]} ));$(( 16#${c[5,6]} ))m"
+    else
+        REPLY=$'\e[38;5;'"${c}m"
+    fi
 }
 
 # Ctrl+F in the popup: hand the same candidates to fzf for preview and
@@ -893,7 +1058,7 @@ _wazgo_menu_fzf() {
         zle -M "wazgo: fzf not found"
         return
     fi
-    local token="${LBUFFER##*[[:space:]]}" b
+    local token="${LBUFFER##*[[:space:]]}" b icon
     local -i i w=4
     for (( i = 1; i <= ${#_WAZGO_CV}; i++ )); do
         (( ${(m)#_WAZGO_CV[i]} > w )) && w=${(m)#_WAZGO_CV[i]}
@@ -902,14 +1067,14 @@ _wazgo_menu_fzf() {
     local -a lines picked
     for (( i = 1; i <= ${#_WAZGO_CV}; i++ )); do
         case "${_WAZGO_CT[i]}" in
-            option)                _wazgo_ansi_fg opt ;;
-            directory)             _wazgo_ansi_fg dir ;;
-            file)                  _wazgo_ansi_fg file ;;
-            subcommand|command|'') _wazgo_ansi_fg cmd ;;
-            *)                     _wazgo_ansi_fg arg ;;
+            option)                _wazgo_ansi_fg opt;  icon="-" ;;
+            directory)             _wazgo_ansi_fg dir;  icon="/" ;;
+            file)                  _wazgo_ansi_fg file; icon="·" ;;
+            subcommand|command|'') _wazgo_ansi_fg cmd;  icon="›" ;;
+            *)                     _wazgo_ansi_fg arg;  icon="◇" ;;
         esac
-        b="$REPLY●"$'\e[0m'
-        # value (hidden, returned) <TAB> type dot + padded value <TAB> description
+        b="$REPLY$icon"$'\e[0m'
+        # value (hidden, returned) <TAB> type icon + padded value <TAB> description
         lines+=("${_WAZGO_CV[i]}"$'\t'"$b ${(r:w:: :)_WAZGO_CV[i]}"$'\t'$'\e[2m'"${_WAZGO_CD[i]//$'\t'/ }"$'\e[0m')
     done
     _wazgo_menu_close
@@ -932,6 +1097,7 @@ _wazgo_menu_fzf() {
 }
 
 _wazgo_menu_open() {
+    _wazgo_wrap_syntax_highlight
     if [[ -z "${LBUFFER//[[:space:]]/}" ]] || ! _wazgo_fetch_candidates "$LBUFFER"; then
         zle "${_WAZGO_TAB_FALLBACK:-expand-or-complete}"
         return
@@ -1028,3 +1194,5 @@ fi
 # Ctrl-X Ctrl-W forces wazgo completion even when compdef registration is disabled.
 zle -C wazgo-complete complete-word _wazgo_complete
 bindkey '^X^W' wazgo-complete
+
+_wazgo_wrap_syntax_highlight
