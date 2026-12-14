@@ -287,6 +287,10 @@ func TestProjectFileGeneratorsEngineWiring(t *testing.T) {
 			t.Fatalf("expected %q completion for %q, got %v", tc.want, tc.line, values(res))
 		}
 	}
+	res := eng.Complete(Request{Line: "cmake --build=. --preset ", Cwd: dir, Shell: "powershell"})
+	if containsValue(res, "dev-config") || containsValue(res, "dev-build") {
+		t.Fatalf("invalid --build=. must not suggest presets, got %v", values(res))
+	}
 }
 
 func TestWSLUTF16OutputParsing(t *testing.T) {

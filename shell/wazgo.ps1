@@ -213,20 +213,36 @@ $script:wazgoCompleter = {
         return
     }
     $cwd = (Get-Location).Path
-    $rows = $null
+    $serverRaw = $null
     if ($script:wazgoCommandPredictor) {
         try {
             $serverRaw = [Wazgo.PowerShell.WazgoPredictor]::Complete($line, $cwd, 450)
-            if ($null -ne $serverRaw) {
-                $rows = if ($serverRaw.Length -eq 0) { @() } else { $serverRaw -split "`r?`n" }
-            }
         } catch {
-            $rows = $null
+            $serverRaw = $null
         }
     }
-    if ($null -eq $rows) {
-        $rows = & wazgo complete --cwd $cwd --shell powershell -- "$line" 2>$null
+    if ($null -eq $serverRaw) {
+        # Windows PowerShell's legacy native argv handling strips embedded
+        # quotes. Send one ASCII frame via stdin so quoted paths, trailing
+        # whitespace and non-ASCII text survive even without the predictor.
+        $utf8 = [System.Text.Encoding]::UTF8
+        $cwd64 = [Convert]::ToBase64String($utf8.GetBytes($cwd))
+        $line64 = [Convert]::ToBase64String($utf8.GetBytes($line))
+        $frame = $cwd64 + [char]9 + $line64
+        $OutputEncoding = [System.Text.Encoding]::ASCII
+        try {
+            $reply = $frame | & wazgo complete-server --shell powershell 2>$null
+            if ($LASTEXITCODE -eq 0 -and $reply) {
+                $serverRaw = $utf8.GetString([Convert]::FromBase64String([string]$reply))
+            }
+        } catch {
+            return
+        }
     }
+    if ([string]::IsNullOrEmpty($serverRaw)) {
+        return
+    }
+    $rows = $serverRaw -split "`r?`n"
     foreach ($row in $rows) {
         $parts = $row -split "`t", 3
         if ($parts[0]) {

@@ -43,6 +43,9 @@ type Request struct {
 	Cwd     string
 	Shell   string            // optional syntax mode: powershell/pwsh/ps1, or POSIX shell syntax when empty
 	Aliases map[string]string // optional shell alias overrides for this request
+
+	// Resolved by the option walker; begins with the actual task subcommand.
+	denoTaskTokens []string
 }
 
 // Engine produces completions.
@@ -326,6 +329,11 @@ func (e *Engine) argumentSuggestionsDepth(completed []string, trailingSpace bool
 	cmd := completed[0]
 	cmdKey := normalizeCommandName(cmd)
 	spec := e.registry.Lookup(cmd)
+	if spec == nil && cmdKey != cmd {
+		// An explicit executable path can still use the basename's spec.
+		// Keep the original tokens for offsets and command execution.
+		spec = e.registry.Lookup(cmdKey)
+	}
 	args := completed[1:]
 
 	if spec == nil {
@@ -363,9 +371,21 @@ func (e *Engine) argumentSuggestionsDepth(completed []string, trailingSpace bool
 			continue
 		}
 		if !st.optionsDone && strings.HasPrefix(tok, "-") && tok != "-" {
-			opt := st.findOption(tok)
-			st.markOptionUsed(opt, tok)
-			if opt != nil && opt.TakesSeparateValue() && !strings.Contains(tok, "=") {
+			optionToken := tok
+			if cmdKey == "deno" && st.spec.matchesName("task") && st.positionals == 0 {
+				if normalized, booleans, ok := denoTaskClusterConfig(tok); ok {
+					for _, flag := range booleans {
+						short := "-" + string(flag)
+						if opt := st.findOption(short); opt != nil {
+							st.markOptionUsed(opt, short)
+						}
+					}
+					optionToken = normalized
+				}
+			}
+			opt := st.findOption(optionToken)
+			st.markOptionUsed(opt, optionToken)
+			if opt != nil && opt.TakesSeparateValue() && !strings.Contains(optionToken, "=") {
 				st.pendingOpt = opt
 				st.pendingOptional = opt.HasOptionalSeparateValue()
 				st.pendingArgIndex = 0
@@ -378,6 +398,9 @@ func (e *Engine) argumentSuggestionsDepth(completed []string, trailingSpace bool
 				st.inheritPersistentOptions()
 				st.spec = sub
 				st.positionals = 0
+				if cmdKey == "deno" && !st.optionsDone && sub.matchesName("task") {
+					req.denoTaskTokens = args[i:]
+				}
 				if sub.AlwaysCaseInsensitive {
 					st.caseInsensitiveOptions = true
 				}

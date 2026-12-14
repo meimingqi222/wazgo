@@ -17,8 +17,12 @@ func init() {
 
 // projectPathFlags extracts the flags that affect local project discovery.
 func projectPathFlags(req Request, names ...string) map[string]string {
-	flags := make(map[string]string, len(names))
 	tokens, _ := tokenizeForCompletion(req.Line, req.Shell)
+	return projectPathTokenFlags(tokens, names...)
+}
+
+func projectPathTokenFlags(tokens []string, names ...string) map[string]string {
+	flags := make(map[string]string, len(names))
 	for i := 1; i < len(tokens); i++ {
 		if tokens[i] == "--" {
 			break
@@ -32,6 +36,14 @@ func projectPathFlags(req Request, names ...string) map[string]string {
 				}
 				flags[name] = value
 				break
+			}
+			// Only the caller's known single-letter, value-taking flags
+			// accept a value without a separator, e.g. -cconfig.json.
+			if len(want) == 2 && want[0] == '-' && want[1] != '-' {
+				if suffix, ok := strings.CutPrefix(tokens[i], want); ok {
+					flags[want] = suffix
+					break
+				}
 			}
 		}
 	}
@@ -58,11 +70,44 @@ func projectPathFrom(cwd, path string) string {
 	return filepath.Join(cwd, path)
 }
 
+// denoTaskClusterConfig normalizes the task-only short config option and
+// returns the boolean short options preceding it. After -c the rest of the
+// token is its required value, not more short options.
+func denoTaskClusterConfig(token string) (option, booleans string, ok bool) {
+	if len(token) < 2 || token[0] != '-' {
+		return "", "", false
+	}
+	tail := strings.TrimLeft(token[1:], "qr")
+	value, ok := strings.CutPrefix(tail, "c")
+	if !ok {
+		return "", "", false
+	}
+	booleans = token[1 : len(token)-len(tail)]
+	if value == "" {
+		return "-c", booleans, true
+	}
+	return "-c=" + strings.TrimPrefix(value, "="), booleans, true
+}
+
 func denoTasksForRequest(req Request, _ string) []Suggestion {
-	if projectFlagPresent(req, "--no-config") {
+	if len(req.denoTaskTokens) == 0 {
 		return nil
 	}
-	flags := projectPathFlags(req, "-c", "--config")
+	// The engine resolved the task subcommand. Ignore options outside it,
+	// and copy the scoped tokens before normalizing attached config flags.
+	tokens := append([]string(nil), req.denoTaskTokens...)
+	for i := 1; i < len(tokens); i++ {
+		if tokens[i] == "--" {
+			break
+		}
+		if tokens[i] == "--no-config" {
+			return nil
+		}
+		if option, _, ok := denoTaskClusterConfig(tokens[i]); ok {
+			tokens[i] = option
+		}
+	}
+	flags := projectPathTokenFlags(tokens, "-c", "--config")
 	if len(flags) == 0 {
 		return denoTasks(req.Cwd)
 	}
@@ -344,12 +389,14 @@ func cmakePresetsForRequest(req Request, query string) []Suggestion {
 	kind := "configure"
 	if requestCommandName(req) == "ctest" {
 		kind = "test"
-	} else {
-		for _, token := range strings.Fields(req.Line) {
-			if token == "--build" {
-				kind = "build"
-				break
-			}
+	} else if tokens, _ := tokenizeForCompletion(req.Line, req.Shell); len(tokens) > 1 {
+		switch {
+		case tokens[1] == "--build":
+			kind = "build"
+		case strings.HasPrefix(tokens[1], "--build="):
+			// CMake only enters build mode for the standalone first argument.
+			// Don't offer configure presets for the invalid spelling.
+			return nil
 		}
 	}
 	return cmakePresets(req.Cwd, kind)
