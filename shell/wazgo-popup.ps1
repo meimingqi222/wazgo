@@ -4,6 +4,9 @@
 # completion loop owned by wazgo: it queries the registered completers through
 # CompleteInput, renders a bordered Warp-styled ANSI card below the active
 # token, and consumes navigation/editing keys until accepted or dismissed.
+# Up/Down and Shift+Tab move, Enter inserts the selection and closes, and
+# plain Tab inserts it and continues with the next argument (like zsh/Warp:
+# claude -> mcp -> add), staying open while the next argument has candidates.
 # Note: non-ASCII glyphs are constructed via [char]0x.... so the script stays
 # pure ASCII even when evaluated on legacy code pages before switching to UTF-8.
 
@@ -532,28 +535,27 @@ $script:wazgoInvokeCompletionPopup = {
                 ($key.Key -eq [System.ConsoleKey]::C -and ($key.Modifiers -band [System.ConsoleModifiers]::Control))) {
             & $script:wazgoClearCompletionPopup $popupLines
             $done = $true
-        } elseif ($key.Key -eq [System.ConsoleKey]::UpArrow) {
+        } elseif ($key.Key -eq [System.ConsoleKey]::UpArrow -or
+                ($key.Key -eq [System.ConsoleKey]::Tab -and ($key.Modifiers -band [System.ConsoleModifiers]::Shift))) {
             $selected--
             if ($selected -lt 0) {
                 $selected = $state.Candidates.Count - 1
             }
-        } elseif ($key.Key -eq [System.ConsoleKey]::DownArrow -or $key.Key -eq [System.ConsoleKey]::Tab) {
-            if ($key.Key -eq [System.ConsoleKey]::Tab -and ($key.Modifiers -band [System.ConsoleModifiers]::Shift)) {
-                $selected--
-                if ($selected -lt 0) {
-                    $selected = $state.Candidates.Count - 1
-                }
-            } else {
-                $selected++
-                if ($selected -ge $state.Candidates.Count) {
-                    $selected = 0
-                }
+        } elseif ($key.Key -eq [System.ConsoleKey]::DownArrow) {
+            $selected++
+            if ($selected -ge $state.Candidates.Count) {
+                $selected = 0
             }
         } elseif ($key.Key -eq [System.ConsoleKey]::PageUp) {
             $selected = [Math]::Max(0, $selected - 8)
         } elseif ($key.Key -eq [System.ConsoleKey]::PageDown) {
             $selected = [Math]::Min($state.Candidates.Count - 1, $selected + 8)
-        } elseif ($key.Key -eq [System.ConsoleKey]::Enter) {
+        } elseif ($key.Key -eq [System.ConsoleKey]::Enter -or $key.Key -eq [System.ConsoleKey]::Tab) {
+            # Enter inserts the selection and closes. Plain Tab (like zsh/Warp)
+            # inserts it, appends a space, and keeps the popup open on the
+            # next argument's candidates when there are any. Shift+Tab is
+            # handled above as move-up, so it never reaches this branch.
+            $advanceToNext = $key.Key -eq [System.ConsoleKey]::Tab
             $candidate = $state.Candidates[$selected]
             & $script:wazgoClearCompletionPopup $popupLines
             $completionText = $candidate.CompletionText
@@ -571,10 +573,57 @@ $script:wazgoInvokeCompletionPopup = {
                     $completionText += $separator
                 }
             }
+            if ($advanceToNext -and
+                    $candidate.ResultType -ne [System.Management.Automation.CompletionResultType]::ProviderContainer -and
+                    $completionText.Length -gt 0 -and
+                    -not $completionText.EndsWith('=') -and
+                    -not $completionText.EndsWith('/') -and
+                    -not $completionText.EndsWith('\')) {
+                # A directory keeps the cursor attached (its separator was
+                # appended above), and a trailing '=' keeps it attached to
+                # the option value, matching zsh's _wazgo_menu_insert.
+                $completionText += ' '
+            }
             [Microsoft.PowerShell.PSConsoleReadLine]::Replace(
                 $state.Completion.ReplacementIndex,
                 $state.Completion.ReplacementLength,
                 $completionText)
+            if ($advanceToNext) {
+                $state = & $script:wazgoGetCompletionState
+                $selected = 0
+                $popupLines = 0
+                if ($state.Candidates.Count -eq 0) {
+                    $done = $true
+                }
+            } else {
+                $done = $true
+            }
+        } elseif (-not ($key.Modifiers -band [System.ConsoleModifiers]::Alt) -and
+                $key.Key -in @([ConsoleKey]::LeftArrow, [ConsoleKey]::RightArrow,
+                    [ConsoleKey]::Home, [ConsoleKey]::End, [ConsoleKey]::Delete)) {
+            # Leave the explicit completion menu and apply ordinary editing
+            # to the PSReadLine buffer rather than swallowing these keys.
+            & $script:wazgoClearCompletionPopup $popupLines
+            $control = $key.Modifiers -band [System.ConsoleModifiers]::Control
+            switch ($key.Key) {
+                LeftArrow {
+                    if ($key.Modifiers -band [System.ConsoleModifiers]::Shift) {
+                        if ($control) { [Microsoft.PowerShell.PSConsoleReadLine]::SelectBackwardWord() }
+                        else { [Microsoft.PowerShell.PSConsoleReadLine]::SelectBackwardChar() }
+                    } elseif ($control) { [Microsoft.PowerShell.PSConsoleReadLine]::BackwardWord() }
+                    else { [Microsoft.PowerShell.PSConsoleReadLine]::BackwardChar() }
+                }
+                RightArrow {
+                    if ($key.Modifiers -band [System.ConsoleModifiers]::Shift) {
+                        if ($control) { [Microsoft.PowerShell.PSConsoleReadLine]::SelectForwardWord() }
+                        else { [Microsoft.PowerShell.PSConsoleReadLine]::SelectForwardChar() }
+                    } elseif ($control) { [Microsoft.PowerShell.PSConsoleReadLine]::ForwardWord() }
+                    else { [Microsoft.PowerShell.PSConsoleReadLine]::ForwardChar() }
+                }
+                Home { [Microsoft.PowerShell.PSConsoleReadLine]::BeginningOfLine() }
+                End { [Microsoft.PowerShell.PSConsoleReadLine]::EndOfLine() }
+                Delete { [Microsoft.PowerShell.PSConsoleReadLine]::DeleteChar() }
+            }
             $done = $true
         } elseif ($key.Key -eq [System.ConsoleKey]::Backspace) {
             & $script:wazgoClearCompletionPopup $popupLines

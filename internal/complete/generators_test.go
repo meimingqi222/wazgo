@@ -25,6 +25,11 @@ func TestHighValueGeneratorsRegistered(t *testing.T) {
 			t.Fatalf("generator %q is not registered", name)
 		}
 	}
+	for _, name := range []string{"deno_tasks", "pyproject_scripts", "composer_scripts"} {
+		if builtinRequestGenerators[name] == nil {
+			t.Fatalf("request generator %q is not registered", name)
+		}
+	}
 }
 
 func TestKubectlNamespaceFromRequest(t *testing.T) {
@@ -182,6 +187,104 @@ func TestNodeModuleBinsAndTurboTasks(t *testing.T) {
 	for _, want := range []string{"build", "test", "dev"} {
 		if !containsValue(res, want) {
 			t.Fatalf("expected turbo task %q, got %v", want, values(res))
+		}
+	}
+}
+
+func TestProjectFileGenerators(t *testing.T) {
+	dir := t.TempDir()
+	write := func(name, content string) {
+		t.Helper()
+		if err := os.WriteFile(filepath.Join(dir, name), []byte(content), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	write("deno.jsonc", `{
+		// dev server task
+		"tasks": {
+			"dev": "deno run --watch main.ts",
+			"check": { "command": "deno check ." },
+		},
+	}`)
+	if res := denoTasks(dir); !containsValue(res, "dev") || !containsValue(res, "check") {
+		t.Fatalf("expected deno tasks dev/check, got %v", values(res))
+	}
+
+	write("pyproject.toml", `[project]
+name = "demo"
+[project.scripts] # entry points
+mycli = "demo:main"
+serve = "demo.web:app"
+[project.optional-dependencies]
+dev = ["pytest"]
+`)
+	res := pyprojectScripts(dir)
+	if !containsValue(res, "mycli") || !containsValue(res, "serve") || containsValue(res, "dev") {
+		t.Fatalf("expected pyproject scripts mycli/serve only, got %v", values(res))
+	}
+
+	write("composer.json", `{
+		"scripts": {
+			"test": "phpunit",
+			"check": ["@test", "phpstan analyse"]
+		},
+		"scripts-descriptions": {"test": "Run the test suite"}
+	}`)
+	os.Remove(filepath.Join(dir, "deno.jsonc"))
+	res = composerScripts(dir)
+	if !containsValue(res, "test") || !containsValue(res, "check") {
+		t.Fatalf("expected composer scripts test/check, got %v", values(res))
+	}
+
+	write("CMakePresets.json", `{"configurePresets":[{"name":"dev-config","description":"Debug build"},{"name":"hidden-one","hidden":true}],"buildPresets":[{"name":"dev-build"}]}`)
+	write("CMakeUserPresets.json", `{"configurePresets":[{"name":"dev-config","description":"User override"}]}`)
+	if res := cmakePresets(dir, "configure"); !containsValue(res, "dev-config") || containsValue(res, "hidden-one") {
+		t.Fatalf("expected visible configure preset dev-config only, got %v", values(res))
+	}
+	if res := cmakePresets(dir, "build"); !containsValue(res, "dev-build") {
+		t.Fatalf("expected build preset dev-build, got %v", values(res))
+	}
+
+	// A hidden user preset removes the same-named shared preset.
+	write("CMakeUserPresets.json", `{"configurePresets":[{"name":"dev-config","hidden":true}]}`)
+	if res := cmakePresets(dir, "configure"); containsValue(res, "dev-config") {
+		t.Fatalf("expected hidden user preset to override shared preset, got %v", values(res))
+	}
+
+	// composerScripts only reads composer.json from cwd itself.
+	sub := filepath.Join(dir, "sub")
+	if err := os.MkdirAll(sub, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if res := composerScripts(sub); len(res) != 0 {
+		t.Fatalf("expected no composer scripts from a parent directory, got %v", values(res))
+	}
+}
+
+func TestProjectFileGeneratorsEngineWiring(t *testing.T) {
+	dir := t.TempDir()
+	write := func(name, content string) {
+		t.Helper()
+		if err := os.WriteFile(filepath.Join(dir, name), []byte(content), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	write("deno.json", `{"tasks":{"dev":"deno run main.ts"}}`)
+	write("pyproject.toml", "[project]\nname=\"demo\"\n[project.scripts]\nmycli=\"demo:main\"\n")
+	write("composer.json", `{"scripts":{"test":"phpunit"}}`)
+	write("CMakePresets.json", `{"configurePresets":[{"name":"dev-config"}],"buildPresets":[{"name":"dev-build"}]}`)
+
+	eng := engine()
+	for _, tc := range []struct{ line, want string }{
+		{"deno task ", "dev"},
+		{"uv run ", "mycli"},
+		{"composer run-script ", "test"},
+		{"cmake --preset ", "dev-config"},
+		{"cmake --build --preset ", "dev-build"},
+	} {
+		res := eng.Complete(Request{Line: tc.line, Cwd: dir, Shell: "powershell"})
+		if !containsValue(res, tc.want) {
+			t.Fatalf("expected %q completion for %q, got %v", tc.want, tc.line, values(res))
 		}
 	}
 }

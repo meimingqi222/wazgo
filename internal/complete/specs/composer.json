@@ -1,5 +1,53 @@
 {
-    "name": "composer",
-    "description": "Composer Command",
-    "generateSpec": "_NuFrRa_(n,e)=>f(void 0,null,function*(){let r=yield e(\"composer list --format=json\"),c=yield e(\"file symfony.lock\"),o=[];try{let p=JSON.parse(r),d=[\"update\",\"remove\"];for(let i of p.commands)o.push({name:i.name,description:i.description,icon:l,args:Object.keys(i.definition.arguments).map(u=>{let s=i.definition.arguments[u],m=s.default?Array.isArray(s.default)?s.default[0]:s.default:void 0;return{name:s.name,description:s.description,isOptional:!s.is_required,default:m,isVariadic:s.is_array,generators:i.name===\"require\"?h:d.includes(i.name)?v:[]}}),options:Object.keys(i.definition.options).map(u=>{let s=i.definition.options[u],m=[s.name],g=s.shortcut;return g.trim().length>0&&m.push(g),{name:m,description:s.description,isRequired:s.is_value_required,args:s.accept_value?{}:void 0}})});let a=[{name:[\"-h\",\"--help\"],description:\"Display this help message\"},{name:[\"-q\",\"--quiet\"],description:\"Do not output any message\"},{name:[\"-V\",\"--version\"],description:\"Display this application version\"},{name:\"--ansi\",description:\"Force ANSI output\",exclusiveOn:[\"--no-ansi\"]},{name:\"--no-ansi\",description:\"Disable ANSI output\",exclusiveOn:[\"--ansi\"]},{name:[\"-n\",\"--no-interaction\"],description:\"Do not ask any interactive question\"},{name:\"--profile\",description:\"Display timing and memory usage information\"},{name:\"--no-plugins\",description:\"Whether to disable plugins\"},{name:[\"-d\",\"--working-dir\"],description:\"If specified, use the given directory as working directory\",args:{name:\"dir\",template:\"folders\"}},{name:\"--no-cache\",description:\"Prevent use of the cache\"},{name:[\"-v\",\"--verbose\"],description:\"Verbosity of messages: 1 for normal output\"},{name:\"-vv\",description:\"Verbosity of messages: 2 for more verbose output\"},{name:\"-vvv\",description:\"Verbosity of messages: 3 for debug\"}];!c.endsWith(\"(No such file or directory)\")&&(o.push({name:[\"recipes\",\"symfony:recipes\"],description:\"Shows information about all available recipes\",icon:l,args:{name:\"package\",description:\"Package to inspect, if not provided all packages are\",isOptional:!0},options:[{name:[\"-o\",\"--outdated\"],description:\"Show only recipes that are outdated\"},...a]}),o.push({name:[\"recipes:install\",\"symfony:recipes:install\",\"symfony:sync-recipes\",\"sync-recipes\",\"fix-recipes\"],description:\"Installs or reinstalls recipes for already installed packages\",icon:l,args:{name:\"packages\",description:\"Recipes that should be installed\",isVariadic:!0},options:[{name:\"--force\",description:\"Overwrite existing files when a new version of a recipe is available\",isDangerous:!0},...a]}))}catch(p){console.error(p)}return{name:\"composer\",subcommands:o}})"
+  "name": "composer",
+  "description": "Composer Command",
+  "options": [
+    { "name": ["-h", "--help"], "description": "Display this help message", "isPersistent": true },
+    { "name": ["-q", "--quiet"], "description": "Do not output any message", "isPersistent": true },
+    { "name": ["-V", "--version"], "description": "Display this application version", "isPersistent": true },
+    { "name": "--ansi", "description": "Force ANSI output", "isPersistent": true, "exclusiveOn": ["--no-ansi"] },
+    { "name": "--no-ansi", "description": "Disable ANSI output", "isPersistent": true, "exclusiveOn": ["--ansi"] },
+    { "name": ["-n", "--no-interaction"], "description": "Do not ask any interactive question", "isPersistent": true },
+    { "name": "--profile", "description": "Display timing and memory usage information", "isPersistent": true },
+    { "name": "--no-plugins", "description": "Whether to disable plugins", "isPersistent": true },
+    { "name": ["-d", "--working-dir"], "description": "If specified, use the given directory as working directory", "isPersistent": true, "args": { "name": "dir", "template": "folders" } },
+    { "name": "--no-cache", "description": "Prevent use of the cache", "isPersistent": true },
+    { "name": ["-v", "--verbose"], "description": "Verbosity of messages: 1 for normal output (-vvv for debug)", "isPersistent": true }
+  ],
+  "subcommands": [
+    { "name": "init", "description": "Creates a composer.json file in the current directory" },
+    { "name": "install", "description": "Installs dependencies from composer.lock (or composer.json if no lock file)", "options": [
+      { "name": "--no-dev", "description": "Skip installing packages listed in require-dev" },
+      { "name": ["-o", "--optimize-autoloader"], "description": "Convert PSR-0/PSR-4 autoloading to classmap to get a faster autoloader" },
+      { "name": "--ignore-platform-reqs", "description": "Ignore platform requirements" }
+    ] },
+    { "name": ["update", "upgrade"], "description": "Upgrades dependencies to the latest version according to composer.json" },
+    { "name": "require", "description": "Adds required packages to composer.json and installs them", "args": { "name": "packages", "isVariadic": true } },
+    { "name": ["remove", "uninstall"], "description": "Removes packages from composer.json and installs them", "args": { "name": "packages", "isVariadic": true } },
+    { "name": ["run-script", "run"], "description": "Runs a script defined in composer.json", "args": [
+      { "name": "script", "generatorName": "composer_scripts" },
+      { "name": "args", "isOptional": true, "isVariadic": true }
+    ] },
+    { "name": "dump-autoload", "description": "Dumps the autoloader", "options": [
+      { "name": ["-o", "--optimize"], "description": "Optimize the autoloader" },
+      { "name": "--no-dev", "description": "Exclude dev autoload rules" }
+    ] },
+    { "name": "validate", "description": "Validates a composer.json file" },
+    { "name": "config", "description": "Sets configuration options", "args": { "name": "setting", "isVariadic": true } },
+    { "name": "create-project", "description": "Creates a new project from a package" },
+    { "name": "search", "description": "Searches packagist.org for a package" },
+    { "name": ["show", "info"], "description": "Shows information about installed or available packages" },
+    { "name": "diagnose", "description": "Diagnoses the system to identify common errors" },
+    { "name": ["clear-cache", "clear"], "description": "Clears the composer cache" },
+    { "name": ["self-update", "selfupdate"], "description": "Updates composer.phar to the latest version" },
+    { "name": "audit", "description": "Reports security advisories affecting the installed packages" },
+    { "name": "why", "description": "Shows which packages cause the specified package to be installed" },
+    { "name": "why-not", "description": "Shows the reason why a package is not installed" },
+    { "name": "prohibits", "description": "Shows which packages prevent a given package from being installed" },
+    { "name": "suggest", "description": "Shows package suggestions" },
+    { "name": "archive", "description": "Creates an archive of a package" },
+    { "name": "check-platform-reqs", "description": "Checks that platform requirements are satisfied" },
+    { "name": "licenses", "description": "Shows information about licenses of dependencies" },
+    { "name": "global", "description": "Runs command in the global composer home directory" }
+  ]
 }

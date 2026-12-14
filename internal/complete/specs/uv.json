@@ -8,7 +8,8 @@
             "args": {
                 "name": "COMMAND",
                 "isOptional": true,
-                "isCommand": true
+                "isCommand": true,
+                "generatorName": "pyproject_scripts"
             },
             "options": [
                 {
@@ -3019,6 +3020,7 @@
         },
         {
             "name": "--directory",
+            "isPersistent": true,
             "description": "Change to the given directory prior to running the command",
             "args": {
                 "name": "DIRECTORY",
@@ -3027,6 +3029,7 @@
         },
         {
             "name": "--project",
+            "isPersistent": true,
             "description": "Discover a project in the given directory",
             "args": {
                 "name": "PROJECT",

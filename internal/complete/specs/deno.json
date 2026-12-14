@@ -2899,7 +2899,6 @@
                     ],
                     "args": {
                         "name": "config",
-                        "isOptional": true,
                         "template": "filepaths"
                     }
                 },
@@ -2949,7 +2948,7 @@
             "args": [
                 {
                     "name": "task_name",
-                    "template": "filepaths"
+                    "generatorName": "deno_tasks"
                 },
                 {
                     "name": "task_args",

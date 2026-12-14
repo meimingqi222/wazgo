@@ -128,7 +128,7 @@ $script:wazgoUseFancyMenu = (
 if ($script:wazgoUseFancyMenu) {
     $script:wazgoPopupLoaded = $false
     $script:wazgoPopupLoadFailed = $false
-    Set-PSReadLineKeyHandler -Key Tab -ScriptBlock {
+    $script:wazgoEnsurePopupLoaded = {
         if (-not $script:wazgoPopupLoaded -and -not $script:wazgoPopupLoadFailed) {
             try {
                 $popupSource = __WAZGO_POPUP_SOURCE_LOADER__
@@ -138,12 +138,19 @@ if ($script:wazgoUseFancyMenu) {
                 $script:wazgoPopupLoadFailed = $true
             }
         }
-        if ($script:wazgoPopupLoadFailed -or -not $script:wazgoInvokeCompletionPopup) {
+        return (-not $script:wazgoPopupLoadFailed -and $null -ne $script:wazgoInvokeCompletionPopup)
+    }
+    Set-PSReadLineKeyHandler -Key Tab -ScriptBlock {
+        if (-not (& $script:wazgoEnsurePopupLoaded)) {
             [Microsoft.PowerShell.PSConsoleReadLine]::MenuComplete()
             return
         }
         & $script:wazgoInvokeCompletionPopup
     }
+
+    # Keep Spacebar with PSReadLine. A modal Console.ReadKey loop opened from
+    # a space handler cannot see keys PSReadLine prefetched (e.g. a pasted
+    # command), and can accept a completion out of input order.
 } elseif ($env:WAZGO_MENU_COMPLETE -ne '0') {
     # Native fallback: less attractive, but entirely owned by PSReadLine.
     Set-PSReadLineKeyHandler -Key Tab -Function MenuComplete
@@ -292,9 +299,8 @@ Register-ArgumentCompleter -Native -CommandName $wazgoCommands -ScriptBlock $scr
 
 # --- Automatic prediction subsystem (PowerShell 7.2+ only) ---
 # The ANSI popup above is a richer Tab-driven UI. This subsystem is the closest
-# supported approximation of Warp's automatic popup: PSReadLine polls it while
-# typing and renders full-line suggestions in ListView. Windows PowerShell 5.1
-# does not expose predictor subsystems, so it keeps the Tab popup only.
+# supported automatic UI: PSReadLine owns input and renders full-line
+# suggestions. Windows PowerShell 5.1 has no predictor, so it keeps Tab only.
 $script:wazgoSetupPredictor = {
 $wazgoInteractiveConsole = $false
 try {
@@ -422,7 +428,13 @@ if ($env:WAZGO_PREDICTOR -ne '0' -and $wazgoInteractiveConsole -and $PSVersionTa
                 $readLineOptions = Get-PSReadLineOption
                 $predictionView = $env:WAZGO_PREDICTOR_VIEW
                 if ([string]::IsNullOrWhiteSpace($predictionView)) {
-                    $predictionView = 'ListView'
+                    # Auto suggestions are non-modal: opt into the native list
+                    # instead of intercepting spaces with the fancy popup.
+                    if (-not $script:wazgoUseFancyMenu -or $env:WAZGO_MENU_AUTO -eq '1') {
+                        $predictionView = 'ListView'
+                    } else {
+                        $predictionView = 'InlineView'
+                    }
                 }
                 $setReadLineOptions = @{}
                 if ($readLineOptions.PredictionSource -eq 'History') {

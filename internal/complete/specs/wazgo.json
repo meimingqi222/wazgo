@@ -80,6 +80,48 @@
       ]
     },
     {
+      "name": "llm",
+      "description": "Configure the optional LLM prediction fallback provider",
+      "priority": 83,
+      "subcommands": [
+        {
+          "name": "set",
+          "description": "Save a provider to llm.json; prompts for the API key (hidden)",
+          "priority": 90,
+          "args": {
+            "name": "provider",
+            "suggestions": [
+              { "name": "openai", "description": "OpenAI (default model gpt-4o-mini)" },
+              { "name": "deepseek", "description": "DeepSeek (default model deepseek-chat)" },
+              { "name": "anthropic", "description": "Anthropic (default model claude-sonnet-4-5)" },
+              { "name": "gemini", "description": "Google Gemini (default model gemini-2.5-flash-lite)" },
+              { "name": "ollama", "description": "Local Ollama (default model llama3.2, no key needed)" },
+              { "name": "openai-compatible", "description": "Any OpenAI-compatible API (needs --base-url and --model)" }
+            ]
+          },
+          "options": [
+            { "name": "--model", "description": "Model name (default depends on provider)", "args": { "name": "model" } },
+            { "name": "--base-url", "description": "API base URL (default depends on provider)", "args": { "name": "url" } }
+          ]
+        },
+        {
+          "name": "show",
+          "description": "Show the active LLM provider (API key masked)",
+          "priority": 85
+        },
+        {
+          "name": "test",
+          "description": "Send one real request to the active provider and report latency or error",
+          "priority": 80
+        },
+        {
+          "name": "off",
+          "description": "Turn the LLM tier off, including API keys in the environment (set turns it back on)",
+          "priority": 75
+        }
+      ]
+    },
+    {
       "name": "stats",
       "description": "Show history command count, spec count, and LLM status",
       "priority": 82
