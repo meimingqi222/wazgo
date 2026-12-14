@@ -3,6 +3,7 @@ module github.com/meimingqi222/wazgo
 go 1.26.0
 
 require (
+	github.com/creack/pty v1.1.24
 	golang.org/x/term v0.49.0
 	modernc.org/sqlite v1.64.0
 )
