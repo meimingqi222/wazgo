@@ -139,7 +139,8 @@ func TestSpecsZipMatchesSourceDir(t *testing.T) {
 		if err != nil {
 			t.Fatalf("read specs/%s: %v", entry.Name(), err)
 		}
-		src[entry.Name()] = data
+		// Compare the ZIP bytes exactly against Git's canonical LF form.
+		src[entry.Name()] = bytes.ReplaceAll(data, []byte("\r\n"), []byte("\n"))
 	}
 	zr, err := zip.NewReader(bytes.NewReader(specsZip), int64(len(specsZip)))
 	if err != nil {

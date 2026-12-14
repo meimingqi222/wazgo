@@ -40,6 +40,8 @@ func main() {
 			fmt.Fprintf(os.Stderr, "packspecs: read %s: %v\n", name, err)
 			os.Exit(1)
 		}
+		// Match the LF form stored in Git even when a local edit used CRLF.
+		data = bytes.ReplaceAll(data, []byte("\r\n"), []byte("\n"))
 		hdr := &zip.FileHeader{
 			Name:   name,
 			Method: zip.Deflate,
