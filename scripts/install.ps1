@@ -217,7 +217,9 @@ try {
     if ($LASTEXITCODE -ne 0 -or [string]::IsNullOrWhiteSpace($initOutput)) {
         throw "installed binary failed to generate PowerShell integration: $exe"
     }
-    [System.IO.File]::WriteAllText($initScript, $initOutput, (New-Object System.Text.UTF8Encoding -ArgumentList $false))
+    # BOM ($true) so Windows PowerShell 5.1 decodes the file as UTF-8
+    # instead of the legacy ANSI code page.
+    [System.IO.File]::WriteAllText($initScript, $initOutput, (New-Object System.Text.UTF8Encoding -ArgumentList $true))
 
     # Compile the PowerShell 7 predictor once during installation when possible.
     # Otherwise the first interactive pwsh shell pays the C# compiler cost and
@@ -291,7 +293,30 @@ try {
             New-Item -ItemType Directory -Force -Path $profileDir | Out-Null
             $existing = ''
             if (Test-Path $ProfilePath) {
-                $existing = Get-Content -LiteralPath $ProfilePath -Raw -ErrorAction SilentlyContinue
+                # Preserve legacy profiles: UTF-8 BOM, UTF-16 BOM, strict
+                # BOM-less UTF-8, then fall back to the system ANSI code page.
+                # Decoding ANSI bytes as UTF-8 here would silently replace
+                # non-ASCII text with U+FFFD before the rewrite below.
+                $profileBytes = [System.IO.File]::ReadAllBytes($ProfilePath)
+                if ($profileBytes.Length -ge 3 -and
+                        $profileBytes[0] -eq 0xEF -and $profileBytes[1] -eq 0xBB -and $profileBytes[2] -eq 0xBF) {
+                    $existing = [System.Text.UTF8Encoding]::new($false).GetString(
+                        $profileBytes, 3, $profileBytes.Length - 3)
+                } elseif ($profileBytes.Length -ge 2 -and
+                        $profileBytes[0] -eq 0xFF -and $profileBytes[1] -eq 0xFE) {
+                    $existing = [System.Text.Encoding]::Unicode.GetString(
+                        $profileBytes, 2, $profileBytes.Length - 2)
+                } elseif ($profileBytes.Length -ge 2 -and
+                        $profileBytes[0] -eq 0xFE -and $profileBytes[1] -eq 0xFF) {
+                    $existing = [System.Text.Encoding]::BigEndianUnicode.GetString(
+                        $profileBytes, 2, $profileBytes.Length - 2)
+                } else {
+                    try {
+                        $existing = [System.Text.UTF8Encoding]::new($false, $true).GetString($profileBytes)
+                    } catch {
+                        $existing = [System.Text.Encoding]::Default.GetString($profileBytes)
+                    }
+                }
             }
 
             $escapedInitScript = $initScript.Replace("'", "''")
@@ -317,7 +342,7 @@ try {
                     $existing,
                     '(?s)# >>> wazgo >>>.*?# <<< wazgo <<<',
                     $replacement)
-                [System.IO.File]::WriteAllText($ProfilePath, $updated, (New-Object System.Text.UTF8Encoding -ArgumentList $false))
+                [System.IO.File]::WriteAllText($ProfilePath, $updated, (New-Object System.Text.UTF8Encoding -ArgumentList $true))
                 return $true
             }
 

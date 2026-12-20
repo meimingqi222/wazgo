@@ -123,8 +123,12 @@ func Resolve() (Resolved, error) {
 		return Resolved{Disabled: true, Source: ConfigPath()}, nil
 	}
 	if base := os.Getenv("WAZGO_LLM_BASE_URL"); base != "" {
+		kind := envOr("WAZGO_LLM_KIND", "openai")
+		if !validKind(kind) {
+			return Resolved{}, fmt.Errorf("WAZGO_LLM_KIND: unknown llm protocol kind %q (want openai, anthropic, gemini, or ollama)", kind)
+		}
 		p := &Provider{
-			Kind:    envOr("WAZGO_LLM_KIND", "openai"),
+			Kind:    kind,
 			BaseURL: base,
 			Model:   envOr("WAZGO_LLM_MODEL", "gpt-4o-mini"),
 			APIKey:  os.Getenv("WAZGO_LLM_API_KEY"),
@@ -201,6 +205,14 @@ func MaskKey(key string) string {
 		return strings.Repeat("*", len(key))
 	}
 	return key[:3] + "…" + key[len(key)-4:]
+}
+
+func validKind(kind string) bool {
+	switch kind {
+	case "openai", "anthropic", "gemini", "ollama":
+		return true
+	}
+	return false
 }
 
 func envKeySource(name string) string {

@@ -110,6 +110,46 @@ func TestFailedCommandsExcludedFromHistory(t *testing.T) {
 	}
 }
 
+func TestGitCloneWorkflowValueFlags(t *testing.T) {
+	if got := WorkflowFollowup("git clone --jobs 8 https://github.com/foo/bar.git", "/tmp"); got != "cd bar" {
+		t.Fatalf("expected cd bar, got %q", got)
+	}
+	if got := WorkflowFollowup("git clone -j 4 --upload-pack 'git-upload-pack' https://github.com/foo/bar.git", "/tmp"); got != "cd bar" {
+		t.Fatalf("expected cd bar, got %q", got)
+	}
+	if got := WorkflowFollowup("git clone --filter blob:none --shallow-since yesterday https://github.com/foo/bar.git", "/tmp"); got != "cd bar" {
+		t.Fatalf("expected cd bar, got %q", got)
+	}
+}
+
+func TestGitCommitPushWorkflowWorktreeGitFile(t *testing.T) {
+	// Linked worktrees and submodules store .git as a file, not a directory.
+	// The worktree gitdir holds no config; remotes live in the common dir.
+	dir := t.TempDir()
+	// Mirror a real `git worktree add`: main .git holds the config,
+	// .git/worktrees/<name> holds a commondir pointing back up to it.
+	common := filepath.Join(dir, ".git")
+	worktreeGitDir := filepath.Join(common, "worktrees", "wt")
+	os.MkdirAll(worktreeGitDir, 0o755)
+	os.WriteFile(filepath.Join(common, "config"), []byte("[remote \"origin\"]\nurl=x"), 0o644)
+	os.WriteFile(filepath.Join(worktreeGitDir, "commondir"), []byte("../..\n"), 0o644)
+	worktree := filepath.Join(dir, "worktree")
+	os.MkdirAll(worktree, 0o755)
+	os.WriteFile(filepath.Join(worktree, ".git"), []byte("gitdir: "+worktreeGitDir+"\n"), 0o644)
+	if got := WorkflowFollowup("git commit -m x", worktree); got != "git push" {
+		t.Fatalf("expected git push via .git file + commondir, got %q", got)
+	}
+	// A worktree gitdir without a common dir config and no remotes: no push.
+	plain := filepath.Join(dir, "plain")
+	plainGitDir := filepath.Join(dir, "plain.git")
+	os.MkdirAll(plain, 0o755)
+	os.MkdirAll(plainGitDir, 0o755)
+	os.WriteFile(filepath.Join(plain, ".git"), []byte("gitdir: "+plainGitDir+"\n"), 0o644)
+	if got := WorkflowFollowup("git commit -m x", plain); got != "" {
+		t.Fatalf("expected no followup without remote, got %q", got)
+	}
+}
+
 func TestGitCloneWorkflow(t *testing.T) {
 	got := WorkflowFollowup("git clone https://github.com/foo/bar.git", "/tmp")
 	if got != "cd bar" {
@@ -158,6 +198,17 @@ func TestWorkflowPowerShellBackslashAndQuoting(t *testing.T) {
 	}
 	if got := WorkflowFollowupForShell("uv init", "/proj", "zsh"); got != "uv sync" {
 		t.Fatalf("expected uv sync after uv init, got %q", got)
+	}
+}
+
+func TestIsPlausibleCommandInCwd(t *testing.T) {
+	dir := t.TempDir()
+	os.WriteFile(filepath.Join(dir, "deploy.sh"), []byte("#!/bin/sh\n"), 0o644)
+	if !IsPlausibleCommandInCwd("./deploy.sh", nil, dir) {
+		t.Fatal("expected relative path under cwd to be plausible")
+	}
+	if IsPlausibleCommandInCwd("./deploy.sh", nil, "") {
+		t.Fatal("relative path must not resolve against the process cwd")
 	}
 }
 

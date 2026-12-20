@@ -123,6 +123,30 @@ func TestIsSensitiveCommand(t *testing.T) {
 	}
 }
 
+func TestExtractActiveSegmentPipeAnd(t *testing.T) {
+	if got := ExtractActiveSegment("make |& tee build.log", "bash"); got != "tee build.log" {
+		t.Fatalf("POSIX |& must consume the &; got %q", got)
+	}
+	if got := ExtractActiveSegment("make |& tee build.log", "powershell"); got != "tee build.log" {
+		t.Fatalf("PowerShell |& must also consume the &; got %q", got)
+	}
+	if got := ExtractActiveSegment("npm install && npm test", "bash"); got != "npm test" {
+		t.Fatalf("&& segment handling changed; got %q", got)
+	}
+}
+
+func TestSequenceKeyPackageManagers(t *testing.T) {
+	if got := SequenceKey("npm install"); got != "npm install" {
+		t.Fatalf("expected npm install key, got %q", got)
+	}
+	if got := SequenceKey("npm publish"); got != "npm publish" {
+		t.Fatalf("expected npm publish key, got %q", got)
+	}
+	if got := SequenceKey("pip install requests"); got != "pip install" {
+		t.Fatalf("expected pip install key, got %q", got)
+	}
+}
+
 func TestExtractActiveSegment(t *testing.T) {
 	cases := []struct {
 		line  string

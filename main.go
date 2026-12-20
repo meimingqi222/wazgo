@@ -332,9 +332,9 @@ func predictLLM(db *history.DB, session, cwd, prefix string) *predict.Prediction
 	if prefix != "" && !strings.HasPrefix(out, prefix) {
 		return nil
 	}
-	if !predict.IsPlausibleCommand(out, func(name string) bool {
+	if !predict.IsPlausibleCommandInCwd(out, func(name string) bool {
 		return complete.GlobalRegistry().Lookup(name) != nil
-	}) {
+	}, cwd) {
 		return nil
 	}
 	return &predict.Prediction{Command: out, Confidence: 0.1, Tier: predict.TierLLM}

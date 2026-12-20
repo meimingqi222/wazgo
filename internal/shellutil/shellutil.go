@@ -298,7 +298,9 @@ func hasSubcommands(bin string) bool {
 
 func maxKeyTokens(bin string) int {
 	switch bin {
-	case "git", "docker", "kubectl", "go", "gh", "cargo", "aws", "gcloud", "az", "helm":
+	case "git", "docker", "kubectl", "go", "gh", "cargo", "aws", "gcloud", "az", "helm",
+		"npm", "pnpm", "yarn", "bun", "pip", "pip3", "make", "cmake", "terraform", "systemctl",
+		"apt", "apt-get", "dnf", "pacman", "brew", "python", "python3":
 		return 2
 	}
 	return 1
@@ -369,6 +371,11 @@ func ExtractActiveSegment(line, shell string) string {
 			segStart = i + 1
 		case '|':
 			if i+1 < len(line) && line[i+1] == '|' {
+				i++
+			} else if i+1 < len(line) && line[i+1] == '&' {
+				// `|&` is one operator (POSIX: pipe stderr too,
+				// PowerShell: invoke-operator pipe): consume the `&`
+				// so the next segment does not start with it.
 				i++
 			}
 			segStart = i + 1

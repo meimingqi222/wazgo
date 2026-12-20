@@ -46,3 +46,29 @@ jobs:
         if: runner.os == 'Windows'
         shell: pwsh
         run: ./shell/wazgo-powershell.test.ps1
+
+      - name: Install shell checkers
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fish
+
+      - uses: hustcer/setup-nu@v3
+        if: runner.os == 'Linux'
+        with:
+          version: '0.118.0'
+
+      - name: bash / fish / nushell syntax
+        if: runner.os == 'Linux'
+        run: |
+          bash -n shell/wazgo.bash
+          fish --no-execute shell/wazgo.fish
+          nu -c 'if not (nu-check --debug shell/wazgo.nu) { exit 1 }'
+
+      - name: PowerShell 5.1 fallback
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          go build -o wazgo.exe .
+          powershell.exe -NoProfile -NonInteractive -File ./shell/wazgo-fallback.test.ps1 -WazgoExe "$PWD\wazgo.exe"
+          Remove-Item -Force ./wazgo.exe -ErrorAction SilentlyContinue

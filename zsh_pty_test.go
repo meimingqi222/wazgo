@@ -92,10 +92,12 @@ func startZshPTY(t *testing.T, home, path string) *zshPTY {
 	}()
 	go func() { z.done <- cmd.Wait() }()
 	t.Cleanup(func() {
-		_ = file.Close()
-		if z.cmd.ProcessState == nil {
+		select {
+		case <-z.done:
+		default:
 			_ = z.cmd.Process.Kill()
 		}
+		_ = file.Close()
 	})
 	return z
 }

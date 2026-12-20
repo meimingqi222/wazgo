@@ -19,9 +19,12 @@ $env.config = (
                 | where { |l| ($l | str trim | is-not-empty) }
                 | each { |l|
                     let parts = ($l | split row "\t")
+                    let desc = ($parts | get 2? | default "")
                     {
                         value: ($parts | get 0)
-                        description: ($parts | get 1? | default "")
+                        description: (
+                            if $desc != "" { $desc } else if ($parts | get 1? | default "") != "argument" { $parts | get 1? | default "" } else { "" }
+                        )
                     }
                 }
             } else if $__wazgo_prev_completer != null {

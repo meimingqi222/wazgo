@@ -207,7 +207,7 @@ if [ -n "$profile" ]; then
         printf '# <<< wazgo <<<\n'
     } > "$block_file"
 
-    if grep -q '# >>> wazgo >>>' "$profile" 2>/dev/null; then
+    if grep -q '# >>> wazgo >>>' "$profile" 2>/dev/null && grep -q '# <<< wazgo <<<' "$profile" 2>/dev/null; then
         cp "$profile" "$profile.bak-wazgo-$(date +%Y%m%d%H%M%S)"
         awk -v bf="$block_file" '
             /# >>> wazgo >>>/ {
@@ -221,6 +221,11 @@ if [ -n "$profile" ]; then
         ' "$profile" > "$tmp/profile.new"
         mv "$tmp/profile.new" "$profile"
         profile_updated=1
+    elif grep -q '# >>> wazgo >>>' "$profile" 2>/dev/null; then
+        # Opening marker without its closing marker: the old block boundary
+        # is unknown, so replacing in place could delete user content after
+        # it. Leave the profile untouched and let the user fix the marker.
+        echo "wazgo: $profile has '# >>> wazgo >>>' without a closing marker; leaving it unchanged" >&2
     else
         if [ -s "$profile" ]; then
             cp "$profile" "$profile.bak-wazgo-$(date +%Y%m%d%H%M%S)"

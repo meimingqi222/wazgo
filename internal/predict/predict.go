@@ -174,6 +174,9 @@ func (e *Engine) byRetry(last string, code int, hasLast bool, prefix string) *Pr
 func (e *Engine) byCwd(last string, hasLast bool, cwd, prefix, shell string) *Prediction {
 	results := e.db.RecentByCwd(cwd, prefix, 12)
 	for _, candidate := range results {
+		if !matchesPrefix(candidate, prefix) {
+			continue
+		}
 		if candidate == prefix {
 			continue
 		}
@@ -197,7 +200,7 @@ func (e *Engine) byGlobal(cwd, prefix, shell string) *Prediction {
 		return nil
 	}
 	for _, candidate := range gs.RecentGlobal(prefix, 12) {
-		if candidate == prefix || e.isIgnored(candidate) || !e.isValid(candidate, cwd, shell) {
+		if !matchesPrefix(candidate, prefix) || candidate == prefix || e.isIgnored(candidate) || !e.isValid(candidate, cwd, shell) {
 			continue
 		}
 		return &Prediction{Command: candidate, Confidence: 0.15, Tier: TierGlobalHistory}

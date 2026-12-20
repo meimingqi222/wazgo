@@ -113,6 +113,21 @@ func TestParseShellHistoryFormats(t *testing.T) {
 	}
 }
 
+func TestParseShellHistoryUndatedAfterDated(t *testing.T) {
+	// An undated line after a dated one must not get a timestamp earlier
+	// than its dated neighbor.
+	entries, err := ParseShellHistory("zsh", []byte(": 1700000100:0;git status\nplain-cmd\n"), "/repo", 100)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(entries) != 2 {
+		t.Fatalf("expected 2 entries, got %+v", entries)
+	}
+	if entries[1].Timestamp <= entries[0].Timestamp {
+		t.Fatalf("undated entry timestamp %d must exceed dated neighbor %d", entries[1].Timestamp, entries[0].Timestamp)
+	}
+}
+
 func TestRecentGlobalAndIgnoredSuggestions(t *testing.T) {
 	db, err := Open(filepath.Join(t.TempDir(), "history.db"))
 	if err != nil {

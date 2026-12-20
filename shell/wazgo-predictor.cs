@@ -485,11 +485,9 @@ namespace Wazgo.PowerShell
                 start = 0;
             }
 
-            string typed = input.Substring(start, cursor - start);
-            if (typed.StartsWith("'", StringComparison.Ordinal) || typed.StartsWith("\"", StringComparison.Ordinal))
-            {
-                start++;
-            }
+            // Keep the opening quote in the returned range: the caller
+            // passes input.Substring(replacementStart) to QuoteCompletion,
+            // which keys off the leading quote to preserve quoting.
             return start;
         }
 

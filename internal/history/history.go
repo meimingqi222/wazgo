@@ -4,6 +4,7 @@ package history
 import (
 	"database/sql"
 	"fmt"
+	"net/url"
 	"os"
 	"path/filepath"
 	"runtime"
@@ -65,7 +66,15 @@ func Open(path string) (*DB, error) {
 	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
 		return nil, err
 	}
-	conn, err := sql.Open("sqlite", "file:"+path+"?_pragma=journal_mode(WAL)&_pragma=busy_timeout(5000)&_pragma=synchronous(NORMAL)")
+	// Opaque keeps Windows drive letters / backslashes intact; escape the
+	// characters that would otherwise break URI parsing.
+	dsnPath := strings.NewReplacer("%", "%25", "?", "%3F", "#", "%23").Replace(filepath.ToSlash(path))
+	dsn := &url.URL{
+		Scheme:   "file",
+		Opaque:   dsnPath,
+		RawQuery: "_pragma=journal_mode(WAL)&_pragma=busy_timeout(5000)&_pragma=synchronous(NORMAL)",
+	}
+	conn, err := sql.Open("sqlite", dsn.String())
 	if err != nil {
 		return nil, err
 	}
@@ -444,6 +453,10 @@ func ParseShellHistory(shell string, data []byte, defaultCwd string, baseTS int6
 		if useTS <= 0 {
 			useTS = ts
 			ts++
+		} else if useTS >= ts {
+			// Keep the synthetic counter ahead of any explicit timestamp
+			// so undated lines never sort before dated neighbors.
+			ts = useTS + 1
 		}
 		entries = append(entries, Entry{
 			Command:   cmd,

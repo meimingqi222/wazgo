@@ -1171,7 +1171,9 @@ if [[ "${WAZGO_ZSH_POPUP:-1}" != "0" ]]; then
         bindkey -N wazgo-menu
         bindkey -M wazgo-menu -R '^@'-'^_' _wazgo_menu_other
         bindkey -M wazgo-menu -R ' '-'~' _wazgo_menu_type
-        bindkey -M wazgo-menu -R '\M-^@'-'\M-^?' _wazgo_menu_other
+        # \M-^@ through \M-^? are bytes 0x80-0xFF: the lead/continuation
+        # bytes of UTF-8 text. They must self-insert, not replay as keys.
+        bindkey -M wazgo-menu -R '\M-^@'-'\M-^?' _wazgo_menu_type
         bindkey -M wazgo-menu '^I' _wazgo_menu_next
         for k in '^N' '^[[B' '^[OB'; do bindkey -M wazgo-menu "$k" _wazgo_menu_down; done
         for k in '^[[Z' '^P' '^[[A' '^[OA'; do bindkey -M wazgo-menu "$k" _wazgo_menu_up; done

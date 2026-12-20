@@ -123,9 +123,21 @@ func cleanResponse(s string) string {
 	s = strings.TrimSpace(s)
 	if len(s) > 1 && isWrappedInQuote(s) {
 		s = strings.TrimSpace(s[1 : len(s)-1])
+	} else if len(s) > 1 && isQuoteByte(s[0]) && !strings.ContainsRune(s[1:], rune(s[0])) {
+		// Unclosed leading quote/backtick, e.g. "`git status": drop it so
+		// the prediction is still usable instead of passing through raw.
+		s = strings.TrimSpace(s[1:])
+	} else if len(s) > 1 && isQuoteByte(s[len(s)-1]) && !strings.ContainsRune(s[:len(s)-1], rune(s[len(s)-1])) {
+		// Likewise, drop an unmatched trailing quote/backtick while keeping
+		// balanced interior quotes such as `git commit -m 'fix bug'`.
+		s = strings.TrimSpace(s[:len(s)-1])
 	}
 	s = strings.TrimPrefix(s, "$ ")
 	return strings.TrimSpace(s)
+}
+
+func isQuoteByte(c byte) bool {
+	return c == '`' || c == '"' || c == '\''
 }
 
 func isWrappedInQuote(s string) bool {

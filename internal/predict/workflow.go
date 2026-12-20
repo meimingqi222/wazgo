@@ -77,14 +77,22 @@ func gitFollowup(tokens []string, cwd, shell string) string {
 func gitHasRemote(cwd string) bool {
 	dir := cwd
 	for {
-		gitDir := filepath.Join(dir, ".git")
-		if st, err := os.Stat(gitDir); err == nil && st.IsDir() {
-			entries, err := os.ReadDir(filepath.Join(gitDir, "refs", "remotes"))
-			if err == nil && len(entries) > 0 {
-				return true
+		if gitDir := resolveGitDir(dir); gitDir != "" {
+			// A linked worktree's gitdir has no config of its own: the
+			// shared config and refs live in the common dir named by
+			// its commondir file.
+			for _, base := range []string{gitDir, commonGitDir(gitDir)} {
+				if base == "" {
+					continue
+				}
+				if entries, err := os.ReadDir(filepath.Join(base, "refs", "remotes")); err == nil && len(entries) > 0 {
+					return true
+				}
+				if data, err := os.ReadFile(filepath.Join(base, "config")); err == nil && strings.Contains(string(data), "[remote") {
+					return true
+				}
 			}
-			data, err := os.ReadFile(filepath.Join(gitDir, "config"))
-			return err == nil && strings.Contains(string(data), "[remote")
+			return false
 		}
 		parent := filepath.Dir(dir)
 		if parent == dir {
@@ -92,6 +100,73 @@ func gitHasRemote(cwd string) bool {
 		}
 		dir = parent
 	}
+}
+
+// resolveGitDir returns the directory holding the git metadata for dir, or "".
+// In linked worktrees and submodules .git is a file pointing at the real
+// gitdir; in a normal repository it is the directory itself.
+func resolveGitDir(dir string) string {
+	dotGit := filepath.Join(dir, ".git")
+	st, err := os.Stat(dotGit)
+	if err != nil {
+		return ""
+	}
+	if st.IsDir() {
+		return dotGit
+	}
+	data, err := os.ReadFile(dotGit)
+	if err != nil {
+		return ""
+	}
+	line := strings.TrimSpace(string(data))
+	if !strings.HasPrefix(line, "gitdir:") {
+		return ""
+	}
+	target := strings.TrimSpace(line[len("gitdir:"):])
+	if target == "" {
+		return ""
+	}
+	if !filepath.IsAbs(target) {
+		target = filepath.Join(dir, target)
+	}
+	if st, err := os.Stat(target); err != nil || !st.IsDir() {
+		return ""
+	}
+	return target
+}
+
+// commonGitDir resolves a worktree gitdir's commondir pointer (relative to
+// the gitdir itself), or "" when the gitdir is a main repository.
+func commonGitDir(gitDir string) string {
+	data, err := os.ReadFile(filepath.Join(gitDir, "commondir"))
+	if err != nil {
+		return ""
+	}
+	target := strings.TrimSpace(string(data))
+	if target == "" {
+		return ""
+	}
+	if !filepath.IsAbs(target) {
+		target = filepath.Join(gitDir, target)
+	}
+	if st, err := os.Stat(target); err != nil || !st.IsDir() {
+		return ""
+	}
+	return target
+}
+
+var gitCloneValueFlags = map[string]bool{
+	"-b": true, "--branch": true,
+	"-o": true, "--origin": true,
+	"--revision": true,
+	"-u":         true, "--upload-pack": true,
+	"--depth":         true,
+	"--shallow-since": true, "--shallow-exclude": true,
+	"--separate-git-dir": true, "--ref-format": true,
+	"-c": true, "--config": true, "--config-env": true,
+	"--server-option": true, "--filter": true, "--bundle-uri": true,
+	"--template": true, "--reference": true, "--reference-if-able": true,
+	"-j": true, "--jobs": true,
 }
 
 func gitCloneCd(tokens []string, shell string) string {
@@ -103,10 +178,7 @@ func gitCloneCd(tokens []string, shell string) string {
 			continue
 		}
 		if strings.HasPrefix(t, "-") {
-			switch t {
-			case "-b", "--branch", "-o", "--origin", "--depth", "-c", "--config", "--separate-git-dir":
-				skip = true
-			}
+			skip = gitCloneValueFlags[t]
 			continue
 		}
 		args = append(args, t)

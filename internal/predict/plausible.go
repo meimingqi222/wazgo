@@ -3,14 +3,23 @@ package predict
 import (
 	"os"
 	"os/exec"
+	"path/filepath"
 	"strings"
 )
 
 // IsPlausibleCommand mirrors Warp's validation step: the LLM tier is dropped
 // unless the first token is a shell builtin/alias, an executable on PATH, a
 // known completion spec (matched case-insensitively for PowerShell cmdlets),
-// a path to an existing file, or an environment assignment prefix.
+// a path to an existing file, or an environment assignment prefix. Relative
+// paths are resolved against cwd when non-empty, not the process working
+// directory.
 func IsPlausibleCommand(command string, hasSpec func(string) bool) bool {
+	return IsPlausibleCommandInCwd(command, hasSpec, "")
+}
+
+// IsPlausibleCommandInCwd is IsPlausibleCommand with an explicit base
+// directory for relative paths.
+func IsPlausibleCommandInCwd(command string, hasSpec func(string) bool, cwd string) bool {
 	fields := strings.Fields(command)
 	if len(fields) == 0 {
 		return false
@@ -35,7 +44,11 @@ func IsPlausibleCommand(command string, hasSpec func(string) bool) bool {
 		return true
 	}
 	if strings.ContainsAny(first, `/\`) {
-		if st, err := os.Stat(first); err == nil && !st.IsDir() {
+		target := first
+		if cwd != "" && !filepath.IsAbs(first) {
+			target = filepath.Join(cwd, first)
+		}
+		if st, err := os.Stat(target); err == nil && !st.IsDir() {
 			return true
 		}
 	}

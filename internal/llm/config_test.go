@@ -75,6 +75,15 @@ func TestResolveRejectsUnknownProvider(t *testing.T) {
 	}
 }
 
+func TestResolveRejectsInvalidLLMKind(t *testing.T) {
+	isolate(t)
+	t.Setenv("WAZGO_LLM_BASE_URL", "http://local")
+	t.Setenv("WAZGO_LLM_KIND", "OpenAI")
+	if _, err := Resolve(); err == nil {
+		t.Fatal("expected an error for an unknown WAZGO_LLM_KIND")
+	}
+}
+
 func TestResolveRejectsIncompleteOpenAICompatible(t *testing.T) {
 	path := isolate(t)
 	if err := os.WriteFile(path, []byte(`{"provider":"openai-compatible"}`), 0o600); err != nil {

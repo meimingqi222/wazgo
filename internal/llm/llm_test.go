@@ -25,6 +25,14 @@ func TestCleanResponse(t *testing.T) {
 		"echo \"done\"":             "echo \"done\"",
 		"'git' 'status'":            "'git' 'status'",
 		"\"git\" \"status\"":        "\"git\" \"status\"",
+		"`git push":                 "git push",
+		"\"git push":                "git push",
+		"'git push":                 "git push",
+		"git push`":                 "git push",
+		"git push\"":                "git push",
+		"git push'":                 "git push",
+		"git commit -m 'x'":         "git commit -m 'x'",
+		"`git push` extra":          "`git push` extra",
 	}
 	for in, want := range cases {
 		if got := cleanResponse(in); got != want {
