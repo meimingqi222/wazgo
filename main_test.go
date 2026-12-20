@@ -156,13 +156,19 @@ func TestCmdRecordSkipsSensitiveAndSelfCommands(t *testing.T) {
 		"OPENAI_API_KEY=sk-1234567890 go test ./...",
 		"curl -H --token=secret123 https://example.com",
 		"wazgo stats",
+		"wazgo",
+		"wazgo.exe stats",
+		`& "wazgo.exe" stats`,
+		"./wazgo predict",
 	} {
 		if err := cmdRecord([]string{"--cwd", "/repo", "--session", "s1", "--exit-code", "0", "--", cmd}); err != nil {
 			t.Fatalf("cmdRecord(%q): %v", cmd, err)
 		}
 	}
-	if err := cmdRecord([]string{"--cwd", "/repo", "--session", "s1", "--exit-code", "0", "--", "git status"}); err != nil {
-		t.Fatalf("cmdRecord(git status): %v", err)
+	for _, cmd := range []string{"git status", "wazgocd foo", "wazgo-extra --help"} {
+		if err := cmdRecord([]string{"--cwd", "/repo", "--session", "s1", "--exit-code", "0", "--", cmd}); err != nil {
+			t.Fatalf("cmdRecord(%q): %v", cmd, err)
+		}
 	}
 
 	db, err := history.Open(dbPath)
@@ -170,8 +176,8 @@ func TestCmdRecordSkipsSensitiveAndSelfCommands(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer db.Close()
-	if got := db.Count(); got != 1 {
-		t.Fatalf("expected exactly 1 recorded command, got %d", got)
+	if got := db.Count(); got != 3 {
+		t.Fatalf("expected exactly 3 recorded commands, got %d", got)
 	}
 }
 

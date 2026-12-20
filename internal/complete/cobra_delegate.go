@@ -94,13 +94,7 @@ func (e *Engine) cobraCompleteSuggestions(cmd string, completedArgs []string, qu
 	}
 
 	cacheKey := "cobra\x00" + cmdKey + "\x00" + cwd + "\x00" + strings.Join(args, "\x1f")
-	var noFile bool
-	vals := defaultCache.getOrComputeGenerator(cacheKey, cobraCompleteTTL, func() []Suggestion {
-		s, nf := run()
-		noFile = nf
-		return s
-	})
-	return vals, noFile
+	return defaultCache.getOrComputeGeneratorFlag(cacheKey, cobraCompleteTTL, run)
 }
 
 func runCobraCompleteProcess(cmd string, args []string, cwd string) (string, bool) {

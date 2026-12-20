@@ -142,6 +142,9 @@ func Resolve() (Resolved, error) {
 			Model:   firstNonEmpty(file.Model, preset.Model),
 			APIKey:  file.APIKey,
 		}
+		if file.Provider == "openai-compatible" && (p.BaseURL == "" || p.Model == "") {
+			return Resolved{}, fmt.Errorf("%s: openai-compatible requires base_url and model", ConfigPath())
+		}
 		keySource := ConfigPath()
 		if p.APIKey == "" && preset.KeyEnv != "" {
 			p.APIKey = os.Getenv(preset.KeyEnv)

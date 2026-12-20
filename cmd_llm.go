@@ -5,6 +5,7 @@ import (
 	"errors"
 	"flag"
 	"fmt"
+	"io"
 	"os"
 	"sort"
 	"strings"
@@ -102,8 +103,11 @@ func readAPIKey(name, keyEnv string, haveSaved bool) (string, error) {
 	fd := int(os.Stdin.Fd())
 	if !term.IsTerminal(fd) {
 		line, err := bufio.NewReader(os.Stdin).ReadString('\n')
-		if err != nil && line == "" {
-			return "", nil
+		if err != nil {
+			if errors.Is(err, io.EOF) {
+				return strings.TrimSpace(line), nil
+			}
+			return "", err
 		}
 		return strings.TrimSpace(line), nil
 	}

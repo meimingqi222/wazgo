@@ -18,8 +18,32 @@ func TestTokenizeAndPowerShell(t *testing.T) {
 		t.Fatalf("Tokenize chain = %#v, want %#v", got, want)
 	}
 
-	got = TokenizePowerShell(`mkdir C:\Users\dev\my` + "` " + `dir`)
-	want = []string{"mkdir", `C:\Users\dev\my dir`}
+	got = Tokenize(`git log 2>&1`)
+	want = []string{"git", "log", "2>&1"}
+	if !reflect.DeepEqual(got, want) {
+		t.Fatalf("Tokenize stderr redirection = %#v, want %#v", got, want)
+	}
+
+	got = Tokenize(`git log &>all.log`)
+	want = []string{"git", "log", "&>all.log"}
+	if !reflect.DeepEqual(got, want) {
+		t.Fatalf("Tokenize stdout+stderr redirection = %#v, want %#v", got, want)
+	}
+
+	got = Tokenize(`git log |& tee log`)
+	want = []string{"tee", "log"}
+	if !reflect.DeepEqual(got, want) {
+		t.Fatalf("Tokenize pipe redirection = %#v, want %#v", got, want)
+	}
+
+	got = TokenizePowerShell(`git log 2>&1`)
+	want = []string{"git", "log", "2>&1"}
+	if !reflect.DeepEqual(got, want) {
+		t.Fatalf("TokenizePowerShell stderr redirection = %#v, want %#v", got, want)
+	}
+
+	got = TokenizePowerShell(`mkdir C:\Temp\my` + "` " + `dir`)
+	want = []string{"mkdir", `C:\Temp\my dir`}
 	if !reflect.DeepEqual(got, want) {
 		t.Fatalf("TokenizePowerShell = %#v, want %#v", got, want)
 	}
@@ -54,7 +78,7 @@ func TestShellQuoteForShell(t *testing.T) {
 	if got := ShellQuoteForShell("it's here", "powershell"); got != `'it''s here'` {
 		t.Fatalf("ShellQuoteForShell powershell = %q", got)
 	}
-	if got := ShellQuoteForShell(`C:\Users\demo`, "pwsh"); got != `C:\Users\demo` {
+	if got := ShellQuoteForShell(`D:\demo`, "pwsh"); got != `D:\demo` {
 		t.Fatalf("ShellQuoteForShell powershell path = %q", got)
 	}
 }

@@ -458,9 +458,14 @@ namespace Wazgo.PowerShell
 
             int start = -1;
             Token token = context.TokenAtCursor;
-            if (token != null && token.Extent.StartOffset >= 0 && token.Extent.StartOffset < cursor)
+            int astOffset = context.InputAst.Extent.StartOffset;
+            if (token != null)
             {
-                start = token.Extent.StartOffset;
+                int tokenStart = token.Extent.StartOffset - astOffset;
+                if (tokenStart >= 0 && tokenStart < cursor)
+                {
+                    start = tokenStart;
+                }
             }
             else
             {

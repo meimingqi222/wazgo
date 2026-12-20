@@ -75,6 +75,16 @@ func TestResolveRejectsUnknownProvider(t *testing.T) {
 	}
 }
 
+func TestResolveRejectsIncompleteOpenAICompatible(t *testing.T) {
+	path := isolate(t)
+	if err := os.WriteFile(path, []byte(`{"provider":"openai-compatible"}`), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := Resolve(); err == nil {
+		t.Fatal("expected an error for an openai-compatible config without base_url/model")
+	}
+}
+
 func TestSaveFileIsPrivate(t *testing.T) {
 	if runtime.GOOS == "windows" {
 		t.Skip("POSIX permissions")

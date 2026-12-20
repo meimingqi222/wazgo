@@ -10,6 +10,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"net/url"
 	"os"
 	"strconv"
 	"strings"
@@ -97,6 +98,8 @@ func (p *Provider) Complete(prompt string) (string, error) {
 	var out string
 	var err error
 	switch p.Kind {
+	case "openai":
+		out, err = p.callOpenAI(prompt)
 	case "anthropic":
 		out, err = p.callAnthropic(prompt)
 	case "gemini":
@@ -104,7 +107,7 @@ func (p *Provider) Complete(prompt string) (string, error) {
 	case "ollama":
 		out, err = p.callOllama(prompt)
 	default:
-		out, err = p.callOpenAI(prompt)
+		return "", fmt.Errorf("unknown llm protocol kind %q", p.Kind)
 	}
 	if err != nil {
 		return "", err
@@ -118,9 +121,33 @@ func cleanResponse(s string) string {
 		s = s[:idx]
 	}
 	s = strings.TrimSpace(s)
-	s = strings.Trim(s, "`\"'")
+	if len(s) > 1 && isWrappedInQuote(s) {
+		s = strings.TrimSpace(s[1 : len(s)-1])
+	}
 	s = strings.TrimPrefix(s, "$ ")
 	return strings.TrimSpace(s)
+}
+
+func isWrappedInQuote(s string) bool {
+	quote := s[0]
+	if quote != '`' && quote != '"' && quote != '\'' {
+		return false
+	}
+	escaped := false
+	for i := 1; i < len(s); i++ {
+		if escaped {
+			escaped = false
+			continue
+		}
+		if quote != '\'' && s[i] == '\\' {
+			escaped = true
+			continue
+		}
+		if s[i] == quote {
+			return i == len(s)-1
+		}
+	}
+	return false
 }
 
 func (p *Provider) doJSON(req *http.Request, body any) ([]byte, error) {
@@ -212,8 +239,10 @@ func (p *Provider) callAnthropic(prompt string) (string, error) {
 }
 
 func (p *Provider) callGemini(prompt string) (string, error) {
-	url := fmt.Sprintf("%s/models/%s:generateContent?key=%s",
-		strings.TrimRight(p.BaseURL, "/"), p.Model, p.APIKey)
+	query := url.Values{}
+	query.Set("key", p.APIKey)
+	url := fmt.Sprintf("%s/models/%s:generateContent?%s",
+		strings.TrimRight(p.BaseURL, "/"), url.PathEscape(p.Model), query.Encode())
 	req, err := http.NewRequest("POST", url, nil)
 	if err != nil {
 		return "", err

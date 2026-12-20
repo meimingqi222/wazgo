@@ -1024,8 +1024,8 @@ _wazgo_menu_insert() {
     setopt local_options extended_glob
     local token="${LBUFFER##*[[:space:]]}" v out=""
     for v in "$@"; do
-        # Escape shell metacharacters but keep a leading ~ or $ meaningful.
-        out+="${out:+ }${v//(#m)[[:space:]\'\"\\\(\)\&\;\|\<\>\*\?\!\[\]\{\}\`]/\\$MATCH}"
+        # Escape shell metacharacters but preserve leading $VAR and ~/ expansion.
+        out+="${out:+ }${v//(#m)[[:space:]\'\"\\\(\)\&\;\|\<\>\*\?\!\[\]\{\}\`\#\=\^\%]/\\$MATCH}"
     done
     # A lone directory or --opt= keeps the cursor attached to continue typing.
     [[ $# -eq 1 && ( "$out" == */ || "$out" == *= ) ]] || out+=" "

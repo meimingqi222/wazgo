@@ -48,7 +48,9 @@ func tokenizeWithEscape(line string, escape rune) []string {
 		}
 	}
 
-	for _, c := range line {
+	runes := []rune(line)
+	for i := 0; i < len(runes); i++ {
+		c := runes[i]
 		switch {
 		case escaped:
 			cur.WriteRune(c)
@@ -67,11 +69,32 @@ func tokenizeWithEscape(line string, escape rune) []string {
 			has = true
 		case c == ' ' || c == '\t' || c == '\n':
 			flush()
-		case c == '|' || c == ';' || c == '&':
+		case c == '|' || c == ';':
 			// Treat shell operators as token boundaries and drop everything
 			// before them: completion applies to the last command in a chain.
+			// zsh's |& pipes both stdout and stderr, so consume the & too.
+			if c == '|' && i+1 < len(runes) && runes[i+1] == '&' {
+				i++
+			}
 			flush()
 			tokens = tokens[:0]
+		case c == '&':
+			// Do not split redirections such as 2>&1, >&2, or &>file.
+			prev := rune(0)
+			if i > 0 {
+				prev = runes[i-1]
+			}
+			next := rune(0)
+			if i+1 < len(runes) {
+				next = runes[i+1]
+			}
+			if prev == '>' || prev == '<' || next == '>' {
+				cur.WriteRune(c)
+				has = true
+			} else {
+				flush()
+				tokens = tokens[:0]
+			}
 		default:
 			cur.WriteRune(c)
 			has = true

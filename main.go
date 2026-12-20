@@ -237,7 +237,7 @@ func cmdRecord(args []string) error {
 		return nil
 	}
 	trimmed := strings.TrimSpace(command)
-	if trimmed == "" || strings.HasPrefix(trimmed, "wazgo") {
+	if trimmed == "" || isSelfInvocation(trimmed) {
 		return nil // don't record self-invocations
 	}
 	db, err := openDB()
@@ -246,6 +246,19 @@ func cmdRecord(args []string) error {
 	}
 	defer db.Close()
 	return db.Insert(trimmed, *cwd, *session, *exitCode)
+}
+
+func isSelfInvocation(command string) bool {
+	if strings.HasPrefix(command, "&") {
+		command = strings.TrimLeft(command[1:], " \t")
+	}
+	end := strings.IndexAny(command, " \t\r\n;&|")
+	if end >= 0 {
+		command = command[:end]
+	}
+	command = strings.Trim(command, "'\"")
+	command = filepath.Base(command)
+	return strings.EqualFold(command, "wazgo") || strings.EqualFold(command, "wazgo.exe")
 }
 
 func cmdPredict(args []string) error {

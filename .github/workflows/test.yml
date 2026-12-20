@@ -41,3 +41,8 @@ jobs:
       - run: go vet ./...
 
       - run: go test -count=1 ./...
+
+      - name: PowerShell bindings
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: ./shell/wazgo-powershell.test.ps1

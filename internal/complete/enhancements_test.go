@@ -124,6 +124,20 @@ func TestGeneratorCacheAndInflightCoalescing(t *testing.T) {
 	}
 }
 
+func TestGeneratorCachePreservesNoFileDirective(t *testing.T) {
+	c := newCompletionCache()
+	calls := 0
+	compute := func() ([]Suggestion, bool) {
+		calls++
+		return []Suggestion{{Value: "item", Type: TypeArgument}}, true
+	}
+	first, firstNoFile := c.getOrComputeGeneratorFlag("cobra:test", time.Second, compute)
+	second, secondNoFile := c.getOrComputeGeneratorFlag("cobra:test", time.Second, compute)
+	if calls != 1 || !firstNoFile || !secondNoFile || len(first) != 1 || len(second) != 1 {
+		t.Fatalf("cached no-file directive lost: calls=%d first=%v second=%v", calls, firstNoFile, secondNoFile)
+	}
+}
+
 func TestDirCacheSymlinkDirectoryDetection(t *testing.T) {
 	if runtime.GOOS == "windows" {
 		// Symlink creation on Windows may require Developer Mode or admin rights;

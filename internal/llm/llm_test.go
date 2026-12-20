@@ -20,6 +20,11 @@ func TestCleanResponse(t *testing.T) {
 		"  git push  \n":            "git push",
 		"docker compose up -d":      "docker compose up -d",
 		"`git checkout -b feature`": "git checkout -b feature",
+		"git commit -m 'fix bug'":   "git commit -m 'fix bug'",
+		"find . -name '*.go'":       "find . -name '*.go'",
+		"echo \"done\"":             "echo \"done\"",
+		"'git' 'status'":            "'git' 'status'",
+		"\"git\" \"status\"":        "\"git\" \"status\"",
 	}
 	for in, want := range cases {
 		if got := cleanResponse(in); got != want {
@@ -108,6 +113,30 @@ func TestGeminiWireFormat(t *testing.T) {
 	out, err := p.Complete("p")
 	if err != nil || out != "ls -la" {
 		t.Fatalf("got %q err %v", out, err)
+	}
+}
+
+func TestGeminiEscapesQueryAndModel(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Query().Get("key") != "a&b+c" {
+			t.Errorf("escaped key decoded incorrectly: %q", r.URL.RawQuery)
+		}
+		if r.URL.EscapedPath() != "/models/a%2Fb:generateContent" {
+			t.Errorf("bad escaped model path %s", r.URL.EscapedPath())
+		}
+		w.Write([]byte(`{"candidates":[{"content":{"parts":[{"text":"ls"}]}}]}`))
+	}))
+	defer srv.Close()
+	p := &Provider{Kind: "gemini", BaseURL: srv.URL, Model: "a/b", APIKey: "a&b+c"}
+	if _, err := p.Complete("p"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUnknownProviderKind(t *testing.T) {
+	p := &Provider{Kind: "antropic", BaseURL: "http://example.invalid", Model: "m"}
+	if _, err := p.Complete("p"); err == nil || !strings.Contains(err.Error(), "unknown llm protocol") {
+		t.Fatalf("expected unknown protocol error, got %v", err)
 	}
 }
 

@@ -17,11 +17,13 @@ type genCacheEntry struct {
 	expiresAt time.Time
 	lastUsed  time.Time
 	values    []Suggestion
+	noFile    bool
 }
 
 type genFlight struct {
 	done   chan struct{}
 	values []Suggestion
+	noFile bool
 }
 
 type dirEntryInfo struct {
@@ -69,27 +71,36 @@ func generatorTTL(cmd string) time.Duration {
 }
 
 func (c *completionCache) getOrComputeGenerator(key string, ttl time.Duration, compute func() []Suggestion) []Suggestion {
+	vals, _ := c.getOrComputeGeneratorFlag(key, ttl, func() ([]Suggestion, bool) {
+		return compute(), false
+	})
+	return vals
+}
+
+func (c *completionCache) getOrComputeGeneratorFlag(key string, ttl time.Duration, compute func() ([]Suggestion, bool)) ([]Suggestion, bool) {
 	now := time.Now()
 	c.genMu.Lock()
 	if entry, ok := c.genItems[key]; ok && now.Before(entry.expiresAt) {
 		entry.lastUsed = now
 		out := entry.values
+		noFile := entry.noFile
 		c.genMu.Unlock()
-		return out
+		return out, noFile
 	}
 	if fl, ok := c.genFlight[key]; ok {
 		c.genMu.Unlock()
 		<-fl.done
-		return fl.values
+		return fl.values, fl.noFile
 	}
 	fl := &genFlight{done: make(chan struct{})}
 	c.genFlight[key] = fl
 	c.genMu.Unlock()
 
-	vals := compute()
+	vals, noFile := compute()
 
 	c.genMu.Lock()
 	fl.values = vals
+	fl.noFile = noFile
 	close(fl.done)
 	delete(c.genFlight, key)
 	finished := time.Now()
@@ -100,9 +111,10 @@ func (c *completionCache) getOrComputeGenerator(key string, ttl time.Duration, c
 		expiresAt: finished.Add(ttl),
 		lastUsed:  finished,
 		values:    vals,
+		noFile:    noFile,
 	}
 	c.genMu.Unlock()
-	return vals
+	return vals, noFile
 }
 
 func evictOldestGen(m map[string]*genCacheEntry) {
