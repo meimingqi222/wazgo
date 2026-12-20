@@ -444,7 +444,19 @@ $script:wazgoGetCompletionState = {
     $line = $null
     $cursor = $null
     [Microsoft.PowerShell.PSConsoleReadLine]::GetBufferState([ref]$line, [ref]$cursor)
-    $completion = [System.Management.Automation.CommandCompletion]::CompleteInput($line, $cursor, $null)
+    # Windows PowerShell 5.1's CompleteInput throws "Sequence contains no
+    # elements" when nothing precedes the cursor (empty line / Tab at
+    # column 0); PowerShell 7 returns an empty result instead. Skip the
+    # call in that case and treat any other failure as no candidates,
+    # rather than surfacing PSReadLine's key-handler error.
+    $completion = $null
+    if (-not [string]::IsNullOrEmpty($line) -and $cursor -gt 0) {
+        try {
+            $completion = [System.Management.Automation.CommandCompletion]::CompleteInput($line, $cursor, $null)
+        } catch {
+            $completion = $null
+        }
+    }
     $candidates = @()
     if ($completion -and $completion.CompletionMatches) {
         $uniqueCandidates = [System.Collections.ArrayList]::new()
